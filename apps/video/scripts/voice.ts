@@ -2,12 +2,11 @@
  * The narration, from the recorded lines in voice/clips/ to public/voice.mp3
  * and src/words.json.
  *
- * The lines are read by Qwen3-TTS on this computer, directed line by line
- * (npm run act, from voice/lines.json).
+ * The lines are read by VoiceStudio on this computer (npm run act, from
+ * voice/lines.json).
  *
- * 1. Join the lines, with a short gap after each (`after` in
- *    voice/lines.json, in seconds; GAP when left out), and level the
- *    loudness.
+ * 1. Put every line at the second it starts (`at` in voice/lines.json),
+ *    later if the line before it has not ended, and level the loudness.
  * 2. Time every word with whisper.cpp, then line the script up with what
  *    whisper heard: the script spells the words, whisper times them.
  *
@@ -27,11 +26,11 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-/** Seconds of quiet after a line, unless it says otherwise. */
-const GAP = 0.18;
+/** The least quiet between two lines, in seconds. */
+const GAP = 0.15;
 
 const root = new URL("..", import.meta.url).pathname;
-const lines: { text: string; after?: number }[] = JSON.parse(
+const lines: { text: string; at: number }[] = JSON.parse(
 	readFileSync(join(root, "voice", "lines.json"), "utf8"),
 ).lines;
 const clips = lines.map((_, i) =>
@@ -43,14 +42,37 @@ const scratch = mkdtempSync(join(tmpdir(), "cdl-voice-"));
 const run = (command: string, args: string[]) =>
 	execFileSync(command, args, { stdio: ["ignore", "ignore", "pipe"] });
 
+const seconds = (file: string) =>
+	Number(
+		execFileSync(
+			"ffprobe",
+			[
+				"-v",
+				"error",
+				"-show_entries",
+				"format=duration",
+				"-of",
+				"csv=p=0",
+				file,
+			],
+			{ encoding: "utf8" },
+		),
+	);
+
 // 1. One track.
 const inputs = clips.flatMap((clip) => ["-i", clip]);
-const chain = lines.map(
-	({ after }, i) =>
-		`[${i}]aresample=24000,apad=pad_dur=${i < lines.length - 1 ? (after ?? GAP) : 0}[p${i}]`,
+let free = 0;
+const starts = clips.map((clip, i) => {
+	const at = Math.max(lines[i]!.at, free);
+	free = at + seconds(clip) + GAP;
+	return at;
+});
+const chain = starts.map(
+	(at, i) =>
+		`[${i}]aresample=24000,adelay=${Math.round(at * 1000)}:all=1[p${i}]`,
 );
-const joined = lines.map((_, i) => `[p${i}]`).join("");
-const filter = `${chain.join(";")};${joined}concat=n=${lines.length}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[out]`;
+const placed = starts.map((_, i) => `[p${i}]`).join("");
+const filter = `${chain.join(";")};${placed}amix=inputs=${clips.length}:normalize=0:dropout_transition=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[out]`;
 const voice = join(root, "public", "voice.mp3");
 run("ffmpeg", [
 	"-v",
@@ -205,23 +227,7 @@ for (let i = 0; i < words.length; i++) {
 	i = end - 1;
 }
 
-const duration = Number(
-	execFileSync(
-		"ffprobe",
-		[
-			"-v",
-			"error",
-			"-show_entries",
-			"format=duration",
-			"-of",
-			"csv=p=0",
-			voice,
-		],
-		{
-			encoding: "utf8",
-		},
-	),
-);
+const duration = seconds(voice);
 writeFileSync(
 	join(root, "src", "words.json"),
 	JSON.stringify(

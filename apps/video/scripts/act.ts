@@ -1,26 +1,26 @@
 /**
- * Record the narration with a narrator who takes direction, on this computer.
+ * Record the narration, one line at a time, with VoiceStudio on this computer.
  *
- * voice/lines.json holds the script one line at a time, each with how to say
- * it (`act`), and who says it: the Qwen3-TTS speaker, the pitch its readings
- * are kept near, a description put in front of every direction (`base`), and
- * the pace in words a second (too slow, wanted).
+ * voice/lines.json holds the script one line at a time, each with the second
+ * it starts at (`at`), and the voice: a VoiceStudio profile and the settings
+ * it is read with (the fields of VoiceStudio's POST /generate). `say` is what
+ * the voice is given when the written line would be read wrongly.
  *
- * 1. scripts/act.py reads every line a few times and ranks the readings by
- *    pitch, ending and pace.
- * 2. Here each reading, best first, is trimmed, its pauses cut to a third of
- *    a second, sped up by a fifth at most if still slow, and heard back by
- *    whisper. The first in which whisper hears the words (one may differ)
- *    and no long sound that is not a word is kept as voice/clips/NN.mp3.
- * 3. voice/takes.txt says what was kept. Every reading stays in
- *    out/voice/raw/ for listening.
+ * The start times keep the rhythm the video was cut to. Each line has until
+ * the next one starts, less a breath (`end` for the last). A reading longer
+ * than that is sped up, by a quarter at most.
  *
- * The method, and how to write a direction, come from omrilotan/videos
- * (.claude/skills/voice-acting). Needs an Apple Silicon Mac, a Python with
- * mlx-audio, librosa and soundfile (VoiceStudio brings one; ACT_PYTHON names
- * another), ffmpeg and whisper-cli.
+ * Every line is read with a few seeds. The first reading in which whisper
+ * hears the words (one may differ: whisper writes "$5" for "five dollars")
+ * and that fits its time without being sped up by more than a tenth is kept;
+ * failing that, the one with the most words heard, then the one that needs
+ * the least speeding up. It is kept as voice/clips/NN.mp3, and voice/takes.txt
+ * says which. Every reading stays in out/voice/ for listening.
  *
- * Usage: npm run act [-- 07 12]   (only those lines again; TAKES=8 for more)
+ * Needs VoiceStudio running (its server answers on VOICESTUDIO_URL,
+ * http://localhost:3900 by default), ffmpeg and whisper-cli.
+ *
+ * Usage: npm run act [-- 07 12]   (only those lines again; TAKES=4 for more)
  * Then:  npm run voice
  */
 import { execFileSync } from "node:child_process";
@@ -31,48 +31,38 @@ import {
 	rmSync,
 	writeFileSync,
 } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
 
-type Line = { text: string; say?: string; act?: string; after?: number };
-type Cast = {
-	speaker: string;
-	pitch: number;
-	base: string;
-	pace: [number, number];
+type Line = { text: string; say?: string; at: number };
+type Script = {
+	voice: Record<string, string | number | boolean>;
+	end: number;
 	lines: Line[];
 };
-type Reading = {
-	take: number;
-	pitch: number;
-	rise: number;
-	pace: number;
-	score: number;
-};
+
+/** Seconds of quiet kept before the next line starts. */
+const BREATH = 0.2;
+/** The most a reading is sped up to fit its time. */
+const FASTEST = 1.25;
+const SEEDS = [1, 2, 3, 4, 5, 6];
 
 const root = new URL("..", import.meta.url).pathname;
-const cast: Cast = JSON.parse(
+const script: Script = JSON.parse(
 	readFileSync(join(root, "voice", "lines.json"), "utf8"),
 );
-const takes = process.env.TAKES ?? "4";
+const takes = Number(process.env.TAKES ?? 2);
+const server = process.env.VOICESTUDIO_URL ?? "http://localhost:3900";
 const only = process.argv.slice(2);
 const key = (i: number) => String(i + 1).padStart(2, "0");
 
-const python =
-	process.env.ACT_PYTHON ??
-	join(
-		homedir(),
-		"Library/Application Support/VoiceStudio/runtime/project/.venv/bin/python3",
-	);
-if (!existsSync(python))
-	throw new Error(
-		`No Python for the narrator at ${python}. Install VoiceStudio, or set ACT_PYTHON to a Python with mlx-audio, librosa and soundfile.`,
-	);
 const model =
 	process.env.WHISPER_MODEL ??
 	join(root, "models", "ggml-large-v3-turbo-q5_0.bin");
 if (!existsSync(model))
 	throw new Error(`No whisper model at ${model}: run npm run voice once`);
+await fetch(`${server}/health`).catch(() => {
+	throw new Error(`VoiceStudio is not answering at ${server}: open it`);
+});
 
 const run = (command: string, args: string[]) =>
 	execFileSync(command, args, {
@@ -107,37 +97,30 @@ const tokens = (text: string) =>
 const work = join(root, "out", "voice");
 const clips = join(root, "voice", "clips");
 if (!only.length) rmSync(work, { recursive: true, force: true });
-mkdirSync(join(work, "raw"), { recursive: true });
+mkdirSync(work, { recursive: true });
 mkdirSync(clips, { recursive: true });
 
-const lines = cast.lines
-	.map((line, i) => ({
-		key: key(i),
-		text: line.say ?? line.text,
-		plain: line.text.replace(/ dot com\b/g, ".com"),
-		act: `${cast.base} ${line.act ?? ""}`.trim(),
-	}))
-	.filter((line) => !only.length || only.includes(line.key));
-const batch = join(work, "lines.json");
-writeFileSync(batch, JSON.stringify(lines));
-execFileSync(
-	python,
-	[
-		join(root, "scripts", "act.py"),
-		batch,
-		join(work, "raw"),
-		cast.speaker,
-		takes,
-		String(cast.pitch),
-		String(cast.pace[0]),
-	],
-	{ stdio: ["ignore", "inherit", "inherit"] },
-);
-const ranking: Record<string, Reading[]> = JSON.parse(
-	readFileSync(join(work, "raw", "ranking.json"), "utf8"),
-);
+/** One reading of a line, as VoiceStudio returns it (a WAV file). */
+async function read(text: string, seed: number, file: string) {
+	const form = new FormData();
+	form.set("text", text);
+	form.set("seed", String(seed));
+	for (const [name, value] of Object.entries(script.voice))
+		form.set(name, String(value));
+	// The server now and then drops a kept-alive connection: ask again.
+	const ask = () =>
+		fetch(`${server}/generate`, {
+			method: "POST",
+			body: form,
+			headers: { connection: "close" },
+		});
+	const response = await ask().catch(ask);
+	if (!response.ok)
+		throw new Error(`VoiceStudio: ${response.status} ${await response.text()}`);
+	writeFileSync(file, Buffer.from(await response.arrayBuffer()));
+}
 
-/** The words whisper hears in a clip, with how long each lasts. */
+/** The words whisper hears in a clip. */
 function hear(file: string) {
 	const wav = `${file}.16k.wav`;
 	run("ffmpeg", [
@@ -170,14 +153,9 @@ function hear(file: string) {
 	const { transcription } = JSON.parse(
 		readFileSync(`${file}.json`, "utf8"),
 	) as {
-		transcription: { text: string; offsets: { from: number; to: number } }[];
+		transcription: { text: string }[];
 	};
-	return transcription
-		.filter(({ text }) => norm(text))
-		.map(({ text, offsets }) => ({
-			w: text.trim(),
-			long: (offsets.to - offsets.from) / 1000,
-		}));
+	return transcription.map(({ text }) => text.trim()).filter(norm);
 }
 
 /** How many of the wanted words were heard, in order (longest common run). */
@@ -196,10 +174,7 @@ function matched(want: string[], heard: string[]) {
 }
 
 const trim =
-	"silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.04";
-// Pauses inside a line are cut down to a third of a second.
-const brisk =
-	"silenceremove=stop_periods=-1:stop_duration=0.34:stop_silence=0.34:stop_threshold=-42dB";
+	"silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03";
 const record = join(root, "voice", "takes.txt");
 const rows = new Map<string, string>(
 	only.length && existsSync(record)
@@ -209,21 +184,26 @@ const rows = new Map<string, string>(
 				.map((row) => [row.split("\t")[0]!, row])
 		: [],
 );
-for (const line of lines) {
-	const want = tokens(line.plain);
+for (const [i, line] of script.lines.entries()) {
+	const name = key(i);
+	if (only.length && !only.includes(name)) continue;
+	const room =
+		(script.lines[i + 1]?.at ?? script.end + BREATH) - line.at - BREATH;
+	const want = tokens(line.text.replace(/ dot com\b/g, ".com"));
 	type Try = {
-		reading: Reading;
+		seed: number;
 		file: string;
 		heard: number;
-		stray: number;
 		tempo: number;
 		said: string;
 	};
-	let best: Try | null = null;
-	for (const reading of ranking[line.key]!) {
-		const raw = join(work, "raw", `${line.key}.take${reading.take}.wav`);
-		const plain = join(work, `${line.key}.take${reading.take}.plain.wav`);
-		const file = join(work, `${line.key}.take${reading.take}.wav`);
+	const tried: Try[] = [];
+	for (const seed of SEEDS.slice(0, takes)) {
+		const raw = join(work, `${name}.seed${seed}.raw.wav`);
+		const plain = join(work, `${name}.seed${seed}.plain.wav`);
+		const file = join(work, `${name}.seed${seed}.wav`);
+		await read(line.say ?? line.text, seed, raw);
+		// Trim the quiet at both ends.
 		run("ffmpeg", [
 			"-v",
 			"error",
@@ -231,13 +211,11 @@ for (const line of lines) {
 			"-i",
 			raw,
 			"-af",
-			`${trim},areverse,${trim},areverse,${brisk}`,
+			`${trim},areverse,${trim},areverse`,
 			plain,
 		]);
-		// Still slower than wanted: speed it up, by a fifth at most.
-		const pace = want.length / seconds(plain);
-		const tempo =
-			want.length > 3 ? Math.min(1.2, Math.max(1, cast.pace[1] / pace)) : 1;
+		const tempo = Math.min(FASTEST, Math.max(1, seconds(plain) / room));
+		// Fit it to its time, and fade the edges so the cuts do not click.
 		run("ffmpeg", [
 			"-v",
 			"error",
@@ -248,56 +226,39 @@ for (const line of lines) {
 			`atempo=${tempo.toFixed(3)},afade=t=in:d=0.01,areverse,afade=t=in:d=0.03,areverse`,
 			"-ar",
 			"24000",
+			"-ac",
+			"1",
 			file,
 		]);
 		const words = hear(file);
 		const heard = matched(
 			want,
-			words.map(({ w }) => norm(w)),
+			words.map((w) => norm(w)),
 		);
-		// Laughter and other noises are heard as part of the word beside them.
-		// A long word may take long: the address is heard as one.
-		const stray = Math.max(
-			0,
-			...words.map(({ w, long }) => long / Math.max(1, norm(w).length / 6)),
-		);
-		const good =
-			heard >= want.length - (want.length > 3 ? 1 : 0) && stray < 1.8;
-		const said = words.map(({ w }) => w).join(" ");
-		if (
-			!best ||
-			good ||
-			(best.stray >= 1.8 && stray < 1.8) ||
-			(heard > best.heard && stray < 1.8 === best.stray < 1.8)
-		)
-			best = { reading, file, heard, stray, tempo, said };
-		if (good) break;
+		tried.push({ seed, file, heard, tempo, said: words.join(" ") });
+		if (heard >= want.length - (want.length > 3 ? 1 : 0) && tempo <= 1.1) break;
 	}
-	const { reading, file, heard, stray, tempo, said } = best!;
+	tried.sort((a, b) => b.heard - a.heard || a.tempo - b.tempo);
+	const { seed, file, heard, tempo, said } = tried[0]!;
 	run("ffmpeg", [
 		"-v",
 		"error",
 		"-y",
 		"-i",
 		file,
-		"-ac",
-		"1",
 		"-b:a",
 		"160k",
-		join(clips, `${line.key}.mp3`),
+		join(clips, `${name}.mp3`),
 	]);
-	const dur = seconds(file);
 	const row = [
-		line.key,
-		`take ${reading.take} of ${ranking[line.key]!.length}`,
-		`${reading.pitch} Hz`,
-		`end ${reading.rise > 0 ? "+" : ""}${reading.rise} st`,
-		`${(want.length / dur).toFixed(2)} words/s (x${tempo.toFixed(2)})`,
+		name,
+		`seed ${seed} (${tried.length} read)`,
+		`${seconds(file).toFixed(2)} s of ${room.toFixed(2)}`,
+		`x${tempo.toFixed(2)}`,
 		`${heard}/${want.length} words`,
-		...(stray >= 1.8 ? [`LONG SOUND ${stray.toFixed(1)}s`] : []),
 		...(heard < want.length ? [`heard: ${said}`] : []),
 	].join("\t");
-	rows.set(line.key, row);
+	rows.set(name, row);
 	console.log(row);
 }
 writeFileSync(
