@@ -1,0 +1,97 @@
+{
+  "speaker": "ryan",
+  "pitch": 122,
+  "base": "A man with a low, warm, relaxed voice, talking to a neighbour over the fence. Friendly, plain and clear, at a brisk talking pace.",
+  "pace": [2.3, 3.0],
+  "lines": [
+    {
+      "text": "Somewhere on your street, there's a drill you need once a year, and a neighbour who already owns one.",
+      "act": "Easy and conversational, like starting a chat. A light lift on 'drill'. A statement; the pitch falls at the end."
+    },
+    {
+      "text": "Community Distributed Library turns that street into a lending library.",
+      "act": "Clear and confident, naming the idea. A statement; the pitch falls at the end."
+    },
+    {
+      "text": "No building, no central stock: everything stays on its owner's shelf until someone asks.",
+      "act": "Matter-of-fact on 'no building, no central stock', then plain and reassuring. A statement; the pitch falls at the end.",
+      "after": 0.45
+    },
+    {
+      "text": "You can open one for your community.",
+      "act": "Direct and inviting, talking to one person. A statement; the pitch falls at the end."
+    },
+    {
+      "text": "Pick a name, the middle of your neighbourhood, and whether it lends books or things.",
+      "act": "Brisk and light, a short list. A statement; the pitch falls on 'things'."
+    },
+    {
+      "text": "It runs on a domain you own, in your own Cloudflare account, for five dollars a month, email included.",
+      "act": "Practical and plain, a little weight on 'five dollars a month'. A statement; the pitch falls at the end.",
+      "after": 0.45
+    },
+    {
+      "text": "No programming needed.",
+      "act": "Reassuring and firm. A statement, not a question; the pitch falls at the end."
+    },
+    {
+      "text": "Open the code in Claude Code and type \"open a library\".",
+      "act": "Plain and easy, a simple instruction. The quoted words are an ordinary phrase. A statement; the pitch falls at the end."
+    },
+    {
+      "text": "It walks you through the one key it needs, builds the library, and makes you its first admin.",
+      "act": "Brisk and friendly, building to 'first admin', which lands warmly. A statement; the pitch falls at the end.",
+      "after": 0.45
+    },
+    {
+      "text": "Give it a description, its languages and a colour.",
+      "act": "Light and quick, a short list. A statement; the pitch falls at the end."
+    },
+    {
+      "text": "Then invite your first neighbours.",
+      "act": "Warm and plain, a clear 'then' at the start. A statement; the pitch falls at the end."
+    },
+    {
+      "text": "It's invite-only, so everyone who joins is vouched for by someone already in.",
+      "say": "It's invite only, so everyone who joins is vouched for by someone already in.",
+      "act": "Plain and reassuring. A statement; the pitch falls at the end.",
+      "after": 0.45
+    },
+    {
+      "text": "From there, the library runs itself.",
+      "act": "Relaxed and confident. A statement; the pitch falls at the end."
+    },
+    {
+      "text": "Members lend from their own shelves, agree a time, and confirm each handoff at the door with a short code.",
+      "act": "Brisk and easy, walking through the steps. A statement; the pitch falls at the end."
+    },
+    {
+      "text": "Reminders chase late returns, so you don't have to.",
+      "act": "Dry and friendly; 'so you don't have to' lands plainly. A statement; the pitch falls at the end.",
+      "after": 0.45
+    },
+    {
+      "text": "Ask a neighbour or two to moderate: tags, duplicates, reports.",
+      "act": "Casual, a suggestion. The last three words are a quick list. A statement; the pitch falls at the end."
+    },
+    {
+      "text": "A few minutes here and there.",
+      "act": "Offhand and light, as if it hardly matters. A statement; the pitch falls at the end.",
+      "after": 0.45
+    },
+    {
+      "text": "No money changes hands, nothing ships, and nobody sits in between.",
+      "act": "Plain and firm, three short points. A statement; the pitch falls at the end."
+    },
+    {
+      "text": "The members and the data stay yours, and the code is public domain.",
+      "act": "Sincere and plain, with weight on 'yours'. A statement; the pitch falls at the end.",
+      "after": 0.35
+    },
+    {
+      "text": "Start one for your street at community-distributed-library dot com.",
+      "say": "Start one for your street at community distributed library dot com.",
+      "act": "Warm and inviting, a clear closing line. The address is said plainly. A statement; the pitch falls at the end."
+    }
+  ]
+}

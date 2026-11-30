@@ -1,12 +1,13 @@
 /**
- * The narration, from the parts in voice/ to public/voice.mp3 and
- * src/words.json.
+ * The narration, from the recorded lines in voice/clips/ to public/voice.mp3
+ * and src/words.json.
  *
- * The parts were voiced on openai.fm (gpt-4o-mini-tts, voice Cedar), which
- * takes 999 characters at a time; voice/partN.txt is what it was given.
+ * The lines are read by Qwen3-TTS on this computer, directed line by line
+ * (npm run act, from voice/lines.json).
  *
- * 1. Trim each part's silence, join them with a breath between, speed the
- *    whole up by SPEED (pitch kept) and level its loudness.
+ * 1. Join the lines, with a short gap after each (`after` in
+ *    voice/lines.json, in seconds; GAP when left out), and level the
+ *    loudness.
  * 2. Time every word with whisper.cpp, then line the script up with what
  *    whisper heard: the script spells the words, whisper times them.
  *
@@ -21,21 +22,21 @@ import {
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
-	readdirSync,
 	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-/** How much faster than the voice's own pace. */
-const SPEED = 1.2;
-/** Seconds of quiet between one part and the next, before speeding up. */
-const BREATH = 0.45;
+/** Seconds of quiet after a line, unless it says otherwise. */
+const GAP = 0.18;
 
 const root = new URL("..", import.meta.url).pathname;
-const parts = readdirSync(join(root, "voice"))
-	.filter((name) => /^part\d+\.mp3$/.test(name))
-	.sort();
+const lines: { text: string; after?: number }[] = JSON.parse(
+	readFileSync(join(root, "voice", "lines.json"), "utf8"),
+).lines;
+const clips = lines.map((_, i) =>
+	join(root, "voice", "clips", `${String(i + 1).padStart(2, "0")}.mp3`),
+);
 const scratch = mkdtempSync(join(tmpdir(), "cdl-voice-"));
 
 // Quiet unless it fails: the error then carries what the tool said.
@@ -43,21 +44,13 @@ const run = (command: string, args: string[]) =>
 	execFileSync(command, args, { stdio: ["ignore", "ignore", "pipe"] });
 
 // 1. One track.
-const trim =
-	"silenceremove=start_periods=1:start_threshold=-50dB,areverse," +
-	"silenceremove=start_periods=1:start_threshold=-50dB,areverse";
-const inputs = parts.flatMap((name) => ["-i", join(root, "voice", name)]);
-const chain = parts
-	.map((_, i) => `[${i}]${trim}[p${i}]`)
-	.concat(
-		parts
-			.slice(1)
-			.map((_, i) => `aevalsrc=0:d=${BREATH}:s=24000:c=mono[g${i}]`),
-	);
-const joined = parts.flatMap((_, i) =>
-	i ? [`[g${i - 1}]`, `[p${i}]`] : ["[p0]"],
+const inputs = clips.flatMap((clip) => ["-i", clip]);
+const chain = lines.map(
+	({ after }, i) =>
+		`[${i}]aresample=24000,apad=pad_dur=${i < lines.length - 1 ? (after ?? GAP) : 0}[p${i}]`,
 );
-const filter = `${chain.join(";")};${joined.join("")}concat=n=${joined.length}:v=0:a=1,asetpts=N/SR/TB,atempo=${SPEED},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[out]`;
+const joined = lines.map((_, i) => `[p${i}]`).join("");
+const filter = `${chain.join(";")};${joined}concat=n=${lines.length}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[out]`;
 const voice = join(root, "public", "voice.mp3");
 run("ffmpeg", [
 	"-v",
@@ -144,11 +137,9 @@ const heard: Word[] = transcription.flatMap(({ text, offsets }) => {
 });
 
 // The script as shown on screen: "dot com" is said, ".com" is written.
-const script = parts
-	.map((name) =>
-		readFileSync(join(root, "voice", name.replace(/\.mp3$/, ".txt")), "utf8"),
-	)
-	.join("\n\n")
+const script = lines
+	.map(({ text }) => text)
+	.join(" ")
 	.replace(/ dot com\b/g, ".com");
 const sentences = script
 	.split(/(?<=[.!?])\s+/)
@@ -240,5 +231,5 @@ writeFileSync(
 	) + "\n",
 );
 console.log(
-	`${duration.toFixed(1)}s at ${SPEED}×, ${matched}/${tokens.length} words heard as written`,
+	`${duration.toFixed(1)}s, ${matched}/${tokens.length} words heard as written`,
 );
