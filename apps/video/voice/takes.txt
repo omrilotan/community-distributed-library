@@ -1,0 +1,20 @@
+01	take 1 of 1	128 Hz	end -0.5 st	3.00 words/s (x1.02)	19/19 words
+02	take 1 of 1	130 Hz	end +0.4 st	2.99 words/s (x1.18)	10/10 words
+03	take 6 of 6	137 Hz	end -4.9 st	3.01 words/s (x1.18)	14/14 words
+04	take 7 of 7	117 Hz	end -1.4 st	3.58 words/s (x1.00)	7/7 words
+05	take 2 of 8	145 Hz	end -3.4 st	3.18 words/s (x1.00)	15/15 words
+06	take 7 of 7	135 Hz	end -2.4 st	3.01 words/s (x1.17)	17/19 words	heard: It runs on a domain you own, in your own Cloudflare account, for $5 a month, email included.
+07	take 2 of 2	135 Hz	end -2.9 st	1.51 words/s (x1.00)	3/3 words
+08	take 7 of 8	134 Hz	end +1.3 st	2.99 words/s (x1.14)	11/11 words
+09	take 5 of 5	130 Hz	end +0.5 st	3.29 words/s (x1.00)	18/18 words
+10	take 6 of 6	126 Hz	end -1.2 st	3.01 words/s (x1.18)	9/9 words
+11	take 2 of 2	134 Hz	end -1.3 st	2.53 words/s (x1.20)	5/5 words
+12	take 2 of 2	126 Hz	end -1.4 st	2.86 words/s (x1.20)	14/14 words
+13	take 1 of 1	123 Hz	end -1.2 st	3.07 words/s (x1.00)	6/6 words
+14	take 8 of 8	133 Hz	end -1.7 st	3.00 words/s (x1.02)	20/20 words
+15	take 2 of 8	113 Hz	end +1.4 st	2.95 words/s (x1.20)	9/9 words
+16	take 4 of 8	146 Hz	end +1.8 st	2.88 words/s (x1.20)	10/10 words
+17	take 7 of 7	128 Hz	end -2.9 st	2.63 words/s (x1.20)	6/6 words
+18	take 7 of 8	107 Hz	end +0.3 st	2.73 words/s (x1.20)	11/11 words
+19	take 2 of 2	139 Hz	end -1.1 st	3.04 words/s (x1.00)	12/13 words	heard: The members in the data stay yours and the code is public domain.
+20	take 1 of 1	124 Hz	end -4.2 st	2.36 words/s (x1.20)	6/10 words	heard: Start one for your street at communitydistributedlibrary.com.

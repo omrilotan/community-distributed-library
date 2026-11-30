@@ -5,6 +5,7 @@
   "description": "The explainer video, landscape and portrait, rendered with Remotion from the narration.",
   "scripts": {
     "studio": "remotion studio src/index.ts --port 3100",
+    "act": "node scripts/act.ts",
     "voice": "node scripts/voice.ts",
     "render": "node scripts/render.ts",
     "typecheck": "tsc --noEmit"
