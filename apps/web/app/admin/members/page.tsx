@@ -1,4 +1,6 @@
 import { cookies } from "next/headers";
+import { ArrowDown } from "@phosphor-icons/react/dist/ssr/ArrowDown";
+import { ArrowUp } from "@phosphor-icons/react/dist/ssr/ArrowUp";
 import type { AdminMember } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
 import { strings, type Locale } from "../../../lib/i18n.ts";
@@ -11,6 +13,49 @@ import { titled } from "../../../lib/page-title.ts";
 
 export const generateMetadata = titled((t) => `${t.members} · ${t.admin}`);
 
+/** The columns the list sorts by, and which way each goes first. */
+const SORTS = {
+	name: "asc",
+	role: "asc",
+	status: "asc",
+	copies: "desc",
+	seen: "desc",
+} as const;
+type Sort = keyof typeof SORTS;
+type Direction = "asc" | "desc";
+
+const ROLE_ORDER = ["admin", "moderator", "member"];
+const STATUS_ORDER = ["active", "pending", "suspended", "left"];
+
+/**
+ * Members in the order asked for. Whoever has never been seen goes last
+ * either way; ties fall back to the name.
+ */
+function sorted(
+	members: AdminMember[],
+	sort: Sort,
+	direction: Direction,
+	locale: string,
+): AdminMember[] {
+	const collator = new Intl.Collator(locale, { sensitivity: "base" });
+	const byName = (a: AdminMember, b: AdminMember) =>
+		collator.compare(a.displayName, b.displayName);
+	const sign = direction === "asc" ? 1 : -1;
+	const by: Record<Sort, (a: AdminMember, b: AdminMember) => number> = {
+		name: byName,
+		role: (a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role),
+		status: (a, b) =>
+			STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status),
+		copies: (a, b) => a.copies - b.copies,
+		seen: (a, b) => (a.lastSeenAt ?? 0) - (b.lastSeenAt ?? 0),
+	};
+	return [...members].sort((a, b) => {
+		if (sort === "seen" && !a.lastSeenAt !== !b.lastSeenAt)
+			return a.lastSeenAt ? -1 : 1;
+		return sign * by[sort](a, b) || byName(a, b);
+	});
+}
+
 export default async function AdminMembers({
 	searchParams,
 }: {
@@ -19,10 +64,17 @@ export default async function AdminMembers({
 		demote?: string;
 		member?: string;
 		erased?: string;
+		sort?: string;
+		dir?: string;
 	}>;
 }) {
 	const me = await moderatorOrNull();
-	const { error, demote, member: only, erased } = await searchParams;
+	const { error, demote, member: only, erased, ...order } = await searchParams;
+	// Most recently seen first, unless a heading asked for another order.
+	const sort: Sort =
+		order.sort && order.sort in SORTS ? (order.sort as Sort) : "seen";
+	const direction: Direction =
+		order.dir === "asc" || order.dir === "desc" ? order.dir : SORTS[sort];
 	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
 	const t = strings(locale);
 	if (!me) return <Empty title={t.moderatorsOnly} />;
@@ -32,7 +84,44 @@ export default async function AdminMembers({
 	const when = dateFormat(locale, { dateStyle: "short" });
 	const everyone = members.status === 200 ? members.body.members : [];
 	// One member, when a report or a book page sent the moderator here for them.
-	const rows = only ? everyone.filter((row) => row.id === only) : everyone;
+	const rows = sorted(
+		only ? everyone.filter((row) => row.id === only) : everyone,
+		sort,
+		direction,
+		locale,
+	);
+
+	// A heading that sorts by its column: tapped again, the other way round.
+	const Heading = ({ column, label }: { column: Sort; label: string }) => {
+		const here = column === sort;
+		const next: Direction = here
+			? direction === "asc"
+				? "desc"
+				: "asc"
+			: SORTS[column];
+		return (
+			<th
+				scope="col"
+				aria-sort={
+					here ? (direction === "asc" ? "ascending" : "descending") : undefined
+				}
+			>
+				<a
+					className={`sort${here ? " sort-here" : ""}`}
+					href={`/admin/members?sort=${column}&dir=${next}`}
+				>
+					{label}
+					{here ? (
+						direction === "asc" ? (
+							<ArrowUp aria-hidden="true" size={12} weight="bold" />
+						) : (
+							<ArrowDown aria-hidden="true" size={12} weight="bold" />
+						)
+					) : null}
+				</a>
+			</th>
+		);
+	};
 
 	// What this viewer may change a member's role to: the admin's to decide.
 	const iAmAdmin = me.role === "admin";
@@ -92,11 +181,11 @@ export default async function AdminMembers({
 				<table>
 					<thead>
 						<tr>
-							<th scope="col">{t.colName}</th>
-							<th scope="col">{t.colRole}</th>
-							<th scope="col">{t.colStatus}</th>
-							<th scope="col">{t.colCopies}</th>
-							<th scope="col">{t.colLastSeen}</th>
+							<Heading column="name" label={t.colName} />
+							<Heading column="role" label={t.colRole} />
+							<Heading column="status" label={t.colStatus} />
+							<Heading column="copies" label={t.colCopies} />
+							<Heading column="seen" label={t.colLastSeen} />
 							<th scope="col">
 								<span className="sr-only">{t.manage}</span>
 							</th>
@@ -143,9 +232,17 @@ export default async function AdminMembers({
 										</a>
 									</td>
 									<td>
-										{member.lastSeenAt
-											? when.format(member.lastSeenAt * 1000)
-											: "—"}
+										{member.lastSeenAt ? (
+											<time
+												dateTime={new Date(
+													member.lastSeenAt * 1000,
+												).toISOString()}
+											>
+												{when.format(member.lastSeenAt * 1000)}
+											</time>
+										) : (
+											"—"
+										)}
 									</td>
 									<td className="row-actions">
 										{actions.length || canSuspend ? (
