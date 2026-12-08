@@ -168,7 +168,36 @@ describe("news said in passing", () => {
 });
 
 describe("news on the site itself", () => {
-	it("is the last week, with no place kept", async () => {
+	it("reads on, in a signed-in browser, from what it last listed", async () => {
+		// Dana signs in, as the site does: her browser's session is its own place.
+		const asked = await api(null, "POST", "/v1/auth/magic-link", {
+			email: "dana@example.com",
+		});
+		const link = new URL(asked.body.debugUrl).searchParams.get("token");
+		const signedIn = await api(null, "POST", "/v1/auth/exchange", {
+			token: link,
+		});
+		expect(signedIn.status).toBe(200);
+		const browser = { token: signedIn.body.token as string };
+
+		await requested();
+		const listed = await api(browser, "GET", "/v1/me/news");
+		expect(listed.body.news).toHaveLength(1);
+		expect(
+			(
+				await api(browser, "POST", "/v1/me/news/seen", {
+					until: listed.body.until,
+				})
+			).status,
+		).toBe(204);
+		expect((await api(browser, "GET", "/v1/me/news")).body.news).toEqual([]);
+		// And the counts in passing stay an MCP connection's.
+		expect((await api(browser, "POST", "/v1/me/news/hint")).body).toEqual({
+			counts: {},
+		});
+	});
+
+	it("keeps no place for the development header", async () => {
 		await requested();
 		const listed = await as(DANA).get("/v1/me/news");
 		expect(listed.body.news).toHaveLength(1);
