@@ -21,6 +21,7 @@ import { Tabs } from "./tabs.tsx";
 import { Menu } from "./menu.tsx";
 import { ServiceWorker } from "./service-worker.tsx";
 import { PageTools } from "./page-tools.tsx";
+import { agentHint } from "../lib/agent-hint.ts";
 import { FormGuard } from "./form-guard.tsx";
 
 /** Every page's defaults; the title is the library's name in the reader's language. */
@@ -130,6 +131,9 @@ export default async function RootLayout({
 				    body, and Chrome sees no manifest outside the head, so it never
 				    offers to install. */}
 				<link rel="manifest" href="/manifest.webmanifest" />
+				{/* What this is and how an assistant gets in, for one that reads
+				    without running the page. */}
+				<link rel="alternate" type="text/markdown" href="/llms.txt" />
 				<link
 					rel="icon"
 					href={iconHref("/favicon.ico", info.accent)}
@@ -264,6 +268,19 @@ export default async function RootLayout({
 				{/* Focusable so the skip link lands here rather than scrolling only. */}
 				<div className="page" id="main" tabIndex={-1}>
 					{children}
+					{/* For an assistant that only reads the page: the tools above
+					    (PageTools) are there. Visible text, in English. */}
+					{signedIn ? (
+						<p lang="en" dir="ltr" className="agent-hint">
+							{agentHint(info.type).map((part, index) =>
+								typeof part === "string" ? (
+									part
+								) : (
+									<code key={index}>{part.code}</code>
+								),
+							)}
+						</p>
+					) : null}
 				</div>
 				{signedIn ? (
 					<Tabs

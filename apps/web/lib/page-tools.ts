@@ -30,9 +30,9 @@ export async function pageTools(): Promise<Tool[] | null> {
 	if (me.status !== 200) return null;
 	const moderator = moderates(me.body.role) && !(await viewingAsMember());
 	return [
-		// Not whats_new: that is for an assistant away from the site, which
-		// keeps its place in the news. Here the pages themselves show it.
-		...memberTools(info.type).filter((tool) => tool.name !== "whats_new"),
+		// whats_new included: the browser session keeps its own place in the
+		// news (core, sessions.news_seen), as a connection over MCP does.
+		...memberTools(info.type),
 		...(moderator ? moderatorTools(info.type) : []),
 		...(moderator && me.body.role === "admin" ? adminTools(info.type) : []),
 	];

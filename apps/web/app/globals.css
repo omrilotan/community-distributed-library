@@ -250,6 +250,20 @@ section[id] {
 	align-items: baseline;
 }
 
+/* For AI assistants (layout.tsx): quiet, but real text, read left to right
+   inside a right-to-left page. */
+.agent-hint {
+	margin-block: 2.5rem 0;
+	font-size: 0.75rem;
+	color: var(--muted);
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+.agent-hint code {
+	font-size: 0.6875rem;
+}
+
 /* The legal pages sit at the end of every page, signed in or not. */
 .footer-links {
 	display: flex;

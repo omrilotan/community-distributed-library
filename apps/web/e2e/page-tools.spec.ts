@@ -173,3 +173,115 @@ test.describe("a moderator", () => {
 		expect(names).toContain("remove_tag");
 	});
 });
+
+test("offers what is new, as an assistant connected over MCP has it", async ({
+	page,
+}) => {
+	const tools = await opened(page);
+	expect(tools.map((tool) => tool.name)).toContain("whats_new");
+	const told = JSON.parse(await use(page, "whats_new", {}));
+	expect(Array.isArray(told.news)).toBe(true);
+	expect(typeof told.more).toBe("boolean");
+});
+
+test.describe("window.cdlTools, for a script in the page", () => {
+	test("works without WebMCP, as plain data", async ({ page }) => {
+		await page.goto("/");
+		await page.waitForFunction(() => "cdlTools" in window);
+		const listed = await page.evaluate(async () => {
+			const tools = await (
+				window as unknown as {
+					cdlTools: { list(): Promise<{ name: string }[]> };
+				}
+			).cdlTools.list();
+			// What a script hands back has to survive being copied out.
+			return JSON.parse(JSON.stringify(tools)) as { name: string }[];
+		});
+		const names = listed.map((tool) => tool.name);
+		expect(names.length).toBeGreaterThan(20);
+		expect(names).toContain("whats_new");
+
+		const run = (name: string, input: unknown) =>
+			page.evaluate(
+				([name, input]) =>
+					(
+						window as unknown as {
+							cdlTools: { run(name: string, input: unknown): Promise<string> };
+						}
+					).cdlTools.run(name as string, input),
+				[name, input] as const,
+			);
+		expect(JSON.parse(await run("my_profile", {})).id).toBe(BORROWER.id);
+		expect(Array.isArray(JSON.parse(await run("whats_new", {})).news)).toBe(
+			true,
+		);
+		await expect(run("fly", {})).rejects.toThrow(/Unknown tool: fly/);
+	});
+
+	test("runs the same tools WebMCP is given", async ({ page }) => {
+		const offeredNames = (await opened(page)).map((tool) => tool.name);
+		const listed = await page.evaluate(async () =>
+			(
+				await (
+					window as unknown as {
+						cdlTools: { list(): Promise<{ name: string }[]> };
+					}
+				).cdlTools.list()
+			).map((tool) => tool.name),
+		);
+		expect(listed).toEqual(offeredNames);
+	});
+});
+
+test.describe("the line for AI assistants", () => {
+	for (const locale of ["en", "he"])
+		test(`is real text at the end of the page, read left to right (${locale})`, async ({
+			page,
+			context,
+			baseURL,
+		}) => {
+			await context.addCookies([
+				{ name: "locale", value: locale, url: baseURL! },
+			]);
+			await page.goto("/loans");
+			const hint = page.locator("p.agent-hint");
+			await expect(hint).toBeVisible();
+			await expect(hint).toHaveAttribute("lang", "en");
+			await expect(hint).toHaveAttribute("dir", "ltr");
+			await expect(hint).toContainText(
+				"For AI assistants: this page offers WebMCP tools.",
+			);
+			await expect(hint).toContainText(
+				"await window.cdlTools.run(name, input)",
+			);
+			const found = await hint.evaluate((element) => {
+				const style = getComputedStyle(element);
+				return {
+					direction: style.direction,
+					align: style.textAlign,
+					inPage: element.parentElement?.id === "main",
+					last: element.parentElement?.lastElementChild === element,
+					cut: element.scrollWidth > element.clientWidth + 1,
+					body: document.body.innerText.includes("For AI assistants:"),
+				};
+			});
+			expect(found).toEqual({
+				direction: "ltr",
+				align: "left",
+				inPage: true,
+				last: true,
+				cut: false,
+				body: true,
+			});
+		});
+
+	test("is not there for a visitor, who has no tools", async ({ browser }) => {
+		const stranger = await browser.newContext({
+			storageState: { cookies: [], origins: [] },
+		});
+		const page = await stranger.newPage();
+		await page.goto("/login");
+		await expect(page.locator("p.agent-hint")).toHaveCount(0);
+		await stranger.close();
+	});
+});

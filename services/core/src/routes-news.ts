@@ -26,14 +26,22 @@ const WEEK = 7 * 24 * 60 * 60;
  * Where a caller's news starts. A connection keeps two places: the last
  * notice it listed, and the last it counted in passing. Nothing from before
  * it was made counts, nor from before the member last opened the site: what
- * they saw there is not news. A browser session has no place to keep one,
- * and gets the last week.
+ * they saw there is not news. A browser session gets the last week, read on
+ * from the last notice listed in it (an assistant in the page, through
+ * WebMCP); the development header keeps no place at all.
  */
 async function place(
 	env: Env,
 	member: Viewer,
 ): Promise<{ after: number; seen: number; hinted: number }> {
-	if (!member.tokenId) return { after: now() - WEEK, seen: 0, hinted: 0 };
+	if (!member.tokenId) {
+		const row = member.sessionId
+			? await env.DB.prepare("SELECT news_seen FROM sessions WHERE id = ?")
+					.bind(member.sessionId)
+					.first<{ news_seen: number | null }>()
+			: null;
+		return { after: now() - WEEK, seen: row?.news_seen ?? 0, hinted: 0 };
+	}
 	const row = await env.DB.prepare(
 		`SELECT t.created_at, t.news_seen, t.news_hinted, m.last_seen_at
 		   FROM access_tokens t JOIN members m ON m.id = t.member_id
@@ -98,16 +106,19 @@ news.post("/v1/me/news/seen", async (c) => {
 	if (!member) return denied(c, forbidden);
 	const parsed = NewsSeen.safeParse(await c.req.json().catch(() => null));
 	if (!parsed.success) return json(c, problem(422, "Invalid request"));
-	if (member.tokenId)
+	const [table, id] = member.tokenId
+		? ["access_tokens", member.tokenId]
+		: ["sessions", member.sessionId];
+	if (id)
 		await c.env.DB.prepare(
 			// Never backwards, and never past what there is: a place ahead of
 			// the last notice would swallow the next ones.
-			`UPDATE access_tokens
+			`UPDATE ${table}
 			    SET news_seen = max(coalesce(news_seen, 0),
 			                        min(?1, (SELECT coalesce(max(seq), 0) FROM notices)))
 			  WHERE id = ?2`,
 		)
-			.bind(parsed.data.until, member.tokenId)
+			.bind(parsed.data.until, id)
 			.run();
 	return c.body(null, 204);
 });
