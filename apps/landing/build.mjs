@@ -71,9 +71,43 @@ const markdown = (html) => {
 	return `${front}\n\n${NodeHtmlMarkdown.translate(content)}\n`;
 };
 
+// A page's questions (<details> in section.faq) as FAQPage JSON-LD, from the
+// same text the visitor reads, so the two never drift apart.
+const plain = (html) =>
+	html
+		.replace(/<[^>]+>/g, "")
+		.replace(/\s+/g, " ")
+		.trim();
+const faq = (html) => {
+	const section = /<section class="faq"[\s\S]*?<\/section>/.exec(html)?.[0];
+	if (!section) return html;
+	const questions = [
+		...section.matchAll(
+			/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g,
+		),
+	].map(([, question, answer]) => ({
+		"@type": "Question",
+		name: plain(question),
+		acceptedAnswer: { "@type": "Answer", text: plain(answer) },
+	}));
+	if (questions.length !== section.split("<details>").length - 1)
+		throw new Error(
+			"A question in section.faq is not one <summary> and one <p>",
+		);
+	const data = {
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: questions,
+	};
+	return html.replace(
+		"</head>",
+		`\t<script type="application/ld+json">${JSON.stringify(data)}</script>\n\t</head>`,
+	);
+};
+
 // Every page: the stylesheet by its stamped name, and its icons inlined.
 for (const page of readdirSync(site).filter((name) => name.endsWith(".html"))) {
-	const html = restyled(readFileSync(`${site}/${page}`, "utf8")).replace(
+	const html = faq(restyled(readFileSync(`${site}/${page}`, "utf8"))).replace(
 		/<svg data-icon="([a-z-]+)"([^>]*)><\/svg>/g,
 		(_, name, attrs) =>
 			`<svg${attrs} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${glyph(name)}</svg>`,
