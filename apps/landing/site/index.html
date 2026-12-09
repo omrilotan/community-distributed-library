@@ -683,6 +683,125 @@
 					</li>
 				</ul>
 			</section>
+
+			<hr class="divider" />
+
+			<!-- build.mjs reads these questions into FAQPage JSON-LD: keep each
+			     answer one plain <p>. -->
+			<section class="faq" id="faq">
+				<h2>Questions</h2>
+				<details>
+					<summary>Where are the books and things kept?</summary>
+					<p>
+						In their owners' homes. There is no building and no central stock.
+						The library is a shared catalogue of what each member is happy to
+						lend; when you ask for something, you and its owner agree a time and
+						meet to hand it over.
+					</p>
+				</details>
+				<details>
+					<summary>Do I need to install an app?</summary>
+					<p>
+						No. A library is a website that works in the browser of any phone or
+						computer. You can add it to your home screen, and then it opens like
+						an app.
+					</p>
+				</details>
+				<details>
+					<summary>What can I do in the library?</summary>
+					<p>
+						Browse what neighbours lend, with photos, how far away each one is
+						and what is free now. Ask for something, see both calendars side by
+						side to pick a time, and confirm the handoff with a short code when
+						you meet. The library reminds you when something is due, lets you
+						extend a loan or join the queue for one, and in a library of things
+						you can post what you need (“a saw, today”) for neighbours to offer.
+					</p>
+				</details>
+				<details>
+					<summary>How will I hear when someone asks or answers?</summary>
+					<p>
+						The library sends a notification to your phone. If you have not
+						opened it within five minutes, or notifications are off, the same
+						news comes by email.
+					</p>
+				</details>
+				<details>
+					<summary>Can other members see where I live?</summary>
+					<p>
+						No. The library keeps only your area, to the nearest 300 metres, and
+						shows distances to the nearest 100. The place where you hand things
+						over is one you choose, and a neighbour sees it only once you have
+						agreed a time to lend them something.
+					</p>
+				</details>
+				<details>
+					<summary>Who looks after each person's books?</summary>
+					<p>
+						Each member lists their own books or things, keeps them up to date
+						and says yes or no to every request. Nobody else can lend what is on
+						your shelf.
+					</p>
+				</details>
+				<details>
+					<summary>How do I join a library?</summary>
+					<p>
+						A member invites you. Libraries are invite-only and are not listed
+						anywhere. If there is none on your street yet, you can start one.
+					</p>
+				</details>
+				<details>
+					<summary>How do I sign in?</summary>
+					<p>
+						With your email: the library sends you a link, and there is no
+						password to remember. It works in English and Hebrew.
+					</p>
+				</details>
+				<details>
+					<summary>Does it cost anything?</summary>
+					<p>
+						Borrowing and lending are free: no money changes hands. The software
+						is free and in the public domain. Running a library needs a
+						Cloudflare account on the Workers Paid plan (US$5 a month), which
+						covers its email too.
+					</p>
+				</details>
+				<details>
+					<summary>Is it only for books?</summary>
+					<p>
+						No. Each library lends either books or things, such as tools, board
+						games and camping gear.
+					</p>
+				</details>
+				<details>
+					<summary>
+						How is it different from library catalogue software?
+					</summary>
+					<p>
+						Catalogue software usually lists one collection, in one place, kept
+						by one person. Here every member's shelf is part of the catalogue
+						and stays in their home, and the library also handles requests,
+						handoff times, reminders and waiting lists.
+					</p>
+				</details>
+				<details>
+					<summary>Can an AI assistant use it?</summary>
+					<p>
+						Yes. Every library has its own MCP server, so assistants such as
+						Claude or ChatGPT can search, list, ask and arrange handoffs for
+						you, with the permissions you choose. It checks with you before it
+						writes to anyone.
+					</p>
+				</details>
+				<details>
+					<summary>How do I start one for my street?</summary>
+					<p>
+						You need a domain on Cloudflare and about twenty minutes. Open the
+						code in Claude Code and type /open-a-library, or follow the
+						self-hosting guide on GitHub. No programming needed.
+					</p>
+				</details>
+			</section>
 		</main>
 
 		<footer>

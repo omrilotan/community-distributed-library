@@ -904,3 +904,28 @@ footer a {
 		grid-template-columns: 1fr 1fr;
 	}
 }
+
+/* Questions: one line each, the answer opening beneath. */
+.faq details {
+	max-inline-size: var(--measure);
+	border-block-start: 1px solid var(--line);
+	padding-block: 1rem;
+}
+
+.faq details:last-of-type {
+	border-block-end: 1px solid var(--line);
+}
+
+.faq h2 {
+	margin-block-end: 1.5rem;
+}
+
+.faq summary {
+	cursor: pointer;
+	font-weight: 500;
+}
+
+.faq details p {
+	margin-block-start: 0.75rem;
+	color: var(--muted);
+}
