@@ -3,7 +3,7 @@ import {
 	env,
 	waitOnExecutionContext,
 } from "cloudflare:test";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
 	activeLoan,
 	as,
@@ -14,7 +14,12 @@ import {
 	SAM,
 	WORK,
 } from "../test/api.ts";
-import { give, GIFT_PAUSE_DAYS, someoneWaiting } from "./gifts.ts";
+import {
+	give,
+	GIFT_PAUSE_DAYS,
+	returnGivenToShelf,
+	someoneWaiting,
+} from "./gifts.ts";
 import { offerWaitedFor } from "./waitlist.ts";
 
 const FINCH = "01J0COMMUNITY0000000FINCH";
@@ -374,5 +379,40 @@ describe("give", () => {
 			.bind(NOA)
 			.run();
 		expect(await someoneWaiting(env as never, WORK, FINCH, SAM)).toBe(0);
+	});
+});
+
+describe("the events a gift leaves", () => {
+	it("give.completed carries ids only, and shelf_return.back the copy", async () => {
+		const events = vi.spyOn(console, "log").mockImplementation(() => {});
+		try {
+			const loan = await activeLoan(SAM, DANA, COPY_B);
+			const given = await giving(loan);
+			const completed = events.mock.calls
+				.map((call) => call[0] as Record<string, unknown>)
+				.find((line) => line?.event === "give.completed");
+			expect(completed).toEqual({
+				event: "give.completed",
+				level: "info",
+				loanId: loan,
+				newCopyId: given!.newCopyId,
+				whole: true,
+			});
+
+			await returnGivenToShelf(
+				env as never,
+				AT + (GIFT_PAUSE_DAYS + 1) * 86_400,
+			);
+			const back = events.mock.calls
+				.map((call) => call[0] as Record<string, unknown>)
+				.find((line) => line?.event === "shelf_return.back");
+			expect(back).toEqual({
+				event: "shelf_return.back",
+				level: "info",
+				id: given!.newCopyId,
+			});
+		} finally {
+			events.mockRestore();
+		}
 	});
 });

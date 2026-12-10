@@ -33,12 +33,14 @@ by email. Bounds and `can_wait` are proposals until the owner approves them (`ap
 | `emails_stuck`         | Follow-up emails are waiting past their time and not going.         | 0, twice | 15 min | email (critical) | until the owner next looks |
 | `threads_past_purge`   | Loan conversations are kept past the 90 days members were promised. | 0        | 15 min | email (critical) | 1 day                      |
 | `backup_missing`       | Last night's database snapshot is not in the backups bucket.        | 0        | 15 min | email (critical) | 1 day                      |
+| `gift_unfinished`      | A gift was handed over but the new owner did not get it.            | 0        | 15 min | email (critical) | 1 day                      |
 | `copy_loan_mismatch`   | A copy's state disagrees with its loans.                            | 0        | 15 min | weekly digest    | 1 week                     |
 | `loan_no_handoff`      | Loans agreed two weeks ago still have no handover proposed.         | 0        | 15 min | weekly digest    | 1 week                     |
 | `emails_given_up`      | Some emails were given up after five tries, in the last day.        | 0        | 15 min | weekly digest    | 1 week                     |
 | `webhooks_failing`     | Webhook deliveries failed for good in the last day.                 | 0        | 15 min | weekly digest    | 1 week                     |
 | `tokens_abandoned`     | Assistant connections nobody collected are not being revoked.       | 0        | 15 min | weekly digest    | 1 week                     |
 | `covers_external`      | Covers older than two days still live on another site.              | 0        | 15 min | weekly digest    | 1 week                     |
+| `gift_not_back`        | A given item is past its date but not back on the library shelf.    | 0        | 15 min | weekly digest    | 1 week                     |
 | `push_gone`            | Browsers threw away push subscriptions in the last day.             | 0        | 15 min | weekly digest    | info only                  |
 
 The first four are the promises the product exists to keep: a member can sign in, a loan request
@@ -91,6 +93,35 @@ scanner's request for a missing file failed while the 404 page and its layout re
   the same after its own release, and `npm run probe` passed. Not checked: a signed-in member on an
   unrouted address, and whether the scanner's error has stopped (it needs a scanner to come back).
 
+### 2026-12-10: gifts (keep it, free to a good home, back on the shelf, they didn't come)
+
+`services/core/src/gifts.ts`, migration `0016_gifts.sql`. A loan can end with the item given to
+the borrower (asked during a loan, or listed as free to a good home). The borrower's new copy is
+paused for 30 days, then goes back on the library shelf, and the owner is told a week before. A
+one-tap "they didn't come" files a report for missed handoffs.
+
+- **Behaviour change:** a loan with `give = 1` closes as `outcome 'given'` when handed over, through
+  `give()`. If that throws, the route logs `give.failed` and the daily reminders sweep retries every
+  open gift. The daily pass `returnGivenToShelf` flips a copy back to lendable once `paused_until`
+  passes, and sends the notices.
+- **Expectations:** `gift_unfinished` (critical, 0): gifts still open two days after the handover.
+  `gift_not_back` (warn, 0): given copies two days past their date and still paused. Both are
+  index-backed (`loans_give_active`, `copies_paused_until`). Outcome events: `give.completed`
+  (info: loan id, new copy id, whole or partial) and `give.failed` (error); `shelf_return.back`
+  (info: copy id) and `shelf_return.failed` (error). Ids and counts only. Runbook:
+  [gift-unfinished.md](runbooks/gift-unfinished.md).
+- **Worst thing it could newly do wrong:** a gift that half happens (the loan stays open and the new
+  owner has nothing, or has a copy while the loan is still open), and a copy that never comes back
+  to the shelf, so neighbours waiting for it are never offered it. `gift_unfinished` counts the
+  first and emails; `gift_not_back` counts the second in the weekly digest. "They didn't come" needs
+  no new expectation: it files a report through the existing moderator path (the `reports` table),
+  which moderators already see. Nothing counts a report left unanswered; see the open decisions.
+- **Switch:** none but the release. Roll `<slug>-core` and `<slug>-web` back to the previous
+  versions. The migration only adds columns, indexes and the `given` outcome, so rolling the code
+  back is safe: nothing reads them, and open gifts stay as they were.
+- **Release:** pending.
+- **First run:** pending.
+
 ## Open decisions
 
 1. **On call.** Nobody is on call: alerts are email to the library's admins and the operator, read
@@ -103,5 +134,7 @@ scanner's request for a missing file failed while the 404 page and its layout re
    acknowledge in the ops alert store. Decide whether that is enough.
 4. **A real page answered 404 from memory** cannot be counted from kept data (above). Decide whether
    web should report `x-cdl-cache: memory` answers to core as `cdl_events` points, sampled.
-5. **Expectations not yet written**, proposed for later: a member's location is only ever stored
+5. **Reports left unanswered.** "They didn't come" reports, like every report, are not counted for
+   age. Decide whether a check should count reports open past a week.
+6. **Expectations not yet written**, proposed for later: a member's location is only ever stored
    snapped (privacy promise); an erased member leaves no personal data behind.

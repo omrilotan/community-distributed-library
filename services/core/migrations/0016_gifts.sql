@@ -85,6 +85,8 @@ CREATE INDEX loans_accepted_waiting ON loans(decided_at) WHERE status = 'accepte
 CREATE INDEX loans_open_by_community ON loans(community_id)
 	WHERE status IN ('requested', 'accepted', 'active');
 CREATE INDEX loans_requested_waiting ON loans(requested_at) WHERE status = 'requested';
+-- The gift_unfinished check: gifts handed over and still open.
+CREATE INDEX loans_give_active ON loans(started_at) WHERE give = 1 AND status = 'active';
 
 -- A copy can be paused for a while, and given away at the end of a loan.
 ALTER TABLE copies ADD COLUMN paused_until INTEGER;
@@ -93,6 +95,8 @@ ALTER TABLE copies ADD COLUMN pause_extensions INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE copies ADD COLUMN shelf_notice_at INTEGER;
 ALTER TABLE copies ADD COLUMN give_away INTEGER NOT NULL DEFAULT 0 CHECK (give_away IN (0, 1));
 ALTER TABLE copies ADD COLUMN given_from_loan TEXT REFERENCES loans(id);
+-- The gift_not_back check, and the daily pass that puts given items back.
+CREATE INDEX copies_paused_until ON copies(paused_until) WHERE paused_until IS NOT NULL;
 
 -- An offer on an ask can be an offer to give.
 ALTER TABLE ask_offers ADD COLUMN give INTEGER NOT NULL DEFAULT 0 CHECK (give IN (0, 1));

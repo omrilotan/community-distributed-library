@@ -105,4 +105,86 @@ describe("the checks", () => {
 			1,
 		);
 	});
+
+	describe("gifts", () => {
+		const check = (name: string) => CHECKS.find((one) => one.name === name)!;
+		const DAY = 86_400;
+		const open = async (id: string, startedAt: number, give: number) => {
+			await env.DB.prepare(
+				`INSERT INTO loans (id, copy_id, borrower_id, lender_id, community_id, status, requested_at, started_at, give)
+				 VALUES (?, ?, ?, ?, '01J0COMMUNITY0000000FINCH', 'active', 1, ?, ?)`,
+			)
+				.bind(id, COPY_A, SAM, DANA, startedAt, give)
+				.run();
+		};
+		afterEach(async () => {
+			await env.DB.prepare("DELETE FROM loans WHERE id LIKE 'gift-%'").run();
+			await env.DB.prepare(
+				"UPDATE copies SET paused_until = NULL, state = 'shelved' WHERE id = ?",
+			)
+				.bind(COPY_A)
+				.run();
+		});
+
+		it("gift_unfinished counts a gift still open after two days, and nothing else", async () => {
+			const now = at();
+			const gift = check("gift_unfinished");
+			expect(gift.severity).toBe("critical");
+			expect(await gift.count(env, now)).toBe(0);
+			await open("gift-recent", now - DAY, 1);
+			expect(await gift.count(env, now)).toBe(0);
+			await env.DB.prepare("DELETE FROM loans WHERE id = 'gift-recent'").run();
+			// An ordinary loan out for weeks is not a gift.
+			await open("gift-ordinary", now - 20 * DAY, 0);
+			expect(await gift.count(env, now)).toBe(0);
+			await env.DB.prepare(
+				"DELETE FROM loans WHERE id = 'gift-ordinary'",
+			).run();
+			await open("gift-stuck", now - 3 * DAY, 1);
+			expect(await gift.count(env, now)).toBe(1);
+		});
+
+		it("gift_unfinished uses its index", async () => {
+			const { results } = await env.DB.prepare(
+				"EXPLAIN QUERY PLAN SELECT COUNT(*) AS n FROM loans WHERE status = 'active' AND give = 1 AND started_at < ?",
+			)
+				.bind(at())
+				.all<{ detail: string }>();
+			expect(results.map((row) => row.detail).join(" ")).toContain(
+				"loans_give_active",
+			);
+		});
+
+		it("gift_not_back counts a copy two days past its date, and nothing else", async () => {
+			const now = at();
+			const back = check("gift_not_back");
+			expect(back.severity).toBe("warn");
+			expect(await back.count(env, now)).toBe(0);
+			const pause = (until: number | null, state = "shelved") =>
+				env.DB.prepare(
+					"UPDATE copies SET paused_until = ?, state = ? WHERE id = ?",
+				)
+					.bind(until, state, COPY_A)
+					.run();
+			await pause(now + DAY);
+			expect(await back.count(env, now)).toBe(0);
+			await pause(now - DAY);
+			expect(await back.count(env, now)).toBe(0);
+			await pause(now - 3 * DAY, "retired");
+			expect(await back.count(env, now)).toBe(0);
+			await pause(now - 3 * DAY);
+			expect(await back.count(env, now)).toBe(1);
+		});
+
+		it("gift_not_back uses its index", async () => {
+			const { results } = await env.DB.prepare(
+				"EXPLAIN QUERY PLAN SELECT COUNT(*) AS n FROM copies WHERE paused_until IS NOT NULL AND paused_until < ? AND state != 'retired'",
+			)
+				.bind(at())
+				.all<{ detail: string }>();
+			expect(results.map((row) => row.detail).join(" ")).toContain(
+				"copies_paused_until",
+			);
+		});
+	});
 });

@@ -4,19 +4,20 @@ One page for each alert (docs/observability-plan.md, layer 3). Each says what th
 members, where to look first, what is safe to do straight away, and gives a prompt for Claude Code
 in this repository to find and fix the cause.
 
-| Alert                         | How it reaches you                                       | Runbook                                            |
-| ----------------------------- | -------------------------------------------------------- | -------------------------------------------------- |
-| A library is not working      | GitHub issue from the outside probe                      | [library-down.md](library-down.md)                 |
-| A Worker is failing           | Email from Workers Issues                                | [new-failure.md](new-failure.md)                   |
-| Members can't sign in         | Issue `check.failed sign_in_mail_failing`                | [sign-in-mail-failing.md](sign-in-mail-failing.md) |
-| Emails stuck                  | Issue `check.failed emails_stuck`                        | [emails-stuck.md](emails-stuck.md)                 |
-| Loan requests not delivered   | Issue `check.failed held_notices_stuck`                  | [held-notices-stuck.md](held-notices-stuck.md)     |
-| A job missed or failed        | Issue `job.missed <job>`, `job.failed <job>`             | [job-missed.md](job-missed.md)                     |
-| Backup missing                | Issue `check.failed backup_missing`                      | [backup-missing.md](backup-missing.md)             |
-| Privacy purge behind          | Issue `check.failed threads_past_purge`                  | [threads-past-purge.md](threads-past-purge.md)     |
-| Data drift                    | Weekly digest (`copy_loan_mismatch`, `loan_no_handoff`)  | [data-drift.md](data-drift.md)                     |
-| Delivery degraded             | Weekly digest (`emails_given_up`, `webhooks_failing`, …) | [delivery-degraded.md](delivery-degraded.md)       |
-| A certificate needs attention | Email from Cloudflare                                    | [certificate.md](certificate.md)                   |
+| Alert                         | How it reaches you                                                    | Runbook                                            |
+| ----------------------------- | --------------------------------------------------------------------- | -------------------------------------------------- |
+| A library is not working      | GitHub issue from the outside probe                                   | [library-down.md](library-down.md)                 |
+| A Worker is failing           | Email from Workers Issues                                             | [new-failure.md](new-failure.md)                   |
+| Members can't sign in         | Issue `check.failed sign_in_mail_failing`                             | [sign-in-mail-failing.md](sign-in-mail-failing.md) |
+| Emails stuck                  | Issue `check.failed emails_stuck`                                     | [emails-stuck.md](emails-stuck.md)                 |
+| Loan requests not delivered   | Issue `check.failed held_notices_stuck`                               | [held-notices-stuck.md](held-notices-stuck.md)     |
+| A job missed or failed        | Issue `job.missed <job>`, `job.failed <job>`                          | [job-missed.md](job-missed.md)                     |
+| Backup missing                | Issue `check.failed backup_missing`                                   | [backup-missing.md](backup-missing.md)             |
+| Privacy purge behind          | Issue `check.failed threads_past_purge`                               | [threads-past-purge.md](threads-past-purge.md)     |
+| Data drift                    | Weekly digest (`copy_loan_mismatch`, `loan_no_handoff`)               | [data-drift.md](data-drift.md)                     |
+| A gift did not finish         | Issue `check.failed gift_unfinished`; weekly digest (`gift_not_back`) | [gift-unfinished.md](gift-unfinished.md)           |
+| Delivery degraded             | Weekly digest (`emails_given_up`, `webhooks_failing`, …)              | [delivery-degraded.md](delivery-degraded.md)       |
+| A certificate needs attention | Email from Cloudflare                                                 | [certificate.md](certificate.md)                   |
 
 Every error a Worker logs names its runbook in the `runbook` field, so the Issue's diagnostic
 context points here.
