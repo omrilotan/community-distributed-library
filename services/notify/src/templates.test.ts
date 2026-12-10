@@ -258,4 +258,21 @@ describe("gifts", () => {
 		expect(text("books")).toContain("הספר");
 		expect(text("things")).toContain("הפריט");
 	});
+
+	it("drops the article after the Hebrew prefix", () => {
+		const text = (libraryType: "books" | "things") =>
+			render({
+				...base,
+				kind: "shelf_return",
+				libraryType,
+				locale: "he",
+				stage: "soon",
+				at: 1_800_000_000,
+				waiting: true,
+			}).text;
+		expect(text("books")).toContain("מחכים לספר");
+		expect(text("things")).toContain("מחכים לפריט");
+		for (const kind of ["books", "things"] as const)
+			expect(text(kind)).not.toMatch(/ל(הספר|הפריט)/);
+	});
 });
