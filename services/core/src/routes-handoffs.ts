@@ -20,11 +20,23 @@ import { onCopyAvailable } from "./waitlist.ts";
 import { emit } from "./events.ts";
 import { give } from "./gifts.ts";
 import { together, titles } from "./loan-groups.ts";
+import { insertReport, tellModerators } from "./report-filing.ts";
 
 export const handoffs = new Hono<{ Bindings: Env }>();
 
 const PERIODS: Period[] = ["morning", "afternoon", "evening"];
 const HORIZON_DAYS = 14;
+/** Hours into the day (UTC, as slots are drawn) at which each period ends. */
+const PERIOD_ENDS: Record<Period, number> = {
+	morning: 12,
+	afternoon: 17,
+	evening: 24,
+};
+
+/** When a slot is over, in seconds. */
+export function slotEnd(day: string, period: Period): number {
+	return Date.parse(`${day}T00:00:00Z`) / 1000 + PERIOD_ENDS[period] * 3600;
+}
 /** My weekly windows and my meeting place. */
 handoffs.get("/v1/me/availability", async (c) => {
 	const { member, forbidden } = await viewerWith(c, "profile:read");
@@ -405,6 +417,77 @@ handoffs.post("/v1/loans/:id/handoff/cancel", async (c) => {
 	return result?.meta.changes
 		? c.body(null, 204)
 		: json(c, problem(404, "Nothing to cancel"));
+});
+
+/**
+ * "They didn't come": once the agreed slot is over, either side files a
+ * no-show against the other and the handoff is cancelled, so a new time can
+ * be picked. The report goes where reports go; nobody is accused.
+ */
+handoffs.post("/v1/loans/:id/handoff/missed", async (c) => {
+	const { member, forbidden } = await viewerWith(c, "loans:write");
+	if (!member) return denied(c, forbidden);
+	const loanId = c.req.param("id");
+	const loan = await loanFor(c.env, loanId, member.id);
+	if (!loan) return json(c, problem(404, "No such loan"));
+	const agreed = await c.env.DB.prepare(
+		"SELECT id, direction, day, period FROM handoffs WHERE loan_id = ? AND status = 'agreed'",
+	)
+		.bind(loanId)
+		.first<{
+			id: string;
+			direction: "out" | "back";
+			day: string;
+			period: Period;
+		}>();
+	if (!agreed) return json(c, problem(404, "No agreed handoff"));
+	if (!meets(loan, agreed.direction, member.id)) return json(c, notYours());
+	if (slotEnd(agreed.day, agreed.period) > now())
+		return json(
+			c,
+			problem(409, "Not yet", "The time you agreed has not ended yet"),
+		);
+	// The other of the two who meet: on a relay hand-over, the holder.
+	const host = agreed.direction === "out" ? loan.giver.id : loan.lenderId;
+	const subject = member.id === loan.borrowerId ? host : loan.borrowerId;
+	const community = await c.env.DB.prepare(
+		"SELECT community_id FROM loans WHERE id = ?",
+	)
+		.bind(loanId)
+		.first<{ community_id: string }>();
+	const id = ulid();
+	// Cancelled first, and only while still agreed: a second tap, or the code
+	// typed a moment earlier, leaves the report unfiled.
+	const [cancelled] = await c.env.DB.batch([
+		c.env.DB.prepare(
+			"UPDATE handoffs SET status = 'cancelled' WHERE id = ? AND status = 'agreed'",
+		).bind(agreed.id),
+		insertReport(
+			c.env,
+			{
+				id,
+				communityId: community!.community_id,
+				reporterId: member.id,
+				subjectId: subject,
+				loanId,
+				kind: "no_show",
+				body: null,
+				at: now(),
+			},
+			true,
+		),
+	]);
+	if (!cancelled?.meta.changes)
+		return json(c, problem(404, "No agreed handoff"));
+	await tellModerators(c.env, c.executionCtx, {
+		communityId: community!.community_id,
+		reporterId: member.id,
+		subjectId: subject,
+		kind: "no_show",
+		bookTitle: loan.title,
+		body: null,
+	});
+	return c.body(null, 204);
 });
 
 /**

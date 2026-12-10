@@ -132,6 +132,7 @@ describe("loan lifecycle", () => {
 			["POST", "handoff/confirm"],
 			["POST", "handoff/cancel"],
 			["POST", "handoff/complete", { code: "123456" }],
+			["POST", "handoff/missed"],
 			["POST", "report", { kind: "conduct", body: "Not mine to say" }],
 		];
 		for (const [method, path, body] of attempts) {

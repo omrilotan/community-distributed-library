@@ -23,7 +23,7 @@ import { ulid, now } from "./ids.ts";
 import { denied, json } from "./problem.ts";
 import { holdOn, onCopyAvailable } from "./waitlist.ts";
 import { emit } from "./events.ts";
-import { relayed } from "./routes-handoffs.ts";
+import { relayed, slotEnd } from "./routes-handoffs.ts";
 import { markRead, unreadByLoan } from "./unread.ts";
 import { joinGroupHandoff, titles } from "./loan-groups.ts";
 import { listCopies } from "./listings.ts";
@@ -1310,7 +1310,11 @@ function view(row: LoanRow, viewerId: string): LoanView {
 			row.needs_time === 1 &&
 			(viewerId === row.borrower_id ||
 				viewerId === (row.relay_id ?? row.lender_id)),
-		meeting: meetingOf(row.meeting),
+		meeting: meetingOf(
+			row.meeting,
+			viewerId === row.borrower_id ||
+				viewerId === (row.relay_id ?? row.lender_id),
+		),
 		ask: askOf(row.ask),
 		copy: {
 			id: row.copy_id,
@@ -1351,12 +1355,19 @@ function askOf(stored: string | null): LoanView["ask"] {
 	return parsed.success ? parsed.data : null;
 }
 
-function meetingOf(stored: string | null): LoanView["meeting"] {
+function meetingOf(stored: string | null, meets: boolean): LoanView["meeting"] {
 	if (!stored) return null;
 	const [day, period, status] = stored.split("|");
 	return day &&
 		(period === "morning" || period === "afternoon" || period === "evening")
-		? { day, period, agreed: status === "agreed" }
+		? {
+				day,
+				period,
+				agreed: status === "agreed",
+				// The slot is over and nobody handed anything over: only the two
+				// who meet can say they didn't come.
+				missable: meets && status === "agreed" && slotEnd(day, period) <= now(),
+			}
 		: null;
 }
 

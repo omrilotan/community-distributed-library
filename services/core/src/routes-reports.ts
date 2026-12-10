@@ -24,6 +24,7 @@ import { denied, json } from "./problem.ts";
 import { onCopyAvailable } from "./waitlist.ts";
 import { emit } from "./events.ts";
 import { loanReports } from "./routes-loans.ts";
+import { insertReport, tellModerators } from "./report-filing.ts";
 
 export const reports = new Hono<{ Bindings: Env }>();
 /**
@@ -74,19 +75,16 @@ reports.post("/v1/loans/:id/report", async (c) => {
 
 	const id = ulid();
 	const statements = [
-		c.env.DB.prepare(
-			`INSERT INTO reports (id, community_id, reporter_id, subject_member, loan_id, kind, body, status, created_at)
-			 VALUES (?, ?, ?, ?, ?, ?, ?, 'open', ?)`,
-		).bind(
+		insertReport(c.env, {
 			id,
-			loan.community_id,
-			member.id,
-			subject,
+			communityId: loan.community_id,
+			reporterId: member.id,
+			subjectId: subject,
 			loanId,
-			parsed.data.kind,
-			parsed.data.body ?? null,
-			now(),
-		),
+			kind: parsed.data.kind,
+			body: parsed.data.body ?? null,
+			at: now(),
+		}),
 	];
 	// Only a loan that is out can be lost; the report says so on the loan too.
 	const losing = parsed.data.kind === "loss" && loan.status === "active";
@@ -146,37 +144,14 @@ reports.post("/v1/loans/:id/report", async (c) => {
 		);
 	}
 
-	// Moderators hear straight away; a report is a request for a human.
-	const names = await c.env.DB.prepare(
-		"SELECT id, display_name FROM members WHERE id IN (?, ?)",
-	)
-		.bind(member.id, subject)
-		.all<{ id: string; display_name: string }>();
-	const name = (memberId: string) =>
-		names.results.find((row) => row.id === memberId)?.display_name ?? "";
-	const moderators = await c.env.DB.prepare(
-		`SELECT m.email, m.locale FROM memberships ms JOIN members m ON m.id = ms.member_id
-		  WHERE ms.community_id = ? AND ms.role IN ('moderator', 'admin') AND ms.status = 'active' AND m.id != ?`,
-	)
-		.bind(loan.community_id, member.id)
-		.all<{ email: string; locale: "en" | "he" }>();
-	c.executionCtx.waitUntil(
-		Promise.all(
-			moderators.results.map((row) =>
-				tell(c.env, {
-					kind: "report",
-					to: row.email,
-					locale: row.locale,
-					url: `${c.env.APP_URL}/admin`,
-					reportKind: parsed.data.kind,
-					reporterName: name(member.id),
-					subjectName: name(subject),
-					bookTitle: loan.title,
-					body: parsed.data.body ?? null,
-				}),
-			),
-		).catch((error: unknown) => log.error("reports.notify_failed", {}, error)),
-	);
+	await tellModerators(c.env, c.executionCtx, {
+		communityId: loan.community_id,
+		reporterId: member.id,
+		subjectId: subject,
+		kind: parsed.data.kind,
+		bookTitle: loan.title,
+		body: parsed.data.body ?? null,
+	});
 	return c.json({ id }, 201);
 });
 
