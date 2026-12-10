@@ -50,7 +50,7 @@ describe.each(["books", "things"] as const)(
 		const record = () => {
 			const calls: {
 				path: string;
-				init?: { method?: string; body?: object };
+				init?: { method?: string; body?: object } | undefined;
 			}[] = [];
 			const call = async (
 				path: string,
