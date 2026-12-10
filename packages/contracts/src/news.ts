@@ -11,6 +11,7 @@ export const NEWS_KINDS = [
 	"loan_decision",
 	"loan_message",
 	"loan_nudge",
+	"loan_give",
 	"loan_reminder",
 	"handoff",
 	"waitlist_offer",

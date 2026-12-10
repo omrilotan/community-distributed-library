@@ -1,6 +1,8 @@
 import { Hono, type Context } from "hono";
 import {
 	AlsoLoans,
+	AnswerGive,
+	ProposeGive,
 	ExtendLoan,
 	LoanAsk,
 	MAX_EXTENSIONS,
@@ -25,6 +27,7 @@ import { relayed } from "./routes-handoffs.ts";
 import { markRead, unreadByLoan } from "./unread.ts";
 import { joinGroupHandoff, titles } from "./loan-groups.ts";
 import { listCopies } from "./listings.ts";
+import { give } from "./gifts.ts";
 
 export const loans = new Hono<{ Bindings: Env }>();
 
@@ -649,6 +652,164 @@ loans.post("/v1/loans/:id/extend", async (c) => {
 	return c.body(null, 204);
 });
 
+/**
+ * What a give proposal needs: the loan's parties (borrower or lender only; a
+ * relay reader has no say in what becomes of the book) and where the
+ * proposal stands.
+ */
+async function giving(env: Env, loanId: string, memberId: string) {
+	const party = await participants(env, loanId, memberId);
+	if (!party || ![party.borrower.id, party.lender.id].includes(memberId))
+		return null;
+	const row = await env.DB.prepare(
+		"SELECT give, give_proposed_by AS by FROM loans WHERE id = ?",
+	)
+		.bind(loanId)
+		.first<{ give: number; by: string | null }>();
+	return row ? { party, give: row.give === 1, by: row.by } : null;
+}
+
+/** Tell the other side how a proposal to give stands; news keeps it too. */
+function tellGive(
+	c: Context<{ Bindings: Env }>,
+	party: Awaited<ReturnType<typeof participants>> & {},
+	from: Party,
+	to: Party,
+	stage: "proposed" | "agreed" | "declined",
+	by: "borrower" | "lender",
+	note?: string | null,
+) {
+	c.executionCtx.waitUntil(
+		tell(c.env, {
+			kind: "loan_give",
+			to: to.email,
+			locale: to.locale,
+			url: `${c.env.APP_URL}/loans/${party.loanId}`,
+			bookTitle: party.title,
+			otherName: from.name,
+			stage,
+			by,
+			...(note ? { note } : {}),
+		}).catch((error: unknown) => log.error("loans.notify_failed", {}, error)),
+	);
+}
+
+/**
+ * Either side puts it forward that the borrower keeps the book. One open
+ * proposal on an active loan; the other side answers.
+ */
+loans.post("/v1/loans/:id/give", async (c) => {
+	const { member, forbidden } = await viewerWith(c, "loans:write");
+	if (!member) return denied(c, forbidden);
+	const id = c.req.param("id");
+	const parsed = ProposeGive.safeParse(
+		(await c.req.json().catch(() => null)) ?? {},
+	);
+	if (!parsed.success) return json(c, problem(422, "Invalid proposal"));
+	const found = await giving(c.env, id, member.id);
+	if (!found) return json(c, problem(404, "No such loan"));
+	const { party } = found;
+	if (counterpart(party, member.id).suspended)
+		return json(c, suspendedProblem());
+	if (party.status !== "active" || found.give || found.by)
+		return json(
+			c,
+			problem(
+				409,
+				"Cannot ask now",
+				"The loan is not out, or a proposal is already open",
+			),
+		);
+
+	const note = parsed.data.note || null;
+	// Counted as written: two proposals at once leave one.
+	const proposed = await c.env.DB.prepare(
+		`UPDATE loans SET give_proposed_by = ?1, give_proposed_at = ?2, give_note = ?3
+		  WHERE id = ?4 AND status = 'active' AND give = 0 AND give_proposed_by IS NULL`,
+	)
+		.bind(member.id, now(), note, id)
+		.run();
+	if (!proposed.meta.changes) return json(c, movedOn());
+
+	const iAmBorrower = member.id === party.borrower.id;
+	tellGive(
+		c,
+		party,
+		iAmBorrower ? party.borrower : party.lender,
+		iAmBorrower ? party.lender : party.borrower,
+		"proposed",
+		iAmBorrower ? "borrower" : "lender",
+		note,
+	);
+	return c.body(null, 204);
+});
+
+/**
+ * The other side's answer. Yes gives the book to the borrower and closes the
+ * loan; no leaves the loan as it was. Either clears the proposal first, and
+ * only the answer that clears it goes on, so taps that cross settle once.
+ */
+loans.post("/v1/loans/:id/give/answer", async (c) => {
+	const { member, forbidden } = await viewerWith(c, "loans:write");
+	if (!member) return denied(c, forbidden);
+	const id = c.req.param("id");
+	const parsed = AnswerGive.safeParse(await c.req.json().catch(() => null));
+	if (!parsed.success) return json(c, problem(422, "Invalid answer"));
+	const found = await giving(c.env, id, member.id);
+	if (!found) return json(c, problem(404, "No such loan"));
+	const { party } = found;
+	if (counterpart(party, member.id).suspended)
+		return json(c, suspendedProblem());
+	if (party.status !== "active" || !found.by || found.by === member.id)
+		return json(
+			c,
+			problem(
+				409,
+				"Nothing to answer",
+				"There is no proposal for you to answer",
+			),
+		);
+
+	const cleared = await c.env.DB.prepare(
+		`UPDATE loans SET give_proposed_by = NULL, give_proposed_at = NULL, give_note = NULL
+		  WHERE id = ? AND status = 'active' AND give_proposed_by = ?`,
+	)
+		.bind(id, found.by)
+		.run();
+	if (!cleared.meta.changes) return json(c, movedOn());
+
+	const proposer =
+		found.by === party.borrower.id ? party.borrower : party.lender;
+	const by = found.by === party.borrower.id ? "borrower" : "lender";
+	const me = member.id === party.borrower.id ? party.borrower : party.lender;
+	if (!parsed.data.yes) {
+		tellGive(c, party, me, proposer, "declined", by);
+		return c.body(null, 204);
+	}
+	const given = await give(c.env, c.executionCtx, id, now());
+	if (!given) return json(c, movedOn());
+	tellGive(c, party, me, proposer, "agreed", by);
+	return c.json({ newCopyId: given.newCopyId });
+});
+
+/** Take back your own proposal while it is open. */
+loans.post("/v1/loans/:id/give/withdraw", async (c) => {
+	const { member, forbidden } = await viewerWith(c, "loans:write");
+	if (!member) return denied(c, forbidden);
+	const id = c.req.param("id");
+	const found = await giving(c.env, id, member.id);
+	if (!found || !found.party.open || found.by !== member.id)
+		return json(c, problem(404, "No proposal of yours"));
+	const withdrawn = await c.env.DB.prepare(
+		`UPDATE loans SET give_proposed_by = NULL, give_proposed_at = NULL, give_note = NULL
+		  WHERE id = ? AND status = 'active' AND give_proposed_by = ?`,
+	)
+		.bind(id, member.id)
+		.run();
+	if (!withdrawn.meta.changes) return json(c, movedOn());
+	return c.body(null, 204);
+});
+
 /** A reminder to the other side, once a day per side, worded by the loan's stage. */
 loans.post("/v1/loans/:id/nudge", async (c) => {
 	const { member, forbidden } = await viewerWith(c, "loans:write");
@@ -1016,8 +1177,23 @@ loans.get("/v1/me/loans", async (c) => {
 			`SELECT l.id, l.status, l.message, l.requested_at, l.decided_at, l.started_at, l.due_at, l.closed_at,
 		        l.borrower_nudged_at, l.lender_nudged_at, l.relay_nudged_at, l.extensions,
 		        l.quantity, c.quantity AS copy_quantity,
+		        l.outcome, l.give, l.give_proposed_by, l.give_proposed_at, l.give_note,
 		        (SELECT count(*) FROM waitlist w WHERE w.work_id = e.work_id AND w.community_id = l.community_id
 		           AND w.member_id != l.borrower_id) AS waiting,
+		        -- Who would be kept waiting by a gift: the waitlist, and open relay requests, each neighbour once.
+		        (CASE WHEN l.status = 'active' THEN (
+		           SELECT count(*) FROM (
+		             SELECT w.member_id FROM waitlist w
+		               JOIN memberships wm ON wm.member_id = w.member_id AND wm.community_id = w.community_id
+		                                  AND wm.status = 'active'
+		              WHERE w.work_id = e.work_id AND w.community_id = l.community_id AND w.member_id != l.borrower_id
+		             UNION
+		             SELECT r.borrower_id FROM loans r
+		               JOIN copies rc ON rc.id = r.copy_id JOIN editions re ON re.id = rc.edition_id
+		              WHERE re.work_id = e.work_id AND r.community_id = l.community_id
+		                AND r.status IN ('requested', 'accepted') AND r.relay_from IS NOT NULL
+		                AND r.borrower_id != l.borrower_id
+		           )) ELSE 0 END) AS give_waiting,
 		        (l.status = 'accepted' AND l.decided_at < unixepoch() - 86400
 		         AND NOT EXISTS (SELECT 1 FROM handoffs h WHERE h.loan_id = l.id
 		                           AND h.status IN ('proposed', 'agreed'))) AS needs_time,
@@ -1078,11 +1254,21 @@ function view(row: LoanRow, viewerId: string): LoanView {
 		id: row.id,
 		// Filled in by the listing, which counts for all the loans at once.
 		unread: 0,
-		// Filled in by the gifts work.
-		outcome: null,
-		give: false,
-		giveProposal: null,
-		giveWaiting: 0,
+		outcome: row.outcome,
+		give: row.give === 1,
+		// Only while the loan is out: a closed loan has nothing to answer.
+		giveProposal:
+			row.status === "active" &&
+			row.give_proposed_by &&
+			row.give_proposed_at !== null
+				? {
+						by:
+							row.give_proposed_by === row.borrower_id ? "borrower" : "lender",
+						at: row.give_proposed_at,
+						note: row.give_note,
+					}
+				: null,
+		giveWaiting: row.give_waiting,
 		status: row.status,
 		message: row.message,
 		requestedAt: row.requested_at,
@@ -1164,6 +1350,12 @@ interface LoanRow {
 	extensions: number;
 	quantity: number;
 	copy_quantity: number;
+	outcome: LoanView["outcome"];
+	give: number;
+	give_proposed_by: string | null;
+	give_proposed_at: number | null;
+	give_note: string | null;
+	give_waiting: number;
 	waiting: number;
 	needs_time: number;
 	meeting: string | null;
