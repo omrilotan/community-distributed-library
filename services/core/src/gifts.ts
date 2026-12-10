@@ -2,6 +2,8 @@ import { log } from "@cdl/contracts";
 import type { Env } from "./env.ts";
 import { emit } from "./events.ts";
 import { ulid } from "./ids.ts";
+import { tell } from "./notify.ts";
+import { onCopyAvailable } from "./waitlist.ts";
 
 /** How long a given item stays with its new owner before it is lent again. */
 export const GIFT_PAUSE_DAYS = 30;
@@ -170,8 +172,10 @@ export async function give(
 
 /**
  * How many neighbours wait for the work in this library, the new owner
- * aside: while any do, a given copy goes back on the shelf rather than being
- * kept. Only active members, as only they are ever offered a copy.
+ * aside, each counted once: the waiting list, and open relay requests on any
+ * copy of it. While any do, a given copy goes back on the shelf rather than
+ * being kept. Only active members, as only they are ever offered a copy.
+ * (routes-loans.ts counts the same for a loan: keep the two in step.)
  */
 export async function someoneWaiting(
 	env: Env,
@@ -180,12 +184,114 @@ export async function someoneWaiting(
 	exceptMember: string,
 ): Promise<number> {
 	const row = await env.DB.prepare(
-		`SELECT count(*) AS n FROM waitlist w
-		   JOIN memberships ms ON ms.member_id = w.member_id AND ms.community_id = w.community_id
-		                      AND ms.status = 'active'
-		  WHERE w.work_id = ? AND w.community_id = ? AND w.member_id != ?`,
+		`SELECT count(*) AS n FROM (
+		   SELECT w.member_id FROM waitlist w
+		     JOIN memberships ms ON ms.member_id = w.member_id AND ms.community_id = w.community_id
+		                        AND ms.status = 'active'
+		    WHERE w.work_id = ?1 AND w.community_id = ?2 AND w.member_id != ?3
+		   UNION
+		   SELECT r.borrower_id FROM loans r
+		     JOIN copies rc ON rc.id = r.copy_id JOIN editions re ON re.id = rc.edition_id
+		    WHERE re.work_id = ?1 AND r.community_id = ?2
+		      AND r.status IN ('requested', 'accepted') AND r.relay_from IS NOT NULL
+		      AND r.borrower_id != ?3
+		 )`,
 	)
 		.bind(workId, communityId, exceptMember)
 		.first<{ n: number }>();
 	return row?.n ?? 0;
+}
+
+/**
+ * Daily: given items whose pause has run out go back on the library shelf
+ * (lendable, no date) and the waiting list is offered them; and their owners
+ * hear a week before. A copy paused by hand has no date and is never touched.
+ * Each copy on its own: one failing leaves the rest.
+ */
+export async function returnGivenToShelf(
+	env: Env,
+	at: number,
+): Promise<{ soon: number; back: number }> {
+	const counts = { soon: 0, back: 0 };
+	const day = 86_400;
+
+	const due = await env.DB.prepare(
+		`SELECT c.id, c.paused_until, m.email, m.locale, e.title, e.work_id
+		   FROM copies c JOIN editions e ON e.id = c.edition_id JOIN members m ON m.id = c.owner_id
+		  WHERE c.paused_until IS NOT NULL AND c.paused_until <= ? AND c.state != 'retired'
+		  LIMIT 200`,
+	)
+		.bind(at)
+		.all<ShelfRow>();
+	for (const copy of due.results) {
+		try {
+			// Whoever flips it tells: two passes at once send one notice.
+			const flipped = await env.DB.prepare(
+				`UPDATE copies SET lending = 'lendable', paused_until = NULL
+				  WHERE id = ? AND paused_until IS NOT NULL AND paused_until <= ?`,
+			)
+				.bind(copy.id, at)
+				.run();
+			if (!flipped.meta.changes) continue;
+			counts.back += 1;
+			await onCopyAvailable(env, copy.id).catch((error: unknown) =>
+				log.error("waitlist.offer_failed", { id: copy.id }, error),
+			);
+			await tell(env, {
+				kind: "shelf_return",
+				to: copy.email,
+				locale: copy.locale,
+				url: `${env.APP_URL}/works/${copy.work_id}`,
+				bookTitle: copy.title,
+				at,
+				stage: "back",
+			}).catch((error: unknown) =>
+				log.error("shelf_return.notify_failed", { id: copy.id }, error),
+			);
+		} catch (error) {
+			log.error("shelf_return.failed", { id: copy.id }, error);
+		}
+	}
+
+	// The week's notice. Once: only a copy whose date falls in the day that
+	// begins a week out, and not one already told for this date (the notice
+	// is kept as news; the window is a day, so two days' memory is plenty, and a
+	// pause pushed back comes round to a window of its own, with a new date to tell).
+	const soon = await env.DB.prepare(
+		`SELECT c.id, c.paused_until, m.email, m.locale, e.title, e.work_id
+		   FROM copies c JOIN editions e ON e.id = c.edition_id JOIN members m ON m.id = c.owner_id
+		  WHERE c.paused_until >= ? AND c.paused_until < ? AND c.lending = 'paused' AND c.state != 'retired'
+		    AND NOT EXISTS (SELECT 1 FROM notices n
+		                     WHERE n.member_id = c.owner_id AND n.kind = 'shelf_return' AND n.detail = 'soon'
+		                       AND n.title = e.title AND n.created_at >= ? - 2 * 86400)
+		  LIMIT 200`,
+	)
+		.bind(at + (SHELF_NOTICE_DAYS - 1) * day, at + SHELF_NOTICE_DAYS * day, at)
+		.all<ShelfRow>();
+	for (const copy of soon.results) {
+		try {
+			await tell(env, {
+				kind: "shelf_return",
+				to: copy.email,
+				locale: copy.locale,
+				url: `${env.APP_URL}/works/${copy.work_id}`,
+				bookTitle: copy.title,
+				at: copy.paused_until,
+				stage: "soon",
+			});
+			counts.soon += 1;
+		} catch (error) {
+			log.error("shelf_return.failed", { id: copy.id }, error);
+		}
+	}
+	return counts;
+}
+
+interface ShelfRow {
+	id: string;
+	paused_until: number;
+	email: string;
+	locale: "en" | "he";
+	title: string;
+	work_id: string;
 }

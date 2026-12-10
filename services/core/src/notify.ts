@@ -205,6 +205,7 @@ function detailOf(message: Message): string | null {
 		case "loan_reminder":
 		case "handoff":
 		case "loan_give":
+		case "shelf_return":
 			return message.stage;
 		case "report":
 			return message.reportKind;

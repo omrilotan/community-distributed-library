@@ -4,7 +4,7 @@ import { NEWS_DAYS, tell } from "./notify.ts";
 import { pruneRateLimits } from "./rate-limit.ts";
 import { expireHolds, offerWaitedFor } from "./waitlist.ts";
 import { now } from "./ids.ts";
-import { give } from "./gifts.ts";
+import { give, returnGivenToShelf } from "./gifts.ts";
 
 /**
  * The daily pass. Each reminder goes out once per stage, recorded on the loan.
@@ -111,6 +111,11 @@ export async function runReminders(
 			(error: unknown) => log.error("give.failed", { id }, error),
 		);
 	await Promise.allSettled(after);
+
+	// Given items whose month is up go back on the shelf; owners hear a week before.
+	await returnGivenToShelf(env, at).catch((error: unknown) =>
+		log.error("shelf_return.pass_failed", {}, error),
+	);
 
 	const base = `SELECT l.id, l.status, l.requested_at, l.due_at, l.community_id, e.title,
 	                     b.email AS borrower_email, b.locale AS borrower_locale, b.display_name AS borrower_name,
