@@ -4,6 +4,7 @@ import { NEWS_DAYS, tell } from "./notify.ts";
 import { pruneRateLimits } from "./rate-limit.ts";
 import { expireHolds, offerWaitedFor } from "./waitlist.ts";
 import { now } from "./ids.ts";
+import { give } from "./gifts.ts";
 
 /**
  * The daily pass. Each reminder goes out once per stage, recorded on the loan.
@@ -99,6 +100,17 @@ export async function runReminders(
 	await forgetSpent(env, at).catch((error: unknown) =>
 		log.error("housekeeping.forget_failed", {}, error),
 	);
+
+	// A gift handed over whose transfer failed stays active: finish it.
+	const stuck = await env.DB.prepare(
+		"SELECT id FROM loans WHERE status = 'active' AND give = 1",
+	).all<{ id: string }>();
+	const after: Promise<unknown>[] = [];
+	for (const { id } of stuck.results)
+		await give(env, { waitUntil: (p) => after.push(p) }, id, at).catch(
+			(error: unknown) => log.error("give.failed", { id }, error),
+		);
+	await Promise.allSettled(after);
 
 	const base = `SELECT l.id, l.status, l.requested_at, l.due_at, l.community_id, e.title,
 	                     b.email AS borrower_email, b.locale AS borrower_locale, b.display_name AS borrower_name,

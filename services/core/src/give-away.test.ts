@@ -1,6 +1,7 @@
 import { env } from "cloudflare:test";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { as, COPY_A, COPY_B, DANA, NOA, SAM } from "../test/api.ts";
+import { runReminders } from "./reminders.ts";
 import { forget, vocabularyKey } from "./cache.ts";
 
 const FINCH = "01J0COMMUNITY0000000FINCH";
@@ -22,6 +23,16 @@ const accepted = async (copy: string) => {
 	const id = requested.body.id as string;
 	await as(DANA).post(`/v1/loans/${id}/accept`);
 	return id;
+};
+
+/** Sam asks for each; Dana accepts them in one go. */
+const acceptedTogether = async (...copies: string[]) => {
+	const ids: string[] = [];
+	for (const copyId of copies)
+		ids.push((await as(SAM).post("/v1/loans", { copyId })).body.id);
+	const [first, ...also] = ids;
+	await as(DANA).post(`/v1/loans/${first}/accept`, { also });
+	return ids as [string, string];
 };
 
 const givenTo = (borrower: string, loan: string) =>
@@ -132,6 +143,74 @@ describe("free to a good home", () => {
 		await giveAway(COPY_A);
 		const relay = await as(NOA).post("/v1/loans", { copyId: COPY_A });
 		expect(relay.status).toBe(422);
+	});
+});
+
+describe("a gift whose transfer did not finish", () => {
+	it("is finished by the daily pass", async () => {
+		await giveAway(COPY_B);
+		const id = await accepted(COPY_B);
+		// As if give() had failed after the hand-over: active, no due date.
+		await env.DB.prepare(
+			"UPDATE loans SET status = 'active', started_at = unixepoch(), due_at = NULL WHERE id = ?",
+		)
+			.bind(id)
+			.run();
+		await runReminders(env);
+		expect(await loanRow(id)).toMatchObject({ outcome: "given" });
+		expect(await givenTo(SAM, id)).toBeTruthy();
+	});
+});
+
+describe("handed over together with an ordinary loan", () => {
+	const DAY = 86_400;
+	const lend = async (days: number, other: number) => {
+		await env.DB.prepare("UPDATE copies SET loan_days = ? WHERE id = ?")
+			.bind(days, COPY_A)
+			.run();
+		await env.DB.prepare("UPDATE copies SET loan_days = ? WHERE id = ?")
+			.bind(other, COPY_B)
+			.run();
+	};
+	afterEach(async () => {
+		await env.DB.prepare(
+			"UPDATE copies SET loan_days = NULL WHERE id IN (?, ?)",
+		)
+			.bind(COPY_A, COPY_B)
+			.run();
+	});
+
+	it("/handed with also: the ordinary loan keeps its own length", async () => {
+		await lend(7, 90);
+		await giveAway(COPY_B);
+		const [ordinary, gift] = await acceptedTogether(COPY_A, COPY_B);
+		expect(
+			(await as(DANA).post(`/v1/loans/${ordinary}/handed`, { also: [gift] }))
+				.status,
+		).toBe(204);
+		const row = await loanRow(ordinary);
+		expect((row?.due_at as number) - (row?.started_at as number)).toBe(7 * DAY);
+		expect(await loanRow(gift)).toMatchObject({ outcome: "given" });
+	});
+
+	it("the code: the ordinary loan keeps its own length", async () => {
+		await lend(7, 90);
+		await giveAway(COPY_B);
+		const [ordinary, gift] = await acceptedTogether(COPY_A, COPY_B);
+		await as(SAM).post(`/v1/loans/${ordinary}/handoff/propose`, {
+			day: "2099-01-01",
+			period: "evening",
+		});
+		await as(DANA).post(`/v1/loans/${ordinary}/handoff/confirm`);
+		const { code } = (await as(DANA).get(`/v1/loans/${ordinary}/handoff`)).body
+			.handoff;
+		expect(
+			(await as(SAM).post(`/v1/loans/${ordinary}/handoff/complete`, { code }))
+				.status,
+		).toBe(204);
+		const row = await loanRow(ordinary);
+		expect((row?.due_at as number) - (row?.started_at as number)).toBe(7 * DAY);
+		expect(await loanRow(gift)).toMatchObject({ outcome: "given" });
 	});
 });
 

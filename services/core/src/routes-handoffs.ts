@@ -448,7 +448,7 @@ handoffs.post("/v1/loans/:id/handoff/complete", async (c) => {
 		(one) => one.id,
 	);
 	const { results: covered } = await c.env.DB.prepare(
-		`SELECT h.id, h.loan_id, coalesce(cp.loan_days, o.loan_days, co.loan_days) AS days
+		`SELECT h.id, h.loan_id, l.give, coalesce(cp.loan_days, o.loan_days, co.loan_days) AS days
 		   FROM handoffs h
 		   JOIN loans l ON l.id = h.loan_id
 		   JOIN copies cp ON cp.id = l.copy_id
@@ -458,10 +458,12 @@ handoffs.post("/v1/loans/:id/handoff/complete", async (c) => {
 		    AND h.loan_id IN (SELECT value FROM json_each(?3))`,
 	)
 		.bind(agreed.direction, agreed.code, JSON.stringify(group))
-		.all<{ id: string; loan_id: string; days: number }>();
+		.all<{ id: string; loan_id: string; give: number; days: number }>();
+	// A gift closes at once and has no length to count.
+	const lent = covered.filter((row) => !row.give);
 	const dueAt =
-		agreed.direction === "out" && covered.length > 1
-			? at + Math.max(...covered.map((row) => row.days)) * 86_400
+		agreed.direction === "out" && lent.length > 1
+			? at + Math.max(...lent.map((row) => row.days)) * 86_400
 			: null;
 	const handed = await handOver(
 		c,
@@ -583,8 +585,11 @@ async function handOver(
 	if (agreed.direction === "out" && previous && written[1]?.meta.changes)
 		relayed(c, previous, at);
 	// Handed over, so given: the loan closes at once and the transfer runs.
+	// The hand-over happened whatever becomes of this: the daily pass finishes it.
 	if (agreed.direction === "out" && gift)
-		await give(c.env, c.executionCtx, loanId, at);
+		await give(c.env, c.executionCtx, loanId, at).catch((error: unknown) =>
+			log.error("give.failed", { loanId }, error),
+		);
 	if (agreed.direction === "back") {
 		// Only now is the copy back on the shelf for the waitlist to find.
 		c.executionCtx.waitUntil(
