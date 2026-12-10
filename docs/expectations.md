@@ -119,8 +119,18 @@ one-tap "they didn't come" files a report for missed handoffs.
 - **Switch:** none but the release. Roll `<slug>-core` and `<slug>-web` back to the previous
   versions. The migration only adds columns, indexes and the `given` outcome, so rolling the code
   back is safe: nothing reads them, and open gifts stay as they were.
-- **Release:** pending.
-- **First run:** pending.
+- **Release:** commit `d1ae01e` on `main` (code from `91f5b21`, checks and indexes in `d1ae01e`).
+  Backups taken first on every library (`take_backup`, 2026-12-10). Migration 0016 rehearsed on a
+  local copy of each library's production database before release: `loans`, `held_notices`,
+  `handoffs`, `reports`, `loan_reads`, `ask_offers` and `copies` kept every row, a checksum over
+  `loans` matched, and `PRAGMA foreign_key_check` was empty. Released to staging first, on
+  2026-12-10, then to every library the same day; landing released with them.
+- **First run:** before the release the checks cannot run (`loans.give` and `copies.paused_until`
+  do not exist yet), so the before value is "not runnable". After the release, run with `run_check`
+  on 2026-12-10: `gift_unfinished` 0 and `gift_not_back` 0 on staging, greensquare-shed and
+  finchley-hebrew-library. There has been no gift since the release, so 0 shows only that the
+  runner works; the rehearsal above and the local end-to-end tests (gifts, en and he, phone and
+  desktop, books and things) exercised the path. Not done: a gift end to end on staging.
 
 ## Open decisions
 
