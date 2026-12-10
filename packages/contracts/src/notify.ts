@@ -244,7 +244,8 @@ export const GiveMessage = z.object({
 	url: z.url(),
 	bookTitle: z.string(),
 	otherName: z.string(),
-	stage: z.enum(["proposed", "agreed", "declined"]),
+	/** `queued`: you had asked for it, it was given, you now wait for it. */
+	stage: z.enum(["proposed", "agreed", "declined", "queued"]),
 	/** Who put it forward. */
 	by: z.enum(["borrower", "lender"]),
 	/** The line that came with a proposal. */

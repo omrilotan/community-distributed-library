@@ -116,3 +116,64 @@ describe("a sign-in email", () => {
 		expect(sent.html).not.toContain('dir="ltr" style');
 	});
 });
+
+describe("gifts", () => {
+	const base = {
+		to: "sam@example.com",
+		url: "https://library.example.org/loans/x",
+		bookTitle: "Dune",
+		otherName: "Dana",
+	};
+	for (const locale of ["en", "he"] as const) {
+		for (const libraryType of ["books", "things"] as const) {
+			it(`renders every stage with the title and link (${locale}, ${libraryType})`, () => {
+				const title = libraryType === "things" ? "Ladder" : "Dune";
+				const texts = [
+					...(["proposed", "agreed", "declined", "queued"] as const).flatMap(
+						(stage) =>
+							(["borrower", "lender"] as const).map((by) =>
+								render({
+									...base,
+									bookTitle: title,
+									kind: "loan_give",
+									libraryType,
+									locale,
+									stage,
+									by,
+									note: "please",
+								}),
+							),
+					),
+					...(["soon", "back"] as const).map((stage) =>
+						render({
+							...base,
+							bookTitle: title,
+							kind: "shelf_return",
+							libraryType,
+							locale,
+							stage,
+							at: 1_800_000_000,
+						}),
+					),
+				];
+				for (const rendered of texts) {
+					expect(all(rendered)).toContain(title);
+					expect(rendered.text).toContain(base.url);
+					if (libraryType === "things")
+						expect(all(rendered)).not.toMatch(/\bbook|ספר(?!ייה|יית)/i);
+				}
+			});
+		}
+	}
+
+	it("tells a moved requester they wait, not that they were refused", () => {
+		const rendered = render({
+			...base,
+			kind: "loan_give",
+			locale: "en",
+			stage: "queued",
+			by: "lender",
+		});
+		expect(all(rendered)).toMatch(/waiting list/i);
+	});
+});
