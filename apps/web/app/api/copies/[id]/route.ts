@@ -1,6 +1,7 @@
 import type { CoverUploadResponse } from "@cdl/contracts";
 import { core } from "../../../../lib/core.ts";
 import { uploadPhotos } from "../../../../lib/photos.ts";
+import { lendingFields } from "../../../../lib/lending-choice.ts";
 
 /**
  * Save edits. A new cover goes through /v1/covers first, like a new listing.
@@ -92,17 +93,18 @@ export async function POST(
 			).slice(0, 4)
 		: [];
 
-	// Lending goes only when it changed: an unchanged "paused" on a given
-	// item would read as keeping it, which core refuses while others wait.
-	const lending = form.has("lending") ? String(form.get("lending")) : null;
+	// One lending question on the form, two fields in core.
+	const picked = form.get("lending");
+	// LEGACY until the form posts one choice: a ticked gift box on a lendable copy.
+	const choice =
+		picked === "lendable" && form.get("giveAway") === "on" ? "gift" : picked;
 	const { status, body } = await core<{ title?: string }>(
 		`/v1/copies/${encodeURIComponent(id)}`,
 		{
 			method: "PATCH",
 			body: JSON.stringify({
 				condition: String(form.get("condition") ?? "good"),
-				...(lending && lending !== form.get("lendingWas") ? { lending } : {}),
-				giveAway: form.get("giveAway") === "on",
+				...lendingFields(choice, form.get("lendingWas")),
 				relayAllowed: form.get("relayAllowed") === "on",
 				loanDays: loanDaysRaw ? Number(loanDaysRaw) : null,
 				note: String(form.get("note") ?? "").trim() || null,
