@@ -1078,6 +1078,11 @@ function view(row: LoanRow, viewerId: string): LoanView {
 		id: row.id,
 		// Filled in by the listing, which counts for all the loans at once.
 		unread: 0,
+		// Filled in by the gifts work.
+		outcome: null,
+		give: false,
+		giveProposal: null,
+		giveWaiting: 0,
 		status: row.status,
 		message: row.message,
 		requestedAt: row.requested_at,

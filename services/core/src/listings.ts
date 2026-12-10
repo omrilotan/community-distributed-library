@@ -230,6 +230,8 @@ export function listing(
 	const free = quantity > 1 ? Math.max(0, quantity - (row.claimed ?? 0)) : null;
 	return {
 		id: row.id,
+		// Filled in by the gifts work.
+		giveAway: false,
 		state: row.state,
 		lending: row.lending,
 		available:

@@ -69,6 +69,10 @@ function compose(message: Message): Rendered {
 			return copyDamage(message);
 		case "ask":
 			return ask(message);
+		case "loan_give":
+		case "shelf_return":
+			// Placeholder until the templates land (gifts, task 8).
+			throw new Error(`No template yet for ${message.kind}`);
 	}
 }
 

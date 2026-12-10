@@ -20,6 +20,22 @@ export const LoanStatus = z.enum([
 	"lost",
 ]);
 
+export const LoanOutcome = z.enum([
+	"returned",
+	"relayed",
+	"lost",
+	"cancelled",
+	"given",
+]);
+
+/** Either side puts it forward that the book stays with the borrower. */
+export const ProposeGive = z.object({
+	note: z.string().trim().max(280).optional(),
+});
+
+/** The other side's answer to a proposal to give. */
+export const AnswerGive = z.object({ yes: z.boolean() });
+
 export const RequestLoan = z.object({
 	copyId: Id,
 	/** A line to the lender: when you could collect, why this book. Optional. */
@@ -63,6 +79,21 @@ export const LoanView = z.object({
 	startedAt: Timestamp.nullable(),
 	dueAt: Timestamp.nullable(),
 	closedAt: Timestamp.nullable(),
+	/** How a closed loan ended. */
+	outcome: LoanOutcome.nullable().default(null),
+	/** A give-away loan: the book is the borrower's to keep once handed over. */
+	give: z.boolean().default(false),
+	/** A proposal to give, waiting for the other side's answer. */
+	giveProposal: z
+		.object({
+			by: z.enum(["borrower", "lender"]),
+			at: Timestamp,
+			note: z.string().nullable(),
+		})
+		.nullable()
+		.default(null),
+	/** Neighbours waiting for this work, shown before agreeing to give. */
+	giveWaiting: z.number().int().nonnegative().default(0),
 	/** How many of the set this loan is for; 1 for anything lent whole. */
 	quantity: z.number().int().positive().default(1),
 	/** Seconds until this side may nudge again; 0 means now. */
@@ -213,6 +244,9 @@ export const WorkPage = z.object({
 	wished: z.boolean(),
 });
 
+export type LoanOutcome = z.infer<typeof LoanOutcome>;
+export type ProposeGive = z.input<typeof ProposeGive>;
+export type AnswerGive = z.infer<typeof AnswerGive>;
 export type LoanStatus = z.infer<typeof LoanStatus>;
 export type AlsoLoans = z.infer<typeof AlsoLoans>;
 export type MoreFromOwner = z.infer<typeof MoreFromOwner>;
