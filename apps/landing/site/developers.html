@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Community Distributed Library API and MCP server</title>
+		<meta
+			name="description"
+			content="Every Community Distributed Library has its own MCP server, WebMCP tools on its pages, a REST API described in OpenAPI, and signed webhooks. How each works, how to sign in, and where the source is."
+		/>
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+		<meta name="color-scheme" content="light dark" />
+		<meta
+			name="theme-color"
+			content="#f5f7f6"
+			media="(prefers-color-scheme: light)"
+		/>
+		<meta
+			name="theme-color"
+			content="#131817"
+			media="(prefers-color-scheme: dark)"
+		/>
+		<link
+			rel="canonical"
+			href="https://community-distributed-library.com/developers"
+		/>
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Community Distributed Library" />
+		<meta property="og:locale" content="en_GB" />
+		<meta
+			property="og:url"
+			content="https://community-distributed-library.com/developers"
+		/>
+		<meta
+			property="og:title"
+			content="Community Distributed Library API and MCP server"
+		/>
+		<meta
+			property="og:description"
+			content="An MCP server, WebMCP tools, a REST API and webhooks in every library. Public-domain source on GitHub."
+		/>
+		<meta
+			property="og:image"
+			content="https://community-distributed-library.com/images/share-home.jpg"
+		/>
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"headline": "Community Distributed Library API and MCP server",
+				"description": "The MCP server, WebMCP tools, REST API and webhooks every Community Distributed Library offers.",
+				"url": "https://community-distributed-library.com/developers",
+				"inLanguage": "en",
+				"about": {
+					"@type": "SoftwareSourceCode",
+					"name": "Community Distributed Library",
+					"codeRepository": "https://github.com/omrilotan/community-distributed-library",
+					"license": "https://unlicense.org/"
+				}
+			}
+		</script>
+		<link
+			rel="preload"
+			href="/fonts/outfit-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="stylesheet" href="/styles.css" />
+	</head>
+	<body>
+		<header class="top">
+			<a class="mark" href="/">
+				<svg viewBox="0 0 1110 936" aria-hidden="true">
+					<path
+						d="M289.6 102.4c135.3 135.2 182.8 323.8 140.6 490.9 167.1-42.2 355.7 5.4 490.9 140.6L820.9 834.1C676.5 689.7 450.1 681.4 314 815.5L208 709.6c134.1-136.2 125.8-362.5-18.6-507Z"
+					/>
+				</svg>
+				<span>Community Distributed Library</span>
+			</a>
+			<nav aria-label="Sections">
+				<a href="/#how">How it works</a>
+				<a href="/#open">Start one</a>
+			</nav>
+		</header>
+
+		<main>
+			<section class="hero guide-intro">
+				<div class="hero-copy">
+					<h1>Community Distributed Library API and MCP server</h1>
+					<p>
+						Each library is its own deployment, so each has its own MCP server,
+						REST API and webhooks, at its own address. A member's assistant or
+						script acts as that member, with the permissions they grant. There
+						is no central API and nothing to sign up for here.
+					</p>
+				</div>
+			</section>
+
+			<section class="run dev">
+				<div class="open-intro">
+					<h2>MCP server</h2>
+					<p>
+						One per library, at
+						<code>https://mcp.&lt;library host&gt;/mcp</code>, such as
+						<code>https://mcp.our-street.example.org/mcp</code>. A library's
+						<strong>Connect an assistant</strong> page shows its address.
+					</p>
+				</div>
+				<ul class="features">
+					<li>
+						<svg data-icon="key" class="icon"></svg>
+						<div>
+							<h3>OAuth sign-in</h3>
+							<p>
+								Streamable HTTP, with OAuth 2.1, PKCE and dynamic client
+								registration. The server describes itself at
+								<code>/.well-known/oauth-protected-resource/mcp</code>. The
+								member signs in with their email and ticks what the client may
+								do on a consent screen.
+							</p>
+						</div>
+					</li>
+					<li>
+						<svg data-icon="list-checks" class="icon"></svg>
+						<div>
+							<h3>What it can do</h3>
+							<p>
+								Search the catalogue, list the member's own items, request and
+								lend, answer requests, write on a loan, extend one, join a
+								waiting list, and read the member's profile and loans. A
+								moderator can allow more: correcting any item and tidying the
+								tags.
+							</p>
+						</div>
+					</li>
+					<li>
+						<svg data-icon="shield-check" class="icon"></svg>
+						<div>
+							<h3>What it cannot do</h3>
+							<p>
+								See anybody's address or email, confirm a handover (that is done
+								in person, with a code), or act for anyone but the member who
+								allowed it.
+							</p>
+						</div>
+					</li>
+				</ul>
+				<p class="actions">
+					<a class="button quiet" href="/assistants"
+						>Members: connect your assistant</a
+					>
+				</p>
+			</section>
+
+			<section class="run dev">
+				<div class="open-intro">
+					<h2>WebMCP</h2>
+					<p>
+						A library's pages register the same tools with
+						<a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a>,
+						through <code>document.modelContext</code>, while a member is signed
+						in, so an AI assistant built into the browser can use them with
+						nothing to connect. Signed out, a page registers none.
+					</p>
+				</div>
+			</section>
+
+			<section class="run dev">
+				<div class="open-intro">
+					<h2>REST API</h2>
+					<p>
+						Each library describes its API in OpenAPI 3.1 at
+						<code>https://&lt;library&gt;/api/v1/openapi.json</code>. A member
+						makes a personal token on the library's
+						<strong>Connect an assistant</strong> page, choosing its scopes
+						(such as <code>catalogue:read</code> or <code>loans:write</code>),
+						and sends it as <code>Authorization: Bearer &lt;token&gt;</code>.
+						The MCP server's OAuth tokens are for the MCP server only.
+					</p>
+				</div>
+				<pre
+					class="example"
+					tabindex="0"
+				><code>curl -H "Authorization: Bearer $TOKEN" \
+  "https://our-street.example.org/api/v1/search?q=ladder"</code></pre>
+				<p class="note">
+					A search of the catalogue, with a token that has
+					<code>catalogue:read</code>.
+				</p>
+			</section>
+
+			<section class="run dev">
+				<div class="open-intro">
+					<h2>Webhooks</h2>
+					<p>
+						A member registers a URL on the same page, for every event or a few.
+						Each delivery is a POST with <code>x-cdl-event</code>,
+						<code>x-cdl-delivery</code> and an HMAC-SHA256 signature in
+						<code>x-cdl-signature</code>. The body carries ids only. Missed
+						events can be fetched again from <code>/api/v1/events</code>.
+					</p>
+				</div>
+				<ul class="events">
+					<li><code>copy.listed</code></li>
+					<li><code>copy.retired</code></li>
+					<li><code>copy.state_changed</code></li>
+					<li><code>loan.requested</code></li>
+					<li><code>loan.accepted</code></li>
+					<li><code>handoff.scheduled</code></li>
+					<li><code>handoff.confirmed</code></li>
+					<li><code>loan.closed</code></li>
+				</ul>
+			</section>
+
+			<section class="run dev guide-ask">
+				<div class="open-intro">
+					<h2>Source and self-hosting</h2>
+					<p>
+						The whole project, the library, its MCP server and this site, is on
+						GitHub in the public domain (the Unlicense). Anyone can run a
+						library on their own Cloudflare account.
+					</p>
+				</div>
+				<p class="actions">
+					<a
+						class="button"
+						href="https://github.com/omrilotan/community-distributed-library"
+						><svg data-icon="github-logo" class="icon"></svg> See the code</a
+					>
+					<a
+						class="button quiet"
+						href="https://github.com/omrilotan/community-distributed-library/blob/main/docs/self-hosting.md"
+						>Self-hosting guide</a
+					>
+				</p>
+			</section>
+		</main>
+
+		<footer>
+			<span>Community Distributed Library</span>
+			<a href="/developers">Developers</a>
+			<a href="https://github.com/omrilotan/community-distributed-library"
+				>Open source, public domain</a
+			>
+		</footer>
+	</body>
+</html>

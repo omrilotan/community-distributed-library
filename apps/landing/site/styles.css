@@ -631,6 +631,47 @@ main > section {
 	color: var(--muted);
 }
 
+/* The developer page (developers.html): addresses and headers that may wrap
+   anywhere on a phone, one example request, and the webhook events. */
+.dev code {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.dev .open-intro:last-child {
+	margin-block-end: 0;
+}
+
+.dev pre {
+	max-inline-size: 100%;
+	overflow-x: auto;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-sm);
+	background: var(--surface);
+}
+
+.dev pre code {
+	padding: 0;
+	background: none;
+	white-space: pre;
+	overflow-wrap: normal;
+}
+
+.dev .note {
+	margin-block-start: 0.75rem;
+	color: var(--muted);
+}
+
+.events {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
 /* Its three short sections sit closer than the front page's. */
 main > section.run {
 	padding-block: 2.5rem;

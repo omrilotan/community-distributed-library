@@ -1,5 +1,5 @@
 /**
- * The site is static files, served without this. It runs only for the three
+ * The site is static files, served without this. It runs only for the four
  * pages and for /video/* (run_worker_first in wrangler.jsonc).
  *
  * A page is HTML, or its Markdown twin (build.mjs) for an agent that asks
@@ -14,6 +14,7 @@ const TWINS = {
 	"/": "/index.md",
 	"/assistants": "/assistants.md",
 	"/open-a-library": "/open-a-library.md",
+	"/developers": "/developers.md",
 };
 
 export default {
