@@ -38,7 +38,7 @@ export function insertReport(
 /** Moderators hear straight away; a report is a request for a human. */
 export async function tellModerators(
 	env: Env,
-	ctx: ExecutionContext,
+	ctx: Pick<ExecutionContext, "waitUntil">,
 	report: {
 		communityId: string;
 		reporterId: string;
