@@ -183,13 +183,12 @@ export async function give(
  */
 async function tellQueued(env: Env, loanIds: string[], givenTo: string) {
 	const rows = await env.DB.prepare(
-		`SELECT m.email, m.locale, e.title, e.work_id, b.display_name AS given_to
+		`SELECT m.email, m.locale, e.title, e.work_id
 		   FROM loans r
 		   JOIN members m ON m.id = r.borrower_id
 		   JOIN memberships ms ON ms.member_id = r.borrower_id AND ms.community_id = r.community_id
 		                      AND ms.status = 'active'
 		   JOIN copies c ON c.id = r.copy_id JOIN editions e ON e.id = c.edition_id
-		   JOIN members b ON b.id = ?1
 		  WHERE r.id IN (SELECT value FROM json_each(?2)) AND r.borrower_id != ?1`,
 	)
 		.bind(givenTo, JSON.stringify(loanIds))
@@ -198,7 +197,6 @@ async function tellQueued(env: Env, loanIds: string[], givenTo: string) {
 			locale: "en" | "he";
 			title: string;
 			work_id: string;
-			given_to: string;
 		}>();
 	for (const row of rows.results)
 		await tell(env, {
@@ -207,7 +205,8 @@ async function tellQueued(env: Env, loanIds: string[], givenTo: string) {
 			locale: row.locale,
 			url: `${env.APP_URL}/works/${row.work_id}`,
 			bookTitle: row.title,
-			otherName: row.given_to,
+			// Who got it is not the requester's to know: the notice names no one.
+			otherName: "",
 			stage: "queued",
 			by: "lender",
 		}).catch((error: unknown) =>
@@ -308,7 +307,9 @@ export async function returnGivenToShelf(
 	const week = SHELF_NOTICE_DAYS * day;
 	const soon = await env.DB.prepare(
 		`SELECT c.id, c.paused_until, m.email, m.locale, e.title, e.work_id,
-		        ${ACTIVE} AS active
+		        ${ACTIVE} AS active,
+		        (SELECT community_id FROM copy_shares WHERE copy_id = c.id LIMIT 1) AS community_id,
+		        c.owner_id
 		   FROM copies c JOIN editions e ON e.id = c.edition_id JOIN members m ON m.id = c.owner_id
 		  WHERE c.paused_until > ?1 AND c.paused_until - ?1 <= ?2 AND c.lending = 'paused'
 		    AND c.state != 'retired'
@@ -335,6 +336,14 @@ export async function returnGivenToShelf(
 				bookTitle: copy.title,
 				at: copy.paused_until,
 				stage: "soon",
+				// Decided now, as keeping it to themselves is refused while any wait.
+				waiting:
+					(await someoneWaiting(
+						env,
+						copy.work_id,
+						copy.community_id ?? "",
+						copy.owner_id ?? "",
+					)) > 0,
 			});
 			counts.soon += 1;
 		} catch (error) {
@@ -355,6 +364,8 @@ interface ShelfRow {
 	locale: "en" | "he";
 	title: string;
 	work_id: string;
+	community_id?: string;
+	owner_id?: string;
 	/** The owner is an active member of the library it is shared to. */
 	active: number;
 }

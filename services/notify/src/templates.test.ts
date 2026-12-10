@@ -176,4 +176,86 @@ describe("gifts", () => {
 		});
 		expect(all(rendered)).toMatch(/waiting list/i);
 	});
+
+	for (const locale of ["en", "he"] as const) {
+		it(`names no one in the queued notice, and quotes the note only when proposed (${locale})`, () => {
+			const queued = render({
+				...base,
+				kind: "loan_give",
+				locale,
+				stage: "queued",
+				by: "lender",
+				otherName: "Sam",
+				note: "secret",
+			});
+			expect(all(queued)).not.toContain("Sam");
+			for (const stage of ["agreed", "declined", "queued"] as const)
+				expect(
+					all(
+						render({
+							...base,
+							kind: "loan_give",
+							locale,
+							stage,
+							by: "borrower",
+							note: "secret",
+						}),
+					),
+				).not.toContain("secret");
+			expect(
+				all(
+					render({
+						...base,
+						kind: "loan_give",
+						locale,
+						stage: "proposed",
+						by: "borrower",
+						note: "secret",
+					}),
+				),
+			).toContain("secret");
+		});
+
+		it(`says others wait and offers no keeping, but always the later date (${locale})`, () => {
+			const keep =
+				locale === "en" ? /keep it to yourself/ : /לשמור אותו לעצמכם/;
+			const later = locale === "en" ? /push the date back/ : /לדחות את המועד/;
+			for (const waiting of [true, false]) {
+				const agreed = render({
+					...base,
+					kind: "loan_give",
+					locale,
+					stage: "agreed",
+					by: "borrower",
+					waiting,
+				});
+				const soon = render({
+					...base,
+					kind: "shelf_return",
+					locale,
+					stage: "soon",
+					at: 1_800_000_000,
+					waiting,
+				});
+				for (const rendered of [agreed, soon]) {
+					expect(rendered.text).toMatch(later);
+					expect(keep.test(rendered.text)).toBe(!waiting);
+				}
+			}
+		});
+	}
+
+	it("uses the noun for the kind of library in Hebrew", () => {
+		const text = (libraryType: "books" | "things") =>
+			render({
+				...base,
+				kind: "shelf_return",
+				libraryType,
+				locale: "he",
+				stage: "back",
+				at: 1,
+			}).text;
+		expect(text("books")).toContain("הספר");
+		expect(text("things")).toContain("הפריט");
+	});
 });

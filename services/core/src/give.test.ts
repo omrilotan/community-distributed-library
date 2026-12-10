@@ -25,6 +25,13 @@ const setStatus = (member: string, status: "active" | "suspended") =>
 		.bind(status, member, FINCH)
 		.run();
 
+const sentMessages = async () =>
+	(
+		env.NOTIFY as unknown as {
+			sentMessages(): Promise<Record<string, unknown>[]>;
+		}
+	).sentMessages();
+
 afterEach(async () => {
 	await setStatus(DANA, "active");
 	await setStatus(SAM, "active");
@@ -195,4 +202,25 @@ describe("keeping it during a loan", () => {
 			back.find((n: { kind: string }) => n.kind === "loan_give"),
 		).toMatchObject({ detail: "declined", loanId: id });
 	});
+
+	for (const waiting of [false, true])
+		it(`tells the new owner whether others wait, when it is agreed (${waiting})`, async () => {
+			const agreed = async (waiting: boolean) => {
+				const id = await activeLoan(SAM, DANA, COPY_B);
+				if (waiting)
+					await env.DB.prepare(
+						`INSERT INTO waitlist (id, work_id, community_id, member_id, created_at)
+					 VALUES ('01J0WAITNOA0000000000000B', ?, ?, ?, 1)`,
+					)
+						.bind(WORK, FINCH, NOA)
+						.run();
+				const before = (await sentMessages()).length;
+				await as(SAM).post(`/v1/loans/${id}/give`);
+				await as(DANA).post(`/v1/loans/${id}/give/answer`, { yes: true });
+				return (await sentMessages())
+					.slice(before)
+					.find((m) => m.kind === "loan_give" && m.stage === "agreed");
+			};
+			expect(await agreed(waiting)).toMatchObject({ waiting });
+		});
 });

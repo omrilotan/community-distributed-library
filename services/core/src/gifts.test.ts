@@ -43,6 +43,13 @@ const closedAt = (loanId: string) =>
 		env.CONVO as unknown as { closedAt(id: string): Promise<number | null> }
 	).closedAt(loanId);
 
+const sentMessages = async () =>
+	(
+		env.NOTIFY as unknown as {
+			sentMessages(): Promise<Record<string, unknown>[]>;
+		}
+	).sentMessages();
+
 afterEach(async () => {
 	await env.DB.prepare("UPDATE communities SET type = 'books' WHERE id = ?")
 		.bind(FINCH)
@@ -243,6 +250,17 @@ describe("give", () => {
 			.bind(NOA)
 			.all();
 		expect(told.results).toEqual([{ detail: "queued" }]);
+		// The mail does not say who it was given to.
+		const name = (
+			await env.DB.prepare("SELECT display_name FROM members WHERE id = ?")
+				.bind(SAM)
+				.first<{ display_name: string }>()
+		)?.display_name as string;
+		const mail = (await sentMessages()).filter(
+			(m) => m.kind === "loan_give" && m.stage === "queued",
+		);
+		expect(mail.length).toBeGreaterThan(0);
+		expect(JSON.stringify(mail)).not.toContain(name);
 		// The borrower who was given it is not told they wait.
 		const own = await env.DB.prepare(
 			"SELECT count(*) AS n FROM notices WHERE member_id = ? AND kind = 'loan_give'",
