@@ -8,11 +8,11 @@
 - A borrower can ask to keep something, or the owner can offer it, and the owner always decides; owners can also list items as "Free to a good home". A kept item goes back on the shelf after about a month so neighbours can borrow it.
 - A library's pages offer the same tools over WebMCP (`document.modelContext`), so an AI assistant built into the member's browser can use them while the member is signed in.
 - The code is in the public domain (the Unlicense). Anyone can run a library for their own street on a Cloudflare account (Workers Paid plan), which also sends its email.
-- In Claude Code, the repository's `/open-a-library` skill sets up a new library step by step, with no programming needed.
+- In Claude Code, the `community-library` plugin sets up a new library step by step, with no programming needed: `/plugin marketplace add omrilotan/community-distributed-library`, then `/plugin install community-library@community-distributed-library`, then ask Claude to open a library. It fetches the code itself, and later updates libraries, reports how they are doing, handles alerts and restores lost data.
 
 ## Links
 
-- [Run your own library](https://community-distributed-library.com/open-a-library): a one-minute video, what opening a library takes (a domain on Cloudflare, the Workers Paid plan, about twenty minutes), and the two ways to do it
+- [Run your own library](https://community-distributed-library.com/open-a-library): a one-minute video, what opening a library takes (a domain on Cloudflare, the Workers Paid plan, about twenty minutes), and the two ways to do it (the Claude Code plugin, or the guide by hand)
 - [Connect your assistant](https://community-distributed-library.com/assistants): adding a library's MCP server to Claude, ChatGPT or another assistant, signing in, and choosing what it may do
 - [API and MCP server](https://community-distributed-library.com/developers): for developers: each library's MCP server (OAuth sign-in), WebMCP tools, REST API (OpenAPI, personal tokens) and signed webhooks
 - [Source code](https://github.com/omrilotan/community-distributed-library): the repository

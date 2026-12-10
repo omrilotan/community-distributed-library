@@ -674,11 +674,17 @@
 						<svg data-icon="sparkle" class="icon"></svg>
 						<div>
 							<h3>Let an AI assistant set it up</h3>
+							<p>In Claude Code, add the plugin:</p>
+							<pre
+								class="install"
+							><code><span>/plugin marketplace add omrilotan/community-distributed-library
+</span><span>/plugin install community-library@community-distributed-library</span></code></pre>
 							<p>
-								Open the code in Claude Code and type
-								<code>/open-a-library</code>. The assistant checks your
-								computer, walks you through the one key it needs, creates the
-								library and makes you its first admin. No programming needed.
+								Then ask Claude to open a library. It fetches the code, checks
+								your computer, walks you through the one key it needs, creates
+								the library and makes you its first admin. No programming
+								needed. Rather do it by hand? Clone the code and follow the
+								guide.
 							</p>
 						</div>
 					</li>
@@ -698,9 +704,10 @@
 						<div>
 							<h3>Keep it up to date</h3>
 							<p>
-								Type <code>/update-libraries</code> to bring your library the
-								latest version, or <code>/make-admin</code> to hand someone a
-								role.
+								Ask the same plugin to update your libraries, say how they are
+								doing, deal with an alert, hand someone a role or bring back
+								something deleted by mistake. It backs up before it changes
+								anything.
 							</p>
 						</div>
 					</li>
@@ -842,9 +849,12 @@
 				<details>
 					<summary>How do I start one for my street?</summary>
 					<p>
-						You need a domain on Cloudflare and about twenty minutes. Open the
-						code in Claude Code and type /open-a-library, or follow the
-						self-hosting guide on GitHub. No programming needed.
+						You need a domain on Cloudflare and about twenty minutes. In Claude
+						Code, add the plugin with /plugin marketplace add
+						omrilotan/community-distributed-library and /plugin install
+						community-library@community-distributed-library, then ask Claude to
+						open a library. Or follow the self-hosting guide on GitHub. No
+						programming needed.
 					</p>
 				</details>
 			</section>
