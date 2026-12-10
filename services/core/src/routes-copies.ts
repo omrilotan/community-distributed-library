@@ -23,6 +23,7 @@ import { denied, json } from "./problem.ts";
 import { onCopyAvailable, releaseHolds } from "./waitlist.ts";
 import { emit } from "./events.ts";
 import { tagsForWork } from "./tags.ts";
+import { PAUSE_EXTENSIONS, someoneWaiting } from "./gifts.ts";
 
 /** Owner-only: read, edit, and remove one of my copies. */
 export const copies = new Hono<{ Bindings: Env }>();
@@ -53,6 +54,13 @@ copies.patch("/v1/copies/:id", async (c) => {
 			problem(409, "Loan in progress", "Settle the open loan first"),
 		);
 	}
+	// A given item goes back on the shelf rather than being kept while
+	// neighbours wait for it.
+	if (
+		(body.lending === "reference" || body.lending === "paused") &&
+		(await mustStayForOthers(c.env, detail, member.id))
+	)
+		return json(c, problem(409, "Someone is waiting"));
 	// A shared edition's cover is everybody's: it can be given one when it has
 	// none, but not swapped by one owner of many.
 	if (body.coverUrl && !detail.editable.details && detail.edition.coverUrl) {
@@ -88,6 +96,9 @@ copies.patch("/v1/copies/:id", async (c) => {
 	const binds: unknown[] = [];
 	if (body.condition) (sets.push("condition = ?"), binds.push(body.condition));
 	if (body.lending) (sets.push("lending = ?"), binds.push(body.lending));
+	// Any manual change of lending ends a gift's pause: the owner has decided.
+	if (body.lending && body.lending !== detail.lending)
+		sets.push("paused_until = NULL");
 	if (body.relayAllowed !== undefined)
 		(sets.push("relay_allowed = ?"), binds.push(body.relayAllowed ? 1 : 0));
 	// Already requested loans keep what they were asked as: it is decided at the request.
@@ -205,6 +216,8 @@ copies.delete("/v1/copies/:id", async (c) => {
 			c,
 			problem(409, "Loan in progress", "Settle the open loan first"),
 		);
+	if (await mustStayForOthers(c.env, detail, member.id))
+		return json(c, problem(409, "Someone is waiting"));
 
 	const history = await c.env.DB.prepare(
 		"SELECT count(*) AS n FROM loans WHERE copy_id = ?",
@@ -249,6 +262,58 @@ copies.delete("/v1/copies/:id", async (c) => {
 	return c.body(null, 204);
 });
 
+/** Push a given item's return back by the library's loan length, at most PAUSE_EXTENSIONS times. */
+copies.post("/v1/copies/:id/pause/extend", async (c) => {
+	const { member, forbidden } = await viewerWith(c, "shelf:write");
+	if (!member) return denied(c, forbidden);
+	const id = c.req.param("id");
+	const detail = await load(c.env, id, member.id, false);
+	if (!detail) return json(c, problem(404, "Not your copy"));
+	if (detail.pausedUntil === null)
+		return json(c, problem(409, "Not paused", "Nothing to push back"));
+	// One statement decides, so two taps at once cannot take a third extension.
+	const extended = await c.env.DB.prepare(
+		`UPDATE copies
+		    SET paused_until = paused_until + 86400 * coalesce(
+		          (SELECT cm.loan_days FROM copy_shares cs JOIN communities cm ON cm.id = cs.community_id
+		            WHERE cs.copy_id = copies.id LIMIT 1), 21),
+		        pause_extensions = pause_extensions + 1
+		  WHERE id = ? AND paused_until IS NOT NULL AND pause_extensions < ?`,
+	)
+		.bind(id, PAUSE_EXTENSIONS)
+		.run();
+	if (!extended.meta.changes)
+		return json(
+			c,
+			problem(409, "No more extensions", "It can be pushed back twice"),
+		);
+	return c.body(null, 204);
+});
+
+/** The library a copy is shared to (a given item is shared to one). */
+async function libraryOf(env: Env, copyId: string): Promise<string | null> {
+	const row = await env.DB.prepare(
+		"SELECT community_id FROM copy_shares WHERE copy_id = ? LIMIT 1",
+	)
+		.bind(copyId)
+		.first<{ community_id: string }>();
+	return row?.community_id ?? null;
+}
+
+/** A given item is not kept to its owner's self while neighbours wait for it. */
+async function mustStayForOthers(
+	env: Env,
+	detail: CopyDetail,
+	ownerId: string,
+): Promise<boolean> {
+	if (detail.pausedUntil === null) return false;
+	const library = await libraryOf(env, detail.id);
+	return (
+		library !== null &&
+		(await someoneWaiting(env, detail.work.id, library, ownerId)) > 0
+	);
+}
+
 /**
  * The copy as its owner sees it. Writers never show the tags, so they may
  * skip that lookup.
@@ -261,6 +326,8 @@ async function load(
 ): Promise<CopyDetail | null> {
 	const row = await env.DB.prepare(
 		`SELECT c.id, c.state, c.condition, c.lending, c.relay_allowed, c.give_away, c.loan_days, c.note, c.created_at,
+		        c.paused_until, c.pause_extensions,
+		        gl.id AS given_loan_id, gl.closed_at AS given_at, gm.display_name AS giver_name,
 		        c.details, c.quantity, c.photos, ${CLAIMED} AS claimed,
 		        e.id AS edition_id, e.work_id, e.isbn13, e.title AS edition_title, e.publisher,
 		        e.published_year, e.language, e.page_count, e.cover_url,
@@ -286,19 +353,31 @@ async function load(
 		   FROM copies c
 		   JOIN editions e ON e.id = c.edition_id
 		   JOIN works w ON w.id = e.work_id
+		   LEFT JOIN loans gl ON gl.id = c.given_from_loan
+		   LEFT JOIN members gm ON gm.id = gl.lender_id
 		  WHERE c.id = ? AND c.owner_id = ? AND c.state != 'retired'`,
 	)
 		.bind(ownerId, id, ownerId)
 		.first<DetailRow>();
 	if (!row) return null;
 
+	const library = row.paused_until === null ? null : await libraryOf(env, id);
 	return {
 		id: row.id,
 		giveAway: row.give_away === 1,
-		pausedUntil: null,
-		pauseExtensions: 0,
-		givenFrom: null,
-		someoneWaiting: false,
+		pausedUntil: row.paused_until,
+		pauseExtensions: row.pause_extensions,
+		givenFrom:
+			row.given_loan_id && row.given_at !== null
+				? {
+						loanId: row.given_loan_id,
+						giverName: row.giver_name ?? "",
+						at: row.given_at,
+					}
+				: null,
+		someoneWaiting:
+			library !== null &&
+			(await someoneWaiting(env, row.work_id, library, ownerId)) > 0,
 		state: row.state,
 		condition: row.condition,
 		lending: row.lending,
@@ -350,6 +429,11 @@ interface DetailRow {
 	lending: CopyDetail["lending"];
 	relay_allowed: number;
 	give_away: number;
+	paused_until: number | null;
+	pause_extensions: number;
+	given_loan_id: string | null;
+	given_at: number | null;
+	giver_name: string | null;
 	loan_days: number | null;
 	note: string | null;
 	details: string | null;
