@@ -16,6 +16,7 @@ interface Labels {
 	privacy: string;
 	contact: string;
 	connect: string;
+	assistant: string;
 	invite: string;
 	signOut: string;
 	otherLocale: string;
@@ -169,8 +170,10 @@ export function Menu({
 						) : null}
 					</a>
 				) : null}
-				{/* Another device and assistants are in settings, at the top. */}
+				{/* Another device and connected apps are in settings, at the top. */}
 				<a href="/settings">{labels.profile}</a>
+				{/* Bring your own: what to say to it, and how to connect it. */}
+				<a href="/connect">{labels.assistant}</a>
 				{otherLocaleHref ? (
 					<a
 						href={

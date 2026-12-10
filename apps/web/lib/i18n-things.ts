@@ -10,8 +10,12 @@
 export const thingWords = {
 	en: {
 		firstBook: "Add one thing you are happy to lend.",
-		startAssistantShort:
-			"A shed full of things? An assistant can list them for you.",
+		assistantAdd:
+			"Faster: tell your assistant ‘add the drill and the ladder in this photo’.",
+		assistantShelf:
+			"Your assistant can list your things, keep them up to date and answer requests for them.",
+		emptyShelfHintAssistant:
+			"Type what it is — it takes a minute. Or show your assistant a photo.",
 		setupAreaHint:
 			"Roughly where you live, so neighbours see how far a thing is. Not your address.",
 		setupPlaceHint: "Usually your home address.",
@@ -130,7 +134,12 @@ export const thingWords = {
 	},
 	he: {
 		firstBook: "הוסיפו פריט אחד שאתם שמחים להשאיל.",
-		startAssistantShort: "מחסן מלא? עוזר יכול לרשום הכול בשבילכם.",
+		assistantAdd:
+			"מהר יותר: כתבו לעוזר שלכם „להוסיף את המקדחה והסולם שבתמונה”.",
+		assistantShelf:
+			"העוזר שלכם יכול לרשום את הפריטים שלכם, לעדכן אותם ולענות על בקשות.",
+		emptyShelfHintAssistant:
+			"כתבו מה זה — זה לוקח דקה. או הראו לעוזר שלכם תמונה.",
 		setupAreaHint:
 			"בערך איפה אתם גרים, כדי שהשכנים יראו כמה רחוק הפריט. לא הכתובת.",
 		setupPlaceHint: "בדרך כלל כתובת הבית.",
@@ -252,6 +261,19 @@ export function thingHelpers(locale: "en" | "he") {
 	const plural = (n: number, one: string, many: string) =>
 		n === 1 ? one : many;
 	return {
+		connectExamples: he
+			? [
+					"להוסיף את המקדחה והסולם שבתמונה",
+					"מה השאלתי, ומתי זה חוזר אליי?",
+					"למישהו בסביבה יש מכונת שטיפה בלחץ? לבקש אותה בשבילי לשבת",
+					"אני בחופשה עד ה־20: שאף אחד לא יבקש את הפריטים שלי עד אז",
+				]
+			: [
+					"Add the drill and the ladder in this photo",
+					"What have I lent out, and when is it coming back?",
+					"Does anyone nearby have a pressure washer? Ask to borrow it on Saturday",
+					"I am away until the 20th: hold my things until then",
+				],
 		assistantCan: he
 			? [
 					"לחפש בקטלוג ולראות מה זמין לידכם",

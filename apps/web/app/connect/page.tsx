@@ -148,6 +148,17 @@ export default async function ConnectPage({
 			<PageHead title={t.connectTitle} />
 			<p className="connect-lead">{t.connectIntro}</p>
 
+			{/* Why bother, first: what saying a sentence spares you. */}
+			<section aria-labelledby="say">
+				<h2 id="say">{t.connectSayTitle}</h2>
+				<p className="muted">{t.connectSayHint}</p>
+				<ul className="connect-say">
+					{t.connectExamples.map((line) => (
+						<li key={line}>{line}</li>
+					))}
+				</ul>
+			</section>
+
 			{/* The one thing anybody comes here to fetch. */}
 			<div className="connect-address">
 				<span className="connect-label">{t.connectAddress}</span>

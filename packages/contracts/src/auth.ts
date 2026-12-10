@@ -88,6 +88,12 @@ export const Me = z.object({
 	moderation: z.number().int().nonnegative().default(0),
 	/** How they last had the shelves filtered and ordered, as a query string. */
 	browsePrefs: z.string().nullable().default(null),
+	/**
+	 * Whether an assistant or script can act for them: a token, from an app's
+	 * consent screen or made by hand, neither revoked nor expired. The site
+	 * stops suggesting one once there is.
+	 */
+	assistantConnected: z.boolean().default(false),
 });
 
 export const UpdateMe = z.object({

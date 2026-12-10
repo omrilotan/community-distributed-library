@@ -102,3 +102,16 @@ export async function goToSection(page: Page, href: string) {
 	if (await summary.isVisible()) await summary.click();
 	await page.locator(`.tabs a[href="${href}"]`).click();
 }
+
+/**
+ * Disconnect every assistant and script the borrower has, so the site treats
+ * them as having none and suggests one.
+ */
+export async function disconnectAll(request: APIRequestContext) {
+	const headers = { "X-Member-Id": BORROWER.id };
+	const listed = await request.get(`${CORE}/v1/me/tokens`, { headers });
+	const { tokens } = (await listed.json()) as { tokens: { id: string }[] };
+	for (const { id } of tokens) {
+		await request.delete(`${CORE}/v1/me/tokens/${id}`, { headers });
+	}
+}

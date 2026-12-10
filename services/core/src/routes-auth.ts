@@ -375,7 +375,16 @@ auth.get("/v1/me", async (c) => {
 		                  WHERE sm.community_id = l.community_id AND sm.status = 'suspended'
 		                    AND sm.member_id IN (l.borrower_id, l.lender_id, l.relay_from)))
 		          ELSE 0 END)
-		        AS moderation
+		        AS moderation,
+		        -- An assistant or script that can act for them: a token neither
+		        -- revoked nor expired, and collected (an approval its app never
+		        -- picked up connects nothing).
+		        EXISTS (SELECT 1 FROM access_tokens t
+		                 WHERE t.member_id = m.id AND t.revoked_at IS NULL
+		                   AND (t.expires_at IS NULL OR t.expires_at > unixepoch())
+		                   AND NOT EXISTS (SELECT 1 FROM consent_codes cc
+		                                    WHERE cc.token_id = t.id AND cc.used_at IS NULL))
+		        AS assistant_connected
 		   FROM members m
 		   JOIN memberships ms ON ms.member_id = m.id AND ms.community_id = ?
 		   JOIN communities co ON co.id = ms.community_id
@@ -397,6 +406,7 @@ auth.get("/v1/me", async (c) => {
 				browse_prefs: string | null;
 				attention: number;
 				moderation: number;
+				assistant_connected: number;
 				community_name: string;
 				centre_lat: number;
 				centre_lng: number;
@@ -433,6 +443,7 @@ auth.get("/v1/me", async (c) => {
 		awayUntil: row.away_until && row.away_until > now() ? row.away_until : null,
 		moderation: row.moderation,
 		browsePrefs: row.browse_prefs,
+		assistantConnected: row.assistant_connected === 1,
 		// Unread messages and replies are something to look at too.
 		attention:
 			row.attention + Object.values(unread).reduce((sum, n) => sum + n, 0),

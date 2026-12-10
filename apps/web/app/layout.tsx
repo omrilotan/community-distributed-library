@@ -239,6 +239,7 @@ export default async function RootLayout({
 									privacy: t.privacy,
 									contact: t.contactShort,
 									connect: t.connect,
+									assistant: t.assistantMenu,
 									invite: t.inviteTitle,
 									signOut: t.signOut,
 									otherLocale: locale === "he" ? "English" : "עברית",

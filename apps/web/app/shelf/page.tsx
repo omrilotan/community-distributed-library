@@ -47,6 +47,12 @@ export default async function ShelfPage({
 				}
 			/>
 
+			{/* What their own assistant would spare them, until they have one. */}
+			{me.assistantConnected ? null : (
+				<p className="muted assistant-hint">
+					{t.assistantShelf} <a href="/connect">{t.assistantHow}</a>
+				</p>
+			)}
 			{removed ? <Callout>{t.removed}</Callout> : null}
 			{added ? <Callout>{t.addedCopy(added)}</Callout> : null}
 			{/* Away, so none of this can be asked for; say so where the books are. */}
@@ -61,7 +67,12 @@ export default async function ShelfPage({
 				</Callout>
 			) : null}
 			{copies.length === 0 ? (
-				<Empty title={t.emptyShelf} hint={t.emptyShelfHint} />
+				<Empty
+					title={t.emptyShelf}
+					hint={
+						me.assistantConnected ? t.emptyShelfHint : t.emptyShelfHintAssistant
+					}
+				/>
 			) : null}
 			{copies.length ? (
 				<p className="muted">

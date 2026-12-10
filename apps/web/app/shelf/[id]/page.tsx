@@ -392,6 +392,12 @@ export default async function ManageCopyPage({
 
 					<button type="submit">{t.save}</button>
 				</form>
+				{/* Quiet, under the form: the same changes, said in a sentence. */}
+				{me.assistantConnected ? null : (
+					<p className="muted assistant-hint">
+						{t.assistantItem} <a href="/connect">{t.assistantHow}</a>
+					</p>
+				)}
 
 				<h2>{t.removeHeading}</h2>
 				{locked ? (

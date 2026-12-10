@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { BORROWER, CORE, OWNER, asMember } from "./library.ts";
+import { BORROWER, CORE, OWNER, asMember, disconnectAll } from "./library.ts";
 
 /**
  * A library of things, end to end: the words, adding a thing with its
@@ -90,6 +90,46 @@ test.describe("a library of things", () => {
 			method: "DELETE",
 			headers: { "X-Member-Id": BORROWER.id },
 		});
+	});
+
+	test("suggests an assistant in words for things", async ({
+		page,
+		context,
+		request,
+	}) => {
+		await disconnectAll(request);
+		const said = {
+			en: {
+				add: "Faster: tell your assistant ‘add the drill and the ladder in this photo’.",
+				shelf: "Your assistant can list your things",
+				example: "Add the drill and the ladder in this photo",
+			},
+			he: {
+				add: "מהר יותר: כתבו לעוזר שלכם „להוסיף את המקדחה והסולם שבתמונה”.",
+				shelf: "העוזר שלכם יכול לרשום את הפריטים שלכם",
+				example: "להוסיף את המקדחה והסולם שבתמונה",
+			},
+		};
+		const noShelfOrBook = /\bshel(f|ves)\b|\bbooks?\b|מדף|ספר(?!י)|ספרים/i;
+		for (const locale of ["en", "he"] as const) {
+			await context.addCookies([
+				{ name: "locale", value: locale, url: "http://localhost:3000" },
+			]);
+			await page.goto("/shelf/add");
+			const add = page.locator(".callout", { hasText: said[locale].add });
+			await expect(add).toHaveCount(1);
+			await page.goto("/shelf");
+			const shelf = page.locator(".assistant-hint");
+			await expect(shelf).toContainText(said[locale].shelf);
+			expect(await shelf.innerText()).not.toMatch(noShelfOrBook);
+			await page.goto("/connect");
+			const say = page.locator(".connect-say");
+			await expect(say.locator("li").first()).toHaveText(said[locale].example);
+			expect(await say.innerText()).not.toMatch(noShelfOrBook);
+		}
+		await context.addCookies([
+			{ name: "locale", value: "en", url: "http://localhost:3000" },
+		]);
 	});
 
 	test("tells about the library, its terms and privacy without books", async ({
