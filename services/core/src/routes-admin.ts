@@ -142,7 +142,7 @@ admin.get("/v1/admin/loans", async (c) => {
 			.bind(who.communityId)
 			.first<{ n: number }>(),
 		c.env.DB.prepare(
-			`SELECT l.id, l.status, l.requested_at, l.started_at, l.due_at, l.closed_at,
+			`SELECT l.id, l.status, l.outcome, l.requested_at, l.started_at, l.due_at, l.closed_at,
 			        e.work_id, e.title, o.id AS lender_id, o.display_name AS lender_name,
 			        b.id AS borrower_id, b.display_name AS borrower_name
 			   ${scope}
@@ -154,6 +154,7 @@ admin.get("/v1/admin/loans", async (c) => {
 			.all<{
 				id: string;
 				status: string;
+				outcome: string | null;
 				requested_at: number;
 				started_at: number | null;
 				due_at: number | null;
@@ -174,6 +175,7 @@ admin.get("/v1/admin/loans", async (c) => {
 		loans: rows.results.map((row) => ({
 			id: row.id,
 			status: row.status,
+			outcome: row.outcome,
 			book: { workId: row.work_id, title: row.title },
 			lender: { id: row.lender_id, displayName: row.lender_name },
 			borrower: { id: row.borrower_id, displayName: row.borrower_name },

@@ -182,6 +182,7 @@ export const CommunityStats = z.object({
 export const AdminLoan = z.object({
 	id: Id,
 	status: z.string(),
+	outcome: z.string().nullable(),
 	book: z.object({ workId: Id, title: z.string() }),
 	lender: z.object({ id: Id, displayName: z.string() }),
 	borrower: z.object({ id: Id, displayName: z.string() }),
