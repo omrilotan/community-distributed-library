@@ -27,7 +27,7 @@ else
 	bad(`Node ${process.versions.node}; this project wants ${wanted} (.nvmrc)`);
 
 if (existsSync(`${root}node_modules/wrangler`)) ok("Dependencies installed");
-else bad("Dependencies missing: run npm install");
+else bad("Dependencies missing: run npm i");
 
 if (existsSync(`${root}.env`)) ok(".env found");
 else

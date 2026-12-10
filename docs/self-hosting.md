@@ -41,7 +41,7 @@ A few words this guide uses:
 ```sh
 git clone https://github.com/omrilotan/community-distributed-library.git
 cd community-distributed-library
-npm install
+npm i
 ```
 
 Without git, download it instead:
@@ -51,7 +51,7 @@ mkdir community-distributed-library
 curl -fL https://github.com/omrilotan/community-distributed-library/archive/refs/heads/main.tar.gz \
   | tar -xz --strip-components=1 -C community-distributed-library
 cd community-distributed-library
-npm install
+npm i
 ```
 
 ## 2. Make a Cloudflare API token
@@ -221,7 +221,7 @@ By hand, to bring your libraries up to the latest code:
 
 ```sh
 git pull                          # or, in a downloaded copy: node scripts/update-code.mjs
-npm install
+npm i
 set -a; . ./.env; set +a
 npm run deploy -- shared
 npm run deploy -- all
@@ -231,8 +231,9 @@ npm run ops && npm run observe
 `git pull` and `scripts/update-code.mjs` leave `libraries.json`, `.keys/` and `.env` as they are.
 Before deploying, `npm run rehearse` (with the token loaded) applies waiting database changes to a
 copy of each library's data on your computer and says whether every table kept its rows.
-Database changes are applied before the new code goes live. Libraries are updated in the order the
-manifest lists them. If one fails, the others still go; read the error, fix it, and deploy that one
+Database changes are applied before the new code goes live. The shared Workers go first, since
+every library's core binds to the shared book lookup; then the libraries, in the order the manifest
+lists them. If one fails, the others still go; read the error, fix it, and deploy that one
 again with `npm run deploy -- <slug>`.
 
 ### Moving an older library's email to Cloudflare

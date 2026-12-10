@@ -1,6 +1,6 @@
 ---
 name: update-libraries
-description: Bring the person's own Community Distributed Libraries up to the latest code, safely - get the new code, back up, rehearse database changes on a copy, release to a test library first, then to all. Use when someone asks to update, upgrade, redeploy or release a new version of their library or libraries.
+description: Bring the person's own Community Distributed Libraries up to the latest code, safely - get the new code, back up, rehearse database changes on a copy, release the shared Workers, then a test library, then all. Use when someone asks to update, upgrade, redeploy or release a new version of their library or libraries.
 ---
 
 # Update libraries
@@ -14,7 +14,7 @@ technical work yourself.
 
 - **Never print a key.** Do not `cat` `.env` or anything in `.keys/`, or echo variables. Load the
   keys in the same command that needs them: `set -a; . ./.env; set +a; …`.
-- Get a yes before each release (steps 6 and 7). Everything before them changes nothing members
+- Get a yes before each release (steps 6, 7 and 8). Everything before them changes nothing members
   see.
 - Never print member data. The checks below show counts only; keep it that way.
 
@@ -44,7 +44,7 @@ It must not touch `libraries.json`, `.keys/` or `.env`; both ways below leave th
   node scripts/update-code.mjs
   ```
 
-Then `npm install`.
+Then `npm i`.
 
 ## 3. Check the setup
 
@@ -93,10 +93,24 @@ says **no changes waiting**, or lists each table as `ok`, `new` or `DIFF`.
   says it means to remove or change exactly those rows, explain that and ask; otherwise stop and
   report it as a problem with the update (an issue on GitHub, with the table names and counts only).
 
-## 6. One library first
+## 6. The shared Workers first
+
+Every library's core calls the shared book lookup, and the other shared Workers (the reports
+inbox, the front page, the ops MCP) serve every library, so they go before any library. Say so and
+get a yes:
+
+```sh
+set -a; . ./.env; set +a; node scripts/deploy.mjs shared
+```
+
+It applies the shared databases' changes, then the Workers. If it fails, stop: no library has
+changed yet. Read the error, fix it, and run it again.
+
+## 7. One library first
 
 Release to the library where a problem would hurt least first: one meant for trying things, such as
-`staging`, if `libraries.json` has one; otherwise ask them which. Say which, and get a yes:
+`staging`, if `libraries.json` has one; otherwise the first one it lists, or ask them which. Say
+which, and get a yes:
 
 ```sh
 set -a; . ./.env; set +a; node scripts/deploy.mjs <slug>
@@ -111,21 +125,19 @@ It applies the database changes, then the Workers. Then check it:
 If anything is wrong, stop here: the other libraries are still on the old code. Use the
 `handle-alert` skill's way of working to find out why.
 
-## 7. Everyone else, then the shared Workers
+## 8. Everyone else
 
 Say how many libraries are left and get a yes, then:
 
 ```sh
 set -a; . ./.env; set +a; node scripts/deploy.mjs all
-set -a; . ./.env; set +a; node scripts/deploy.mjs shared
 ```
 
 `all` goes through `libraries.json` in order (the first library again too, which changes nothing).
 If one library fails, the others still go; read the error, fix it, and deploy that one again with
-`node scripts/deploy.mjs <slug>`. `shared` is the book lookup and the other Workers every library
-uses.
+`node scripts/deploy.mjs <slug>`.
 
-## 8. Alerts and the ops MCP
+## 9. Alerts and the ops MCP
 
 Bring them up to date for every library (each changes only what it made, and is safe to run again):
 
@@ -137,7 +149,7 @@ If it says there is **nobody to tell**, ask who should hear (usually the person 
 it again with `-- --email <address>`. If it says the token needs a permission, ask them to add it in
 Cloudflare (**My Profile** > **API Tokens**, edit), then run it again.
 
-## 9. Check again
+## 10. Check again
 
 `npm run probe`, and with the ops MCP `fleet_status`: every library works, no check fails, no job
 is late. Tell them it is done, one line per library.

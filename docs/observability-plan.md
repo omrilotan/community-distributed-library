@@ -97,7 +97,7 @@ the query builder can filter and group by `event`. Event names are `area.verb`.
   the whole event.
 - Errors that name a runbook carry it in the `runbook` field, so an Issue points to its page in
   [docs/runbooks](runbooks/README.md).
-- `scripts/check-logs.mjs` runs as part of `npm test`. It fails on a bare `console.*` call in
+- `scripts/check-logs.mjs` runs as part of `npm t`. It fails on a bare `console.*` call in
   `services/*/src` and `packages/contracts/src`, and on a runbook that a Worker names but that does
   not exist. A line meant for development only says so in a `telemetry:` comment just above it.
 - Workers Logs adds the Worker name and its script version (`$metadata.scriptVersion`) to every

@@ -49,7 +49,7 @@ e2e/                 Playwright: phone, desktop and things projects; axe in both
 ## Test
 
 ```sh
-npm test                       # vitest for lib/
+npm t                          # vitest for lib/
 npm run test:e2e               # Playwright; starts the stack if it is not running
 npx playwright test e2e/loans.spec.ts --project=phone
 ```

@@ -12,7 +12,7 @@
 // and every .env file are never read, written or removed, nor is
 // node_modules. A file the code no longer has is removed only if an earlier
 // update put it here (the list in .cdl-files), so nothing the operator made
-// is touched. Needs nothing installed: it runs before `npm install`.
+// is touched. Needs nothing installed: it runs before `npm i`.
 import { spawnSync } from "node:child_process";
 import {
 	copyFileSync,
@@ -201,7 +201,7 @@ async function main() {
 			);
 		if (dryRun) console.log("Nothing was changed (--dry-run).");
 		else if (added.length || changed.length || removed.length)
-			console.log("Now run `npm install`.");
+			console.log("Now run `npm i`.");
 	} finally {
 		clean();
 	}

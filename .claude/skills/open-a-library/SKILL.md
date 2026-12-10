@@ -51,7 +51,7 @@ Every command below runs from that folder.
 ## 1. Check the computer
 
 Run `node --version` and compare it with `.nvmrc`. If it differs, help them install that version
-(through `nvm` if they have it). Then run `npm install`.
+(through `nvm` if they have it). Then run `npm i`.
 
 ## 2. Find out what they have
 
