@@ -1,0 +1,161 @@
+# AGENTS.md
+
+Rules for coding agents working in this repository. People start at [README.md](README.md) and
+[CONTRIBUTING.md](CONTRIBUTING.md); both apply to you too.
+
+## What this is
+
+One codebase that runs any number of neighbourhood lending libraries. Each library is its own
+deployment on Cloudflare (five Workers: notify, convo, core, mcp, web), with its own members, data
+and address, plus a few Workers every library shares (metadata, reports, landing, ops). The
+person who runs libraries is the **operator**; their list of libraries is the manifest,
+`libraries.json`, which is not in git. npm workspaces; Node version in `.nvmrc`. The repository is
+**public**.
+
+## Commands
+
+| Command                                         | When                                                                                       |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `npm i`                                         | After pulling, or when a dependency changes. There is a lockfile; CI uses `npm ci`.        |
+| `npm run dev`                                   | Local stack: migrations, then API :8787, MCP :8788, web :3000.                             |
+| `npm run db:seed`                               | Once, with the stack running: one library, `dana@example.com` (admin), `sam@example.com`.  |
+| `npm t`                                         | Every suite. Run before you say a change is done.                                          |
+| `npm t -w @cdl/<name> -- <file>`                | One workspace, files matching a name (vitest).                                             |
+| `npm run test:e2e -w @cdl/web`                  | Playwright, when a page changes. Needs the local stack (it starts one if none is running). |
+| `npm run typecheck`                             | Every change to TypeScript.                                                                |
+| `npm run format`                                | Before every commit. `npm run lint` is the same check without writing; CI fails on a diff. |
+| `npm run build`                                 | When a build could break: the web app, the landing page (`-w @cdl/landing`), contracts.    |
+| `npm run check:libraries`                       | When `scripts/libraries.mjs`, `libraries.example.json` or a `wrangler.jsonc` changes.      |
+| `npm run deploy`, `provision`, `ops`, `observe` | **Production. Never without the owner's go-ahead.** See [Deploys](#deploys).               |
+
+More local commands (switching books and things, pulling a database down, giving a role) are in
+[CONTRIBUTING.md](CONTRIBUTING.md#1-set-up).
+
+## Where things live
+
+| Path                                     | What                                                                                 |
+| ---------------------------------------- | ------------------------------------------------------------------------------------ |
+| `services/core/`                         | System of record and the `/v1` API. The only way to data; everything else calls it.  |
+| `services/core/migrations/`              | Database changes. Add a file; never edit one that has shipped.                       |
+| `services/core/src/checks.ts`            | Expectations: one count that should be 0 each.                                       |
+| `packages/contracts/`                    | Zod schemas, the OpenAPI document (`src/openapi.ts`), library types, `log`.          |
+| `packages/tools/`                        | The assistant tools, one list for MCP and WebMCP.                                    |
+| `apps/web/lib/i18n.ts`, `i18n-things.ts` | Every word a member reads.                                                           |
+| `packages/design/`                       | Tokens, principles, [frontend conventions](packages/design/frontend-conventions.md). |
+| `scripts/`                               | Manifest handling (`libraries.mjs`), provision, deploy, checks, dev, probe.          |
+| `docs/runbooks/`                         | One page per alert, and the [Bounds](docs/runbooks/README.md#bounds).                |
+| `.claude/skills/`                        | The operator skills, shipped as the `community-library` plugin.                      |
+
+The full map is in [README.md](README.md#layout).
+
+## Testing
+
+- Test first. A fix starts with a test that fails without it, in the existing test file for that
+  module.
+- Suites: vitest in every service and `apps/web/lib`; core runs in workerd against a migrated D1.
+  `node --test` for `scripts/test/` and `apps/landing`. Playwright for pages, in both languages, on
+  phone and desktop, with axe.
+- `npm t` also runs `scripts/check-hosts.mjs` (no Worker on `workers.dev` or a preview URL) and
+  `scripts/check-logs.mjs` (no bare `console.*`; every runbook an alert names exists).
+- The browser tests leave the local library lending books; `npm run library:things` puts it back.
+- A change to the landing page: `npm run build -w @cdl/landing` and `npm t -w @cdl/landing`.
+
+## Never in git
+
+The repository is public. None of these go in code, tests, docs, commit messages or PR text:
+
+- library slugs and hosts, Worker names of a real library
+- production ids: Issue, version, trace, ray
+- anything about a member or a requester
+- `libraries.json`, `.env`, `.keys/`, `wrangler.<slug>.json`, `docs/incidents/` (git ignores them;
+  keep it that way)
+
+Use `our-street` and `example.org` in examples. Evidence goes in the incident record.
+
+## Expectations
+
+Every change to what a library does for someone ships with an expectation (skill:
+production-expectations). [docs/expectations.md](docs/expectations.md) is the record.
+
+- They live in: `services/core/src/checks.ts`, one count that should be 0 each.
+- They run: every 15 minutes per library, from core's every-minute cron (`runChecks`).
+- A failure goes to: a critical check logs `check.failed <name>` → Workers Issues → the ops relay
+  → email to the library's admins and the operator. Others go to the weekly digest.
+- Owner: `owner` in the manifest (`libraries.json`, not in git), told of every failure by email.
+- The record: `docs/expectations.md`. Incident records: `docs/incidents/`, not in git.
+- Never in git: library slugs and hosts, Worker names, production ids (Issue, version, trace,
+  ray) and anything about a requester. The repo is public; these go in the incident record.
+- Release ids and times come from: the Worker version id (`version` in every log event) and
+  **Workers & Pages → Deployments**.
+- Switches: none but the release; roll the Worker back.
+- An alert is acknowledged by: its Workers Issue staying open (it emails on the first occurrence
+  only); resolving it re-arms it.
+- The owner looks first at: their inbox (`owner.email`).
+- On call: nobody. An agent does only what `docs/runbooks/README.md` (Bounds) allows.
+- Never stored or logged: names, emails, meeting places, message text, search terms. Ids and counts
+  only; member ids hashed per library.
+- Not set up yet: first runs recorded by hand; a way to acknowledge in the ops store.
+
+## Runbooks and alerts
+
+Reached by an alert, you work within the [Bounds](docs/runbooks/README.md#bounds) and nothing
+wider:
+
+- **Alone:** the runbook's "Safe now"; roll back the one Worker the evidence names; re-run a job or
+  check; read logs, traces and counts; open a draft PR with a failing test; write the incident
+  record.
+- **Ask first:** any deploy; any change to production data; anything that cannot be undone.
+- **Bring a person in:** still failing after one repair; no evidence explains it.
+- No trace, no fix: without a log line, trace or check value, stop and say so. Never edit the check
+  that alerted you, and never widen the bounds yourself.
+
+## Deploys
+
+- **Never deploy, push or provision without the owner's go-ahead.** CI never deploys.
+- Release order: `npm run deploy -- shared` first (every library's core binds to the shared book
+  lookup), then one library (staging, or the first in the manifest), check it, then
+  `npm run deploy -- all`, check again. Details: [docs/self-hosting.md](docs/self-hosting.md#deploys-in-detail).
+- Load credentials in the command that needs them: `set -a; . ./.env; set +a; …`. Never print
+  `.env` or anything in `.keys/`.
+- For operator work, use the plugin skills below rather than improvising.
+
+## Privacy
+
+- Log through `log` from `@cdl/contracts`, never `console.*`. Events carry ids and counts only.
+- Never store or log names, emails, meeting places, message text or search terms.
+- A member's area is a ~300 m cell; maps draw circles, never pins. The meeting place is shown only
+  to the borrower of an agreed handoff.
+- Loan threads are deleted 90 days after a loan closes (`threads_past_purge` checks it).
+- When a tool or query returns member data, show counts, not rows.
+
+## Words and layout
+
+- Every user-facing string goes in `apps/web/lib/i18n.ts` in English **and** Hebrew. If a library
+  of things would say it differently, add the override in `apps/web/lib/i18n-things.ts`.
+- Ask `traits(type)`, not `type === "things"`.
+- CSS: logical properties only (`margin-inline-start`, `inset-inline-end`, `text-align: start`);
+  never `[dir="rtl"]`. User text in `<bdi>` or `dir="auto"`.
+- Colours, radii and the font come from `packages/design/tokens.css`.
+- Pages work without scripts: filters are links, actions are forms.
+- Plain, short sentences, British spelling. No ratings, reviews or stars anywhere.
+
+## Commits
+
+One change per commit. Subject: one plain sentence saying what changes for members or operators,
+no prefix. Body when the reason is not obvious. Add the trailers your harness asks for.
+
+## Plugin skills
+
+`.claude/skills/`, listed in `.claude-plugin/plugin.json`, shipped as the `community-library`
+plugin. They serve operators, most of whom are not developers. Use them when the request matches:
+
+| Skill               | When                                                                  |
+| ------------------- | --------------------------------------------------------------------- |
+| `open-a-library`    | Someone wants to run, host or set up a library, or another one.       |
+| `update-libraries`  | Update, upgrade, redeploy or release their libraries.                 |
+| `library-status`    | "How are my libraries?", "is anything wrong?", "did the backups run?" |
+| `handle-alert`      | An alert email, a probe issue, or alert text pasted in.               |
+| `make-admin`        | Give someone a role, or someone is locked out.                        |
+| `restore-a-library` | Data lost, deleted or broken by mistake.                              |
+
+When you change a skill, keep `claude plugin validate .` passing.
