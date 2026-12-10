@@ -460,6 +460,16 @@ input[type="color"] {
 	cursor: pointer;
 }
 
+/* A field that cannot be changed now must look it: a dashed edge, a quieter
+   ground and text, and no pointer that promises a change. The hint under it
+   says why. */
+:is(input, select, textarea):disabled {
+	border-style: dashed;
+	background: var(--bg);
+	color: var(--muted);
+	cursor: not-allowed;
+}
+
 input::placeholder,
 textarea::placeholder {
 	color: var(--muted);
@@ -3142,6 +3152,47 @@ html[data-filters-settling] .filters-panel > * {
 	inline-size: 1px;
 	block-size: 1px;
 	opacity: 0;
+}
+
+/* On the cover it replaces: the button lies across the picture's foot. */
+.picker-on-cover {
+	max-inline-size: none;
+}
+
+.picker-current {
+	position: relative;
+}
+
+.picker-current[hidden] {
+	display: none;
+}
+
+.picker-current .picker-choose {
+	position: absolute;
+	inset-inline: 0.35rem;
+	inset-block-end: 0.35rem;
+	padding: 0.3rem 0.4rem;
+	border-color: transparent;
+	background: color-mix(in srgb, var(--surface) 92%, transparent);
+	font-size: 0.8125rem;
+	line-height: 1.2;
+	text-align: center;
+}
+
+.picker-current .picker-choose:focus-within {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+/* Cropping needs more room than a small cover column gives on a phone. */
+@media (max-width: 39.99rem) {
+	.book-head:has(.picker-frame:not([hidden])) {
+		grid-template-columns: 10rem 1fr;
+	}
+
+	.book-cover:has(.picker-frame:not([hidden])) {
+		max-inline-size: 10rem;
+	}
 }
 
 .picker-frame {

@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { BORROWER, CORE, asMember } from "./library.ts";
 
@@ -67,5 +68,46 @@ test.describe("the cover of a book", () => {
 	test("stays a thumbnail on your own copy", async ({ page }) => {
 		await page.goto(`/shelf/${copyId}`);
 		await beside(page, page.locator(".book-cover"));
+	});
+
+	test("is replaced from the cover itself", async ({ page }) => {
+		await page.goto(`/shelf/${copyId}`);
+		const cover = page.locator(".book-cover");
+		const choose = cover.locator(".picker-choose");
+		await expect(choose).toBeVisible();
+		await expect(choose).toHaveText("Replace the cover");
+		// The button lies on the picture, not under it.
+		const [image, button] = await Promise.all([
+			cover.locator("img").boundingBox(),
+			choose.boundingBox(),
+		]);
+		expect(button!.y + button!.height).toBeLessThanOrEqual(
+			image!.y + image!.height + 1,
+		);
+
+		await choose
+			.locator("input[type=file]")
+			.setInputFiles(
+				fileURLToPath(new URL("./fixtures/portrait.png", import.meta.url)),
+			);
+		// The frame takes the picture's place, in the same column.
+		await expect(cover.locator(".picker-frame")).toBeVisible();
+		await expect(cover.locator(".picker-current")).toBeHidden();
+		await page.getByRole("button", { name: "Save" }).click();
+		await expect(page.getByText("Saved.")).toBeVisible();
+	});
+
+	test("a field that cannot change looks it", async ({ page }) => {
+		await page.goto(`/shelf/${copyId}`);
+		const select = page.locator("select#condition");
+		const style = await select.evaluate((element) => {
+			element.setAttribute("disabled", "");
+			const computed = getComputedStyle(element);
+			return {
+				border: computed.borderStyle,
+				cursor: computed.cursor,
+			};
+		});
+		expect(style).toEqual({ border: "dashed", cursor: "not-allowed" });
 	});
 });

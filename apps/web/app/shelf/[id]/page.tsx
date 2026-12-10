@@ -61,6 +61,12 @@ export default async function ManageCopyPage({
 		</>
 	);
 
+	const cover = copy.edition.coverUrl ? (
+		<img alt="" src={copy.edition.coverUrl} />
+	) : (
+		<PlainCover title={copy.edition.title} size="book" />
+	);
+
 	return (
 		<main className="book">
 			{/* Cover beside what names the copy; the form below is full width. A
@@ -68,10 +74,25 @@ export default async function ManageCopyPage({
 			<header className={things ? "book-head no-cover" : "book-head"}>
 				{things ? null : (
 					<div className="book-cover">
-						{copy.edition.coverUrl ? (
-							<img alt="" src={copy.edition.coverUrl} />
+						{/* A shared edition's cover belongs to every owner: it can be
+						    given one, but not swapped by one of them. Where it can
+						    change, the button to change it is on it. */}
+						{copy.editable.details || !copy.edition.coverUrl ? (
+							<CoverPicker
+								form="copy-edit"
+								current={cover}
+								labels={{
+									choose: copy.edition.coverUrl
+										? t.replaceCover
+										: t.coverChoose,
+									change: t.coverChange,
+									remove: t.coverRemove,
+									zoom: t.coverZoom,
+									hint: t.coverHint,
+								}}
+							/>
 						) : (
-							<PlainCover title={copy.edition.title} size="book" />
+							cover
 						)}
 					</div>
 				)}
@@ -175,6 +196,7 @@ export default async function ManageCopyPage({
 				) : null}
 
 				<form
+					id="copy-edit"
 					action={`/api/copies/${copy.id}`}
 					method="post"
 					encType="multipart/form-data"
@@ -367,25 +389,6 @@ export default async function ManageCopyPage({
 							{t.relay}
 						</label>
 					)}
-
-					{/* A shared edition's cover belongs to every owner: it can be given
-					    one, but not swapped by one of them. */}
-					{!things && (copy.editable.details || !copy.edition.coverUrl) ? (
-						<>
-							<p className="picker-label">
-								{things ? t.photo : t.replaceCover}
-							</p>
-							<CoverPicker
-								labels={{
-									choose: t.coverChoose,
-									change: t.coverChange,
-									remove: t.coverRemove,
-									zoom: t.coverZoom,
-									hint: things ? t.photoHint : t.coverHint,
-								}}
-							/>
-						</>
-					) : null}
 
 					<button type="submit">{t.save}</button>
 				</form>
