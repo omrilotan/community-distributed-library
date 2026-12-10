@@ -455,6 +455,7 @@ handoffs.post("/v1/loans/:id/handoff/missed", async (c) => {
 	)
 		.bind(loanId)
 		.first<{ community_id: string }>();
+	const group = await together(c.env, loanId, agreed.direction);
 	const id = ulid();
 	// Cancelled first, and only while still agreed: a second tap, or the code
 	// typed a moment earlier, leaves the report unfiled.
@@ -475,6 +476,23 @@ handoffs.post("/v1/loans/:id/handoff/missed", async (c) => {
 				at: now(),
 			},
 			true,
+		),
+		// The whole meeting is off, as /handoff/cancel does it: the loans
+		// that met at the same time and place.
+		c.env.DB.prepare(
+			`UPDATE handoffs SET status = 'cancelled'
+			  WHERE status = 'agreed' AND direction = ?1
+			    AND loan_id IN (SELECT value FROM json_each(?2))
+			    AND EXISTS (SELECT 1 FROM handoffs mine WHERE mine.id = ?3
+			                  AND mine.status = 'cancelled'
+			                  AND mine.day = handoffs.day AND mine.period = handoffs.period
+			                  AND coalesce(mine.code, '') = coalesce(handoffs.code, ''))`,
+		).bind(
+			agreed.direction,
+			JSON.stringify(
+				group.map((one) => one.id).filter((one) => one !== loanId),
+			),
+			agreed.id,
 		),
 	]);
 	if (!cancelled?.meta.changes)

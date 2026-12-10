@@ -1008,6 +1008,28 @@ describe("reports", () => {
 		]);
 	});
 
+	it("tells the moderators when one is filed", async () => {
+		const notices = async () =>
+			(
+				await (
+					env.NOTIFY as unknown as {
+						sentMessages(): Promise<
+							{ kind: string; to: string; reportKind?: string }[]
+						>;
+					}
+				).sentMessages()
+			).filter((message) => message.kind === "report");
+		const before = (await notices()).length;
+		const id = await activeLoan(SAM, DANA, COPY_A);
+		await as(SAM).post(`/v1/loans/${id}/report`, { kind: "conduct" });
+		expect((await notices()).slice(before)).toEqual([
+			expect.objectContaining({
+				to: "dana@example.com",
+				reportKind: "conduct",
+			}),
+		]);
+	});
+
 	it("a loss closes the loan, shelves nothing, and lands on the moderator's list", async () => {
 		const id = await activeLoan(SAM, DANA, COPY_B);
 		const filed = await as(DANA).post(`/v1/loans/${id}/report`, {

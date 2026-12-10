@@ -119,4 +119,55 @@ describe("they didn't come", () => {
 		const early = await agreed("2099-01-01", "evening", COPY_A);
 		expect(await seen(SAM, early)).toMatchObject({ missable: false });
 	});
+
+	it("calls off every loan that met at the same time, with one report", async () => {
+		const ids = [
+			(await as(SAM).post("/v1/loans", { copyId: COPY_A })).body.id,
+			(await as(SAM).post("/v1/loans", { copyId: COPY_B })).body.id,
+		];
+		await as(DANA).post(`/v1/loans/${ids[0]}/accept`, { also: [ids[1]] });
+		await as(SAM).post(`/v1/loans/${ids[0]}/handoff/propose`, {
+			day: "2099-01-01",
+			period: "evening",
+		});
+		await as(DANA).post(`/v1/loans/${ids[0]}/handoff/confirm`);
+		await env.DB.prepare("UPDATE handoffs SET day = '2020-01-01'").run();
+		const missable = async (loan: string) => {
+			const loans = (await as(SAM).get("/v1/me/loans")).body;
+			return [...loans.borrowing, ...loans.lending, ...loans.relaying].find(
+				(one: { id: string }) => one.id === loan,
+			)?.meeting?.missable;
+		};
+		expect(await missable(ids[1])).toBe(true);
+
+		expect(
+			(await as(SAM).post(`/v1/loans/${ids[0]}/handoff/missed`)).status,
+		).toBe(204);
+		expect(await status(ids[0])).toBe("cancelled");
+		expect(await status(ids[1])).toBe("cancelled");
+		expect(await filed(ids[0])).toHaveLength(1);
+		expect(await missable(ids[0])).toBeFalsy();
+		expect(await missable(ids[1])).toBeFalsy();
+		expect(
+			(await as(SAM).post(`/v1/loans/${ids[1]}/handoff/missed`)).status,
+		).toBe(404);
+		expect(await filed(ids[1])).toEqual([]);
+	});
+
+	it("tells the moderators once", async () => {
+		const notices = async () =>
+			(
+				await (
+					env.NOTIFY as unknown as {
+						sentMessages(): Promise<{ kind: string; to: string }[]>;
+					}
+				).sentMessages()
+			).filter((message) => message.kind === "report");
+		const before = (await notices()).length;
+		const id = await agreed("2020-01-01");
+		await as(SAM).post(`/v1/loans/${id}/handoff/missed`);
+		expect((await notices()).slice(before)).toEqual([
+			expect.objectContaining({ to: "dana@example.com" }),
+		]);
+	});
 });
