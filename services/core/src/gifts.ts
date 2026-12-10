@@ -167,7 +167,52 @@ export async function give(
 		}),
 	);
 	ctx.waitUntil(emit(env, ctx, "copy.listed", { copyId: newCopyId }));
+	if (cancelled.length > 0)
+		ctx.waitUntil(
+			tellQueued(env, cancelled, loan.borrower_id).catch((error: unknown) =>
+				log.error("give.queued_notify_failed", { loanId }, error),
+			),
+		);
 	return { newCopyId };
+}
+
+/**
+ * Whoever asked for the item before it was given has been put on the waiting
+ * list for it: they hear that, not nothing. Active members only, and not the
+ * borrower it was given to.
+ */
+async function tellQueued(env: Env, loanIds: string[], givenTo: string) {
+	const rows = await env.DB.prepare(
+		`SELECT m.email, m.locale, e.title, e.work_id, b.display_name AS given_to
+		   FROM loans r
+		   JOIN members m ON m.id = r.borrower_id
+		   JOIN memberships ms ON ms.member_id = r.borrower_id AND ms.community_id = r.community_id
+		                      AND ms.status = 'active'
+		   JOIN copies c ON c.id = r.copy_id JOIN editions e ON e.id = c.edition_id
+		   JOIN members b ON b.id = ?1
+		  WHERE r.id IN (SELECT value FROM json_each(?2)) AND r.borrower_id != ?1`,
+	)
+		.bind(givenTo, JSON.stringify(loanIds))
+		.all<{
+			email: string;
+			locale: "en" | "he";
+			title: string;
+			work_id: string;
+			given_to: string;
+		}>();
+	for (const row of rows.results)
+		await tell(env, {
+			kind: "loan_give",
+			to: row.email,
+			locale: row.locale,
+			url: `${env.APP_URL}/works/${row.work_id}`,
+			bookTitle: row.title,
+			otherName: row.given_to,
+			stage: "queued",
+			by: "lender",
+		}).catch((error: unknown) =>
+			log.error("give.queued_notify_failed", { to: row.email }, error),
+		);
 }
 
 /**

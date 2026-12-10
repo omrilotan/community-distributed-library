@@ -170,6 +170,32 @@ describe("webhooks", () => {
 		expect(await failures()).toBe(before + 4);
 	});
 
+	it("says a gift closed as given, and where the new copy is", async () => {
+		const loan = await activeLoan(SAM, DANA, COPY_B);
+		await as(SAM).post(`/v1/loans/${loan}/give`);
+		const answered = await as(DANA).post(`/v1/loans/${loan}/give/answer`, {
+			yes: true,
+		});
+		const closed = (await as(SAM).get("/v1/events")).body.events.filter(
+			(e: any) => e.kind === "loan.closed" && e.data.loanId === loan,
+		);
+		expect(closed).toHaveLength(1);
+		expect(closed[0].data).toMatchObject({
+			outcome: "given",
+			newCopyId: answered.body.newCopyId,
+		});
+	});
+
+	it("leaves newCopyId off a loan that was returned", async () => {
+		const loan = await activeLoan(SAM, DANA, COPY_B);
+		await as(DANA).post(`/v1/loans/${loan}/returned`);
+		const closed = (await as(SAM).get("/v1/events")).body.events.find(
+			(e: any) => e.kind === "loan.closed" && e.data.loanId === loan,
+		);
+		expect(closed.data.outcome).toBe("returned");
+		expect(closed.data).not.toHaveProperty("newCopyId");
+	});
+
 	it("does not deliver another member's loan to a bystander's hook", async () => {
 		await as(NOA).post("/v1/me/webhooks", { url: "https://hooks.ok/noa" });
 		await activeLoan(SAM, DANA, COPY_A);

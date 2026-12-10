@@ -100,6 +100,16 @@ async function forLoan(env: Env, loanId: string) {
 			work_id: string;
 		}>();
 	if (!row) return null;
+	// A gift's loan points at the copy it made; the new owner's copy is the
+	// one a webhook receiver will want to look up next.
+	const given =
+		row.outcome === "given"
+			? await env.DB.prepare(
+					"SELECT id FROM copies WHERE given_from_loan = ? LIMIT 1",
+				)
+					.bind(loanId)
+					.first<{ id: string }>()
+			: null;
 	return {
 		communityId: row.community_id,
 		// The reader before, on a relay, until they have handed it on: after
@@ -117,6 +127,7 @@ async function forLoan(env: Env, loanId: string) {
 			lenderId: row.lender_id,
 			status: row.status,
 			...(row.outcome ? { outcome: row.outcome } : {}),
+			...(given ? { newCopyId: given.id } : {}),
 		},
 	};
 }

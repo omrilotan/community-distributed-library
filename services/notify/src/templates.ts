@@ -2,6 +2,7 @@ import type {
 	AskMessage,
 	ContactMessage,
 	CopyDamageMessage,
+	GiveMessage,
 	HandoffMessage,
 	LoanDecisionMessage,
 	LoanMessageMessage,
@@ -17,6 +18,7 @@ import type {
 	Message,
 	ReportMessage,
 	ReportUpdateMessage,
+	ShelfReturnMessage,
 } from "@cdl/contracts";
 
 export interface Rendered {
@@ -70,9 +72,9 @@ function compose(message: Message): Rendered {
 		case "ask":
 			return ask(message);
 		case "loan_give":
+			return loanGive(message);
 		case "shelf_return":
-			// Placeholder until the templates land (gifts, task 8).
-			throw new Error(`No template yet for ${message.kind}`);
+			return shelfReturn(message);
 	}
 }
 
@@ -276,6 +278,148 @@ function moderatorDigest(message: ModeratorDigestMessage): Rendered {
 		? "אין קנסות ואין חסימות — רק שיחה. הרשימה בעמוד הניהול."
 		: "No fines, no blocking — a conversation. The list is on the moderator page.";
 	return wrap(message.locale, subject, lead, message.url, tail);
+}
+
+/** Keeping an item at the end of a loan: asked, answered, or moved to the queue. */
+function loanGive(message: GiveMessage): Rendered {
+	const he = message.locale === "he";
+	// The title carries what it is, so the wording needs no "book" or "tool".
+	const item = he ? `«${message.bookTitle}»` : `“${message.bookTitle}”`;
+	const name = message.otherName;
+	const note = message.note ? `\n\n“${message.note}”` : "";
+	const done = he
+		? "בעמוד ההשאלה אפשר לראות מה קרה."
+		: "The loan page shows what happened.";
+	let copy: { subject: string; lead: string; tail: string };
+	switch (message.stage) {
+		case "proposed":
+			copy =
+				message.by === "borrower"
+					? he
+						? {
+								subject: `${name} רוצה לשמור את ${item}`,
+								lead: `${name} שואל/ת אם אפשר לשמור את ${item} במקום להחזיר.${note}`,
+								tail: "עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.",
+							}
+						: {
+								subject: `${name} would like to keep ${item}`,
+								lead: `${name} asks whether they can keep ${item} instead of returning it.${note}`,
+								tail: "Answer on the loan page. Saying no changes nothing: the loan carries on.",
+							}
+					: he
+						? {
+								subject: `${name} מציע/ה לכם לשמור את ${item}`,
+								lead: `${name} מציע/ה שתשמרו את ${item} ולא תחזירו.${note}`,
+								tail: "עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.",
+							}
+						: {
+								subject: `${name} offers you ${item} to keep`,
+								lead: `${name} offers to let you keep ${item}, with no need to return it.${note}`,
+								tail: "Answer on the loan page. Saying no changes nothing: the loan carries on.",
+							};
+			break;
+		case "agreed":
+			copy =
+				message.by === "borrower"
+					? he
+						? {
+								subject: `${item} שלכם`,
+								lead: `${name} הסכים/ה: ${item} שלכם, אין צורך להחזיר.`,
+								tail: "הוא יישאר אצלכם 30 יום, ואז יחזור למדף הספרייה אלא אם תבחרו לשמור אותו.",
+							}
+						: {
+								subject: `${item} is yours`,
+								lead: `${name} said yes: ${item} is yours, and there is nothing to return.`,
+								tail: "It rests with you for 30 days, then goes back on the library shelf unless you choose to keep it.",
+							}
+					: he
+						? {
+								subject: `${name} ישמור/תשמור את ${item}`,
+								lead: `${name} קיבל/ה את ההצעה: ${item} נשאר אצלו/ה ולא יוחזר.`,
+								tail: done,
+							}
+						: {
+								subject: `${name} will keep ${item}`,
+								lead: `${name} accepted: ${item} stays with them and will not come back to you.`,
+								tail: done,
+							};
+			break;
+		case "declined":
+			copy =
+				message.by === "borrower"
+					? he
+						? {
+								subject: `${name} מבקש/ת את ${item} בחזרה`,
+								lead: `${name} מעדיף/ה לקבל את ${item} בחזרה.`,
+								tail: "ההשאלה נמשכת כרגיל. אפשר לשאול שוב בהמשך.",
+							}
+						: {
+								subject: `${name} would like ${item} back`,
+								lead: `${name} would rather have ${item} back.`,
+								tail: "The loan carries on as before. You can ask again later.",
+							}
+					: he
+						? {
+								subject: `${name} יחזיר/תחזיר את ${item}`,
+								lead: `${name} מעדיף/ה להחזיר את ${item}.`,
+								tail: "ההשאלה נמשכת כרגיל. אפשר להציע שוב בהמשך.",
+							}
+						: {
+								subject: `${name} will return ${item}`,
+								lead: `${name} would rather return ${item}.`,
+								tail: "The loan carries on as before. You can offer again later.",
+							};
+			break;
+		case "queued":
+			copy = he
+				? {
+						subject: `${item} ניתן במתנה, אתם ברשימת ההמתנה`,
+						lead: `${item}, שביקשתם, ניתן במתנה ל${name}, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה שלו.`,
+						tail: "המקום נשמר לפי המועד שבו ביקשתם. כשיחזור למדף הספרייה תקבלו הצעה.",
+					}
+				: {
+						subject: `${item} was given away, you are on the waiting list`,
+						lead: `${item}, which you asked for, was given to ${name}, so your request is closed. You are now on the waiting list for it.`,
+						tail: "You keep your place from when you asked. When it is back on the library shelf, you will be offered it.",
+					};
+			break;
+	}
+	return wrap(message.locale, copy.subject, copy.lead, message.url, copy.tail);
+}
+
+/** A given item is about to go back on the library shelf, or has. */
+function shelfReturn(message: ShelfReturnMessage): Rendered {
+	const he = message.locale === "he";
+	const item = he ? `«${message.bookTitle}»` : `“${message.bookTitle}”`;
+	const date = new Date(message.at * 1000).toLocaleDateString(
+		he ? "he-IL" : "en-GB",
+		{ day: "numeric", month: "long", timeZone: "UTC" },
+	);
+	const copy =
+		message.stage === "soon"
+			? he
+				? {
+						subject: `${item} חוזר למדף הספרייה ב־${date}`,
+						lead: `${item}, שקיבלתם, יחזור למדף הספרייה ב־${date} וכל השכנים יוכלו לשאול אותו.`,
+						tail: "רוצים לשמור אותו? בעמוד שלו אפשר לבחור אם להשאיל אותו עכשיו או לשמור אותו לעצמכם.",
+					}
+				: {
+						subject: `${item} goes back on the library shelf on ${date}`,
+						lead: `${item}, which you were given, goes back on the library shelf on ${date}, and neighbours will be able to borrow it.`,
+						tail: "Want to keep it? On its page you can lend it now or keep it to yourself.",
+					}
+			: he
+				? {
+						subject: `${item} חזר למדף הספרייה`,
+						lead: `${item} חזר למדף הספרייה, ושכנים יכולים לשאול אותו שוב.`,
+						tail: "אפשר לשנות זאת בכל עת בעמוד שלו.",
+					}
+				: {
+						subject: `${item} is back on the library shelf`,
+						lead: `${item} is back on the library shelf, and neighbours can borrow it again.`,
+						tail: "You can change that at any time on its page.",
+					};
+	return wrap(message.locale, copy.subject, copy.lead, message.url, copy.tail);
 }
 
 function handoff(message: HandoffMessage): Rendered {

@@ -20,6 +20,11 @@ const WORDS: Record<string, [string, string]> = {
 	loan_message: ["loan message", "loan messages"],
 	loan_nudge: ["nudge about a loan", "nudges about loans"],
 	loan_reminder: ["loan reminder", "loan reminders"],
+	loan_give: ["note about keeping a book", "notes about keeping books"],
+	shelf_return: [
+		"note about a given item going back on the shelf",
+		"notes about given items going back on the shelf",
+	],
 	handoff: ["handover update", "handover updates"],
 	waitlist_offer: [
 		"item held for them from the waiting list",

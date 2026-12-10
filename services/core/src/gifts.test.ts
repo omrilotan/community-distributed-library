@@ -229,6 +229,29 @@ describe("give", () => {
 		expect(open?.n).toBe(0);
 	});
 
+	it("tells each moved requester they now wait, once", async () => {
+		const loan = await activeLoan(SAM, DANA, COPY_A);
+		const relay = await as(NOA).post("/v1/loans", { copyId: COPY_A });
+		expect(relay.body.relay).toBe(true);
+
+		await giving(loan);
+		await giving(loan);
+
+		const told = await env.DB.prepare(
+			"SELECT detail FROM notices WHERE member_id = ? AND kind = 'loan_give'",
+		)
+			.bind(NOA)
+			.all();
+		expect(told.results).toEqual([{ detail: "queued" }]);
+		// The borrower who was given it is not told they wait.
+		const own = await env.DB.prepare(
+			"SELECT count(*) AS n FROM notices WHERE member_id = ? AND kind = 'loan_give'",
+		)
+			.bind(SAM)
+			.first<{ n: number }>();
+		expect(own?.n).toBe(0);
+	});
+
 	it("leaves one of a pair still out as a single item out on loan", async () => {
 		await env.DB.prepare("UPDATE communities SET type = 'things' WHERE id = ?")
 			.bind(FINCH)
