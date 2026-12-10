@@ -1,0 +1,183 @@
+<!-- The page around docs/self-hosting.md: build.mjs fills {{toc}}, {{body}}
+     and {{modified}}, and adds the HowTo JSON-LD. -->
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>
+			Run your own library: the step-by-step guide · Community Distributed
+			Library
+		</title>
+		<meta
+			name="description"
+			content="How to open a lending library for your street on your own domain and Cloudflare account: what you need, the one key it takes, every command, and how to keep it running. About twenty minutes, no programming."
+		/>
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+		<meta name="color-scheme" content="light dark" />
+		<meta
+			name="theme-color"
+			content="#f5f7f6"
+			media="(prefers-color-scheme: light)"
+		/>
+		<meta
+			name="theme-color"
+			content="#131817"
+			media="(prefers-color-scheme: dark)"
+		/>
+		<link
+			rel="canonical"
+			href="https://community-distributed-library.com/guide"
+		/>
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Community Distributed Library" />
+		<meta property="og:locale" content="en_GB" />
+		<meta
+			property="og:url"
+			content="https://community-distributed-library.com/guide"
+		/>
+		<meta
+			property="og:title"
+			content="Run your own library: the step-by-step guide"
+		/>
+		<meta
+			property="og:description"
+			content="Open a lending library for your street in about twenty minutes: one key, one command, no programming."
+		/>
+		<meta
+			property="og:image"
+			content="https://community-distributed-library.com/images/share-guide.jpg"
+		/>
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="Run your own library, beside an illustration of a neighbour at a kitchen table ticking off a checklist on a laptop"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta property="article:modified_time" content="{{modified}}" />
+		<link
+			rel="preload"
+			href="/fonts/outfit-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="stylesheet" href="/styles.css" />
+	</head>
+	<body>
+		<header class="top">
+			<a class="mark" href="/">
+				<svg viewBox="0 0 1110 936" aria-hidden="true">
+					<path
+						d="M289.6 102.4c135.3 135.2 182.8 323.8 140.6 490.9 167.1-42.2 355.7 5.4 490.9 140.6L820.9 834.1C676.5 689.7 450.1 681.4 314 815.5L208 709.6c134.1-136.2 125.8-362.5-18.6-507Z"
+					/>
+				</svg>
+				<span>Community Distributed Library</span>
+			</a>
+			<nav aria-label="Sections">
+				<a href="/#how">How it works</a>
+				<a href="/#open">Start one</a>
+			</nav>
+		</header>
+
+		<main class="guide">
+			<section class="guide-hero">
+				<div>
+					<p class="guide-eyebrow">Guide</p>
+					<h1>Run your own library</h1>
+					<p class="guide-lede">
+						Open a lending library for your street, on your own domain and your
+						own Cloudflare account.
+					</p>
+					<ul class="guide-facts">
+						<li><svg data-icon="clock" class="icon"></svg>About 20 minutes</li>
+						<li><svg data-icon="key" class="icon"></svg>One key</li>
+						<li><svg data-icon="coins" class="icon"></svg>US$5 a month</li>
+					</ul>
+				</div>
+				<picture>
+					<source srcset="/images/guide-setup-drawn.webp" type="image/webp" />
+					<img
+						src="/images/guide-setup-drawn.jpg"
+						alt="Illustration: a neighbour at a kitchen table ticks off a checklist on a laptop, a key and a cup of tea beside it, terraced houses through the window"
+						width="1200"
+						height="800"
+						fetchpriority="high"
+					/>
+				</picture>
+			</section>
+
+			<!-- Phones: the contents behind one button that stays at the top. -->
+			<details class="guide-menu">
+				<summary>
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M4 7h16M4 12h16M4 17h16" />
+					</svg>
+					On this page
+				</summary>
+				<nav aria-label="On this page">{{toc}}</nav>
+			</details>
+
+			<section class="guide-layout">
+				<nav class="guide-toc" aria-label="Contents">
+					<p>On this page</p>
+					{{toc}}
+					<p class="guide-edit">
+						<a
+							href="https://github.com/omrilotan/community-distributed-library/blob/main/docs/self-hosting.md"
+							>Improve this guide on GitHub</a
+						>
+					</p>
+				</nav>
+				<article class="guide-body">
+					{{body}}
+					<aside class="guide-end">
+						<picture>
+							<source
+								srcset="/images/guide-running-drawn.webp"
+								type="image/webp"
+							/>
+							<img
+								src="/images/guide-running-drawn.jpg"
+								alt="Illustration: a neighbour on his front step smiles at a green tick on his phone while another walks past with a borrowed ladder and waves"
+								width="1200"
+								height="900"
+								loading="lazy"
+							/>
+						</picture>
+						<div>
+							<h2>Then it runs itself</h2>
+							<p>
+								Invite the people next door and list a few things to lend. The
+								library checks itself every fifteen minutes and writes to you
+								only when something needs you.
+							</p>
+							<p><a href="/open-a-library">Watch it in a minute</a></p>
+						</div>
+					</aside>
+				</article>
+			</section>
+		</main>
+		<script>
+			// Phones: close the contents once a section is chosen.
+			document
+				.querySelector(".guide-menu nav")
+				.addEventListener("click", (event) => {
+					if (event.target.closest("a"))
+						event.currentTarget.closest("details").open = false;
+				});
+		</script>
+
+		<footer>
+			<span>Community Distributed Library</span>
+			<a href="/developers">Developers</a>
+			<a href="https://github.com/omrilotan/community-distributed-library"
+				>Open source, public domain</a
+			>
+		</footer>
+	</body>
+</html>

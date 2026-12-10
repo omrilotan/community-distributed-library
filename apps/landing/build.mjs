@@ -15,6 +15,7 @@ import {
 } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { Marked, Renderer } from "marked";
 import { NodeHtmlMarkdown } from "node-html-markdown";
 
 const require = createRequire(import.meta.url);
@@ -54,13 +55,14 @@ const markdown = (html) => {
 	const description = meta(/<meta\s+name="description"\s+content="([^"]*)"/);
 	const url = meta(/<link\s+rel="canonical"\s+href="([^"]*)"/);
 	const origin = new URL(url).origin;
-	const content = /<main>([\s\S]*)<\/main>[\s\S]*<footer>([\s\S]*)<\/footer>/
-		.exec(html)
-		.slice(1)
-		.join("<hr />")
-		.replace(/<svg[\s\S]*?<\/svg>/g, "")
-		.replace(/<source[^>]*>/g, "")
-		.replace(/(href|src)="\/(?!\/)/g, `$1="${origin}/`);
+	const content =
+		/<main[^>]*>([\s\S]*)<\/main>[\s\S]*<footer>([\s\S]*)<\/footer>/
+			.exec(html)
+			.slice(1)
+			.join("<hr />")
+			.replace(/<svg[\s\S]*?<\/svg>/g, "")
+			.replace(/<source[^>]*>/g, "")
+			.replace(/(href|src)="\/(?!\/)/g, `$1="${origin}/`);
 	const front = [
 		"---",
 		`title: ${JSON.stringify(title)}`,
@@ -110,9 +112,118 @@ const faq = (html) => {
 	);
 };
 
+// The last commit to a file, as YYYY-MM-DD; "" with no git history to ask
+// (a copy without .git).
+const changed = (file) => {
+	try {
+		return execFileSync("git", ["log", "-1", "--format=%cs", "--", file], {
+			cwd: here,
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "ignore"],
+		}).trim();
+	} catch {
+		return "";
+	}
+};
+
+// /guide: docs/self-hosting.md inside the site's page (guide.html), so the
+// guide has one source and the website never falls behind GitHub. Headings
+// get GitHub's anchors, so links into the guide work on both; links to other
+// files in the repository go to GitHub.
+const ORIGIN = "https://community-distributed-library.com";
+const REPO =
+	"https://github.com/omrilotan/community-distributed-library/blob/main/docs/";
+const anchor = (html) =>
+	plain(html)
+		.toLowerCase()
+		.replace(/[^\p{L}\p{N}\s_-]/gu, "")
+		.replace(/\s/g, "-");
+const escape = (text) =>
+	text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const guide = () => {
+	const source = readFileSync(`${here}../../docs/self-hosting.md`, "utf8");
+	const contents = [];
+	const steps = [];
+	const parser = new Marked({
+		renderer: {
+			heading({ tokens, depth }) {
+				const text = this.parser.parseInline(tokens);
+				const id = anchor(text);
+				if (depth !== 2) return `<h${depth} id="${id}">${text}</h${depth}>\n`;
+				const step = /^(\d+)\.\s+([\s\S]*)$/.exec(text);
+				if (!step) {
+					contents.push(`<li><a href="#${id}">${text}</a></li>`);
+					return `<h2 id="${id}">${text}</h2>\n`;
+				}
+				const [, number, name] = step;
+				steps.push({ name: plain(name), url: `${ORIGIN}/guide#${id}` });
+				contents.push(
+					`<li><a href="#${id}"><span class="step-number">${number}</span>${name}</a></li>`,
+				);
+				return `<h2 id="${id}" class="step-heading"><span class="step-number" aria-hidden="true">${number}</span><span><span class="visually-hidden">Step ${number}: </span>${name}</span></h2>\n`;
+			},
+			blockquote({ tokens }) {
+				return `<aside class="guide-tip"><svg data-icon="sparkle" class="icon"></svg><div>${this.parser.parse(tokens)}</div></aside>\n`;
+			},
+			code({ text }) {
+				return `<pre><code>${escape(text)}</code></pre>\n`;
+			},
+			table(token) {
+				return `<div class="table-scroll">${Renderer.prototype.table.call(this, token)}</div>\n`;
+			},
+		},
+	});
+	// The guide's own pictures (docs/images/) go up with the site, under
+	// /images/guide/, so they load from here rather than from GitHub.
+	const pictures = `${here}../../docs/`;
+	mkdirSync(`${dist}/images/guide`, { recursive: true });
+	const body = parser
+		.parse(source.replace(/^# .*\n/, ""))
+		.replace(/<img src="(?!https?:)images\/([^"/]+)"/g, (_, name) => {
+			cpSync(`${pictures}images/${name}`, `${dist}/images/guide/${name}`);
+			return `<img loading="lazy" src="/images/guide/${name}"`;
+		})
+		.replace(
+			/href="(?!https?:|#|mailto:)([^"]+)"/g,
+			(_, path) => `href="${new URL(path, REPO)}"`,
+		);
+	const modified = changed("../../docs/self-hosting.md");
+	const howTo = {
+		"@context": "https://schema.org",
+		"@type": "HowTo",
+		name: "Run your own library",
+		description:
+			"Open a neighbourhood lending library on your own domain and Cloudflare account.",
+		url: `${ORIGIN}/guide`,
+		image: `${ORIGIN}/images/guide-setup-drawn.jpg`,
+		totalTime: "PT20M",
+		estimatedCost: { "@type": "MonetaryAmount", currency: "USD", value: "5" },
+		...(modified && { dateModified: modified }),
+		step: steps.map((step, index) => ({
+			"@type": "HowToStep",
+			position: index + 1,
+			...step,
+		})),
+	};
+	const list = `<ul>${contents.join("")}</ul>`;
+	return readFileSync(`${here}guide.html`, "utf8")
+		.replace(/^<!--[\s\S]*?-->\n/, "")
+		.replaceAll("{{toc}}", list)
+		.replace("{{body}}", body)
+		.replace("{{modified}}", modified)
+		.replace(
+			"</head>",
+			`\t<script type="application/ld+json">${JSON.stringify(howTo).replaceAll("<", "\\u003c")}</script>\n\t</head>`,
+		);
+};
+
 // Every page: the stylesheet by its stamped name, and its icons inlined.
-for (const page of readdirSync(site).filter((name) => name.endsWith(".html"))) {
-	const html = faq(restyled(readFileSync(`${site}/${page}`, "utf8"))).replace(
+const pages = readdirSync(site)
+	.filter((name) => name.endsWith(".html"))
+	.map((name) => [name, readFileSync(`${site}/${name}`, "utf8")]);
+pages.push(["guide.html", guide()]);
+for (const [page, source] of pages) {
+	const html = faq(restyled(source)).replace(
 		/<svg data-icon="([a-z-]+)"([^>]*)><\/svg>/g,
 		(_, name, attrs) =>
 			`<svg${attrs} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${glyph(name)}</svg>`,
@@ -125,22 +236,14 @@ for (const page of readdirSync(site).filter((name) => name.endsWith(".html"))) {
 
 // The sitemap's dates, from each page's last commit, so they are never left
 // behind. A search engine stops trusting dates that are wrong; with no git
-// history to ask (a copy without .git), a page goes without one.
-const changed = (page) => {
-	try {
-		return execFileSync(
-			"git",
-			["log", "-1", "--format=%cs", "--", `site/${page}`],
-			{ cwd: here, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
-		).trim();
-	} catch {
-		return "";
-	}
-};
+// history to ask, a page goes without one. The guide's date is its text's.
 const sitemap = readFileSync(`${site}/sitemap.xml`, "utf8").replace(
 	/(\s*)<loc>https:\/\/[^/]+\/([^<]*)<\/loc>/g,
 	(loc, indent, path) => {
-		const date = changed(`${path || "index"}.html`);
+		const date =
+			path === "guide"
+				? changed("../../docs/self-hosting.md")
+				: changed(`site/${path || "index"}.html`);
 		return date ? `${loc}${indent}<lastmod>${date}</lastmod>` : loc;
 	},
 );

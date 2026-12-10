@@ -16,6 +16,6 @@
 - [Connect your assistant](https://community-distributed-library.com/assistants): adding a library's MCP server to Claude, ChatGPT or another assistant, signing in, and choosing what it may do
 - [API and MCP server](https://community-distributed-library.com/developers): for developers: each library's MCP server (OAuth sign-in), WebMCP tools, REST API (OpenAPI, personal tokens) and signed webhooks
 - [Source code](https://github.com/omrilotan/community-distributed-library): the repository
-- [Self-hosting guide](https://github.com/omrilotan/community-distributed-library/blob/main/docs/self-hosting.md): how to open a library
+- [Run your own library: the guide](https://community-distributed-library.com/guide): every step of opening a library by hand, from the Cloudflare token to the first deploy, and how to keep it running
 
 Each page here is also Markdown: ask for it with `Accept: text/markdown`, or add `.md` to its address (`/index.md` for the front page).
