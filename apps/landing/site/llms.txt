@@ -3,6 +3,7 @@
 > Free, open-source software for a community distributed library: a decentralized sharing network where neighbours lend what they already own directly to one another. Items stay in the homes of their owners; there is no central building or stock. Neighbours list the books or things they are happy to lend (tools, board games, camping gear), ask each other for them, agree a time, and meet to hand them over. No money changes hands. Libraries are invite-only.
 
 - Every library is its own deployment, with its own members, data and rules. There is no central service.
+- A borrower can ask to keep something, or the owner can offer it, and the owner always decides; owners can also list items as "Free to a good home". A kept item goes back on the shelf after about a month so neighbours can borrow it.
 - Every library comes with its own MCP server, so an AI assistant such as Claude or ChatGPT can search, list, ask, lend and arrange handoffs for a member, with the permissions the member grants.
 - A library's pages offer the same tools over WebMCP (`document.modelContext`), so an AI assistant built into the member's browser can use them while the member is signed in.
 - The code is in the public domain (the Unlicense). Anyone can run a library for their own street on a Cloudflare account (Workers Paid plan), which also sends its email.

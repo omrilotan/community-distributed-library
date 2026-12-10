@@ -228,6 +228,7 @@ Built: invite-only sign-in (links to share or scan, and one-day event links with
 catalogue with tags and filters, requests, handoffs with codes, relays,
 waitlists, wishlists, wanted books, extensions, reminders, reports and moderation, push and email,
 API, MCP and webhooks, books and things libraries with sets, and in a library of things asks
-("a saw, today": neighbours offer theirs, listed or not, and one offer becomes a loan).
+("a saw, today": neighbours offer theirs, listed or not, and one offer becomes a loan), and keeping what you borrowed (asked or offered, the owner decides;
+"Free to a good home" items; a kept item returns to the shelf after about a month).
 
 Not built: drop points, reputation, blocks.
