@@ -216,7 +216,8 @@ export async function returnGivenToShelf(
 	const day = 86_400;
 
 	const due = await env.DB.prepare(
-		`SELECT c.id, c.paused_until, m.email, m.locale, e.title, e.work_id
+		`SELECT c.id, c.paused_until, m.email, m.locale, e.title, e.work_id,
+		        ${ACTIVE} AS active
 		   FROM copies c JOIN editions e ON e.id = c.edition_id JOIN members m ON m.id = c.owner_id
 		  WHERE c.paused_until IS NOT NULL AND c.paused_until <= ? AND c.state != 'retired'
 		  LIMIT 200`,
@@ -237,6 +238,8 @@ export async function returnGivenToShelf(
 			await onCopyAvailable(env, copy.id).catch((error: unknown) =>
 				log.error("waitlist.offer_failed", { id: copy.id }, error),
 			);
+			// An owner who has left or is suspended is not written to.
+			if (!copy.active) continue;
 			await tell(env, {
 				kind: "shelf_return",
 				to: copy.email,
@@ -253,23 +256,32 @@ export async function returnGivenToShelf(
 		}
 	}
 
-	// The week's notice. Once: only a copy whose date falls in the day that
-	// begins a week out, and not one already told for this date (the notice
-	// is kept as news; the window is a day, so two days' memory is plenty, and a
-	// pause pushed back comes round to a window of its own, with a new date to tell).
+	// The week's notice, any time in the last week (a missed day is caught up
+	// on the next pass). Claimed per copy before telling: it sets when the
+	// owner was told, and a pause pushed back so its date is later than the
+	// one told for re-arms it (told before date - a week).
+	const week = SHELF_NOTICE_DAYS * day;
 	const soon = await env.DB.prepare(
-		`SELECT c.id, c.paused_until, m.email, m.locale, e.title, e.work_id
+		`SELECT c.id, c.paused_until, m.email, m.locale, e.title, e.work_id,
+		        ${ACTIVE} AS active
 		   FROM copies c JOIN editions e ON e.id = c.edition_id JOIN members m ON m.id = c.owner_id
-		  WHERE c.paused_until >= ? AND c.paused_until < ? AND c.lending = 'paused' AND c.state != 'retired'
-		    AND NOT EXISTS (SELECT 1 FROM notices n
-		                     WHERE n.member_id = c.owner_id AND n.kind = 'shelf_return' AND n.detail = 'soon'
-		                       AND n.title = e.title AND n.created_at >= ? - 2 * 86400)
+		  WHERE c.paused_until > ?1 AND c.paused_until - ?1 <= ?2 AND c.lending = 'paused'
+		    AND c.state != 'retired'
+		    AND (c.shelf_notice_at IS NULL OR c.shelf_notice_at < c.paused_until - ?2)
 		  LIMIT 200`,
 	)
-		.bind(at + (SHELF_NOTICE_DAYS - 1) * day, at + SHELF_NOTICE_DAYS * day, at)
+		.bind(at, week)
 		.all<ShelfRow>();
 	for (const copy of soon.results) {
 		try {
+			const claimed = await env.DB.prepare(
+				`UPDATE copies SET shelf_notice_at = ?1
+				  WHERE id = ?2 AND paused_until > ?1 AND paused_until - ?1 <= ?3
+				    AND (shelf_notice_at IS NULL OR shelf_notice_at < paused_until - ?3)`,
+			)
+				.bind(at, copy.id, week)
+				.run();
+			if (!claimed.meta.changes || !copy.active) continue;
 			await tell(env, {
 				kind: "shelf_return",
 				to: copy.email,
@@ -287,6 +299,10 @@ export async function returnGivenToShelf(
 	return counts;
 }
 
+const ACTIVE = `EXISTS (SELECT 1 FROM copy_shares cs JOIN memberships om ON om.community_id = cs.community_id
+		                      AND om.member_id = c.owner_id AND om.status = 'active'
+		                  WHERE cs.copy_id = c.id)`;
+
 interface ShelfRow {
 	id: string;
 	paused_until: number;
@@ -294,4 +310,6 @@ interface ShelfRow {
 	locale: "en" | "he";
 	title: string;
 	work_id: string;
+	/** The owner is an active member of the library it is shared to. */
+	active: number;
 }
