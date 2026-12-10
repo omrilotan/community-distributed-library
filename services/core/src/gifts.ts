@@ -23,7 +23,7 @@ export const PAUSE_EXTENSIONS = 2;
  */
 export async function give(
 	env: Env,
-	ctx: ExecutionContext,
+	ctx: { waitUntil(promise: Promise<unknown>): void },
 	loanId: string,
 	at: number,
 ): Promise<{ newCopyId: string } | null> {

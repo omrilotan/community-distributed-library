@@ -756,6 +756,8 @@ export const ROUTES: readonly Route[] = [
 		summary: "Answer a proposal to give: yes, or no",
 		access: "loans:write",
 		body: AnswerGive,
+		response: z.object({ newCopyId: Id }),
+		note: "Answers 200 with the new copy when the answer is yes and it went through, 204 when no. The other side answers, never the proposer.",
 	},
 	{
 		method: "post",

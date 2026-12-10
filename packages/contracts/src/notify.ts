@@ -247,6 +247,8 @@ export const GiveMessage = z.object({
 	stage: z.enum(["proposed", "agreed", "declined"]),
 	/** Who put it forward. */
 	by: z.enum(["borrower", "lender"]),
+	/** The line that came with a proposal. */
+	note: z.string().nullable().optional(),
 });
 
 /** A given book is on its way back to the shelf, or is back. */
