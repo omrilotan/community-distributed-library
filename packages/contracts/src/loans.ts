@@ -116,6 +116,11 @@ export const LoanView = z.object({
 			day: z.string(),
 			period: z.enum(["morning", "afternoon", "evening"]),
 			agreed: z.boolean(),
+			/**
+			 * Agreed, over, and the viewer one of the two who meet: "They didn't
+			 * come" is theirs to tap.
+			 */
+			missable: z.boolean().default(false),
 		})
 		.nullable()
 		.default(null),
