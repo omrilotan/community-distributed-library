@@ -89,6 +89,8 @@ CREATE INDEX loans_requested_waiting ON loans(requested_at) WHERE status = 'requ
 -- A copy can be paused for a while, and given away at the end of a loan.
 ALTER TABLE copies ADD COLUMN paused_until INTEGER;
 ALTER TABLE copies ADD COLUMN pause_extensions INTEGER NOT NULL DEFAULT 0;
+-- When its owner was told it is about to go back on the shelf (re-armed by a later date).
+ALTER TABLE copies ADD COLUMN shelf_notice_at INTEGER;
 ALTER TABLE copies ADD COLUMN give_away INTEGER NOT NULL DEFAULT 0 CHECK (give_away IN (0, 1));
 ALTER TABLE copies ADD COLUMN given_from_loan TEXT REFERENCES loans(id);
 

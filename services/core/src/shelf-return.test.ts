@@ -16,6 +16,23 @@ async function given(): Promise<string> {
 	return answered.body.newCopyId as string;
 }
 
+/** Another gift-paused copy of the same title for the same owner. */
+async function twin(id: string): Promise<string> {
+	const twinId = `${id.slice(0, -4)}TWIN`;
+	await env.DB.batch([
+		env.DB.prepare(
+			`INSERT INTO copies (id, edition_id, owner_id, state, holder_id, condition, lending, relay_allowed,
+			                     quantity, created_at, paused_until, pause_extensions)
+			 SELECT ?1, edition_id, owner_id, state, holder_id, condition, lending, 0, 1, created_at, paused_until, 0
+			   FROM copies WHERE id = ?2`,
+		).bind(twinId, id),
+		env.DB.prepare(
+			"INSERT INTO copy_shares (copy_id, community_id) SELECT ?1, community_id FROM copy_shares WHERE copy_id = ?2",
+		).bind(twinId, id),
+	]);
+	return twinId;
+}
+
 const row = (id: string) =>
 	env.DB.prepare(
 		"SELECT lending, paused_until, pause_extensions FROM copies WHERE id = ?",
@@ -149,20 +166,65 @@ describe("pushing the date back", () => {
 		);
 	});
 
-	it("a new date is told again, a week before it", async () => {
+	it("a new date is told again, even with a library loan length of 2 days", async () => {
+		await env.DB.prepare("UPDATE communities SET loan_days = 2 WHERE id = ?")
+			.bind(FINCH)
+			.run();
 		const id = await given();
 		await pauseAt(id, now() + 6 * DAY + 3600);
 		await runReminders(env);
 		const told = (await sent()).length;
 		await as(SAM).post(`/v1/copies/${id}/pause/extend`);
-		await env.DB.prepare("UPDATE notices SET created_at = created_at - ?")
-			.bind(10 * DAY)
+		await runReminders(env);
+		// Pushed out of the week by two days' worth? Not yet: no second notice.
+		expect((await sent()).length).toBe(told);
+		// The new date comes within the week.
+		await env.DB.prepare(
+			"UPDATE copies SET paused_until = ?, shelf_notice_at = ? WHERE id = ?",
+		)
+			.bind(now() + 3 * DAY, now() - 5 * DAY, id)
 			.run();
-		const moved = (await row(id))!.paused_until!;
-		await pauseAt(id, now() + 6 * DAY + 3600);
-		expect(moved).toBeGreaterThan(now() + 7 * DAY);
 		await runReminders(env);
 		expect((await sent()).length).toBe(told + 1);
+		await runReminders(env);
+		expect((await sent()).length).toBe(told + 1);
+	});
+
+	it("catches up a missed window, once", async () => {
+		const id = await given();
+		await pauseAt(id, now() + 3 * DAY);
+		const before = (await sent()).length;
+		await runReminders(env);
+		await runReminders(env);
+		expect((await sent()).length).toBe(before + 1);
+	});
+
+	it("two copies of one title for one owner are each told", async () => {
+		const one = await given();
+		const two = await twin(one);
+		await pauseAt(one, now() + 3 * DAY);
+		await pauseAt(two, now() + 4 * DAY);
+		const before = (await sent()).length;
+		await runReminders(env);
+		expect((await sent()).length).toBe(before + 2);
+	});
+
+	it("an owner who left hears nothing, and the copy still goes back", async () => {
+		const id = await given();
+		await pauseAt(id, now() - 10);
+		await env.DB.prepare(
+			"UPDATE memberships SET status = 'suspended' WHERE member_id = ? AND community_id = ?",
+		)
+			.bind(SAM, FINCH)
+			.run();
+		const before = (await sent()).length;
+		await runReminders(env);
+		expect((await sent()).length).toBe(before);
+		expect((await row(id))?.lending).toBe("lendable");
+		const other = await twin(id);
+		await pauseAt(other, now() + 3 * DAY);
+		await runReminders(env);
+		expect((await sent()).length).toBe(before);
 	});
 });
 

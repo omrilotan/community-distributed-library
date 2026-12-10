@@ -104,6 +104,7 @@ describe("migration 0016", () => {
 		const byName = (list: Column[], name: string) =>
 			list.find((column) => column.name === name);
 		expect(byName(copies, "paused_until")).toBeDefined();
+		expect(byName(copies, "shelf_notice_at")).toBeDefined();
 		expect(byName(copies, "pause_extensions")?.dflt_value).toBe("0");
 		expect(byName(copies, "give_away")?.dflt_value).toBe("0");
 		expect(byName(copies, "given_from_loan")).toBeDefined();
@@ -227,6 +228,7 @@ describe("migration 0016", () => {
 		const COPY_NEW = [
 			"paused_until",
 			"pause_extensions",
+			"shelf_notice_at",
 			"give_away",
 			"given_from_loan",
 		];
