@@ -313,7 +313,7 @@ admin.get("/v1/admin/attention", async (c) => {
 
 /** A snapshot now, rather than waiting for tonight. */
 admin.post("/v1/admin/backup", async (c) => {
-	const result = await backup(c.env);
+	const result = await backup(c.env, new Date(), { onDemand: true });
 	return result
 		? c.json(result, 201)
 		: json(c, problem(503, "No backup bucket", "Not configured here"));

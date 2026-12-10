@@ -65,7 +65,7 @@ Each library already saves a snapshot every night, and Cloudflare keeps 30 days 
 
 - **With the ops MCP** (tools such as `fleet_status`, `take_backup`): say "I'll take a backup of
   every library now", and on their yes call `take_backup` with `confirm: true` for each slug in
-  `libraries.json`. Each should come back with a key such as `d1/<today>.sql`.
+  `libraries.json`. Each should come back with a key such as `d1/<today>T<time>.sql`.
 - **Without it:** save a copy of each library's database on this computer, outside the code folder.
   It holds members' details: never open or print it, and tell them to keep the folder private.
 

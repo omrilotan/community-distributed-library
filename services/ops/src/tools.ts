@@ -468,7 +468,7 @@ export const TOOLS: Tool[] = [
 	{
 		name: "take_backup",
 		description:
-			"Take a library's database snapshot now, into its backups bucket. Safe; it replaces today's. Ask the operator first; call with confirm: true once they agree.",
+			"Take a library's database snapshot now, into its backups bucket. Safe; it is kept beside the nightly snapshot (d1/<date>T<time>.sql) and never replaces it. Ask the operator first; call with confirm: true once they agree.",
 		inputSchema: {
 			type: "object",
 			properties: { slug, confirm },

@@ -88,6 +88,19 @@ describe("the checks", () => {
 		]);
 	});
 
+	it("count a snapshot taken on demand as that day's", async () => {
+		await env.BACKUPS!.delete(today());
+		const noon = new Date();
+		noon.setUTCHours(12, 0, 0, 0);
+		const key = `d1/${noon.toISOString().replace(/[:.]/g, "-")}.sql`;
+		await env.BACKUPS!.put(key, "-- on demand");
+		try {
+			expect(await failing(Math.floor(noon.getTime() / 1000))).toEqual([]);
+		} finally {
+			await env.BACKUPS!.delete(key);
+		}
+	});
+
 	it("tell a cover on another site from one of ours, however long our address", async () => {
 		vi.spyOn(console, "warn").mockImplementation(() => {});
 		const ours =

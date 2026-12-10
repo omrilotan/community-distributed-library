@@ -34,8 +34,9 @@ alone, core may lack loans that newer messages refer to. To restore both, use th
    waiting then may be sent again, and members signed in since may have to sign in again. Covers
    uploaded since stay in storage but may no longer be shown.
 3. **Take a fresh copy of the database as it is now**, on your computer, outside the code folder.
-   It holds members' details: keep it private and never print it. Do not use `take_backup` or
-   `POST /api/v1/admin/backup` for this: they replace today's snapshot, which may be the good copy.
+   It holds members' details: keep it private and never print it. A snapshot from `take_backup`
+   or `POST /api/v1/admin/backup` also works now (it is kept as `d1/<date>T<time>.sql`, beside the
+   nightly one, never over it), but a copy on your computer survives whatever happens next.
 
    ```sh
    set -a; . ./.env; set +a

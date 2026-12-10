@@ -12,6 +12,7 @@ const KEEP_DAYS = 30;
 export async function backup(
 	env: Env,
 	at = new Date(),
+	{ onDemand = false }: { onDemand?: boolean } = {},
 ): Promise<{
 	key: string;
 	tables: number;
@@ -62,7 +63,12 @@ export async function backup(
 	}
 
 	const body = lines.join("\n") + "\n";
-	const key = `d1/${day}.sql`;
+	// The nightly snapshot is named by its day. One taken on demand carries its
+	// time too, so it never replaces that night's: a snapshot taken after a
+	// mistake must not overwrite the last good copy.
+	const key = onDemand
+		? `d1/${at.toISOString().replace(/[:.]/g, "-")}.sql`
+		: `d1/${day}.sql`;
 	await env.BACKUPS.put(key, body, {
 		httpMetadata: { contentType: "application/sql" },
 	});

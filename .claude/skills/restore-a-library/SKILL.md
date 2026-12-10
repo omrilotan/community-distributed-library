@@ -14,9 +14,9 @@ with every command, is `docs/runbooks/restore.md`; follow it exactly.
 
 - **Nothing is restored without a clear yes** to a sentence that names the library, the database,
   the moment, and what will be lost.
-- **A fresh copy first, always**, on this computer (the runbook's "Before", step 3). Never use
-  `take_backup` or the admin backup button for it: they replace today's snapshot, which may be the
-  good copy.
+- **A fresh copy first, always**, on this computer (the runbook's "Before", step 3). A snapshot from
+  `take_backup` is fine as well (it sits beside the nightly one, never over it), but take the copy
+  on this computer regardless.
 - Never print a key, a member's details, or the contents of a backup file. Check with counts.
 - Never delete a database or a backup.
 

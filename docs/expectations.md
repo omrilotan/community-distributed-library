@@ -132,6 +132,17 @@ one-tap "they didn't come" files a report for missed handoffs.
   runner works; the rehearsal above and the local end-to-end tests (gifts, en and he, phone and
   desktop, books and things) exercised the path. Not done: a gift end to end on staging.
 
+### 2026-12-10: a backup on demand never replaces the nightly one (core, ops)
+
+- **Change:** `take_backup` and `POST /v1/admin/backup` write `d1/<date>T<time>.sql` beside the
+  nightly `d1/<date>.sql`, never over it. Before, a backup taken after a mistake could replace the
+  last good copy.
+- **Expectation:** the existing `backup_missing` (a snapshot of today, or of yesterday before 04:00
+  UTC, is in the bucket). It now also counts a snapshot taken on demand that day, so the runbook's
+  "take one now" clears it. No new check: nothing new to count.
+- **Switch:** the release; roll core back.
+- **First run:** after the release, `backup_missing` on every library, recorded below.
+
 ## Open decisions
 
 1. **On call.** Nobody is on call: alerts are email to the library's admins and the operator, read

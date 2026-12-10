@@ -141,6 +141,7 @@ export async function takeBackup(env: Env) {
 	return runJob(
 		env.DB,
 		"backup",
-		async () => (await backup(env)) ?? { skipped: true },
+		async () =>
+			(await backup(env, new Date(), { onDemand: true })) ?? { skipped: true },
 	);
 }

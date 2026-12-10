@@ -1,6 +1,6 @@
 # Backup missing
 
-**From:** Workers Issues, `check.failed backup_missing`: no `d1/<today>.sql` in `<slug>-backups`
+**From:** Workers Issues, `check.failed backup_missing`: no snapshot of today (`d1/<today>.sql`, or one taken on demand, `d1/<today>T<time>.sql`) in `<slug>-backups`
 (after 04:00 UTC; before, yesterday's counts).
 
 **Means:** if the database were lost now, the last copy outside D1 Time Travel is older than a day.

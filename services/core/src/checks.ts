@@ -90,8 +90,14 @@ export const CHECKS: Check[] = [
 				new Date((at - offset) * 1000).toISOString().slice(0, 10);
 			const hour = new Date(at * 1000).getUTCHours();
 			const days = hour < 4 ? [day(0), day(DAY)] : [day(0)];
-			for (const name of days)
-				if (await env.BACKUPS.head(`d1/${name}.sql`)) return 0;
+			// Tonight's, or one taken on demand that day (d1/<day>T<time>.sql).
+			for (const name of days) {
+				const found = await env.BACKUPS.list({
+					prefix: `d1/${name}`,
+					limit: 1,
+				});
+				if (found.objects.length) return 0;
+			}
 			// A library opened today has had no night yet.
 			const opened = await count(
 				env,
