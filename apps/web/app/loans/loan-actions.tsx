@@ -167,6 +167,126 @@ export function LoanActions({
 }
 
 /**
+ * Keeping it: during a loan either side may propose that the borrower keeps
+ * it, and the other answers. A give-away loan says so instead: it ends that
+ * way by itself. The note rides along with the button, as a request's does.
+ */
+export function GiveLevers({
+	loan,
+	side,
+	t,
+	back,
+	named = false,
+}: {
+	loan: LoanView;
+	side: "lender" | "borrower" | "holder";
+	t: Strings;
+	back: string;
+	/** One of several items on the page: say which. */
+	named?: boolean;
+}) {
+	if (side === "holder") return null;
+	if (loan.give)
+		return ["requested", "accepted"].includes(loan.status) ? (
+			<p className="muted loan-note">
+				{side === "lender" ? t.giveLoanLender : t.giveLoanBorrower}
+			</p>
+		) : null;
+	if (loan.status !== "active") return null;
+	const action = `/api/loans/${loan.id}`;
+	const lever = (
+		value: string,
+		label: string,
+		kind: "primary" | "quiet" | "link",
+	) => (
+		<form action={action} method="post" className="inline" key={value}>
+			<input type="hidden" name="action" value={value} />
+			<input type="hidden" name="back" value={back} />
+			<button type="submit" className={kind === "primary" ? "" : kind}>
+				{label}
+			</button>
+		</form>
+	);
+	const proposal = loan.giveProposal;
+	const which = named ? (
+		<p>
+			<strong>
+				<bdi>{loan.copy.title}</bdi>
+			</strong>
+		</p>
+	) : null;
+	if (!proposal)
+		return (
+			<div className="give">
+				{which}
+				<form action={action} method="post" className="request">
+					<input type="hidden" name="action" value="give" />
+					<input type="hidden" name="back" value={back} />
+					<button type="submit" className="secondary">
+						{side === "borrower" ? t.askToKeep : t.offerToKeep}
+					</button>
+					<input
+						name="note"
+						type="text"
+						dir="auto"
+						maxLength={280}
+						placeholder={t.giveNotePlaceholder}
+						aria-label={t.giveNotePlaceholder}
+					/>
+				</form>
+			</div>
+		);
+	const mine = proposal.by === side;
+	const them =
+		side === "borrower" ? loan.lender.displayName : loan.borrower.displayName;
+	return (
+		<section className="callout give">
+			{which}
+			<p>
+				{mine
+					? side === "borrower"
+						? t.youAskedToKeep
+						: t.youOfferedToKeep(them)
+					: side === "lender"
+						? t.theyAskToKeep(them)
+						: t.theyOfferToKeep(them)}
+			</p>
+			{proposal.note ? (
+				<p>
+					<bdi>{proposal.note}</bdi>
+				</p>
+			) : null}
+			{/* Giving it must not jump the queue: both sides see who waits. */}
+			{loan.giveWaiting > 0 ? (
+				<p className="muted">
+					{side === "lender"
+						? t.giveWaitingLender(loan.giveWaiting, them)
+						: t.giveWaitingBorrower(loan.giveWaiting)}
+				</p>
+			) : null}
+			<div className="actions">
+				{mine ? (
+					lever("give-withdraw", t.giveWithdraw, "link")
+				) : (
+					<>
+						{lever(
+							"give-yes",
+							side === "lender" ? t.giveItTo(them) : t.giveYesThanks,
+							"primary",
+						)}
+						{lever(
+							"give-no",
+							side === "lender" ? t.giveNoBack : t.giveIllReturn,
+							"link",
+						)}
+					</>
+				)}
+			</div>
+		</section>
+	);
+}
+
+/**
  * Who this side deals with: the borrower deals with whoever hands the book
  * over (the reader before them on a relay, until the handover), else the
  * owner; the owner and that reader deal with the borrower.

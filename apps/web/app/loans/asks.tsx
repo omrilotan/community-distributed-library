@@ -40,6 +40,7 @@ export function AsksOnLoans({ mine, t }: { mine: MyAsks; t: Strings }) {
 												<bdi>{offer.by.displayName}</bdi>
 												{" · "}
 												{comeLine(offer, t)}
+												{offer.give ? ` · ${t.offerGive}` : null}
 												{offer.note ? (
 													<>
 														{" · "}
@@ -82,6 +83,7 @@ export function AsksOnLoans({ mine, t }: { mine: MyAsks; t: Strings }) {
 										{t.offerTo(ask.asker.displayName)}
 										{" · "}
 										{comeLine(offer, t)}
+										{offer.give ? ` · ${t.offerGive}` : null}
 									</div>
 								</div>
 								<form

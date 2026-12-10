@@ -9,7 +9,28 @@ const ACTIONS = new Set([
 	"returned",
 	"nudge",
 	"extend",
+	"give",
+	"give-yes",
+	"give-no",
+	"give-withdraw",
 ]);
+
+/** The keep-it levers: one lever each, to core's three routes. */
+const GIVE: Record<
+	string,
+	{ path: string; body?: (form: FormData) => object }
+> = {
+	give: {
+		path: "give",
+		body: (form) => {
+			const note = String(form.get("note") ?? "").trim();
+			return note ? { note } : {};
+		},
+	},
+	"give-yes": { path: "give/answer", body: () => ({ yes: true }) },
+	"give-no": { path: "give/answer", body: () => ({ yes: false }) },
+	"give-withdraw": { path: "give/withdraw" },
+};
 
 /**
  * One form per lever; `back` is where the form lives (list or thread), and
@@ -25,6 +46,25 @@ export async function POST(
 	if (!ACTIONS.has(action)) return new Response("bad action", { status: 400 });
 	const back = safePath(form.get("back"), "/loans");
 	const target = back.startsWith("/loans") ? back : "/loans";
+
+	// Keeping it is decided for one loan at a time, never for a group.
+	const give = GIVE[action];
+	if (give) {
+		const { status } = await core(
+			`/v1/loans/${encodeURIComponent(id)}/${give.path}`,
+			{
+				method: "POST",
+				...(give.body ? { body: JSON.stringify(give.body(form)) } : {}),
+			},
+		);
+		const location =
+			status === 401
+				? "/login"
+				: status === 200 || status === 204
+					? target
+					: `${target}?error=1`;
+		return new Response(null, { status: 303, headers: { location } });
+	}
 
 	// The other loans with the same person, moved in the same tap. Core
 	// checks each; one it cannot move stays as it was.

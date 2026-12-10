@@ -32,6 +32,7 @@ export default async function ManageCopyPage({
 	const t = strings(locale);
 	const vocab = await vocabulary();
 	const when = dateFormat(locale, { dateStyle: "medium" });
+	const longDate = dateFormat(locale, { dateStyle: "long" });
 
 	const detail = await core<CopyDetail>(`/v1/copies/${encodeURIComponent(id)}`);
 	if (detail.status === 401) signedOut(detail.status);
@@ -88,11 +89,36 @@ export default async function ManageCopyPage({
 						{" · "}
 						<a href={`/works/${copy.work.id}`}>{t.viewBookPage}</a>
 					</p>
+					{/* Its history starts with the gift that brought it here. */}
+					{copy.givenFrom ? (
+						<p className="muted">
+							{t.givenFrom(
+								copy.givenFrom.giverName,
+								longDate.format(copy.givenFrom.at * 1000),
+							)}
+						</p>
+					) : null}
 				</div>
 			</header>
 
 			<div>
-				{saved ? <Callout>{t.saved}</Callout> : null}
+				{saved ? (
+					<Callout>
+						{saved === "lend"
+							? t.pauseLent
+							: saved === "keep"
+								? t.pauseKept
+								: saved === "extend"
+									? t.pauseExtended
+									: t.saved}
+					</Callout>
+				) : null}
+				{error === "waiting" ? (
+					<Callout tone="warn">{t.pauseWaiting}</Callout>
+				) : null}
+				{error === "extend" ? (
+					<Callout tone="warn">{t.pauseNoMore}</Callout>
+				) : null}
 				{error === "locked" ? (
 					<Callout tone="warn">{t.copyLocked}</Callout>
 				) : null}
@@ -102,8 +128,50 @@ export default async function ManageCopyPage({
 				{error === "cover" ? (
 					<Callout tone="warn">{t.coverFailed}</Callout>
 				) : null}
-				{error && !["locked", "shared", "cover"].includes(error) ? (
+				{error &&
+				!["locked", "shared", "cover", "waiting", "extend"].includes(error) ? (
 					<Callout tone="warn">{t.adminActionFailed}</Callout>
+				) : null}
+
+				{/* A gift waits with its new owner for a while, then goes back on
+				    the library shelf by itself; until then it is theirs to
+				    decide. Kept to themselves only while nobody waits for it. */}
+				{copy.pausedUntil && copy.lending === "paused" ? (
+					<section className="callout gift-pause">
+						<p>
+							<strong>
+								{t.backOnShelfOn(longDate.format(copy.pausedUntil * 1000))}
+							</strong>
+						</p>
+						{copy.someoneWaiting ? (
+							<p className="muted">{t.pauseWaiting}</p>
+						) : null}
+						<div className="actions">
+							{(
+								[
+									["lend", t.lendItNow, ""],
+									...(copy.someoneWaiting
+										? []
+										: [["keep", t.keepToMyself, "secondary"]]),
+									...(copy.pauseExtensions < 2
+										? [["extend", t.pushBack, "link"]]
+										: []),
+								] as [string, string, string][]
+							).map(([value, label, kind]) => (
+								<form
+									action={`/api/copies/${copy.id}`}
+									method="post"
+									className="inline"
+									key={value}
+								>
+									<input type="hidden" name="pause" value={value} />
+									<button type="submit" className={kind}>
+										{label}
+									</button>
+								</form>
+							))}
+						</div>
+					</section>
 				) : null}
 
 				<form
@@ -239,6 +307,20 @@ export default async function ManageCopyPage({
 						<option value="reference">{t.lendingReference}</option>
 					</select>
 					{locked ? <p className="muted">{t.copyLockedHint}</p> : null}
+					{/* Sent only when it changed: saving other fields leaves a
+					    gift's pause as it is. */}
+					<input type="hidden" name="lendingWas" value={copy.lending} />
+
+					<label className="check">
+						<input
+							name="giveAway"
+							type="checkbox"
+							value="on"
+							defaultChecked={copy.giveAway}
+						/>
+						{t.giveAwayLabel}
+					</label>
+					<p className="muted">{t.giveAwayHint}</p>
 
 					<label htmlFor="loanDays">{t.loanDays}</label>
 					<input

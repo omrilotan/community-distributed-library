@@ -14,7 +14,12 @@ import { signedOut } from "../../../lib/session.ts";
 import { requireProfile } from "../../../lib/profile.ts";
 import { Callout, Empty } from "../../ui.tsx";
 import { ScrollToEnd } from "../scroll-to-end.tsx";
-import { LoanActions, Nudge, counterpart } from "../loan-actions.tsx";
+import {
+	GiveLevers,
+	LoanActions,
+	Nudge,
+	counterpart,
+} from "../loan-actions.tsx";
 import { HandoffPanel } from "../handoff-panel.tsx";
 import { AvailabilityNudge } from "../availability-nudge.tsx";
 import { loanTimer } from "../../../lib/timer.ts";
@@ -197,8 +202,18 @@ export default async function LoanThreadPage({
 					one.dueAt ? ` · ${t.dueOn(dayFormat.format(one.dueAt * 1000))}` : ""
 				}`,
 			);
-		if (one.status === "completed" && one.closedAt)
-			note(one.closedAt, t.returnedOn(dayFormat.format(one.closedAt * 1000)));
+		if (one.status === "completed" && one.closedAt) {
+			const day = dayFormat.format(one.closedAt * 1000);
+			// A gift is not a return: it says who has it now.
+			note(
+				one.closedAt,
+				one.outcome !== "given"
+					? t.returnedOn(day)
+					: one.borrower.id === me.id
+						? t.givenToYou(day)
+						: t.givenTo(one.borrower.displayName, day),
+			);
+		}
 		if (one.status === "declined" || one.status === "cancelled")
 			note(
 				one.closedAt ?? one.decidedAt ?? one.requestedAt,
@@ -276,7 +291,7 @@ export default async function LoanThreadPage({
 								>
 									{loan.status === "accepted" && meetingSet
 										? t.acceptedMeetingSet
-										: t.loanStatus(loan.status)}
+										: t.loanStatus(loan.status, loan.outcome)}
 								</span>
 								{timer && !grouped ? <span> · {timer.text}</span> : null}
 							</>
@@ -402,6 +417,9 @@ export default async function LoanThreadPage({
 				{handoffFlash === "confirm" ? (
 					<p className="bubble bubble-system">{t.timeAgreed}</p>
 				) : null}
+				{handoffFlash === "missed" ? (
+					<p className="bubble bubble-system">{t.missedFiled}</p>
+				) : null}
 				{handoffFlash === "complete" ? (
 					<p className="bubble bubble-system">{t.handoffDone}</p>
 				) : null}
@@ -448,6 +466,18 @@ export default async function LoanThreadPage({
 					back={`/loans/${id}`}
 				/>
 			) : null}
+			{loan && !cutOff
+				? loans.map((one) => (
+						<GiveLevers
+							key={one.id}
+							loan={one}
+							side={side}
+							t={t}
+							back={`/loans/${id}`}
+							named={grouped}
+						/>
+					))
+				: null}
 			{more && more.wished.length + more.more.length > 0 ? (
 				<MoreFromOwnerSection
 					more={more}

@@ -94,6 +94,7 @@ interface OfferRow {
 	time: string | null;
 	day: string;
 	note: string | null;
+	give: number;
 	status: "offered" | "taken" | "withdrawn";
 	loan_id: string | null;
 	by_name: string;
@@ -110,6 +111,7 @@ function offerView(row: OfferRow, askOpen: boolean): OfferView {
 		time: row.time,
 		day: row.day,
 		note: row.note,
+		give: row.give === 1,
 		// Still on the table only while the ask is; after that it was passed over.
 		status: row.status === "offered" && !askOpen ? "passed" : row.status,
 		by: { id: row.member_id, displayName: row.by_name },
@@ -139,7 +141,7 @@ async function asksWhere(
 		.all<AskRow>();
 	if (!results.length) return [];
 	const offers = await env.DB.prepare(
-		`SELECT o.id, o.ask_id, o.member_id, o.name, o.come, o.time, o.day, o.note, o.status, o.loan_id,
+		`SELECT o.id, o.ask_id, o.member_id, o.name, o.come, o.time, o.day, o.note, o.give, o.status, o.loan_id,
 		        m.display_name AS by_name
 		   FROM ask_offers o JOIN members m ON m.id = o.member_id
 		  WHERE o.ask_id IN (SELECT value FROM json_each(?)) AND o.status != 'withdrawn'

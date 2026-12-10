@@ -299,7 +299,7 @@ function LoanGroup({
 					<span
 						className={`badge${live ? " badge-ok" : ""}${overdue ? " badge-warn" : ""}`}
 					>
-						{t.loanStatus(lead.status)}
+						{t.loanStatus(lead.status, lead.outcome)}
 					</span>
 					{loans.some((loan) => loan.needsTime) ? (
 						<a className="badge badge-warn" href={`/loans/${lead.id}#handoff`}>
@@ -393,7 +393,7 @@ function LoanRow({
 					<span
 						className={`badge${live ? " badge-ok" : ""}${timer?.overdue ? " badge-warn" : ""}`}
 					>
-						{t.loanStatus(loan.status)}
+						{t.loanStatus(loan.status, loan.outcome)}
 					</span>
 					<span className="muted">{timer ? timer.text : when}</span>
 					{relay ? <span className="badge">{relay}</span> : null}

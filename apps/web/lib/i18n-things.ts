@@ -268,6 +268,14 @@ export function thingHelpers(locale: "en" | "he") {
 					"For moderators: correct any item and its photo, and keep the categories",
 					"For the library's admins: check the library is working, see that backups and reminders ran, find out why someone missed a notice, and see the week's numbers",
 				],
+		giveWaitingBorrower: (n: number) =>
+			he
+				? `${n === 1 ? "שכן/ה אחד/ת מחכה" : `${n} שכנים מחכים`} לשאול את הפריט הזה. אם הוא נשאר אצלכם, הוא יחזור לספרייה כשתסיימו.`
+				: `${n === 1 ? "A neighbour is" : `${n} neighbours are`} waiting to borrow this. If you keep it, it goes back into the library when you have finished.`,
+		giveWaitingLender: (n: number, name: string) =>
+			he
+				? `${n === 1 ? "שכן/ה אחד/ת מחכה" : `${n} שכנים מחכים`} לשאול את הפריט הזה. אם הוא יישאר אצל \u2068${name}\u2069, הוא יחזור לספרייה בסיום.`
+				: `${n === 1 ? "A neighbour is" : `${n} neighbours are`} waiting to borrow this. If \u2068${name}\u2069 keeps it, it goes back into the library when they have finished.`,
 		counterpartSuspendedBody: (name: string) =>
 			he
 				? `המודרטורים של הספרייה השעו את החשבון של \u2068${name}\u2069, ולכן הודעות ותזכורות כבר לא מגיעות אליו. כדי להסדיר את ההשאלה, להחזיר או לקבל את מה שהושאל או כל דבר אחר, כתבו למודרטורים.`

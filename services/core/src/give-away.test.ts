@@ -257,4 +257,26 @@ describe("an offer they can keep", () => {
 		expect(await loanRow(id)).toMatchObject({ outcome: "given" });
 		expect(await givenTo(SAM, id)).toBeTruthy();
 	});
+
+	it("says so to the asker and to the one offering", async () => {
+		const asked = await as(SAM).post("/v1/asks", {
+			what: "Ladder",
+			by: "today",
+			days: 1,
+		});
+		const offered = await as(DANA).post(`/v1/asks/${asked.body.id}/offers`, {
+			name: "Step ladder",
+			come: "now",
+			time: "18:00",
+			meetingPlace: "12 Elm Road",
+			give: true,
+		});
+		const mine = await as(SAM).get("/v1/me/asks");
+		const ask = mine.body.asks.find(
+			(one: { id: string }) => one.id === asked.body.id,
+		);
+		expect(ask.offers[0]).toMatchObject({ id: offered.body.id, give: true });
+		const theirs = await as(DANA).get(`/v1/asks/${asked.body.id}`);
+		expect(theirs.body.myOffer).toMatchObject({ give: true });
+	});
 });
