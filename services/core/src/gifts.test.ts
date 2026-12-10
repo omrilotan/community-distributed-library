@@ -15,6 +15,7 @@ import {
 	WORK,
 } from "../test/api.ts";
 import { give, GIFT_PAUSE_DAYS, someoneWaiting } from "./gifts.ts";
+import { offerWaitedFor } from "./waitlist.ts";
 
 const FINCH = "01J0COMMUNITY0000000FINCH";
 const AT = 1_800_000_000;
@@ -226,6 +227,96 @@ describe("give", () => {
 			.bind(COPY_A)
 			.first<{ n: number }>();
 		expect(open?.n).toBe(0);
+	});
+
+	it("leaves one of a pair still out as a single item out on loan", async () => {
+		await env.DB.prepare("UPDATE communities SET type = 'things' WHERE id = ?")
+			.bind(FINCH)
+			.run();
+		const listed = await as(DANA).post("/v1/copies", {
+			thing: { name: "Plant pots", quantity: 2 },
+		});
+		const copyId = listed.body.id as string;
+		const lend = async (who: string) => {
+			const asked = await as(who).post("/v1/loans", { copyId, quantity: 1 });
+			expect(asked.status).toBe(201);
+			await as(DANA).post(`/v1/loans/${asked.body.id}/accept`);
+			await as(DANA).post(`/v1/loans/${asked.body.id}/handed`);
+			return asked.body.id as string;
+		};
+		const sams = await lend(SAM);
+		const noas = await lend(NOA);
+		const eli = "01J0MEMBER000000000000ELI0";
+		await env.DB.batch([
+			env.DB.prepare(
+				`INSERT INTO members (id, email, display_name, locale, created_at)
+				 VALUES (?, 'eli@example.com', 'Eli', 'en', 1)`,
+			).bind(eli),
+			env.DB.prepare(
+				`INSERT INTO memberships (member_id, community_id, role, status, joined_at)
+				 VALUES (?, ?, 'member', 'active', 1)`,
+			).bind(eli, FINCH),
+		]);
+		const work = (await env.DB.prepare(
+			"SELECT e.work_id FROM copies c JOIN editions e ON e.id = c.edition_id WHERE c.id = ?",
+		)
+			.bind(copyId)
+			.first<{ work_id: string }>())!.work_id;
+		await as(eli).post("/v1/waitlist", { workId: work });
+
+		await giving(sams);
+
+		// The one left is Noa's, out with her: nobody else can have it.
+		expect(await copyRow(copyId)).toMatchObject({
+			quantity: 1,
+			state: "on_loan",
+			holder_id: NOA,
+		});
+		expect((await as(eli).post("/v1/loans", { copyId })).status).toBe(409);
+		await offerWaitedFor(env as never);
+		const held = await env.DB.prepare(
+			"SELECT offered_copy_id FROM waitlist WHERE member_id = ?",
+		)
+			.bind(eli)
+			.first<{ offered_copy_id: string | null }>();
+		expect(held?.offered_copy_id).toBeNull();
+
+		// Back with Dana: on the shelf, and Eli can ask.
+		expect((await as(NOA).post(`/v1/loans/${noas}/returned`)).status).toBe(204);
+		expect(await copyRow(copyId)).toMatchObject({
+			state: "shelved",
+			holder_id: DANA,
+		});
+		expect((await as(eli).post("/v1/loans", { copyId })).status).toBe(201);
+	});
+
+	it("leaves one of a pair still asked for as a single item asked for", async () => {
+		await env.DB.prepare("UPDATE communities SET type = 'things' WHERE id = ?")
+			.bind(FINCH)
+			.run();
+		const listed = await as(DANA).post("/v1/copies", {
+			thing: { name: "Plant pots", quantity: 2 },
+		});
+		const copyId = listed.body.id as string;
+		const sams = (await as(SAM).post("/v1/loans", { copyId, quantity: 1 })).body
+			.id as string;
+		await as(DANA).post(`/v1/loans/${sams}/accept`);
+		await as(DANA).post(`/v1/loans/${sams}/handed`);
+		const noas = await as(NOA).post("/v1/loans", { copyId, quantity: 1 });
+		expect(noas.status).toBe(201);
+
+		await giving(sams);
+
+		// Asked for once already: a second ask waits, as on any single item.
+		expect(await copyRow(copyId)).toMatchObject({
+			quantity: 1,
+			state: "shelved",
+		});
+		expect((await as(SAM).post("/v1/loans", { copyId })).status).toBe(409);
+		expect(
+			(await as(DANA).post(`/v1/loans/${noas.body.id}/accept`)).status,
+		).toBe(204);
+		expect(await copyRow(copyId)).toMatchObject({ state: "reserved" });
 	});
 
 	it("counts who is waiting, not the new owner", async () => {
