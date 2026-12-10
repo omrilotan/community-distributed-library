@@ -24,6 +24,7 @@ export async function POST(
 				...(come !== "usual" && time ? { time } : {}),
 				...(note ? { note } : {}),
 				...(meetingPlace ? { meetingPlace } : {}),
+				give: form.get("give") === "on",
 			}),
 		},
 	);

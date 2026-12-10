@@ -79,6 +79,7 @@ export default async function AskPage({
 						<bdi>{mine.name}</bdi>
 						{" · "}
 						{comeLine(mine, t)}
+						{mine.give ? ` · ${t.offerGive}` : null}
 						{mine.note ? (
 							<>
 								{" · "}
@@ -165,6 +166,12 @@ export default async function AskPage({
 						dir="auto"
 						maxLength={200}
 					/>
+
+					{/* Theirs to keep: the loan it becomes ends at the handover. */}
+					<label className="check">
+						<input name="give" type="checkbox" value="on" />
+						{t.offerGive}
+					</label>
 
 					<p className="muted">{t.offerPrivacy(asker)}</p>
 					<div className="offer-actions">

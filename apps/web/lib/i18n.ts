@@ -296,6 +296,33 @@ const dictionary = {
 		extended: "Due date pushed back a week.",
 		extendWaiting:
 			"Someone is waiting for this book, so only the owner can extend it.",
+		askToKeep: "Can I keep it?",
+		offerToKeep: "Let them keep it",
+		giveNotePlaceholder: "A note, if you like",
+		youAskedToKeep: "You asked to keep it.",
+		giveWithdraw: "Withdraw",
+		giveYesThanks: "Yes, thank you",
+		giveIllReturn: "I'll return it",
+		giveNoBack: "No, I'd like it back",
+		giveLoanLender: "Free to a good home: once handed over, it is theirs.",
+		giveLoanBorrower: "Free to a good home: once handed over, it is yours.",
+		theyDidntCome: "They didn't come",
+		missedFiled:
+			"Told the moderators, and the time is off. Pick a new one when you can.",
+		giveAwayLabel: "Free to a good home",
+		giveAwayHint: "Whoever asks for it, once you agree, keeps it.",
+		giveAwayChip: "free to a good home",
+		askForIt: "Ask for it",
+		lendItNow: "Lend it now",
+		keepToMyself: "Keep it to myself",
+		pushBack: "Push the date back",
+		pauseWaiting:
+			"Neighbours are waiting for it, so it goes back on the library shelf.",
+		pauseLent: "Back on the library shelf: neighbours can ask for it.",
+		pauseKept: "Kept to yourself: it stays listed, and is not lent.",
+		pauseExtended: "Date pushed back.",
+		pauseNoMore: "It can be pushed back twice, and no more.",
+		offerGive: "They can keep it",
 		reportProblem: "Report a problem",
 		reportKind: "What happened",
 		reportBody: "Details",
@@ -1163,6 +1190,31 @@ const dictionary = {
 		extendForThem: "לתת עוד שבוע",
 		extended: "מועד ההחזרה נדחה בשבוע.",
 		extendWaiting: "מישהו מחכה לספר הזה, אז רק הבעלים יכולים להאריך.",
+		askToKeep: "אפשר להשאיר אצלי?",
+		offerToKeep: "להציע במתנה",
+		giveNotePlaceholder: "הערה, אם תרצו",
+		youAskedToKeep: "ביקשתם להשאיר אותו אצלכם.",
+		giveWithdraw: "משיכת ההצעה",
+		giveYesThanks: "כן, תודה",
+		giveIllReturn: "אחזיר אותו",
+		giveNoBack: "לא, אבקש אותו בחזרה",
+		giveLoanLender: "למסירה: מרגע המסירה הוא שלהם.",
+		giveLoanBorrower: "למסירה: מרגע המסירה הוא שלכם.",
+		theyDidntCome: "לא הגיעו",
+		missedFiled: "המודרטורים עודכנו, והמועד בוטל. אפשר לבחור מועד חדש.",
+		giveAwayLabel: "למסירה",
+		giveAwayHint: "מי שיבקש, ותסכימו, ישמור אותו.",
+		giveAwayChip: "למסירה",
+		askForIt: "לבקש במתנה",
+		lendItNow: "להשאיל כבר עכשיו",
+		keepToMyself: "לשמור לעצמי",
+		pushBack: "לדחות את המועד",
+		pauseWaiting: "שכנים מחכים לו, ולכן הוא יחזור למדף הספרייה.",
+		pauseLent: "חזר למדף הספרייה: שכנים יכולים לבקש אותו.",
+		pauseKept: "נשמר אצלכם: הוא נשאר ברשימה ולא מושאל.",
+		pauseExtended: "המועד נדחה.",
+		pauseNoMore: "אפשר לדחות פעמיים, לא יותר.",
+		offerGive: "במתנה, בלי להחזיר",
 		reportProblem: "דיווח על בעיה",
 		reportKind: "מה קרה",
 		reportBody: "פרטים",
@@ -1778,6 +1830,7 @@ function helpers(locale: Locale) {
 				declined: "נדחה",
 				active: "בהשאלה",
 				completed: "הוחזר",
+				given: "ניתן במתנה",
 				cancelled: "בוטל",
 				lost: "אבד",
 			}
@@ -1787,6 +1840,7 @@ function helpers(locale: Locale) {
 				declined: "declined",
 				active: "on loan",
 				completed: "returned",
+				given: "given",
 				cancelled: "cancelled",
 				lost: "lost",
 			};
@@ -2462,7 +2516,45 @@ function helpers(locale: Locale) {
 					: "Remove filters",
 		conditionName: (c: string) => conditions[c] ?? c,
 		stateName: (s: string) => states[s] ?? s,
-		loanStatus: (s: string) => loanStatuses[s] ?? s,
+		/** A loan that ended in a gift is completed too, but not returned. */
+		loanStatus: (s: string, outcome?: string | null) =>
+			(s === "completed" && outcome === "given"
+				? loanStatuses.given
+				: loanStatuses[s]) ?? s,
+		youOfferedToKeep: (name: string) =>
+			he
+				? `הצעתם ל־⁨${name}⁩ לשמור אותו.`
+				: `You offered to let ⁨${name}⁩ keep it.`,
+		theyAskToKeep: (name: string) =>
+			he
+				? `⁨${name}⁩ מבקש/ת להשאיר אותו אצלו/ה.`
+				: `⁨${name}⁩ asks to keep it.`,
+		theyOfferToKeep: (name: string) =>
+			he
+				? `⁨${name}⁩ מציע/ה שיישאר אצלכם.`
+				: `⁨${name}⁩ offers to let you keep it.`,
+		giveItTo: (name: string) =>
+			he ? `לתת אותו ל־⁨${name}⁩` : `Give it to ⁨${name}⁩`,
+		giveWaitingBorrower: (n: number) =>
+			he
+				? `${n === 1 ? "שכן/ה אחד/ת מחכה" : `${n} שכנים מחכים`} לקרוא את הספר הזה. אם הוא נשאר אצלכם, הוא יחזור לספרייה כשתסיימו.`
+				: `${n === 1 ? "A neighbour is" : `${n} neighbours are`} waiting to read this. If you keep it, it goes back into the library when you have finished.`,
+		giveWaitingLender: (n: number, name: string) =>
+			he
+				? `${n === 1 ? "שכן/ה אחד/ת מחכה" : `${n} שכנים מחכים`} לקרוא את הספר הזה. אם הוא יישאר אצל ⁨${name}⁩, הוא יחזור לספרייה בסיום.`
+				: `${n === 1 ? "A neighbour is" : `${n} neighbours are`} waiting to read this. If ⁨${name}⁩ keeps it, it goes back into the library when they have finished.`,
+		givenTo: (name: string, date: string) =>
+			he ? `ניתן ל־⁨${name}⁩ ב־${date}` : `Given to ⁨${name}⁩ on ${date}`,
+		givenToYou: (date: string) =>
+			he ? `ניתן לכם ב־${date}` : `Given to you on ${date}`,
+		givenFrom: (name: string, date: string) =>
+			he
+				? `ניתן על ידי ⁨${name}⁩ דרך הספרייה, ${date}`
+				: `Given by ⁨${name}⁩ through the library, ${date}`,
+		backOnShelfOn: (date: string) =>
+			he
+				? `חוזר למדף הספרייה ב־${date}`
+				: `Back on the library shelf on ${date}`,
 	};
 }
 

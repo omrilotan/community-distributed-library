@@ -78,6 +78,8 @@ export const OfferView = z.object({
 	/** The day `now` or `later` was said on; they hold for that day alone. */
 	day: Day,
 	note: z.string().nullable(),
+	/** They can keep it: the loan it becomes closes as given when handed. */
+	give: z.boolean().default(false),
 	status: OfferStatus,
 	by: z.object({ id: Id, displayName: z.string() }),
 	/** The loan it became, once taken. */

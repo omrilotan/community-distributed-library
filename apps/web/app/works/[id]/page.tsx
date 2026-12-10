@@ -351,6 +351,9 @@ export default async function WorkPageView({
 									{t.availability(copy)}
 								</span>
 							)}
+							{copy.giveAway ? (
+								<span className="badge badge-ok">{t.giveAwayChip}</span>
+							) : null}
 						</>
 					);
 					// Small community: knowing whose copy it is matters, and so
@@ -452,7 +455,11 @@ export default async function WorkPageView({
 									</>
 								) : null}
 								<button type="submit">
-									{copy.relayable ? t.requestRelay : t.borrow}
+									{copy.relayable
+										? t.requestRelay
+										: copy.giveAway
+											? t.askForIt
+											: t.borrow}
 								</button>
 								<input
 									name="message"

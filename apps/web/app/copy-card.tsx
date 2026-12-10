@@ -33,6 +33,8 @@ export function WorkCard({
 	// Nearest first already; name the first two and count the rest.
 	const named = others.slice(0, 2);
 	const rest = others.length - named.length;
+	// Somebody here would give it away, today: worth knowing before the tap.
+	const free = others.some((copy) => copy.giveAway && copy.available);
 
 	return (
 		<a
@@ -57,6 +59,11 @@ export function WorkCard({
 			</span>
 			<bdi className="tile-title">{edition.title}</bdi>
 			<bdi className="muted">{work.authors.join(", ")}</bdi>
+			{free ? (
+				<span className="tile-gift">
+					<span className="badge badge-ok">{t.giveAwayChip}</span>
+				</span>
+			) : null}
 			{/* Who has it. Nothing here when they are all mine: the badge says so. */}
 			<span className="muted tile-who">
 				{named.length === 0

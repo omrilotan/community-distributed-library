@@ -1,6 +1,9 @@
 import { core } from "../../../../../lib/core.ts";
 
-/** One route, four levers: propose (day+period), confirm, cancel, complete (code). */
+/**
+ * One route, five levers: propose (day+period), confirm, cancel, complete
+ * (code), and missed ("They didn't come").
+ */
 export async function POST(
 	request: Request,
 	context: { params: Promise<{ id: string }> },
@@ -23,7 +26,11 @@ export async function POST(
 			method: "POST",
 			body: JSON.stringify({ code: String(form.get("code") ?? "") }),
 		});
-	} else if (action === "confirm" || action === "cancel") {
+	} else if (
+		action === "confirm" ||
+		action === "cancel" ||
+		action === "missed"
+	) {
 		result = await core(`${base}/${action}`, { method: "POST" });
 	} else {
 		return new Response("bad action", { status: 400 });

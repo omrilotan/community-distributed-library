@@ -2,7 +2,11 @@ import type { CoverUploadResponse } from "@cdl/contracts";
 import { core } from "../../../../lib/core.ts";
 import { uploadPhotos } from "../../../../lib/photos.ts";
 
-/** Save edits. A new cover goes through /v1/covers first, like a new listing. */
+/**
+ * Save edits. A new cover goes through /v1/covers first, like a new listing.
+ * A given item's pause has its own three levers (`pause`): lend it now,
+ * keep it to myself, push the date back.
+ */
 export async function POST(
 	request: Request,
 	context: { params: Promise<{ id: string }> },
@@ -10,6 +14,31 @@ export async function POST(
 	const { id } = await context.params;
 	const back = `/shelf/${encodeURIComponent(id)}`;
 	const form = await request.formData();
+
+	const pause = String(form.get("pause") ?? "");
+	if (pause) {
+		const copy = `/v1/copies/${encodeURIComponent(id)}`;
+		const { status, body } =
+			pause === "extend"
+				? await core<{ title?: string }>(`${copy}/pause/extend`, {
+						method: "POST",
+					})
+				: await core<{ title?: string }>(copy, {
+						method: "PATCH",
+						// Kept to myself is still listed, never lent.
+						body: JSON.stringify({
+							lending: pause === "lend" ? "lendable" : "reference",
+						}),
+					});
+		if (status === 401) return redirect("/login");
+		if (status === 204) return redirect(`${back}?saved=${pause}`);
+		// Core will not let it be kept while a neighbour waits for it.
+		if (status === 409)
+			return redirect(
+				`${back}?error=${pause === "extend" ? "extend" : body?.title === "Someone is waiting" ? "waiting" : "locked"}`,
+			);
+		return redirect(`${back}?error=1`);
+	}
 
 	let coverUrl: string | undefined;
 	const cover = form.get("cover");
@@ -60,29 +89,36 @@ export async function POST(
 			).slice(0, 4)
 		: [];
 
-	const { status } = await core(`/v1/copies/${encodeURIComponent(id)}`, {
-		method: "PATCH",
-		body: JSON.stringify({
-			condition: String(form.get("condition") ?? "good"),
-			...(form.has("lending") ? { lending: String(form.get("lending")) } : {}),
-			relayAllowed: form.get("relayAllowed") === "on",
-			loanDays: loanDaysRaw ? Number(loanDaysRaw) : null,
-			note: String(form.get("note") ?? "").trim() || null,
-			...(coverUrl ? { coverUrl } : {}),
-			...(title ? { title } : {}),
-			...(authors.length ? { authors } : {}),
-			...(thing
-				? {
-						details: Object.keys(details).length ? details : null,
-						photos,
-						// Absent while the item is out: the field is disabled.
-						...(quantity >= 1 ? { quantity } : {}),
-						// A set is never passed straight on.
-						...(quantity > 1 ? { relayAllowed: false } : {}),
-					}
-				: {}),
-		}),
-	});
+	// Lending goes only when it changed: an unchanged "paused" on a given
+	// item would read as keeping it, which core refuses while others wait.
+	const lending = form.has("lending") ? String(form.get("lending")) : null;
+	const { status, body } = await core<{ title?: string }>(
+		`/v1/copies/${encodeURIComponent(id)}`,
+		{
+			method: "PATCH",
+			body: JSON.stringify({
+				condition: String(form.get("condition") ?? "good"),
+				...(lending && lending !== form.get("lendingWas") ? { lending } : {}),
+				giveAway: form.get("giveAway") === "on",
+				relayAllowed: form.get("relayAllowed") === "on",
+				loanDays: loanDaysRaw ? Number(loanDaysRaw) : null,
+				note: String(form.get("note") ?? "").trim() || null,
+				...(coverUrl ? { coverUrl } : {}),
+				...(title ? { title } : {}),
+				...(authors.length ? { authors } : {}),
+				...(thing
+					? {
+							details: Object.keys(details).length ? details : null,
+							photos,
+							// Absent while the item is out: the field is disabled.
+							...(quantity >= 1 ? { quantity } : {}),
+							// A set is never passed straight on.
+							...(quantity > 1 ? { relayAllowed: false } : {}),
+						}
+					: {}),
+			}),
+		},
+	);
 
 	if (status === 401) return redirect("/login");
 	if (status === 204) {
@@ -98,7 +134,7 @@ export async function POST(
 	}
 	if (status === 409)
 		return redirect(
-			`${back}?error=${title || authors.length ? "shared" : "locked"}`,
+			`${back}?error=${body?.title === "Someone is waiting" ? "waiting" : title || authors.length ? "shared" : "locked"}`,
 		);
 	return redirect(`${back}?error=1`);
 }

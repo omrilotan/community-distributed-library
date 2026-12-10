@@ -134,12 +134,24 @@ export function HandoffPanel({
 							<button type="submit">{t.confirmHandoff}</button>
 						</form>
 					)}
-					<form action={action} method="post" className="inline">
-						<input type="hidden" name="action" value="cancel" />
-						<button type="submit" className="link">
-							{t.changeTime}
-						</button>
-					</form>
+					<div className="actions">
+						{/* The time is over and nothing changed hands: one tap tells
+						    the moderators and frees the time to pick another. */}
+						{loan.meeting?.missable ? (
+							<form action={action} method="post" className="inline">
+								<input type="hidden" name="action" value="missed" />
+								<button type="submit" className="secondary">
+									{t.theyDidntCome}
+								</button>
+							</form>
+						) : null}
+						<form action={action} method="post" className="inline">
+							<input type="hidden" name="action" value="cancel" />
+							<button type="submit" className="link">
+								{t.changeTime}
+							</button>
+						</form>
+					</div>
 				</div>
 			) : handoff?.status === "proposed" ? (
 				<div className="callout">
