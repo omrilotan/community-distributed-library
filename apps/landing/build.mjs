@@ -206,10 +206,22 @@ const guide = () => {
 		})),
 	};
 	const list = `<ul>${contents.join("")}</ul>`;
-	return readFileSync(`${here}guide.html`, "utf8")
+	// The closing card (guide.html, after-steps) goes where the setup ends:
+	// before the first section after the last numbered step.
+	let page = readFileSync(`${here}guide.html`, "utf8");
+	const card =
+		/\s*<!-- after-steps:[^>]*-->([\s\S]*?)<!-- \/after-steps -->/.exec(page);
+	page = page.replace(card[0], "");
+	const lastStep = body.lastIndexOf('class="step-heading"');
+	const after = body.indexOf("<h2", lastStep);
+	const placed =
+		lastStep < 0 || after < 0
+			? body + card[1]
+			: body.slice(0, after) + card[1].trim() + "\n" + body.slice(after);
+	return page
 		.replace(/^<!--[\s\S]*?-->\n/, "")
 		.replaceAll("{{toc}}", list)
-		.replace("{{body}}", body)
+		.replace("{{body}}", placed)
 		.replace("{{modified}}", modified)
 		.replace(
 			"</head>",

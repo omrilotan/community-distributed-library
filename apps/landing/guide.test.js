@@ -54,6 +54,18 @@ describe("the guide page, built from docs/self-hosting.md", () => {
 		);
 	});
 
+	it("closes the setup with its picture, before the reference sections", () => {
+		const steps = [...html.matchAll(/<h2 id="([^"]+)" class="step-heading"/g)];
+		const last = html.indexOf(steps.at(-1)[0]);
+		const card = html.indexOf('class="guide-end"');
+		const next = html.indexOf("<h2", last + 1);
+		assert.ok(
+			card > last && card < next,
+			"the card sits between the last step and the next section",
+		);
+		assert.ok(html.indexOf("<h2", next + 1) > next, "sections follow the card");
+	});
+
 	it("leads every link on the page somewhere", () => {
 		const ids = new Set(
 			[...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id),
