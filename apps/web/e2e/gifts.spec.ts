@@ -274,10 +274,11 @@ for (const locale of ["en", "he"] as const) {
 				`Mine Free ${locale} ${Date.now()}`,
 			);
 			await page.goto(`/shelf/${mine.body.id}`);
-			await page.getByLabel(t.giveAwayLabel).check();
+			const gift = page.getByLabel(new RegExp(`^${t.choiceGift}`));
+			await gift.check();
 			await page.getByRole("button", { name: t.save }).click();
 			await expect(page.getByText(t.saved)).toBeVisible();
-			await expect(page.getByLabel(t.giveAwayLabel)).toBeChecked();
+			await expect(gift).toBeChecked();
 
 			// Dana's, as a neighbour sees it.
 			const title = `Dana Free ${locale} ${Date.now()}`;

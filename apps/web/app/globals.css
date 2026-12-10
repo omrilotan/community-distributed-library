@@ -3996,6 +3996,13 @@ button.photos-act:hover {
 	min-inline-size: 0;
 }
 
+/* A card that is only folded rows: the rows are its whole face. */
+.form-card.folds {
+	gap: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
 /* A few short answers side by side, one tap each: condition. */
 .choice-buttons > div {
 	display: grid;
@@ -4018,6 +4025,10 @@ button.photos-act:hover {
 	font-size: 0.9375rem;
 	font-weight: 400;
 	cursor: pointer;
+}
+
+.choice-buttons span {
+	text-transform: capitalize;
 }
 
 .form-card .choice-buttons label:first-child {
@@ -4121,15 +4132,16 @@ button.photos-act:hover {
 .fold-row > summary::after {
 	content: "";
 	flex: none;
-	inline-size: 0.5rem;
-	block-size: 0.5rem;
-	border-inline-end: 1.5px solid var(--muted);
-	border-block-end: 1.5px solid var(--muted);
-	transform: translateY(-25%) rotate(45deg);
+	inline-size: 1rem;
+	block-size: 1rem;
+	background: var(--muted);
+	/* A chevron that points down in either direction of writing. */
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E")
+		center / contain no-repeat;
 }
 
 .fold-row[open] > summary::after {
-	transform: translateY(25%) rotate(-135deg);
+	transform: rotate(180deg);
 }
 
 .fold-value {
@@ -4179,6 +4191,41 @@ button.photos-act:hover {
 .switch-row:has(:checked)::after {
 	background-color: var(--accent);
 	background-position: 100% center;
+}
+
+/* Tags inside a card: each a big chip, the box hidden and the chip itself
+   showing whether it is chosen. */
+.form-card .filter-chips {
+	gap: 0.375rem;
+}
+
+.form-card label.chip-check {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 2.75rem;
+	padding-inline: 0.875rem;
+	color: var(--ink);
+	font-size: 0.9375rem;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.form-card .chip-check input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Chosen says so in shape too, not only in colour. */
+.form-card .chip-check:has(:checked)::before {
+	content: "✓";
+	margin-inline-end: 0.375rem;
+}
+
+.form-card .chip-check:has(:focus-visible) {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
 }
 
 /* Settings that matter only while the copy is lent: hidden otherwise. */

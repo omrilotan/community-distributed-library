@@ -319,8 +319,6 @@ const dictionary = {
 		theyDidntCome: "They didn't come",
 		missedFiled:
 			"Told the moderators, and the time is off. Pick a new one when you can.",
-		giveAwayLabel: "Free to a good home",
-		giveAwayHint: "Whoever asks for it, once you agree, keeps it for good.",
 		giveAwayChip: "free to a good home",
 		askForIt: "Ask for it",
 		lendItNow: "Lend it now",
@@ -772,10 +770,20 @@ const dictionary = {
 		editionSharedHint:
 			"Title and authors come from the shared edition and cannot be edited here.",
 		coverFailed: "The cover could not be saved. Try a smaller image.",
-		lendingPolicy: "Lending",
-		lendingLendable: "Available to lend",
-		lendingPaused: "Paused — keep it listed, do not lend for now",
-		lendingReference: "Reference only — show it, never lend it",
+		cardBook: "The book",
+		cardLending: "Lending",
+		choiceLend: "Lend it",
+		choiceLendHint: "neighbours can ask",
+		choicePaused: "Not for now",
+		choicePausedHint: "listed, not lent",
+		choiceReference: "Reference only",
+		choiceReferenceHint: "never lent",
+		choiceGift: "Give it away",
+		choiceGiftHint: "they keep it",
+		noteForBorrowers: "Note for borrowers",
+		foldNone: "None",
+		loanLength: "Loan length",
+		foldTags: "Tags",
 		loanDays: "Loan length (days)",
 		replaceCover: "Replace the cover",
 		removeHeading: "Remove",
@@ -1230,8 +1238,6 @@ const dictionary = {
 		giveLoanBorrower: "למסירה: מרגע המסירה הוא שלכם.",
 		theyDidntCome: "לא הגיעו",
 		missedFiled: "המודרטורים עודכנו, והמועד בוטל. אפשר לבחור מועד חדש.",
-		giveAwayLabel: "למסירה",
-		giveAwayHint: "מי שיבקש ותסכימו לתת, יקבל אותו לתמיד.",
 		giveAwayChip: "למסירה",
 		askForIt: "לבקש במתנה",
 		lendItNow: "להשאיל כבר עכשיו",
@@ -1664,10 +1670,20 @@ const dictionary = {
 		editionSharedHint:
 			"הכותרת והמחברים מגיעים מהמהדורה המשותפת ואי אפשר לערוך אותם כאן.",
 		coverFailed: "הכריכה לא נשמרה. נסו תמונה קטנה יותר.",
-		lendingPolicy: "השאלה",
-		lendingLendable: "זמין להשאלה",
-		lendingPaused: "מושהה — נשאר ברשימה, לא מושאל כרגע",
-		lendingReference: "לעיון בלבד — מוצג, לא מושאל",
+		cardBook: "הספר",
+		cardLending: "השאלה",
+		choiceLend: "להשאיל",
+		choiceLendHint: "שכנים יכולים לבקש",
+		choicePaused: "לא כרגע",
+		choicePausedHint: "ברשימה, לא מושאל",
+		choiceReference: "לעיון בלבד",
+		choiceReferenceHint: "לעולם לא מושאל",
+		choiceGift: "למסירה",
+		choiceGiftHint: "נשאר אצלם",
+		noteForBorrowers: "הערה לשואלים",
+		foldNone: "אין",
+		loanLength: "משך השאלה",
+		foldTags: "תגיות",
 		loanDays: "משך השאלה (ימים)",
 		replaceCover: "החלפת כריכה",
 		removeHeading: "הסרה",
@@ -2557,6 +2573,10 @@ function helpers(locale: Locale) {
 		otherBooksFrom: (name: string) =>
 			he ? `עוד ספרים של ${name}` : `More books from ${name}`,
 		pages: (n: number) => (he ? `${n} עמודים` : `${n} pages`),
+		loanLengthDays: (n: number) =>
+			he
+				? `${n} ${plural(n, "יום", "ימים")}`
+				: `${n} ${plural(n, "day", "days")}`,
 		removeFilters: (n: number) =>
 			he
 				? n === 1

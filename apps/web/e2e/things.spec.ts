@@ -257,6 +257,11 @@ test.describe("a library of things", () => {
 		const before = detail.body.photos as string[];
 		await page.goto(`/shelf/${mine.id}`);
 		await expect(page.locator("html")).toHaveAttribute("data-form-guard", "on");
+		// The photos are folded away on the edit page: open them.
+		await page
+			.locator("details.fold-row", { has: page.locator(".photos-picker") })
+			.locator("summary")
+			.click();
 		const slots = page.locator(".photos-slots > li:has(.photos-move)");
 		await expect(slots).toHaveCount(3);
 		// Only the moves there are: the first goes no earlier.

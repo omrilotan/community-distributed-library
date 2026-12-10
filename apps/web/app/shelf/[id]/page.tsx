@@ -14,6 +14,7 @@ import { PlainCover } from "../../plain-cover.tsx";
 import { library } from "../../../lib/library.ts";
 import { dateFormat } from "../../../lib/dates.ts";
 import { titled } from "../../../lib/page-title.ts";
+import { currentChoice } from "../../../lib/lending-choice.ts";
 
 export const generateMetadata = titled((t) => t.shelf);
 
@@ -60,6 +61,32 @@ export default async function ManageCopyPage({
 			/>
 		</>
 	);
+
+	// What a folded row shows while it is closed.
+	const chosenTags = vocab.tags.filter((tag) =>
+		copy.work.tags.includes(tag.slug),
+	);
+	const tagSummary = chosenTags.length
+		? chosenTags
+				.slice(0, 2)
+				.map((tag) => tag.labels[locale])
+				.join(", ") +
+			(chosenTags.length > 2 ? ` +${chosenTags.length - 2}` : "")
+		: t.foldNone;
+	// A picture set without photos (by a moderator, before photos were kept)
+	// is still its picture: kept, not lost.
+	const keptPhotos = copy.photos.length
+		? copy.photos
+		: copy.edition.coverUrl
+			? [copy.edition.coverUrl]
+			: [];
+	const detailSummary = [copy.details?.brand, copy.details?.model]
+		.filter(Boolean)
+		.join(" · ");
+	const loanDaysDefault = (
+		me.loanDays ? t.loanDaysYours : t.loanDaysLibrary
+	).replace("{n}", String(me.loanDays ?? me.community.loanDays));
+	const choice = currentChoice(copy);
 
 	const cover = copy.edition.coverUrl ? (
 		<img alt="" src={copy.edition.coverUrl} />
@@ -204,191 +231,266 @@ export default async function ManageCopyPage({
 					{things || copy.editable.details ? (
 						<p className="form-key">{t.requiredKey}</p>
 					) : null}
-					{/* A thing's photos come first, under its picture: keep or drop those
-					    it has, add up to four. */}
-					{things ? (
-						<fieldset className="photos-kept">
-							<legend className="picker-label">{t.photos}</legend>
-							<PhotosPicker
-								max={4}
-								// A picture set without photos (by a moderator, before
-								// photos were kept) is still its picture: kept, not lost.
-								kept={
-									copy.photos.length
-										? copy.photos
-										: copy.edition.coverUrl
-											? [copy.edition.coverUrl]
-											: []
-								}
-								labels={{
-									add: t.photosAdd,
-									remove: t.photosRemove,
-									zoom: t.coverZoom,
-									hint: t.photosHint,
-									main: t.photosMain,
-									keep: t.photosKeep,
-									earlier: t.photosEarlier,
-									later: t.photosLater,
-									room: {
-										none: t.photosRoomNone,
-										one: t.photosRoomOne,
-										many: t.photosRoomMany,
-									},
-								}}
-							/>
-						</fieldset>
-					) : null}
-					{things ? (
-						<>
-							<input type="hidden" name="kind" value="thing" />
-							<label htmlFor="title">{t.thingName}</label>
-							<input
-								id="title"
-								name="title"
-								maxLength={120}
-								type="text"
-								dir="auto"
-								required
-								defaultValue={copy.edition.title}
-							/>
-							<label htmlFor="quantity">{t.quantity}</label>
-							<input
-								id="quantity"
-								name="quantity"
-								type="number"
-								min={1}
-								max={500}
-								dir="ltr"
-								defaultValue={copy.quantity}
-								disabled={locked}
-							/>
-							<fieldset className="thing-details">
-								<legend className="muted">{t.thingDetails}</legend>
-								{detailField("brand", t.brand, 80)}
-								{detailField("model", t.model, 80)}
-								{detailField("included", t.included, 300)}
-								{detailField("needs", t.needs, 300)}
-								{detailField("care", t.care, 300)}
-								<label htmlFor="link">{t.productLink}</label>
-								<input
-									id="link"
-									name="link"
-									type="url"
-									dir="ltr"
-									maxLength={500}
-									inputMode="url"
-									defaultValue={copy.details?.link ?? ""}
-									placeholder={t.productLinkPlaceholder}
-								/>
+					<div className="form-cards">
+						<section className="form-card">
+							<h2>{t.cardBook}</h2>
+							{things ? (
+								<>
+									<input type="hidden" name="kind" value="thing" />
+									<div>
+										<label htmlFor="title">{t.thingName}</label>
+										<input
+											id="title"
+											name="title"
+											maxLength={120}
+											type="text"
+											dir="auto"
+											required
+											defaultValue={copy.edition.title}
+										/>
+									</div>
+									<div>
+										<label htmlFor="quantity">{t.quantity}</label>
+										<input
+											id="quantity"
+											name="quantity"
+											type="number"
+											min={1}
+											max={500}
+											dir="ltr"
+											defaultValue={copy.quantity}
+											disabled={locked}
+										/>
+									</div>
+								</>
+							) : copy.editable.details ? (
+								<>
+									<div>
+										<label htmlFor="title">{t.title}</label>
+										<input
+											id="title"
+											name="title"
+											maxLength={200}
+											type="text"
+											dir="auto"
+											required
+											defaultValue={copy.edition.title}
+										/>
+									</div>
+									<div>
+										<label htmlFor="authors">{t.authors}</label>
+										<input
+											id="authors"
+											name="authors"
+											type="text"
+											dir="auto"
+											required
+											defaultValue={copy.work.authors.join(", ")}
+										/>
+									</div>
+								</>
+							) : (
+								<p className="muted">{t.editionSharedHint}</p>
+							)}
+
+							<fieldset className="choice-buttons">
+								<legend>{t.condition}</legend>
+								<div>
+									{(["new", "good", "worn", "fragile"] as const).map(
+										(value) => (
+											<label key={value}>
+												<input
+													type="radio"
+													name="condition"
+													value={value}
+													defaultChecked={copy.condition === value}
+												/>
+												<span>{t.conditionName(value)}</span>
+											</label>
+										),
+									)}
+								</div>
 							</fieldset>
-						</>
-					) : copy.editable.details ? (
-						<>
-							<label htmlFor="title">{t.title}</label>
-							<input
-								id="title"
-								name="title"
-								maxLength={200}
-								type="text"
-								dir="auto"
-								required
-								defaultValue={copy.edition.title}
-							/>
-							<label htmlFor="authors">{t.authors}</label>
-							<input
-								id="authors"
-								name="authors"
-								type="text"
-								dir="auto"
-								required
-								defaultValue={copy.work.authors.join(", ")}
-							/>
-						</>
-					) : (
-						<p className="muted">{t.editionSharedHint}</p>
-					)}
 
-					<label htmlFor="condition">{t.condition}</label>
-					<select id="condition" name="condition" defaultValue={copy.condition}>
-						{(["new", "good", "worn", "fragile"] as const).map((value) => (
-							<option key={value} value={value}>
-								{t.conditionName(value)}
-							</option>
-						))}
-					</select>
+							<div className="card-rows">
+								<input type="hidden" name="workId" value={copy.work.id} />
+								<details className="fold-row">
+									<summary>
+										<span>{things ? t.categoryLegend : t.foldTags}</span>
+										<span className="fold-value">{tagSummary}</span>
+									</summary>
+									<div className="fold-body">
+										<TagPicker
+											vocab={vocab}
+											locale={locale}
+											selected={copy.work.tags}
+											legend={things ? t.categoryLegend : t.tagsLegend}
+										/>
+									</div>
+								</details>
+								{/* A thing's photos and its details: kept or changed in place. */}
+								{things ? (
+									<>
+										<details className="fold-row">
+											<summary>
+												<span>{t.photos}</span>
+												<span className="fold-value">
+													{keptPhotos.length} / 4
+												</span>
+											</summary>
+											<div className="fold-body">
+												<fieldset className="photos-kept">
+													<legend className="picker-label">{t.photos}</legend>
+													<PhotosPicker
+														max={4}
+														kept={keptPhotos}
+														labels={{
+															add: t.photosAdd,
+															remove: t.photosRemove,
+															zoom: t.coverZoom,
+															hint: t.photosHint,
+															main: t.photosMain,
+															keep: t.photosKeep,
+															earlier: t.photosEarlier,
+															later: t.photosLater,
+															room: {
+																none: t.photosRoomNone,
+																one: t.photosRoomOne,
+																many: t.photosRoomMany,
+															},
+														}}
+													/>
+												</fieldset>
+											</div>
+										</details>
+										<details className="fold-row">
+											<summary>
+												<span>{t.thingDetails}</span>
+												<span className="fold-value">
+													<bdi>{detailSummary || t.foldNone}</bdi>
+												</span>
+											</summary>
+											<div className="fold-body thing-details">
+												{detailField("brand", t.brand, 80)}
+												{detailField("model", t.model, 80)}
+												{detailField("included", t.included, 300)}
+												{detailField("needs", t.needs, 300)}
+												{detailField("care", t.care, 300)}
+												<label htmlFor="link">{t.productLink}</label>
+												<input
+													id="link"
+													name="link"
+													type="url"
+													dir="ltr"
+													maxLength={500}
+													inputMode="url"
+													defaultValue={copy.details?.link ?? ""}
+													placeholder={t.productLinkPlaceholder}
+												/>
+											</div>
+										</details>
+									</>
+								) : null}
+							</div>
+						</section>
 
-					<label htmlFor="lending">{t.lendingPolicy}</label>
-					<select
-						id="lending"
-						name="lending"
-						defaultValue={copy.lending}
-						disabled={locked}
-					>
-						<option value="lendable">{t.lendingLendable}</option>
-						<option value="paused">{t.lendingPaused}</option>
-						<option value="reference">{t.lendingReference}</option>
-					</select>
-					{locked ? <p className="muted">{t.copyLockedHint}</p> : null}
-					{/* Sent only when it changed: saving other fields leaves a
-					    gift's pause as it is. */}
-					<input type="hidden" name="lendingWas" value={copy.lending} />
+						<div className="form-card folds">
+							<details className="fold-row">
+								<summary>
+									<span>{t.noteForBorrowers}</span>
+									<span className="fold-value">
+										<bdi>{copy.note || t.foldNone}</bdi>
+									</span>
+								</summary>
+								<div className="fold-body">
+									<label htmlFor="note" className="sr-only">
+										{t.noteForBorrowers}
+									</label>
+									<input
+										id="note"
+										name="note"
+										type="text"
+										dir="auto"
+										maxLength={280}
+										defaultValue={copy.note ?? ""}
+									/>
+								</div>
+							</details>
+						</div>
 
-					<label className="check">
-						<input
-							name="giveAway"
-							type="checkbox"
-							value="on"
-							defaultChecked={copy.giveAway}
-						/>
-						{t.giveAwayLabel}
-					</label>
-					<p className="muted">{t.giveAwayHint}</p>
-
-					<label htmlFor="loanDays">{t.loanDays}</label>
-					<input
-						id="loanDays"
-						name="loanDays"
-						type="number"
-						min={1}
-						max={90}
-						defaultValue={copy.loanDays ?? ""}
-						// Empty: the owner's own length, else the library's.
-						placeholder={(me.loanDays
-							? t.loanDaysYours
-							: t.loanDaysLibrary
-						).replace("{n}", String(me.loanDays ?? me.community.loanDays))}
-					/>
-
-					<input type="hidden" name="workId" value={copy.work.id} />
-					<TagPicker
-						vocab={vocab}
-						locale={locale}
-						selected={copy.work.tags}
-						legend={things ? t.categoryLegend : t.tagsLegend}
-					/>
-
-					<label htmlFor="note">{t.note}</label>
-					<input
-						id="note"
-						name="note"
-						type="text"
-						dir="auto"
-						maxLength={280}
-						defaultValue={copy.note ?? ""}
-					/>
-
-					{/* A set always comes back to its owner. */}
-					{copy.quantity > 1 ? null : (
-						<label className="check">
-							<input
-								name="relayAllowed"
-								type="checkbox"
-								value="on"
-								defaultChecked={copy.relayAllowed}
-							/>
-							{t.relay}
-						</label>
-					)}
+						<section className="form-card">
+							<h2>{t.cardLending}</h2>
+							{/* One question for core's two fields: giving away is
+							    lending where the borrower keeps it. */}
+							<fieldset className="choice-rows">
+								<legend className="sr-only">{t.cardLending}</legend>
+								<div>
+									{(
+										[
+											["lendable", t.choiceLend, t.choiceLendHint],
+											["paused", t.choicePaused, t.choicePausedHint],
+											["reference", t.choiceReference, t.choiceReferenceHint],
+											["gift", t.choiceGift, t.choiceGiftHint],
+										] as const
+									).map(([value, name, hint]) => (
+										<label key={value}>
+											<input
+												type="radio"
+												name="lending"
+												value={value}
+												defaultChecked={choice === value}
+												disabled={locked}
+											/>
+											<span className="choice-name">{name}</span>
+											<span className="choice-hint">{hint}</span>
+										</label>
+									))}
+								</div>
+							</fieldset>
+							{locked ? <p className="muted">{t.copyLockedHint}</p> : null}
+							{/* Sent only when it changed: saving other fields leaves a
+							    gift's pause as it is. */}
+							<input type="hidden" name="lendingWas" value={choice} />
+							<div className="card-rows lend-only">
+								<details className="fold-row">
+									<summary>
+										<span>{t.loanLength}</span>
+										<span className="fold-value">
+											{copy.loanDays
+												? t.loanLengthDays(copy.loanDays)
+												: loanDaysDefault}
+										</span>
+									</summary>
+									<div className="fold-body">
+										<label htmlFor="loanDays">{t.loanDays}</label>
+										<input
+											id="loanDays"
+											name="loanDays"
+											type="number"
+											min={1}
+											max={90}
+											defaultValue={copy.loanDays ?? ""}
+											// Empty: the owner's own length, else the library's.
+											placeholder={loanDaysDefault}
+										/>
+									</div>
+								</details>
+								{/* A set always comes back to its owner. */}
+								{copy.quantity > 1 ? null : (
+									<label className="switch-row">
+										<span>{t.relay}</span>
+										<input
+											name="relayAllowed"
+											type="checkbox"
+											role="switch"
+											value="on"
+											defaultChecked={copy.relayAllowed}
+										/>
+									</label>
+								)}
+							</div>
+						</section>
+					</div>
 
 					<div className="save-bar">
 						<button type="submit">{t.save}</button>

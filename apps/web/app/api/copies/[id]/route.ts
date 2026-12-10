@@ -93,18 +93,14 @@ export async function POST(
 			).slice(0, 4)
 		: [];
 
-	// One lending question on the form, two fields in core.
-	const picked = form.get("lending");
-	// LEGACY until the form posts one choice: a ticked gift box on a lendable copy.
-	const choice =
-		picked === "lendable" && form.get("giveAway") === "on" ? "gift" : picked;
 	const { status, body } = await core<{ title?: string }>(
 		`/v1/copies/${encodeURIComponent(id)}`,
 		{
 			method: "PATCH",
 			body: JSON.stringify({
 				condition: String(form.get("condition") ?? "good"),
-				...lendingFields(choice, form.get("lendingWas")),
+				// One lending question on the form, two fields in core.
+				...lendingFields(form.get("lending"), form.get("lendingWas")),
 				relayAllowed: form.get("relayAllowed") === "on",
 				loanDays: loanDaysRaw ? Number(loanDaysRaw) : null,
 				note: String(form.get("note") ?? "").trim() || null,

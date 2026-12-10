@@ -26,6 +26,7 @@ export const thingWords = {
 		statBooks: "Things listed",
 		statBorrowed: "Things borrowed",
 		manageCopy: "Manage this item",
+		cardBook: "The item",
 		suggestTagHint:
 			"Write it in your own words. A moderator turns it into a category in both languages, and it appears on this item once they do.",
 		tagRemoveHint: "It comes off every item that carries it.",
@@ -150,6 +151,7 @@ export const thingWords = {
 		statBooks: "פריטים רשומים",
 		statBorrowed: "פריטים ששאלתם",
 		manageCopy: "ניהול הפריט",
+		cardBook: "הפריט",
 		suggestTagHint:
 			"כתבו במילים שלכם. מודרטור/ית יהפכו את זה לקטגוריה בשתי השפות, ואז היא תופיע על הפריט הזה.",
 		tagRemoveHint: "היא תוסר מכל פריט שמסומן בה.",
@@ -183,7 +185,6 @@ export const thingWords = {
 			"מולא מההערה שכתב/ה אחד הבעלים. השאירו רק את מה שמתאר את הפריט עצמו לפני השמירה.",
 		areaRequired: "קודם קבעו את האזור שלכם — המרחקים תלויים בו.",
 		extendWaiting: "מישהו מחכה לזה, אז רק הבעלים יכולים להאריך.",
-		giveAwayHint: "מי שיבקש ותסכימו לתת, יקבל את הפריט לתמיד.",
 		bookTurnedUp: "נמצא",
 		waitlistJoin: "עדכנו אותי כשמתפנה",
 		waitlistJoined: "אתם ברשימה. כשיתפנה תקבלו זכות ראשונים.",

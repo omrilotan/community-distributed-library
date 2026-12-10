@@ -99,8 +99,8 @@ test.describe("the cover of a book", () => {
 
 	test("a field that cannot change looks it", async ({ page }) => {
 		await page.goto(`/shelf/${copyId}`);
-		const select = page.locator("select#condition");
-		const style = await select.evaluate((element) => {
+		const field = page.locator("input#title");
+		const style = await field.evaluate((element) => {
 			element.setAttribute("disabled", "");
 			const computed = getComputedStyle(element);
 			return {
