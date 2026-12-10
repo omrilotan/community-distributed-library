@@ -453,8 +453,8 @@ export function memberTools(type: LibraryType): Tool[] {
 		tool(
 			"update_copy",
 			kind.details
-				? "Change one of my things: condition, lending (lendable / paused / reference), relay, loan days, note, how many there are (not while it is out), and my details about it (brand, model, included, needs, care), which replace the old ones."
-				: "Change one of my copies: condition, lending (lendable / paused / reference), relay, loan days, note.",
+				? "Change one of my things: condition, lending (lendable / paused / reference), free to a good home (giveAway), relay, loan days, note, how many there are (not while it is out), and my details about it (brand, model, included, needs, care), which replace the old ones."
+				: "Change one of my copies: condition, lending (lendable / paused / reference), free to a good home (giveAway), relay, loan days, note.",
 			{
 				copyId: z.string(),
 				...(kind.details
@@ -477,6 +477,7 @@ export function memberTools(type: LibraryType): Tool[] {
 					: {}),
 				condition: z.enum(["new", "good", "worn", "fragile"]).optional(),
 				lending: z.enum(["lendable", "reference", "paused"]).optional(),
+				giveAway: z.boolean().optional(),
 				relayAllowed: z.boolean().optional(),
 				loanDays: z.number().int().positive().max(90).nullable().optional(),
 				note: z.string().max(280).nullable().optional(),
@@ -640,6 +641,81 @@ export function memberTools(type: LibraryType): Tool[] {
 				call(`/v1/loans/${encodeURIComponent(loanId)}/messages`, {
 					method: "POST",
 					body: { body },
+				}),
+		),
+
+		tool(
+			"ask_to_keep",
+			say(
+				"As the borrower, ask the owner whether I may keep the book I am borrowing, with an optional note. The owner always decides. If they agree it is mine, and goes back on the library shelf after 30 days unless I choose otherwise and nobody is waiting; I may push that date back up to 2 times by the library's loan length. withdraw_keep takes the ask back.",
+				"As the borrower, ask the owner whether I may keep the thing I am borrowing, with an optional note. The owner always decides. If they agree it is mine, and goes back to the library after 30 days unless I choose otherwise and nobody is waiting; I may push that date back up to 2 times by the library's loan length. withdraw_keep takes the ask back.",
+			),
+			{ loanId: z.string(), note: z.string().max(280).optional() },
+			({ loanId, note }, { call }) =>
+				call(`/v1/loans/${encodeURIComponent(loanId)}/give`, {
+					method: "POST",
+					body: note ? { note } : {},
+				}),
+		),
+
+		tool(
+			"answer_keep",
+			say(
+				"As the owner, say yes or no to a borrower who asks to keep my book. The owner always decides. On yes the book is theirs and goes back on the library shelf after 30 days unless they choose otherwise and nobody is waiting; they may push that date back up to 2 times by the library's loan length. Yes cannot be undone.",
+				"As the owner, say yes or no to a borrower who asks to keep my thing. The owner always decides. On yes the thing is theirs and goes back to the library after 30 days unless they choose otherwise and nobody is waiting; they may push that date back up to 2 times by the library's loan length. Yes cannot be undone.",
+			),
+			{ loanId: z.string(), yes: z.boolean() },
+			({ loanId, yes }, { call }) =>
+				call(`/v1/loans/${encodeURIComponent(loanId)}/give/answer`, {
+					method: "POST",
+					body: { yes },
+				}),
+		),
+
+		tool(
+			"withdraw_keep",
+			"As the borrower, take back my ask to keep what I am borrowing, while the owner has not answered.",
+			{ loanId: z.string() },
+			({ loanId }, { call }) =>
+				call(`/v1/loans/${encodeURIComponent(loanId)}/give/withdraw`, {
+					method: "POST",
+				}),
+		),
+
+		tool(
+			"set_give_away",
+			say(
+				"Offer one of my books as free to a good home, or take the offer back. The owner always decides: whoever borrows it may keep it, and it goes back on the library shelf after 30 days unless they choose otherwise and nobody is waiting; they may push that date back up to 2 times by the library's loan length.",
+				"Offer one of my things as free to a good home, or take the offer back. The owner always decides: whoever borrows it may keep it, and it goes back to the library after 30 days unless they choose otherwise and nobody is waiting; they may push that date back up to 2 times by the library's loan length.",
+			),
+			{ copyId: z.string(), giveAway: z.boolean() },
+			({ copyId, giveAway }, { call }) =>
+				call(`/v1/copies/${encodeURIComponent(copyId)}`, {
+					method: "PATCH",
+					body: { giveAway },
+				}),
+		),
+
+		tool(
+			"extend_pause",
+			say(
+				"Push back the date a kept book returns to the library shelf, by the library's loan length. Up to 2 times; not when no date is set.",
+				"Push back the date a kept thing returns to the library, by the library's loan length. Up to 2 times; not when no date is set.",
+			),
+			{ copyId: z.string() },
+			({ copyId }, { call }) =>
+				call(`/v1/copies/${encodeURIComponent(copyId)}/pause/extend`, {
+					method: "POST",
+				}),
+		),
+
+		tool(
+			"report_missed_handoff",
+			"Say the other party did not come to the handoff: files a report to the community moderators and calls off the meeting. Only after the agreed time has passed.",
+			{ loanId: z.string() },
+			({ loanId }, { call }) =>
+				call(`/v1/loans/${encodeURIComponent(loanId)}/handoff/missed`, {
+					method: "POST",
 				}),
 		),
 	];
