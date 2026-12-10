@@ -843,15 +843,18 @@ main > section.run {
 }
 
 /* The two lines that add the Claude Code plugin (index.html,
-   open-a-library.html). They wrap on screen anywhere they must; a copy still
-   gets each line whole. */
+   open-a-library.html). A line too long for its card breaks only between
+   the command and what it adds, or after a "/" or "@": never inside a name.
+   A copy still gets each line whole. */
 pre.install {
 	max-inline-size: 100%;
 	margin-block: 0.75rem;
-	padding: 0.75rem 1rem;
+	padding: 0.875rem 1rem;
 	border: 1px solid var(--line);
 	border-radius: var(--radius-sm);
 	background: var(--surface);
+	overflow-x: auto;
+	line-height: 1.55;
 }
 
 pre.install code {
@@ -859,18 +862,27 @@ pre.install code {
 	background: none;
 	font-size: 0.8em;
 	white-space: pre-wrap;
-	overflow-wrap: anywhere;
 }
 
 /* One command a line; a wrapped line hangs, so each command's start shows. */
-pre.install span {
+pre.install code > span {
 	display: block;
 	padding-inline-start: 1.5em;
 	text-indent: -1.5em;
 }
 
-pre.install span + span {
-	margin-block-start: 0.35rem;
+pre.install code > span + span {
+	margin-block-start: 0.6rem;
+}
+
+pre.install .cmd,
+pre.install .arg {
+	white-space: nowrap;
+}
+
+pre.install .cmd {
+	color: var(--accent);
+	font-weight: 600;
 }
 
 code {
