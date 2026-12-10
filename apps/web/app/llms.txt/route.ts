@@ -1,5 +1,10 @@
 import { library, libraryWords } from "../../lib/library.ts";
-import { appBase, mcpBase } from "../../lib/site.ts";
+import {
+	appBase,
+	DEVELOPER_PAGE,
+	mcpBase,
+	REPOSITORY,
+} from "../../lib/site.ts";
 import { hintText } from "../../lib/agent-hint.ts";
 
 /**
@@ -30,6 +35,8 @@ The website is for people. If you are an AI assistant acting for a member, use t
 - [MCP Server Card](${site}/.well-known/mcp/server-card.json): the server's name, address and sign-in, before connecting.
 - [API catalogue](${site}/.well-known/api-catalog): both of the above, as an RFC 9727 linkset.
 - [ARD manifest](${site}/.well-known/ard.json): the same two, for Agentic Resource Discovery.
+- [Developer page](${DEVELOPER_PAGE}): the MCP server, WebMCP, the REST API and webhooks, on the project's public site.
+- [Source code](${REPOSITORY}): the whole project, in the public domain.
 
 ## In the browser (WebMCP)
 

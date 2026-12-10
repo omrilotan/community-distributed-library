@@ -310,6 +310,7 @@ export default async function RootLayout({
 							<a href="/terms">{t.terms}</a>
 							<a href="/privacy">{t.privacy}</a>
 							<a href="/contact">{t.contactTitle}</a>
+							<a href="/connect">{t.footerDevelopers}</a>
 						</span>
 					</footer>
 				)}

@@ -11,10 +11,48 @@ test.describe("crawlers", () => {
 		const response = await request.get("/robots.txt");
 		expect(response.status()).toBe(200);
 		expect(await response.text()).toBe(
-			"User-agent: *\nContent-Signal: search=no, ai-input=no, ai-train=no\nDisallow: /\n",
+			[
+				"User-agent: ChatGPT-User",
+				"User-agent: Claude-User",
+				"User-agent: Perplexity-User",
+				"User-agent: MistralAI-User",
+				"User-agent: Meta-ExternalFetcher",
+				"Content-Signal: search=no, ai-input=yes, ai-train=no",
+				"Allow: /connect",
+				"Allow: /developers",
+				"Allow: /about",
+				"Allow: /llms.txt",
+				"Allow: /.well-known/",
+				"Allow: /api/v1/openapi.json",
+				"Disallow: /",
+				"",
+				"User-agent: *",
+				"Content-Signal: search=no, ai-input=no, ai-train=no",
+				"Disallow: /",
+				"",
+			].join("\n"),
 		);
 		expect((await request.get("/sitemap.xml")).status()).toBe(404);
 	});
+
+	// What an agent fetching for a person may read: no sign-in, and nothing
+	// of any member's.
+	for (const path of [
+		"/connect",
+		"/about",
+		"/llms.txt",
+		"/.well-known/ard.json",
+		"/api/v1/openapi.json",
+	] as const) {
+		test(`find ${path} open to a visitor`, async ({ browser }) => {
+			const visitor = await browser.newContext({
+				storageState: { cookies: [], origins: [] },
+			});
+			const response = await visitor.request.get(path, { maxRedirects: 0 });
+			expect(response.status()).toBe(200);
+			await visitor.close();
+		});
+	}
 
 	for (const path of [
 		"/",
@@ -145,5 +183,23 @@ test.describe("agents", () => {
 		expect(text.split("\n")[0]).toContain(name);
 		expect(text).toMatch(/\[MCP server\]\(https?:\/\/[^)]+\/mcp\)/);
 		expect(text).toContain("/api/v1/openapi.json");
+		expect(text).toContain(
+			"(https://community-distributed-library.com/developers)",
+		);
+		expect(text).toContain(
+			"(https://github.com/omrilotan/community-distributed-library)",
+		);
 	});
+
+	for (const path of ["/developers", "/docs"] as const) {
+		test(`are sent on from ${path} to /connect for good`, async ({
+			request,
+		}) => {
+			const response = await request.get(path, { maxRedirects: 0 });
+			expect(response.status()).toBe(308);
+			expect(
+				new URL(response.headers()["location"]!, "http://x").pathname,
+			).toBe("/connect");
+		});
+	}
 });

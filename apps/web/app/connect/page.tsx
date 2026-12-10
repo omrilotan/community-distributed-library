@@ -17,6 +17,7 @@ import {
 import { moderates } from "../../lib/view-as.ts";
 import { titled } from "../../lib/page-title.ts";
 import { shownOnce } from "../../lib/shown-once.ts";
+import { DEVELOPER_PAGE, REPOSITORY } from "../../lib/site.ts";
 
 export const generateMetadata = titled((t) => t.connectTitle);
 
@@ -208,8 +209,33 @@ export default async function ConnectPage({
 			<p className="callout">{t.connectManage}</p>
 
 			<div className="connect-developers">
-				<h2>{t.connectDevelopers}</h2>
+				<h2 id="developers">{t.connectDevelopers}</h2>
 				<p className="muted">{t.connectDevelopersIntro}</p>
+				{/* Everything a developer needs, in one place; the detail follows. */}
+				<ul className="connect-dev-links">
+					<li>
+						<strong>{t.apiTitle}</strong>:{" "}
+						<a href="/api/v1/openapi.json">{t.apiSpec}</a>, {t.devApiAuth} (
+						<a href="#tokens">{t.tokenTitle}</a>)
+					</li>
+					<li>
+						<strong>{t.devMcp}</strong>: <code dir="ltr">{mcpUrl}</code>,{" "}
+						{t.devMcpAuth}
+					</li>
+					<li>
+						<strong>WebMCP</strong>: {t.devWebmcp}
+					</li>
+					<li>
+						<strong>{t.webhooksTitle}</strong>:{" "}
+						<a href="#webhooks">{t.devWebhooks}</a>
+					</li>
+					<li>
+						<strong>{t.devSource}</strong>: <a href={REPOSITORY}>GitHub</a>
+					</li>
+					<li>
+						<a href={DEVELOPER_PAGE}>{t.devPage}</a>
+					</li>
+				</ul>
 
 				<section className="connect-dev">
 					<h3 id="api">{t.apiTitle}</h3>

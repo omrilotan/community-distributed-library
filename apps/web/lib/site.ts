@@ -31,3 +31,11 @@ export function imagesOrigin(): string | null {
 		return null;
 	}
 }
+
+/** The project's source, for whoever wants to read or run it. */
+export const REPOSITORY =
+	"https://github.com/omrilotan/community-distributed-library";
+
+/** The project's public page about the API, MCP server and webhooks. */
+export const DEVELOPER_PAGE =
+	"https://community-distributed-library.com/developers";

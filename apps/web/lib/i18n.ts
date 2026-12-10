@@ -412,12 +412,21 @@ const dictionary = {
 		availabilityNudge:
 			"You have not said when you can meet yet. Fill in your times and a handoff is easy to arrange.",
 		fallbackHanded: "Met without the code? Use “Mark as handed over” below.",
-		connectTitle: "Connect an assistant",
+		connectTitle: "Connect an assistant: MCP server, WebMCP and API",
 		connectIntro:
 			"Use the assistant you already have, Claude, ChatGPT or another, with the library. It acts as you, and only with the permissions you allow.",
 		connectAddress: "Server address",
 		connectSetUp: "Set it up",
 		connectDevelopers: "For developers",
+		devApiAuth: "a personal token, sent as Authorization: Bearer",
+		devMcp: "MCP server",
+		devMcpAuth: "OAuth sign-in",
+		devWebmcp:
+			"each page registers its tools for an AI assistant in the browser, while you are signed in",
+		devWebhooks: "signed POSTs when something happens",
+		devSource: "Source",
+		devPage: "The API and MCP server, on the project's site",
+		footerDevelopers: "Developers",
 		connectDevelopersIntro:
 			"Scripts and services of your own: the REST API, personal tokens and webhooks.",
 		connectCan: "What an assistant can do for you",
@@ -1309,12 +1318,21 @@ const dictionary = {
 		availabilityNudge:
 			"עוד לא ציינתם מתי אפשר להיפגש. מלאו את הזמנים שלכם, וקל יהיה לתאם מסירה.",
 		fallbackHanded: "נפגשתם בלי קוד? השתמשו ב״סימון: נמסר״ למטה.",
-		connectTitle: "חיבור עוזר",
+		connectTitle: "חיבור עוזר: שרת MCP‏, WebMCP ו־API",
 		connectIntro:
 			"השתמשו בעוזר שכבר יש לכם, Claude, ‏ChatGPT או אחר, גם בספרייה. הוא פועל בשמכם, ורק עם ההרשאות שתאשרו.",
 		connectAddress: "כתובת השרת",
 		connectSetUp: "הגדרה",
 		connectDevelopers: "למפתחים",
+		devApiAuth: "טוקן אישי, בכותרת Authorization: Bearer",
+		devMcp: "שרת MCP",
+		devMcpAuth: "התחברות ב־OAuth",
+		devWebmcp:
+			"כל דף רושם את הכלים שלו לעוזר בינה מלאכותית שבדפדפן, כשאתם מחוברים",
+		devWebhooks: "בקשות POST חתומות כשמשהו קורה",
+		devSource: "קוד המקור",
+		devPage: "ה־API ושרת ה־MCP, באתר הפרויקט",
+		footerDevelopers: "למפתחים",
 		connectDevelopersIntro:
 			"סקריפטים ושירותים משלכם: REST API, טוקנים אישיים ו-webhooks.",
 		connectCan: "מה עוזר יכול לעשות בשבילכם",

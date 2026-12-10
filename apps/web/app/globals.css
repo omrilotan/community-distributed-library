@@ -4500,3 +4500,16 @@ html[data-library="things"] .book-cover img {
 		font-size: max(1rem, 1em);
 	}
 }
+
+/* The developer resources at a glance, above their detail. */
+.connect-dev-links {
+	margin-block-start: 1rem;
+	padding-inline-start: 1.25rem;
+	list-style: disc;
+	display: grid;
+	gap: 0.375rem;
+}
+
+.connect-dev-links code {
+	overflow-wrap: anywhere;
+}

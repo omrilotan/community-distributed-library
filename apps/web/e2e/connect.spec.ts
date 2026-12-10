@@ -33,3 +33,46 @@ test.describe("connecting an assistant", () => {
 		expect(clipboard).toContain("claude mcp add");
 	});
 });
+
+/** Named after the tools, so a developer looking for them knows this is it. */
+test.describe("the connect page for developers", () => {
+	test("names the MCP server, WebMCP and the API", async ({ page }) => {
+		await page.goto("/connect");
+		await expect(page.locator("h1")).toHaveText(
+			"Connect an assistant: MCP server, WebMCP and API",
+		);
+		await expect(page).toHaveTitle(
+			/^Connect an assistant: MCP server, WebMCP and API/,
+		);
+		const links = page.locator(".connect-dev-links");
+		await expect(links.locator('a[href="/api/v1/openapi.json"]')).toHaveCount(
+			1,
+		);
+		await expect(links.locator('a[href="#webhooks"]')).toHaveCount(1);
+		await expect(
+			links.locator(
+				'a[href="https://github.com/omrilotan/community-distributed-library"]',
+			),
+		).toHaveCount(1);
+		await expect(
+			links.locator(
+				'a[href="https://community-distributed-library.com/developers"]',
+			),
+		).toHaveCount(1);
+		await expect(links.locator("code")).toHaveText(/^https?:\/\/.+\/mcp$/);
+	});
+
+	test("is linked as Developers from a visitor's footer", async ({
+		browser,
+	}) => {
+		const visitor = await browser.newContext({
+			storageState: { cookies: [], origins: [] },
+		});
+		const page = await visitor.newPage();
+		await page.goto("/about");
+		await expect(page.locator('footer a[href="/connect"]')).toHaveText(
+			"Developers",
+		);
+		await visitor.close();
+	});
+});
