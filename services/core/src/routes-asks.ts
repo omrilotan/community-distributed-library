@@ -381,7 +381,7 @@ asks.post("/v1/asks/:id/offers", async (c) => {
 	if (!(await asksHere(c))) return json(c, notHere());
 	const parsed = CreateOffer.safeParse(await c.req.json().catch(() => null));
 	if (!parsed.success) return json(c, problem(422, "Invalid offer"));
-	const { name, come, time, note, meetingPlace } = parsed.data;
+	const { name, come, time, note, give: giving, meetingPlace } = parsed.data;
 
 	const at = now();
 	const ask = await c.env.DB.prepare(
@@ -421,11 +421,11 @@ asks.post("/v1/asks/:id/offers", async (c) => {
 	const [made] = await c.env.DB.batch([
 		// One offer a member on an ask; one taken back may be made again.
 		c.env.DB.prepare(
-			`INSERT INTO ask_offers (id, ask_id, member_id, name, come, time, day, note, status, created_at)
-			 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'offered', ?9)
+			`INSERT INTO ask_offers (id, ask_id, member_id, name, come, time, day, note, give, status, created_at)
+			 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?10, 'offered', ?9)
 			 ON CONFLICT (ask_id, member_id) DO UPDATE
 			    SET name = excluded.name, come = excluded.come, time = excluded.time, day = excluded.day,
-			        note = excluded.note, status = 'offered', created_at = excluded.created_at
+			        note = excluded.note, give = excluded.give, status = 'offered', created_at = excluded.created_at
 			  WHERE ask_offers.status = 'withdrawn'`,
 		).bind(
 			id,
@@ -437,6 +437,7 @@ asks.post("/v1/asks/:id/offers", async (c) => {
 			today(),
 			note || null,
 			at,
+			giving ? 1 : 0,
 		),
 		// Where they hand things over, said here for the first time: theirs from now on.
 		...(meetingPlace && !ask.my_place
@@ -483,7 +484,7 @@ asks.post("/v1/asks/:id/offers/:offerId/take", async (c) => {
 	const offerId = c.req.param("offerId");
 	const at = now();
 	const offer = await c.env.DB.prepare(
-		`SELECT o.member_id, o.name, o.come, o.time, o.day, a.what, a.note, a.days,
+		`SELECT o.member_id, o.name, o.come, o.time, o.day, o.give, a.what, a.note, a.days,
 		        m.email, m.locale,
 		        (SELECT display_name FROM members WHERE id = a.member_id) AS asker_name,
 		        EXISTS (SELECT 1 FROM memberships ms WHERE ms.member_id = o.member_id
@@ -501,6 +502,7 @@ asks.post("/v1/asks/:id/offers/:offerId/take", async (c) => {
 			come: OfferCome;
 			time: string | null;
 			day: string;
+			give: number;
 			what: string;
 			note: string | null;
 			days: number;
@@ -561,8 +563,8 @@ asks.post("/v1/asks/:id/offers/:offerId/take", async (c) => {
 			at,
 		),
 		c.env.DB.prepare(
-			`INSERT INTO loans (id, copy_id, borrower_id, lender_id, community_id, status, message, requested_at, decided_at)
-			 SELECT ?3, ?4, ?5, ?6, ?7, 'accepted', ?8, ?9, ?9 WHERE ${taken}`,
+			`INSERT INTO loans (id, copy_id, borrower_id, lender_id, community_id, status, message, requested_at, decided_at, give)
+			 SELECT ?3, ?4, ?5, ?6, ?7, 'accepted', ?8, ?9, ?9, ?10 WHERE ${taken}`,
 		).bind(
 			askId,
 			offerId,
@@ -573,6 +575,7 @@ asks.post("/v1/asks/:id/offers/:offerId/take", async (c) => {
 			member.communityId,
 			offer.note,
 			at,
+			offer.give,
 		),
 		...(meetsToday
 			? [

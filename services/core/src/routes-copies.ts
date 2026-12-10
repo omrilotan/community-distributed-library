@@ -90,6 +90,9 @@ copies.patch("/v1/copies/:id", async (c) => {
 	if (body.lending) (sets.push("lending = ?"), binds.push(body.lending));
 	if (body.relayAllowed !== undefined)
 		(sets.push("relay_allowed = ?"), binds.push(body.relayAllowed ? 1 : 0));
+	// Already requested loans keep what they were asked as: it is decided at the request.
+	if (body.giveAway !== undefined)
+		(sets.push("give_away = ?"), binds.push(body.giveAway ? 1 : 0));
 	if (body.loanDays !== undefined)
 		(sets.push("loan_days = ?"), binds.push(body.loanDays));
 	if (body.note !== undefined)
@@ -257,7 +260,7 @@ async function load(
 	withTags = true,
 ): Promise<CopyDetail | null> {
 	const row = await env.DB.prepare(
-		`SELECT c.id, c.state, c.condition, c.lending, c.relay_allowed, c.loan_days, c.note, c.created_at,
+		`SELECT c.id, c.state, c.condition, c.lending, c.relay_allowed, c.give_away, c.loan_days, c.note, c.created_at,
 		        c.details, c.quantity, c.photos, ${CLAIMED} AS claimed,
 		        e.id AS edition_id, e.work_id, e.isbn13, e.title AS edition_title, e.publisher,
 		        e.published_year, e.language, e.page_count, e.cover_url,
@@ -291,8 +294,7 @@ async function load(
 
 	return {
 		id: row.id,
-		// Filled in by the gifts work.
-		giveAway: false,
+		giveAway: row.give_away === 1,
 		pausedUntil: null,
 		pauseExtensions: 0,
 		givenFrom: null,
@@ -347,6 +349,7 @@ interface DetailRow {
 	condition: CopyDetail["condition"];
 	lending: CopyDetail["lending"];
 	relay_allowed: number;
+	give_away: number;
 	loan_days: number | null;
 	note: string | null;
 	details: string | null;

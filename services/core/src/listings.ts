@@ -162,7 +162,7 @@ export async function listPage(
 ): Promise<ListingPage> {
 	const { where, binds } = matching(viewer, query);
 	const { results } = await env.DB.prepare(
-		`SELECT c.id, c.state, c.lending, c.condition, c.relay_allowed, c.note, c.owner_id,
+		`SELECT c.id, c.state, c.lending, c.condition, c.relay_allowed, c.give_away, c.note, c.owner_id,
 		        c.details, c.quantity, c.photos, ${CLAIMED} AS claimed,
 		        e.id AS edition_id, e.work_id, e.isbn13, e.title AS edition_title, e.publisher,
 		        e.published_year, e.language, e.page_count, e.cover_url,
@@ -230,8 +230,7 @@ export function listing(
 	const free = quantity > 1 ? Math.max(0, quantity - (row.claimed ?? 0)) : null;
 	return {
 		id: row.id,
-		// Filled in by the gifts work.
-		giveAway: false,
+		giveAway: row.give_away === 1,
 		state: row.state,
 		lending: row.lending,
 		available:
@@ -292,6 +291,7 @@ export interface Row {
 	lending: CopyListing["lending"];
 	condition: CopyListing["condition"];
 	relay_allowed: number;
+	give_away: number;
 	note: string | null;
 	details?: string | null;
 	quantity?: number;
@@ -435,6 +435,7 @@ export async function listWorks(
 				ownerAtLimit: copy.ownerAtLimit,
 				ownerAway: copy.ownerAway,
 				ownerBackOn: copy.ownerBackOn,
+				giveAway: copy.giveAway,
 				relayAllowed: copy.relayAllowed,
 				condition: copy.condition,
 				note: copy.note,

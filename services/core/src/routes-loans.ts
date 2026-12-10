@@ -45,7 +45,7 @@ loans.post("/v1/loans", async (c) => {
 	const { copyId, message, quantity } = parsed.data;
 
 	const copy = await c.env.DB.prepare(
-		`SELECT c.owner_id, c.state, c.lending, c.relay_allowed, c.holder_id, e.title, e.work_id,
+		`SELECT c.owner_id, c.state, c.lending, c.relay_allowed, c.give_away, c.holder_id, e.title, e.work_id,
 		        c.quantity, ${CLAIMED} AS claimed,
 		        m.email, m.locale, m.lend_limit, m.away_until,
 		        ${OWNER_OUT} AS owner_out,
@@ -66,6 +66,7 @@ loans.post("/v1/loans", async (c) => {
 			state: string;
 			lending: string;
 			relay_allowed: number;
+			give_away: number;
 			holder_id: string | null;
 			title: string;
 			work_id: string;
@@ -129,6 +130,12 @@ loans.post("/v1/loans", async (c) => {
 		copy.relay_allowed === 1 &&
 		copy.holder_id !== member.id &&
 		copy.holder_active === 1;
+	// Free to a good home goes to whoever asked first; there is no one to pass it on.
+	if (relay && copy.give_away === 1)
+		return json(
+			c,
+			problem(422, "Not for relaying", "This one is being given away"),
+		);
 	if (copy.state !== "shelved" && !relay) {
 		return json(
 			c,
@@ -199,8 +206,8 @@ loans.post("/v1/loans", async (c) => {
 		// per member, kept by the database when a form is sent twice.
 		const written = await c.env.DB.batch([
 			c.env.DB.prepare(
-				`INSERT INTO loans (id, copy_id, borrower_id, lender_id, community_id, status, message, requested_at, quantity, of_set)
-			 SELECT ?1, ?2, ?3, ?4, ?5, 'requested', ?6, ?7, ?8, 1
+				`INSERT INTO loans (id, copy_id, borrower_id, lender_id, community_id, status, message, requested_at, quantity, of_set, give)
+			 SELECT ?1, ?2, ?3, ?4, ?5, 'requested', ?6, ?7, ?8, 1, (SELECT give_away FROM copies WHERE id = ?2)
 			  WHERE (SELECT quantity FROM copies WHERE id = ?2)
 			        - (SELECT coalesce(sum(quantity), 0) FROM loans
 			            WHERE copy_id = ?2 AND status IN ('requested', 'accepted', 'active')) >= ?8`,
@@ -235,8 +242,9 @@ loans.post("/v1/loans", async (c) => {
 		try {
 			await c.env.DB.batch([
 				c.env.DB.prepare(
-					`INSERT INTO loans (id, copy_id, borrower_id, lender_id, community_id, status, message, requested_at, relay_from, previous_loan_id)
-			 VALUES (?, ?, ?, ?, ?, 'requested', ?, ?, ?, (SELECT id FROM loans WHERE copy_id = ? AND status = 'active' AND of_set = 0))`,
+					`INSERT INTO loans (id, copy_id, borrower_id, lender_id, community_id, status, message, requested_at, relay_from, previous_loan_id, give)
+			 VALUES (?, ?, ?, ?, ?, 'requested', ?, ?, ?, (SELECT id FROM loans WHERE copy_id = ? AND status = 'active' AND of_set = 0),
+			         (SELECT give_away FROM copies WHERE id = ?))`,
 				).bind(
 					id,
 					copyId,
@@ -246,6 +254,7 @@ loans.post("/v1/loans", async (c) => {
 					message ?? null,
 					now(),
 					relay ? copy.holder_id : null,
+					copyId,
 					copyId,
 				),
 				spent,
@@ -499,6 +508,7 @@ async function handOne(
 ) {
 	const loan = await c.env.DB.prepare(
 		`SELECT l.copy_id, l.borrower_id, coalesce(c.loan_days, o.loan_days) AS loan_days, co.loan_days AS community_days,
+		        l.give,
 		        (SELECT p.id FROM loans p WHERE p.copy_id = l.copy_id AND p.status = 'active'
 		            AND p.of_set = 0 AND p.id != l.id) AS previous
 		   FROM loans l
@@ -513,6 +523,7 @@ async function handOne(
 			borrower_id: string;
 			loan_days: number | null;
 			community_days: number;
+			give: number;
 			previous: string | null;
 		}>();
 	if (!loan) return "missing" as const;
@@ -527,8 +538,9 @@ async function handOne(
 			    AND EXISTS (SELECT 1 FROM loans WHERE id = ?3 AND status = 'accepted')`,
 		).bind(at, loan.copy_id, id),
 		c.env.DB.prepare(
+			// A gift has no due date: it closes as given below.
 			"UPDATE loans SET status = 'active', started_at = ?, due_at = ? WHERE id = ? AND status = 'accepted'",
-		).bind(at, at + days * 86_400, id),
+		).bind(at, loan.give ? null : at + days * 86_400, id),
 		c.env.DB.prepare(
 			`UPDATE copies SET state = 'on_loan', holder_id = ?1 WHERE id = ?2 AND quantity = 1
 			   AND EXISTS (SELECT 1 FROM loans WHERE id = ?3 AND status = 'active' AND started_at = ?4)`,
@@ -540,6 +552,7 @@ async function handOne(
 	c.executionCtx.waitUntil(
 		emit(c.env, c.executionCtx, "copy.state_changed", { copyId: loan.copy_id }),
 	);
+	if (loan.give) await give(c.env, c.executionCtx, id, at);
 	return { id, days };
 }
 
@@ -606,7 +619,7 @@ loans.post("/v1/loans/:id/extend", async (c) => {
 	if (!parsed.success) return json(c, problem(422, "Invalid extension"));
 
 	const loan = await c.env.DB.prepare(
-		`SELECT l.borrower_id, l.lender_id, l.due_at, l.extensions, l.community_id, e.work_id
+		`SELECT l.borrower_id, l.lender_id, l.due_at, l.extensions, l.community_id, l.give, e.work_id
 		   FROM loans l JOIN copies c ON c.id = l.copy_id JOIN editions e ON e.id = c.edition_id
 		  WHERE l.id = ? AND (l.borrower_id = ? OR l.lender_id = ?) AND l.status = 'active'`,
 	)
@@ -617,9 +630,15 @@ loans.post("/v1/loans/:id/extend", async (c) => {
 			due_at: number;
 			extensions: number;
 			community_id: string;
+			give: number;
 			work_id: string;
 		}>();
 	if (!loan) return json(c, problem(404, "No active loan"));
+	if (loan.give)
+		return json(
+			c,
+			problem(409, "Being given", "A gift has no due date to move"),
+		);
 	if (loan.extensions >= MAX_EXTENSIONS)
 		return json(
 			c,
