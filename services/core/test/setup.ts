@@ -120,6 +120,8 @@ beforeEach(async () => {
 			"DELETE FROM handoffs",
 			"DELETE FROM ask_offers",
 			"DELETE FROM asks",
+			// A copy given away points at the loan it came from.
+			"UPDATE copies SET given_from_loan = NULL WHERE given_from_loan IS NOT NULL",
 			"DELETE FROM loans",
 			"DELETE FROM consent_codes",
 			"DELETE FROM access_tokens",
