@@ -18,6 +18,7 @@ import { ulid, now } from "./ids.ts";
 import { denied, json } from "./problem.ts";
 import { onCopyAvailable } from "./waitlist.ts";
 import { emit } from "./events.ts";
+import { give } from "./gifts.ts";
 import { together, titles } from "./loan-groups.ts";
 
 export const handoffs = new Hono<{ Bindings: Env }>();
@@ -506,6 +507,7 @@ async function handOver(
 	let changedCopy = "";
 	// On a relay, the loan of the reader handing it on, which ends here.
 	let previous: string | null = null;
+	let gift = false;
 	const statements = [
 		// Still agreed when written: a cancel landing since the read keeps its
 		// handoff cancelled.
@@ -515,7 +517,7 @@ async function handOver(
 	];
 	if (agreed.direction === "out") {
 		const copy = await c.env.DB.prepare(
-			`SELECT c.id, coalesce(c.loan_days, o.loan_days) AS loan_days, co.loan_days AS community_days,
+			`SELECT c.id, coalesce(c.loan_days, o.loan_days) AS loan_days, co.loan_days AS community_days, l.give,
 			        (SELECT p.id FROM loans p WHERE p.copy_id = c.id AND p.status = 'active'
 			            AND p.of_set = 0 AND p.id != l.id) AS previous
 			   FROM loans l
@@ -527,9 +529,11 @@ async function handOver(
 				id: string;
 				loan_days: number | null;
 				community_days: number;
+				give: number;
 				previous: string | null;
 			}>();
 		if (!copy) return false;
+		gift = copy.give === 1;
 		const days = copy.loan_days ?? copy.community_days;
 		changedCopy = copy.id;
 		previous = copy.previous;
@@ -543,7 +547,7 @@ async function handOver(
 			).bind(at, copy.id, loanId),
 			c.env.DB.prepare(
 				"UPDATE loans SET status = 'active', started_at = ?, due_at = ? WHERE id = ? AND status = 'accepted'",
-			).bind(at, dueAt ?? at + days * 86_400, loanId),
+			).bind(at, gift ? null : (dueAt ?? at + days * 86_400), loanId),
 			c.env.DB.prepare(
 				`UPDATE copies SET state = 'on_loan', holder_id = ?1 WHERE id = ?2 AND quantity = 1
 				  AND EXISTS (SELECT 1 FROM loans WHERE id = ?3 AND status = 'active' AND started_at = ?4)`,
@@ -578,6 +582,9 @@ async function handOver(
 	if (!moved?.meta.changes) return false;
 	if (agreed.direction === "out" && previous && written[1]?.meta.changes)
 		relayed(c, previous, at);
+	// Handed over, so given: the loan closes at once and the transfer runs.
+	if (agreed.direction === "out" && gift)
+		await give(c.env, c.executionCtx, loanId, at);
 	if (agreed.direction === "back") {
 		// Only now is the copy back on the shelf for the waitlist to find.
 		c.executionCtx.waitUntil(

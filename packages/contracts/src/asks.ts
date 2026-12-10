@@ -58,6 +58,8 @@ export const CreateOffer = z
 		/** Until when for `now`, from when for `later`. */
 		time: ClockTime.optional(),
 		note: z.string().trim().max(200).optional(),
+		/** They can keep it: the loan this becomes closes as given when handed. */
+		give: z.boolean().default(false),
 		/** Where to come, from somebody who has not said yet. Saved as theirs. */
 		meetingPlace: z.string().trim().min(1).max(120).optional(),
 	})

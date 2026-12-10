@@ -193,6 +193,8 @@ export const WorkListing = z.object({
 			ownerAtLimit: z.boolean(),
 			ownerAway: z.boolean(),
 			ownerBackOn: z.number().int().nullable(),
+			/** Free to a good home: whoever asks and is agreed keeps it. */
+			giveAway: z.boolean().default(false),
 			relayAllowed: z.boolean(),
 			condition: Condition,
 			note: z.string().nullable(),
