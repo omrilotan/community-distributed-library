@@ -81,11 +81,20 @@ async function prune(env: Env, at: Date): Promise<void> {
 	const cutoff = new Date(at.getTime() - KEEP_DAYS * 86_400_000)
 		.toISOString()
 		.slice(0, 10);
-	const listed = await env.BACKUPS!.list({ prefix: "d1/" });
-	const old = listed.objects
-		.map((object) => object.key)
-		.filter((key) => key < `d1/${cutoff}.sql`);
-	if (old.length) await env.BACKUPS!.delete(old);
+	// A listing stops at 1,000 keys; follow it to the end, so snapshots taken
+	// on demand can never hide old ones from the sweep.
+	let cursor: string | undefined;
+	do {
+		const listed = await env.BACKUPS!.list({
+			prefix: "d1/",
+			...(cursor ? { cursor } : {}),
+		});
+		const old = listed.objects
+			.map((object) => object.key)
+			.filter((key) => key < `d1/${cutoff}.sql`);
+		if (old.length) await env.BACKUPS!.delete(old);
+		cursor = listed.truncated ? listed.cursor : undefined;
+	} while (cursor);
 }
 
 function literal(value: unknown): string {

@@ -74,6 +74,16 @@ Each library already saves a snapshot every night, and Cloudflare keeps 30 days 
   set -a; . ./.env; set +a; for slug in $(node -p 'require("./libraries.json").libraries.map((l) => l.slug).join(" ")'); do npx wrangler d1 export "$slug-core" --remote -c "$(node scripts/config.mjs "$slug" core)" --output ~/cdl-backups/"$slug"-core-$(date -u +%Y%m%dT%H%M%SZ).sql || break; done
   ```
 
+  Once every copy is saved, remove this skill's own copies older than 30 days. The name pattern
+  matches only the copies made above (`<slug>-core-<time>Z.sql`), never a copy saved before a
+  restore (`…-before-restore-…`), which stays until the person deletes it:
+
+  ```sh
+  find ~/cdl-backups -maxdepth 1 -type f -name '*-core-[0-9]*T[0-9]*Z.sql' -mtime +30 -print -delete
+  ```
+
+  The ones in the cloud need nothing: each library removes its snapshots older than 30 days itself.
+
 If a backup fails, stop and find out why (the `handle-alert` skill's `backup-missing` runbook)
 before releasing.
 
