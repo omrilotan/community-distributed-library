@@ -68,7 +68,7 @@
 						"@type": "SoftwareApplication",
 						"name": "Community Distributed Library",
 						"url": "https://community-distributed-library.com/",
-						"description": "Open-source software for a decentralized sharing network: neighbours lend the books or things they already own directly to one another, items stay in their owners' homes, and an MCP server lets AI assistants help.",
+						"description": "Open-source software for a decentralized sharing network that works with the AI members already use: every library has its own MCP server, so a member's assistant can search, list, lend and arrange handoffs, and whoever runs the library pays for no AI. Neighbours lend the books or things they already own directly to one another, and items stay in their owners' homes.",
 						"applicationCategory": "SocialNetworkingApplication",
 						"operatingSystem": "Web",
 						"isAccessibleForFree": true,
@@ -122,6 +122,7 @@
 			<nav aria-label="Sections">
 				<a href="#shared">What gets shared</a>
 				<a href="#how">How it works</a>
+				<a href="#assistants">Your own AI</a>
 				<a href="#look">A look inside</a>
 				<a href="#open">Start one</a>
 			</nav>
@@ -131,6 +132,10 @@
 			<section class="hero">
 				<div class="hero-copy">
 					<h1>Your street already owns everything you need.</h1>
+					<p class="hero-ai">
+						Bring your own AI: every library works with the assistant you
+						already use, so nobody pays an AI bill to run it.
+					</p>
 					<p>
 						Someone on your street already owns the ladder, the tent or the book
 						you need. A Community Distributed Library is a decentralized sharing
@@ -237,6 +242,78 @@
 						</div>
 					</li>
 				</ol>
+			</section>
+
+			<section class="agents" id="assistants">
+				<div class="open-intro">
+					<h2>Bring your own AI</h2>
+					<p>
+						Use the assistant you already have. Every library comes with its own
+						MCP server: connect Claude, ChatGPT or any assistant that speaks
+						MCP, sign in once, and the tedious parts take a sentence: listing
+						what you lend, answering requests, keeping track of what is due.
+					</p>
+					<ul class="asks">
+						<li>“Add the books in this photo to my shelf.”</li>
+						<li>
+							“Say yes to the request for my drill, and offer Tuesday evening.”
+						</li>
+						<li>“What have I got out, and when is it due back?”</li>
+					</ul>
+					<p>
+						Its pages speak
+						<a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a>
+						too, so an AI assistant built into your browser can do the same
+						while you are signed in, with nothing to connect.
+					</p>
+				</div>
+				<ul class="features">
+					<li>
+						<svg data-icon="magnifying-glass" class="icon"></svg>
+						<div>
+							<h3>Find and ask</h3>
+							<p>
+								“Is anyone lending a ladder this weekend?” It searches the
+								library and asks the neighbour for you.
+							</p>
+						</div>
+					</li>
+					<li>
+						<svg data-icon="list-checks" class="icon"></svg>
+						<div>
+							<h3>List what you lend</h3>
+							<p>
+								Tell it what you have, or show it a photo of a bookcase or a
+								shed, and it adds each item with its details.
+							</p>
+						</div>
+					</li>
+					<li>
+						<svg data-icon="calendar-check" class="icon"></svg>
+						<div>
+							<h3>Lend and arrange</h3>
+							<p>
+								It answers requests, writes to the borrower, picks a handoff
+								time, extends a loan, puts you in the queue or offers something
+								to keep.
+							</p>
+						</div>
+					</li>
+					<li>
+						<svg data-icon="plugs-connected" class="icon"></svg>
+						<div>
+							<h3>On your terms</h3>
+							<p>
+								You choose what it may do when you connect, and it checks with
+								you before it writes to anyone. No assistant? Every page works
+								without one.
+							</p>
+						</div>
+					</li>
+				</ul>
+				<p class="actions">
+					<a class="button quiet" href="/assistants">How to connect one</a>
+				</p>
 			</section>
 
 			<picture>
@@ -547,68 +624,6 @@
 				</ul>
 			</section>
 
-			<section class="agents" id="assistants">
-				<div class="open-intro">
-					<h2>Ask your assistant for anything</h2>
-					<p>
-						Every library comes with its own MCP server. Connect Claude, ChatGPT
-						or any assistant that speaks MCP, sign in once, and then do
-						everything in your own words. No forms, no menus.
-					</p>
-					<p>
-						Its pages speak
-						<a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a>
-						too, so an AI assistant built into your browser can do the same
-						while you are signed in, with nothing to connect.
-					</p>
-				</div>
-				<ul class="features">
-					<li>
-						<svg data-icon="magnifying-glass" class="icon"></svg>
-						<div>
-							<h3>Find and ask</h3>
-							<p>
-								“Is anyone lending a ladder this weekend?” It searches the shelf
-								and asks the neighbour for you.
-							</p>
-						</div>
-					</li>
-					<li>
-						<svg data-icon="list-checks" class="icon"></svg>
-						<div>
-							<h3>List what you own</h3>
-							<p>
-								Tell it what is on your shelf, or show it a photo, and it adds
-								each one with its cover and details.
-							</p>
-						</div>
-					</li>
-					<li>
-						<svg data-icon="calendar-check" class="icon"></svg>
-						<div>
-							<h3>Lend and arrange</h3>
-							<p>
-								It answers requests, writes to the borrower, extends a loan or
-								puts you in the queue.
-							</p>
-						</div>
-					</li>
-					<li>
-						<svg data-icon="plugs-connected" class="icon"></svg>
-						<div>
-							<h3>On your terms</h3>
-							<p>
-								You choose what it may do when you connect, and it checks with
-								you before it writes to anyone.
-							</p>
-						</div>
-					</li>
-				</ul>
-				<p class="actions">
-					<a class="button quiet" href="/assistants">How to connect one</a>
-				</p>
-			</section>
-
 			<hr class="divider" />
 
 			<section class="open" id="open">
@@ -628,6 +643,13 @@
 						could close, sell or change it. Use it, change it, share it: the
 						code is yours without asking. Ideas, fixes and translations are
 						welcome on GitHub.
+					</p>
+					<h3>No AI bill</h3>
+					<p>
+						A library calls no AI model and has no chatbot to build or keep
+						running, so the Cloudflare plan is the whole bill. Members connect
+						Claude, ChatGPT or any assistant that speaks MCP, one that already
+						knows them and how they like things done.
 					</p>
 					<p class="actions">
 						<a class="button" href="/open-a-library"
@@ -799,10 +821,21 @@
 				<details>
 					<summary>Can an AI assistant use it?</summary>
 					<p>
-						Yes. Every library has its own MCP server, so assistants such as
-						Claude or ChatGPT can search, list, ask and arrange handoffs for
-						you, with the permissions you choose. It checks with you before it
-						writes to anyone.
+						Yes, the one you already use. Every library has its own MCP server,
+						so Claude, ChatGPT or any assistant that speaks MCP can find a novel
+						or a ladder, list everything in a photo, ask for something, answer
+						requests, write to a neighbour, pick a handoff time, extend a loan,
+						join a queue or offer something to keep. You choose what it may do,
+						and it checks with you before it writes to anyone.
+					</p>
+				</details>
+				<details>
+					<summary>Do I need to pay for AI to run a library?</summary>
+					<p>
+						No. A library calls no AI model and has no chatbot of its own, so
+						there is no AI bill: the Cloudflare plan is the whole cost. Members
+						who want help bring their own assistant, which already knows them,
+						and members without one use the library just the same.
 					</p>
 				</details>
 				<details>
