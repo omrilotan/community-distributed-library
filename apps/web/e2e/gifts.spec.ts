@@ -113,7 +113,9 @@ async function closedAt(request: APIRequestContext, loanId: string) {
 		id: string;
 		closedAt: number;
 	}[];
-	return all.find((one) => one.id === loanId)!.closedAt * 1000;
+	const closed = all.find((one) => one.id === loanId)?.closedAt;
+	if (!closed) throw new Error(`Loan ${loanId} is not closed yet`);
+	return closed * 1000;
 }
 
 /** The keep-it levers of one loan, on a page that may show several. */
@@ -229,6 +231,10 @@ for (const locale of ["en", "he"] as const) {
 				levers.getByText(t.giveWaitingLender(1, "Dana")),
 			).toBeVisible();
 			await levers.getByRole("button", { name: t.giveItTo("Dana") }).click();
+			// The click posts the form: read when it closed only once it has.
+			await expect(page.locator(".chat-head .badge")).toHaveText(
+				t.loanStatus("completed", "given"),
+			);
 			await expect(
 				page.getByText(
 					t.givenTo("Dana", day.format(await closedAt(request, loan.loanId))),
