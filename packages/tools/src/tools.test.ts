@@ -103,6 +103,11 @@ describe.each(["books", "things"] as const)(
 			for (const name of ["ask_to_keep", "answer_keep", "set_give_away"])
 				expect(find(name).description).toMatch(/30 days/);
 			expect(find("answer_keep").description).toMatch(/owner/);
+			// Either side may propose; the roles are not fixed.
+			expect(find("ask_to_keep").description).toMatch(/borrower/);
+			expect(find("ask_to_keep").description).toMatch(/owner/);
+			expect(find("withdraw_keep").description).not.toMatch(/as the borrower/i);
+			expect(find("extend_pause").description).toMatch(/gift/);
 			expect(find("extend_pause").description).toMatch(/2 times/);
 			expect(find("report_missed_handoff").description).toMatch(/moderators/);
 			expect(find("ask_to_keep").description).toMatch(

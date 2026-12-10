@@ -647,8 +647,8 @@ export function memberTools(type: LibraryType): Tool[] {
 		tool(
 			"ask_to_keep",
 			say(
-				"As the borrower, ask the owner whether I may keep the book I am borrowing, with an optional note. The owner always decides. If they agree it is mine, and goes back on the library shelf after 30 days unless I choose otherwise and nobody is waiting; I may push that date back up to 2 times by the library's loan length. withdraw_keep takes the ask back.",
-				"As the borrower, ask the owner whether I may keep the thing I am borrowing, with an optional note. The owner always decides. If they agree it is mine, and goes back to the library after 30 days unless I choose otherwise and nobody is waiting; I may push that date back up to 2 times by the library's loan length. withdraw_keep takes the ask back.",
+				"Propose that the borrower keeps this book for good: as the borrower I ask the owner, as the owner I offer it to the borrower, with an optional note. The other side answers (answer_keep) and always decides; I cannot answer my own proposal. On yes the borrower has it, and it goes back on the library shelf after 30 days unless they choose otherwise and nobody is waiting; they may push that date back up to 2 times by the library's loan length. withdraw_keep takes my proposal back.",
+				"Propose that the borrower keeps this thing for good: as the borrower I ask the owner, as the owner I offer it to the borrower, with an optional note. The other side answers (answer_keep) and always decides; I cannot answer my own proposal. On yes the borrower has it, and it goes back to the library after 30 days unless they choose otherwise and nobody is waiting; they may push that date back up to 2 times by the library's loan length. withdraw_keep takes my proposal back.",
 			),
 			{ loanId: z.string(), note: z.string().max(280).optional() },
 			({ loanId, note }, { call }) =>
@@ -661,8 +661,8 @@ export function memberTools(type: LibraryType): Tool[] {
 		tool(
 			"answer_keep",
 			say(
-				"As the owner, say yes or no to a borrower who asks to keep my book. The owner always decides. On yes the book is theirs and goes back on the library shelf after 30 days unless they choose otherwise and nobody is waiting; they may push that date back up to 2 times by the library's loan length. Yes cannot be undone.",
-				"As the owner, say yes or no to a borrower who asks to keep my thing. The owner always decides. On yes the thing is theirs and goes back to the library after 30 days unless they choose otherwise and nobody is waiting; they may push that date back up to 2 times by the library's loan length. Yes cannot be undone.",
+				"Answer the other side's proposal that the borrower keeps this book: only the one who did not propose can answer, and the owner always decides what happens to the book. Yes moves it to the borrower and returns the new copy's id; it goes back on the library shelf after 30 days unless they choose otherwise and nobody is waiting, and they may push that date back up to 2 times by the library's loan length. Yes cannot be undone.",
+				"Answer the other side's proposal that the borrower keeps this thing: only the one who did not propose can answer, and the owner always decides what happens to the thing. Yes moves it to the borrower and returns the new copy's id; it goes back to the library after 30 days unless they choose otherwise and nobody is waiting, and they may push that date back up to 2 times by the library's loan length. Yes cannot be undone.",
 			),
 			{ loanId: z.string(), yes: z.boolean() },
 			({ loanId, yes }, { call }) =>
@@ -674,7 +674,7 @@ export function memberTools(type: LibraryType): Tool[] {
 
 		tool(
 			"withdraw_keep",
-			"As the borrower, take back my ask to keep what I am borrowing, while the owner has not answered.",
+			"Withdraw my own proposal that the borrower keeps this, while the other side has not answered.",
 			{ loanId: z.string() },
 			({ loanId }, { call }) =>
 				call(`/v1/loans/${encodeURIComponent(loanId)}/give/withdraw`, {
@@ -699,8 +699,8 @@ export function memberTools(type: LibraryType): Tool[] {
 		tool(
 			"extend_pause",
 			say(
-				"Push back the date a kept book returns to the library shelf, by the library's loan length. Up to 2 times; not when no date is set.",
-				"Push back the date a kept thing returns to the library, by the library's loan length. Up to 2 times; not when no date is set.",
+				"For a book that came to me as a gift and is paused, waiting to go back on the library shelf on a set date: push that date back by the library's loan length. Up to 2 times; not when no date is set.",
+				"For a thing that came to me as a gift and is paused, waiting to go back to the library on a set date: push that date back by the library's loan length. Up to 2 times; not when no date is set.",
 			),
 			{ copyId: z.string() },
 			({ copyId }, { call }) =>
