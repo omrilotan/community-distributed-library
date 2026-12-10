@@ -1,6 +1,6 @@
 # Explainer video
 
-A minute-long video for people who might open a library on their own street: what a library is, how to open one with Claude Code, setting it up and inviting neighbours, and how little it asks of you after that. Rendered with [Remotion](https://www.remotion.dev) in two shapes: landscape (1920×1080) for the website and YouTube, and portrait (1080×1920) for Reels, Shorts and TikTok. Both come from the same scenes, timed to the narration.
+A minute-long video for people who might open a library on their own street: what a library is, how to open one with the Claude Code plugin, setting it up and inviting neighbours, and how little it asks of you after that. Rendered with [Remotion](https://www.remotion.dev) in two shapes: landscape (1920×1080) for the website and YouTube, and portrait (1080×1920) for Reels, Shorts and TikTok. Both come from the same scenes, timed to the narration.
 
 ## Making it
 

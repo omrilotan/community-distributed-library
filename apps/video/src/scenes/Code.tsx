@@ -4,26 +4,33 @@ import { mono, palette, radius } from "../theme.ts";
 import { cue } from "../timing.ts";
 import { Chip, Rise, Scene, useShape } from "../ui.tsx";
 
-const COMMAND = "/open-a-library";
+const INSTALL = "/plugin install community-library";
+const ASK = "open a library";
+
+/** How much of a line is typed by now: about one character a frame. */
+const typedBy = (text: string, frame: number, from: number) =>
+	text.slice(
+		0,
+		Math.min(text.length, Math.max(0, Math.floor((frame - from) * 0.9))),
+	);
 
 /**
- * "No programming needed. Open the code in Claude Code and type 'open a
- * library'…" The command as typed, and what it does, from the
- * open-a-library skill and docs/self-hosting.md.
+ * "No programming needed. Add our plugin to Claude Code and say 'open a
+ * library'…" The plugin installed, the request typed, and what it does,
+ * from the open-a-library skill and docs/self-hosting.md.
  */
 export function Code({ start, end }: { start: number; end: number }) {
 	const frame = useCurrentFrame();
 	const { portrait, width, gutter, stage, body } = useShape();
-	const typing = cue("type");
-	const typed = Math.min(
-		COMMAND.length,
-		Math.max(0, Math.floor((frame - typing) * 0.9)),
-	);
-	const caret = typed < COMMAND.length || Math.floor(frame / 15) % 2 === 0;
+	const installing = cue("Add our plugin");
+	const asking = cue("and say");
+	const install = typedBy(INSTALL, frame, installing);
+	const ask = typedBy(ASK, frame, asking);
+	const blink = Math.floor(frame / 15) % 2 === 0;
 	const inner = width - gutter * 2;
 
 	const terminal = (
-		<Rise at={cue("Open the code")}>
+		<Rise at={installing}>
 			<div
 				style={{
 					width: portrait ? inner : 900,
@@ -42,14 +49,30 @@ export function Code({ start, end }: { start: number; end: number }) {
 						borderBottom: "2px solid #2b3331",
 					}}
 				>
-					Claude Code · community-distributed-library
+					Claude Code
 				</div>
 				<div
-					style={{ padding: "34px 30px 44px", fontSize: portrait ? 54 : 64 }}
+					style={{
+						padding: "30px 30px 40px",
+						display: "flex",
+						flexDirection: "column",
+						gap: 22,
+					}}
 				>
-					<span style={{ color: palette.brand }}>&gt; </span>
-					{COMMAND.slice(0, typed)}
-					<span style={{ opacity: caret ? 1 : 0 }}>▍</span>
+					<div style={{ fontSize: portrait ? 32 : 36, color: "#9ea9a5" }}>
+						<span style={{ color: palette.brand }}>&gt; </span>
+						{install}
+						{frame < asking && (
+							<span style={{ opacity: blink ? 1 : 0 }}>▍</span>
+						)}
+					</div>
+					{frame >= asking && (
+						<div style={{ fontSize: portrait ? 54 : 64 }}>
+							<span style={{ color: palette.brand }}>&gt; </span>
+							{ask}
+							<span style={{ opacity: blink ? 1 : 0 }}>▍</span>
+						</div>
+					)}
 				</div>
 			</div>
 		</Rise>

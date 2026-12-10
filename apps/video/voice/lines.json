@@ -43,7 +43,8 @@
       "at": 25.54
     },
     {
-      "text": "Open the code in Claude Code and type \"open a library\".",
+      "text": "Add our plugin to Claude Code and say \"open a library\".",
+      "say": "Add our plugin to Clawed Code, and say: open a library.",
       "at": 27.28
     },
     {
