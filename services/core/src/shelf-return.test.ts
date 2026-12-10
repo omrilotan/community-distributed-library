@@ -269,6 +269,24 @@ describe("keeping it to myself", () => {
 		});
 	});
 
+	it("lets an unchanged lending through, so a note can be edited", async () => {
+		const id = await given();
+		await wait(NOA);
+		expect(
+			(
+				await as(SAM).patch(`/v1/copies/${id}`, {
+					lending: "paused",
+					note: "x",
+				})
+			).status,
+		).toBe(204);
+		expect((await as(SAM).get(`/v1/copies/${id}`)).body.note).toBe("x");
+		expect(
+			(await as(SAM).patch(`/v1/copies/${id}`, { lending: "reference" }))
+				.status,
+		).toBe(409);
+	});
+
 	it("an open relay request counts as waiting", async () => {
 		const id = await given();
 		await env.DB.prepare(

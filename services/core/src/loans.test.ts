@@ -1186,6 +1186,16 @@ describe("unread on a loan", () => {
 });
 
 describe("the moderators' view of loans", () => {
+	it("tells a given loan from a returned one", async () => {
+		const id = await activeLoan(SAM, DANA, COPY_B);
+		await as(SAM).post(`/v1/loans/${id}/give`);
+		await as(DANA).post(`/v1/loans/${id}/give/answer`, { yes: true });
+		const list = await as(DANA).get("/v1/admin/loans?status=all");
+		expect(list.body.loans).toContainEqual(
+			expect.objectContaining({ id, outcome: "given" }),
+		);
+	});
+
 	it("counts what is out and lists who has what, for moderators only", async () => {
 		const before = (await as(DANA).get("/v1/admin/stats")).body.activeLoans;
 		const id = await activeLoan(SAM, DANA, COPY_A);

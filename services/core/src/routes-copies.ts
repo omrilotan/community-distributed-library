@@ -58,6 +58,7 @@ copies.patch("/v1/copies/:id", async (c) => {
 	// neighbours wait for it.
 	if (
 		(body.lending === "reference" || body.lending === "paused") &&
+		body.lending !== detail.lending &&
 		(await mustStayForOthers(c.env, detail, member.id))
 	)
 		return json(c, problem(409, "Someone is waiting"));

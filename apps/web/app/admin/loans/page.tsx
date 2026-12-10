@@ -109,7 +109,7 @@ export default async function AdminLoans({
 												<span
 													className={`badge${overdue ? " badge-warn" : loan.status === "active" ? " badge-ok" : ""}`}
 												>
-													{t.loanStatus(loan.status)}
+													{t.loanStatus(loan.status, loan.outcome)}
 												</span>
 											</td>
 											<td>

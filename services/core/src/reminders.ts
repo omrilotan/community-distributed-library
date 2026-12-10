@@ -102,14 +102,18 @@ export async function runReminders(
 	);
 
 	// A gift handed over whose transfer failed stays active: finish it.
-	const stuck = await env.DB.prepare(
-		"SELECT id FROM loans WHERE status = 'active' AND give = 1",
-	).all<{ id: string }>();
 	const after: Promise<unknown>[] = [];
-	for (const { id } of stuck.results)
-		await give(env, { waitUntil: (p) => after.push(p) }, id, at).catch(
-			(error: unknown) => log.error("give.failed", { id }, error),
-		);
+	try {
+		const stuck = await env.DB.prepare(
+			"SELECT id FROM loans WHERE status = 'active' AND give = 1",
+		).all<{ id: string }>();
+		for (const { id } of stuck.results)
+			await give(env, { waitUntil: (p) => after.push(p) }, id, at).catch(
+				(error: unknown) => log.error("give.failed", { id }, error),
+			);
+	} catch (error) {
+		log.error("give.sweep_failed", {}, error);
+	}
 	await Promise.allSettled(after);
 
 	// Given items whose month is up go back on the shelf; owners hear a week before.

@@ -4,7 +4,7 @@ import {
 	env,
 	waitOnExecutionContext,
 } from "cloudflare:test";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { activeLoan, as, COPY_B, DANA, SAM } from "../test/api.ts";
 import worker from "./index.ts";
 import { runReminders } from "./reminders.ts";
@@ -92,6 +92,29 @@ describe("the daily reminders", () => {
 			ctx,
 		);
 		await waitOnExecutionContext(ctx);
+		expect(await sentSince(before)).toContain(
+			"loan_reminder:due_soon:sam@example.com",
+		);
+	});
+});
+
+describe("the daily pass", () => {
+	it("carries on when the stuck-gift sweep cannot read", async () => {
+		const id = await activeLoan(SAM, DANA, COPY_B);
+		await setLoan(id, `due_at = unixepoch() + ${DAY}`);
+		const prepare = env.DB.prepare.bind(env.DB);
+		const spy = vi
+			.spyOn(env.DB, "prepare")
+			.mockImplementation((sql: string) => {
+				if (sql.includes("AND give = 1")) throw new Error("D1 unavailable");
+				return prepare(sql);
+			});
+		const before = await sentCount();
+		try {
+			await runReminders(env);
+		} finally {
+			spy.mockRestore();
+		}
 		expect(await sentSince(before)).toContain(
 			"loan_reminder:due_soon:sam@example.com",
 		);
