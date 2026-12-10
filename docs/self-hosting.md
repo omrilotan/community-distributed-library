@@ -1,7 +1,15 @@
 # Run your own library
 
-> **Using Claude Code?** Open this folder in it and type `/open-a-library`. It walks you through
-> every step below, checks your key without showing it, and opens the library for you.
+> **Using Claude Code?** Nothing to download yourself. Add the plugin, in Claude Code:
+>
+> ```text
+> /plugin marketplace add omrilotan/community-distributed-library
+> /plugin install community-library@community-distributed-library
+> ```
+>
+> Then ask Claude to open a library. It fetches the code, walks you through every step below, checks
+> your key without showing it, and opens the library for you. Later, the same plugin updates your
+> libraries, tells you how they are doing, handles alerts and brings data back after a mistake.
 
 This guide opens a library on your own domain, in your own Cloudflare account. It takes about
 twenty minutes. Everything runs on Cloudflare, email included: you need one key, a Cloudflare API
@@ -26,12 +34,22 @@ A few words this guide uses:
   many pages would fail. Paid also allows the library's scheduled jobs, and includes 3,000 emails a
   month through Cloudflare Email Sending (then US$0.35 per 1,000). Sign-in links and reminders go
   out that way.
-- [Node.js](https://nodejs.org) (the version in `.nvmrc`) and git.
+- [Node.js](https://nodejs.org) (the version in `.nvmrc`), and git if you have it.
 
 ## 1. Get the code
 
 ```sh
 git clone https://github.com/omrilotan/community-distributed-library.git
+cd community-distributed-library
+npm install
+```
+
+Without git, download it instead:
+
+```sh
+mkdir community-distributed-library
+curl -fL https://github.com/omrilotan/community-distributed-library/archive/refs/heads/main.tar.gz \
+  | tar -xz --strip-components=1 -C community-distributed-library
 cd community-distributed-library
 npm install
 ```
@@ -177,6 +195,8 @@ Opening a library also sets up how you hear about trouble, and how to ask about 
 - **Every Monday**, every admin gets a short email: what is failing, which alerts fired, and the
   week's numbers. A quiet week says so in one line.
 - **Dashboards** to make by hand, once, are in [docs/dashboards.md](dashboards.md).
+- **Data lost by mistake?** [runbooks/restore.md](runbooks/restore.md) brings a library's database
+  back to an earlier moment (or ask Claude, with the plugin, to restore a library).
 
 Run `npm run ops && npm run observe` again after adding a library or an admin.
 
@@ -193,10 +213,14 @@ Git ignores all of them.
 
 ## Update
 
-To bring your libraries up to the latest code:
+With the plugin, ask Claude to update your libraries. It backs every library up, tries the
+database changes on a copy of each library's data first, and releases to one library before the
+rest.
+
+By hand, to bring your libraries up to the latest code:
 
 ```sh
-git pull
+git pull                          # or, in a downloaded copy: node scripts/update-code.mjs
 npm install
 set -a; . ./.env; set +a
 npm run deploy -- shared
@@ -204,6 +228,9 @@ npm run deploy -- all
 npm run ops && npm run observe
 ```
 
+`git pull` and `scripts/update-code.mjs` leave `libraries.json`, `.keys/` and `.env` as they are.
+Before deploying, `npm run rehearse` (with the token loaded) applies waiting database changes to a
+copy of each library's data on your computer and says whether every table kept its rows.
 Database changes are applied before the new code goes live. Libraries are updated in the order the
 manifest lists them. If one fails, the others still go; read the error, fix it, and deploy that one
 again with `npm run deploy -- <slug>`.

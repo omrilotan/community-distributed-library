@@ -1,0 +1,26 @@
+{
+  "name": "community-library",
+  "description": "Open, update, check, repair and restore your own Community Distributed Libraries, one plain step at a time.",
+  "author": {
+    "name": "omrilotan",
+    "url": "https://github.com/omrilotan"
+  },
+  "homepage": "https://community-distributed-library.com/open-a-library",
+  "repository": "https://github.com/omrilotan/community-distributed-library",
+  "license": "Unlicense",
+  "keywords": [
+    "library",
+    "lending",
+    "neighbourhood",
+    "cloudflare",
+    "self-hosting"
+  ],
+  "skills": [
+    "./.claude/skills/open-a-library",
+    "./.claude/skills/update-libraries",
+    "./.claude/skills/library-status",
+    "./.claude/skills/handle-alert",
+    "./.claude/skills/make-admin",
+    "./.claude/skills/restore-a-library"
+  ]
+}

@@ -13,9 +13,17 @@ library is and how to open one for your street.
 
 What you can do next:
 
-- **Run a library** for your street. Follow [docs/self-hosting.md](docs/self-hosting.md), or open
-  this folder in Claude Code and type `/open-a-library`. You need a domain on Cloudflare and a
-  Cloudflare API token; one command does the rest.
+- **Run a library** for your street. You need a domain on Cloudflare and a Cloudflare API token.
+  In Claude Code, add the plugin and ask Claude to open a library; it fetches the code and does the
+  rest with you:
+
+  ```text
+  /plugin marketplace add omrilotan/community-distributed-library
+  /plugin install community-library@community-distributed-library
+  ```
+
+  Or follow [docs/self-hosting.md](docs/self-hosting.md) by hand.
+
 - **Work on the code.** Start at [Run locally](#run-locally), and read
   [CONTRIBUTING.md](CONTRIBUTING.md) for how changes are made here.
 - **Build on a library.** Everything the web app does is also open as an

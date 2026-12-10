@@ -5,7 +5,8 @@ description: Open a new Community Distributed Library on the person's own domain
 
 # Open a library
 
-You are helping someone open their own neighbourhood library with this repository. Most people doing
+You are helping someone open their own neighbourhood library with the Community Distributed Library
+code. Most people doing
 this are not developers. Speak plainly, one step at a time, and do the technical work yourself. The
 written guide is `docs/self-hosting.md`; follow it, and show its pictures (`docs/images/`) when you
 send the person to a website.
@@ -25,6 +26,27 @@ and the person signs in.
   what to do and wait.
 - `npm run provision` makes real resources in their Cloudflare account. Say what it will make and
   get a yes before running it.
+
+## 0. Get the code
+
+1. If this folder has `scripts/libraries.mjs`, it is the code: work here.
+2. Else, if a folder `community-distributed-library` here has it, work there (`cd` into it first).
+3. Else, say in one line that you are downloading the library's code from GitHub into a new folder,
+   `community-distributed-library`, here. If `git --version` works:
+
+   ```sh
+   git clone --depth 1 https://github.com/omrilotan/community-distributed-library
+   ```
+
+   Without git:
+
+   ```sh
+   mkdir community-distributed-library && curl -fL https://github.com/omrilotan/community-distributed-library/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C community-distributed-library
+   ```
+
+   Then `cd community-distributed-library` and check `scripts/libraries.mjs` is there.
+
+Every command below runs from that folder.
 
 ## 1. Check the computer
 
@@ -139,23 +161,43 @@ Then tell them:
 1. Open `https://<address>`, sign in with `<email>`, and follow the link in the email.
 2. In **Moderation** > **Settings**: a description, the languages and a colour.
 3. Invite the first neighbours from the menu.
-4. To ask questions about their libraries ("is anything wrong?", "did every backup run this
-   week?"), connect the ops MCP once; the command prints it as its last lines:
-   `claude mcp add --transport http cdl-ops https://ops.<their domain>/mcp --header "Authorization: Bearer $(cat .keys/ops.key)"`.
-   Every admin also gets a summary of the week by email on Mondays.
+4. Every admin gets a summary of the week by email on Mondays.
 
-## 9. What to keep safe
+## 9. Connect the ops MCP
 
-Make sure they understand, in plain words:
+The ops MCP lets Claude answer questions about all their libraries ("is anything wrong?", "did
+every backup run this week?"); the `library-status`, `handle-alert` and `update-libraries` skills
+use it. If you already have its tools (`fleet_status` and the like), or `claude mcp list` shows
+`cdl-ops`, skip this. Otherwise, with their yes, add it
+for every folder they open Claude Code in. The key goes from its file straight into the command, and
+is never shown:
+
+```sh
+claude mcp add --scope user --transport http cdl-ops "https://$(node -p 'require("./libraries.json").shared.ops.host')/mcp" --header "Authorization: Bearer $(cat .keys/ops.key)"
+```
+
+If `.keys/ops.key` is missing, the ops Worker is not set up yet: run
+`set -a; . ./.env; set +a; npm run ops && npm run observe` first. Tell them it works from the next
+time they start Claude Code. In Claude on the web, desktop or mobile, they can add the address that
+command used as a custom connector (**Settings** > **Connectors**); it asks for the key once, which
+they copy from `.keys/ops.key` themselves.
+
+## 10. Back up what only they have
+
+Make sure they understand, in plain words, that these files are the only copies, on this computer,
+and that losing them means losing control of the library:
 
 - `libraries.json` lists their libraries and what each owns in Cloudflare. Every later update reads
-  it. Keep a copy somewhere safe, such as a private repository or a password manager.
-- `.keys/<slug>.vapid.json` is the library's private notification key. Cloudflare will not show it
-  again. Keep a copy.
+  it.
+- `.keys/` holds each library's private notification key (`<slug>.vapid.json`), which Cloudflare
+  will not show again, and `ops.key`, which opens the ops MCP: whoever holds it can ask about every
+  library.
 - `.env` holds their Cloudflare token.
-- `.keys/ops.key` opens the ops MCP; whoever holds it can ask about every library.
 
-All of them stay out of git on their own.
+Ask them to copy all three now to somewhere safe and private: a password manager, an encrypted
+drive, or a private repository. Never a public place, a shared folder, or a chat. Git already keeps
+them out of the code. Do not copy them yourself unless they name the place, and never print them.
 
-Updates later: the `update-libraries` skill. Another admin: the `make-admin` skill. Another library:
-this skill again, with a different name and address.
+Updates later: the `update-libraries` skill. Is everything working: `library-status`. An alert
+email: `handle-alert`. Another admin: `make-admin`. Data lost by mistake: `restore-a-library`.
+Another library: this skill again, with a different name and address.

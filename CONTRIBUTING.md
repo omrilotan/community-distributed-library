@@ -80,5 +80,10 @@ they are the part members see.
 
 ## Run your own library
 
-That is not contributing, but it is the point. Follow [docs/self-hosting.md](docs/self-hosting.md),
-or open this folder in Claude Code and type `/open-a-library`.
+That is not contributing, but it is the point. In Claude Code, add the plugin
+(`/plugin marketplace add omrilotan/community-distributed-library`, then
+`/plugin install community-library@community-distributed-library`) and ask Claude to open a
+library, or follow [docs/self-hosting.md](docs/self-hosting.md).
+
+The plugin's skills live in `.claude/skills/`, which `.claude-plugin/plugin.json` lists, so working
+in a clone loads them too: one copy serves both.

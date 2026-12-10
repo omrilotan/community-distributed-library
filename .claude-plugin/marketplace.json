@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "community-distributed-library",
+  "owner": {
+    "name": "omrilotan",
+    "url": "https://github.com/omrilotan"
+  },
+  "metadata": {
+    "description": "Open and run Community Distributed Libraries: neighbourhood lending libraries on your own domain and Cloudflare account."
+  },
+  "plugins": [
+    {
+      "name": "community-library",
+      "source": "./",
+      "description": "Open, update, check, repair and restore your own Community Distributed Libraries, one plain step at a time."
+    }
+  ]
+}

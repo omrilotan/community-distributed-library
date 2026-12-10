@@ -4,6 +4,11 @@ One page for each alert (docs/observability-plan.md, layer 3). Each says what th
 members, where to look first, what is safe to do straight away, and gives a prompt for Claude Code
 in this repository to find and fix the cause.
 
+With the `community-library` plugin for Claude Code (README, "Run your own library"), the
+`handle-alert` skill takes an alert email or pasted alert through its runbook within the
+[Bounds](#bounds) below, `library-status` answers "is anything wrong?", and `restore-a-library`
+follows [restore.md](restore.md).
+
 | Alert                         | How it reaches you                                                    | Runbook                                            |
 | ----------------------------- | --------------------------------------------------------------------- | -------------------------------------------------- |
 | A library is not working      | GitHub issue from the outside probe                                   | [library-down.md](library-down.md)                 |
@@ -18,6 +23,7 @@ in this repository to find and fix the cause.
 | A gift did not finish         | Issue `check.failed gift_unfinished`; weekly digest (`gift_not_back`) | [gift-unfinished.md](gift-unfinished.md)           |
 | Delivery degraded             | Weekly digest (`emails_given_up`, `webhooks_failing`, …)              | [delivery-degraded.md](delivery-degraded.md)       |
 | A certificate needs attention | Email from Cloudflare                                                 | [certificate.md](certificate.md)                   |
+| Data lost or damaged          | A person, after a mistake or a bad release                            | [restore.md](restore.md)                           |
 
 Every error a Worker logs names its runbook in the `runbook` field, so the Issue's diagnostic
 context points here.

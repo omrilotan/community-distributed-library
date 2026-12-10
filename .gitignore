@@ -17,6 +17,9 @@ dist
 !.claude/skills/open-a-library/
 !.claude/skills/update-libraries/
 !.claude/skills/make-admin/
+!.claude/skills/library-status/
+!.claude/skills/handle-alert/
+!.claude/skills/restore-a-library/
 skills-lock.json
 worker-configuration.d.ts
 project/
@@ -27,6 +30,8 @@ coverage/
 wrangler.*.json
 # Private keys provision.mjs makes; keep a copy elsewhere
 .keys/
+# What scripts/update-code.mjs last copied here (a downloaded copy, not a clone)
+.cdl-files
 # Your libraries: what each one owns in Cloudflare (docs/self-hosting.md)
 libraries.json
 # TypeScript build caches

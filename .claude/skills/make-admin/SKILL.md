@@ -8,6 +8,13 @@ description: Give someone a role (admin, moderator or member) in one of the pers
 Most role changes are made in the library itself, in **Moderation** > **Members**. Use this when
 that is not possible, for example when no admin can sign in.
 
+0. Find the libraries' folder:
+   - If this folder has `scripts/libraries.mjs`, work here.
+   - Else, if a folder `community-distributed-library` here has it, work there (`cd` into it
+     first).
+   - Else ask where they keep it. With no copy at all, fetch the code as the `open-a-library` skill
+     does (its step 0), then ask them to put back their saved `libraries.json`, `.keys/` and
+     `.env`.
 1. Ask for the email address, the role (`admin`, `moderator` or `member`), and which library, by its
    slug from `libraries.json`. With one library, use it.
 2. Confirm in one line ("Make sam@example.org an admin of our-street?") and wait for a yes. This

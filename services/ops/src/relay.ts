@@ -48,7 +48,8 @@ export async function relay(
 		alert.text,
 		"",
 		`Runbook: ${runbookFor(alert.text)}`,
-		"Ask the ops MCP (explain_alert) for what is failing now and a prompt for Claude Code.",
+		"Ask the ops MCP (explain_alert) for what is failing now and a prompt for Claude Code,",
+		"or ask Claude Code to handle this alert (the community-library plugin's handle-alert skill).",
 	].join("\n");
 	let sent = 0;
 	for (const address of await recipients(env, alert.library))

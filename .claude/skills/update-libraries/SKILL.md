@@ -1,58 +1,143 @@
 ---
 name: update-libraries
-description: Bring the person's own Community Distributed Libraries up to date with the latest code. Use when someone asks to update, upgrade or redeploy their library or libraries.
+description: Bring the person's own Community Distributed Libraries up to the latest code, safely - get the new code, back up, rehearse database changes on a copy, release to a test library first, then to all. Use when someone asks to update, upgrade, redeploy or release a new version of their library or libraries.
 ---
 
 # Update libraries
 
-The libraries the person runs are listed in `libraries.json`. An update takes the latest code and
-deploys it to each of them, applying database changes first.
+The libraries the person runs are listed in `libraries.json`. An update takes the latest code,
+backs every library up, tries the database changes on a copy, and releases to one library before
+the rest. Most people doing this are not developers: speak plainly, one step at a time, and do the
+technical work yourself.
 
-1. Check `libraries.json` exists. If not, they have no library yet: offer the `open-a-library` skill,
-   or ask them to restore their backup of the file.
-2. Make sure nothing local is lost: `git status`. If they changed files themselves, ask before
-   pulling over them.
-3. Get the code and its dependencies:
+## Rules
 
-   ```sh
-   git pull
-   npm install
-   ```
+- **Never print a key.** Do not `cat` `.env` or anything in `.keys/`, or echo variables. Load the
+  keys in the same command that needs them: `set -a; . ./.env; set +a; …`.
+- Get a yes before each release (steps 6 and 7). Everything before them changes nothing members
+  see.
+- Never print member data. The checks below show counts only; keep it that way.
 
-4. Check, loading the keys in the same command (never print them):
+## 0. Find the libraries' folder
 
-   ```sh
-   set -a; . ./.env; set +a; npm run check:setup
-   ```
+- If this folder has `scripts/libraries.mjs`, work here.
+- Else, if a folder `community-distributed-library` here has it, work there (`cd` into it first).
+- Else ask where they keep it. With no copy at all, fetch the code as the `open-a-library` skill
+  does (its step 0), then ask them to put back their saved `libraries.json`, `.keys/` and `.env`.
 
-   Email now goes through Cloudflare Email Sending. If the check says **Email Sending is off** for a
-   domain, run the command it gives (`npx wrangler email sending enable <domain>`) with the keys
-   loaded. If it says the token **cannot reach Email Sending**, ask them to add **Email Sending:
-   Edit** to the token in Cloudflare (**My Profile** > **API Tokens**, edit), then check again.
-   Once it passes, `RESEND_API_KEY` in `.env` is no longer used; they can remove it.
+## 1. Their libraries
 
-5. Deploy the shared book lookup first, then every library in the order `libraries.json` lists
-   them:
+Check `libraries.json` exists. If not, they have no library yet: offer the `open-a-library` skill,
+or ask them to restore their backup of the file.
 
-   ```sh
-   set -a; . ./.env; set +a; npm run deploy -- shared && npm run deploy -- all
-   ```
+## 2. Get the new code
 
-   Each library gets its database changes, then its Workers. If one library fails, the others still
-   go; read the error, fix it, and deploy that one again with `npm run deploy -- <slug>`.
+It must not touch `libraries.json`, `.keys/` or `.env`; both ways below leave them alone.
 
-6. Bring the ops MCP and the alerts up to date, for every library in `libraries.json` (each
-   changes only what it made, and is safe to run again):
+- **A git clone** (there is a `.git` folder): run `git status --short`. If they changed files
+  themselves, ask before pulling over them. Then `git pull`.
+- **A downloaded copy** (no `.git`): see what would change, tell them in one line (how many files),
+  then do it:
 
-   ```sh
-   set -a; . ./.env; set +a; npm run ops && npm run observe
-   ```
+  ```sh
+  node scripts/update-code.mjs --dry-run
+  node scripts/update-code.mjs
+  ```
 
-   Each library's admins are told when it breaks, and every admin when something the libraries
-   share breaks. If it says there is **nobody to tell**, ask who should hear (usually the person
-   themselves) and run it again with `-- --email <address>`. If it says the token
-   needs a permission, ask them to add it to the token in Cloudflare (**My Profile** > **API Tokens**,
-   edit), then run it again.
+Then `npm install`.
 
-7. Run `npm run probe`: every library answers, its health route says each part works and no job
-   is late. Tell them it is done.
+## 3. Check the setup
+
+```sh
+set -a; . ./.env; set +a; npm run check:setup
+```
+
+Email now goes through Cloudflare Email Sending. If the check says **Email Sending is off** for a
+domain, run the command it gives (`npx wrangler email sending enable <domain>`) with the keys loaded.
+If it says the token **cannot reach Email Sending**, ask them to add **Email Sending: Edit** to the
+token in Cloudflare (**My Profile** > **API Tokens**, edit), then check again. Once it passes,
+`RESEND_API_KEY` in `.env` is no longer used; they can remove it.
+
+## 4. Back up every library
+
+Each library already saves a snapshot every night, and Cloudflare keeps 30 days of each database
+(D1 Time Travel). Take a fresh one now, so the copy is from just before the release.
+
+- **With the ops MCP** (tools such as `fleet_status`, `take_backup`): say "I'll take a backup of
+  every library now", and on their yes call `take_backup` with `confirm: true` for each slug in
+  `libraries.json`. Each should come back with a key such as `d1/<today>.sql`.
+- **Without it:** save a copy of each library's database on this computer, outside the code folder.
+  It holds members' details: never open or print it, and tell them to keep the folder private.
+
+  ```sh
+  mkdir -p ~/cdl-backups && chmod 700 ~/cdl-backups
+  set -a; . ./.env; set +a; for slug in $(node -p 'require("./libraries.json").libraries.map((l) => l.slug).join(" ")'); do npx wrangler d1 export "$slug-core" --remote -c "$(node scripts/config.mjs "$slug" core)" --output ~/cdl-backups/"$slug"-core-$(date -u +%Y%m%dT%H%M%SZ).sql || break; done
+  ```
+
+If a backup fails, stop and find out why (the `handle-alert` skill's `backup-missing` runbook)
+before releasing.
+
+## 5. Rehearse the database changes
+
+```sh
+set -a; . ./.env; set +a; npm run rehearse
+```
+
+For each library it copies the databases to this computer, applies the waiting changes to the copy,
+and compares the row count of every table, then removes the copies. Production is only read. It
+says **no changes waiting**, or lists each table as `ok`, `new` or `DIFF`.
+
+- All `ok` or `new`, and **✓** at the end: go on.
+- Any `DIFF` or **✗**: do not release. Tell them plainly that a change would lose or alter data.
+  Read the new migration files (`services/core/migrations/`, `services/convo/migrations/`): if one
+  says it means to remove or change exactly those rows, explain that and ask; otherwise stop and
+  report it as a problem with the update (an issue on GitHub, with the table names and counts only).
+
+## 6. One library first
+
+Release to the library where a problem would hurt least first: one meant for trying things, such as
+`staging`, if `libraries.json` has one; otherwise ask them which. Say which, and get a yes:
+
+```sh
+set -a; . ./.env; set +a; node scripts/deploy.mjs <slug>
+```
+
+It applies the database changes, then the Workers. Then check it:
+
+- `npm run probe`: every library answers and no job is late.
+- With the ops MCP, `library_health` for that slug: every part works and no check fails.
+- Ask them to open the library and sign in.
+
+If anything is wrong, stop here: the other libraries are still on the old code. Use the
+`handle-alert` skill's way of working to find out why.
+
+## 7. Everyone else, then the shared Workers
+
+Say how many libraries are left and get a yes, then:
+
+```sh
+set -a; . ./.env; set +a; node scripts/deploy.mjs all
+set -a; . ./.env; set +a; node scripts/deploy.mjs shared
+```
+
+`all` goes through `libraries.json` in order (the first library again too, which changes nothing).
+If one library fails, the others still go; read the error, fix it, and deploy that one again with
+`node scripts/deploy.mjs <slug>`. `shared` is the book lookup and the other Workers every library
+uses.
+
+## 8. Alerts and the ops MCP
+
+Bring them up to date for every library (each changes only what it made, and is safe to run again):
+
+```sh
+set -a; . ./.env; set +a; npm run ops && npm run observe
+```
+
+If it says there is **nobody to tell**, ask who should hear (usually the person themselves) and run
+it again with `-- --email <address>`. If it says the token needs a permission, ask them to add it in
+Cloudflare (**My Profile** > **API Tokens**, edit), then run it again.
+
+## 9. Check again
+
+`npm run probe`, and with the ops MCP `fleet_status`: every library works, no check fails, no job
+is late. Tell them it is done, one line per library.

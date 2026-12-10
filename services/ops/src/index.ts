@@ -21,7 +21,7 @@ import { TOOLS } from "./tools.ts";
 
 const PROTOCOL = "2025-06-18";
 const INSTRUCTIONS =
-	"Questions about the community libraries this operator runs. Start with fleet_status. Answers are counts, ids and statuses: no member is ever named. run_check and take_backup change nothing members see, but ask the operator before calling them with confirm: true. For a fix, explain_alert gives the runbook and a prompt for Claude Code in the repository; never deploy.";
+	"Questions about the community libraries this operator runs. Start with fleet_status. Answers are counts, ids and statuses: no member is ever named. run_check and take_backup change nothing members see, but ask the operator before calling them with confirm: true. For a fix, explain_alert gives the runbook and a prompt for Claude Code in the repository (the handle-alert skill of the community-library plugin follows it); never deploy.";
 
 interface Message {
 	jsonrpc: "2.0";

@@ -400,6 +400,7 @@ A runbook gives a ready prompt for Claude Code in this repository.
 [runbooks/README.md](runbooks/README.md) holds the template, what an agent may do alone, what it
 must ask first, and how to send Issues to a Claude Code routine (set up by hand, because the routine
 is the operator's own). The ops tool `explain_alert` fills the same prompt from the evidence. The
+`handle-alert` skill of the `community-library` plugin follows a runbook within those bounds. The
 prompt starts from the evidence, and stops if the evidence does not point to a cause.
 
 ## Layer 4: asking questions (ops MCP)
