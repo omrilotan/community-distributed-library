@@ -1046,3 +1046,15 @@ footer a {
 	margin-block-start: 0.75rem;
 	color: var(--muted);
 }
+
+/* The setup card spans the row, so its commands fit on one line; the two
+   after it sit side by side beneath. */
+@media (min-width: 48rem) {
+	.features.lead-wide {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.features.lead-wide > li:first-child {
+		grid-column: 1 / -1;
+	}
+}
