@@ -2,10 +2,20 @@
 -- CHECK in place, so loans is rebuilt: the same columns, constraints and
 -- indexes, 'given' among the outcomes, and the four columns a proposal to give
 -- needs. Tables that refer to loans(id) keep referring to it by name; the
--- foreign key check waits until the rebuilt table is back.
+-- foreign key check waits until the rebuilt table is back, and the rows go
+-- back into a table that is itself called loans (rows put in under another
+-- name and renamed would leave the check counting them as missing).
+--
+-- Dropping loans deletes its rows first, and held_notices says ON DELETE
+-- CASCADE, so every held notice would go with them (deferring the foreign
+-- key check does not stop that). They wait in a scratch table meanwhile.
 PRAGMA defer_foreign_keys = on;
 
-CREATE TABLE loans_new (
+CREATE TABLE held_notices_keep AS SELECT id, loan_id, message, send_at FROM held_notices;
+CREATE TABLE loans_keep AS SELECT * FROM loans;
+
+DROP TABLE loans;
+CREATE TABLE loans (
 	id               TEXT PRIMARY KEY,
 	copy_id          TEXT NOT NULL REFERENCES copies(id),
 	borrower_id      TEXT NOT NULL REFERENCES members(id),
@@ -39,7 +49,7 @@ CREATE TABLE loans_new (
 	give_note        TEXT
 );
 
-INSERT INTO loans_new (
+INSERT INTO loans (
 	id, copy_id, borrower_id, lender_id, community_id, status, outcome, message,
 	requested_at, decided_at, started_at, due_at, closed_at, previous_loan_id,
 	borrower_nudged_at, lender_nudged_at, reminded_unanswered_at, reminded_due_at,
@@ -52,10 +62,12 @@ SELECT
 	borrower_nudged_at, lender_nudged_at, reminded_unanswered_at, reminded_due_at,
 	reminded_overdue_at, escalated_at, relay_from, extensions, quantity, of_set,
 	lost_mark, relay_nudged_at
-FROM loans;
+FROM loans_keep;
+DROP TABLE loans_keep;
 
-DROP TABLE loans;
-ALTER TABLE loans_new RENAME TO loans;
+INSERT INTO held_notices (id, loan_id, message, send_at)
+SELECT id, loan_id, message, send_at FROM held_notices_keep;
+DROP TABLE held_notices_keep;
 
 CREATE INDEX loans_borrower ON loans(borrower_id, status);
 CREATE INDEX loans_lender ON loans(lender_id, status);
@@ -81,4 +93,4 @@ ALTER TABLE copies ADD COLUMN give_away INTEGER NOT NULL DEFAULT 0 CHECK (give_a
 ALTER TABLE copies ADD COLUMN given_from_loan TEXT REFERENCES loans(id);
 
 -- An offer on an ask can be an offer to give.
-ALTER TABLE ask_offers ADD COLUMN give INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE ask_offers ADD COLUMN give INTEGER NOT NULL DEFAULT 0 CHECK (give IN (0, 1));
