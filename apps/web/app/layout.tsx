@@ -23,6 +23,7 @@ import { ServiceWorker } from "./service-worker.tsx";
 import { PageTools } from "./page-tools.tsx";
 import { agentHint } from "../lib/agent-hint.ts";
 import { FormGuard } from "./form-guard.tsx";
+import { FoldValues } from "./fold-values.tsx";
 
 /** Every page's defaults; the title is the library's name in the reader's language. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -194,6 +195,7 @@ export default async function RootLayout({
 				{/* An agent in the browser gets the MCP server's tools (WebMCP). */}
 				{signedIn ? <PageTools /> : null}
 				<FormGuard />
+				<FoldValues />
 				<header className="topbar">
 					<div className="topbar-inner">
 						<a className="brand" href="/">

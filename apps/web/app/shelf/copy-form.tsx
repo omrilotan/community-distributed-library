@@ -64,7 +64,13 @@ export function LendingCard({
 				<details className="fold-row">
 					<summary>
 						<span>{t.loanLength}</span>
-						<span className="fold-value">
+						<span
+							className="fold-value"
+							data-live
+							data-none={loanDaysDefault}
+							data-one={t.loanLengthDays(1)}
+							data-many={t.loanLengthDays(2).replace("2", "{n}")}
+						>
 							{loanDays ? t.loanLengthDays(loanDays) : loanDaysDefault}
 						</span>
 					</summary>
@@ -113,8 +119,13 @@ export function NoteCard({
 			<details className="fold-row">
 				<summary>
 					<span>{t.noteForBorrowers}</span>
-					<span className="fold-value">
-						<bdi>{note || t.foldNone}</bdi>
+					<span
+						className="fold-value"
+						dir="auto"
+						data-live
+						data-none={t.foldNone}
+					>
+						{note || t.foldNone}
 					</span>
 				</summary>
 				<div className="fold-body">
@@ -189,7 +200,9 @@ export function TagFold({
 		<details className="fold-row">
 			<summary>
 				<span>{things ? t.categoryLegend : t.foldTags}</span>
-				<span className="fold-value">{summary}</span>
+				<span className="fold-value" data-live data-none={t.foldNone}>
+					{summary}
+				</span>
 			</summary>
 			<div className="fold-body">
 				<TagPicker

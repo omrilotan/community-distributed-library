@@ -54,6 +54,12 @@ test.describe("a library of things", () => {
 			.locator("details.fold-row", { has: page.locator("#brand") })
 			.locator("summary")
 			.click();
+		// Each detail field keeps room above its label.
+		const [brand, model] = await Promise.all([
+			page.locator("#brand").boundingBox(),
+			page.locator("label[for=model]").boundingBox(),
+		]);
+		expect(model!.y - (brand!.y + brand!.height)).toBeGreaterThanOrEqual(8);
 		await page.locator("#brand").fill("Werner");
 		await page.locator("#needs").fill("A second pair of hands");
 		await page.locator("#link").fill("https://www.wernerco.com/ladders");

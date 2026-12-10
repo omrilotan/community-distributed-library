@@ -3977,7 +3977,9 @@ button.photos-act:hover {
 }
 
 /* Inside a card the section names lead; field labels step back. */
-.form-card label,
+/* Plain field labels only: a label that is a button (a cover, photos) or a
+   chip keeps its own look. */
+.form-card label:not([class]),
 .form-card legend,
 .form-card .picker-label {
 	margin: 0 0 0.25rem;
@@ -3987,8 +3989,17 @@ button.photos-act:hover {
 	font-weight: 500;
 }
 
-.form-card :is(input:not([type="checkbox"], [type="radio"]), select) {
+.form-card
+	:is(
+		input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"]),
+		select
+	) {
 	block-size: 2.75rem;
+}
+
+/* Fields one after another inside a fold: room above each label. */
+.fold-body > label:not([class]):not(:first-child) {
+	margin-block-start: 0.75rem;
 }
 
 .form-card fieldset {
@@ -4176,23 +4187,50 @@ button.photos-act:hover {
 	cursor: pointer;
 }
 
+/* The track at the end of the row; the knob slides along it toward the
+   end when on, in either direction of writing. */
 .switch-row::after {
 	content: "";
 	flex: none;
 	margin-inline-start: auto;
 	inline-size: 2.75rem;
 	block-size: 1.625rem;
+	border: 1px solid transparent;
 	border-radius: 0.8125rem;
-	background: var(--line-strong)
-		radial-gradient(circle, var(--surface) 0.625rem, transparent 0.6875rem)
-		no-repeat;
-	background-position: 0 center;
-	background-size: 1.625rem 1.625rem;
+	background: var(--line-strong);
+	box-sizing: border-box;
 }
 
 .switch-row:has(:checked)::after {
-	background-color: var(--accent);
-	background-position: 100% center;
+	background: var(--accent);
+}
+
+.switch-row::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: calc(0.875rem + 2.75rem - 1.25rem - 0.1875rem);
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	border-radius: 50%;
+	background: var(--surface);
+	transform: translateY(-50%);
+	transition: inset-inline-end 0.15s;
+}
+
+.switch-row:has(:checked)::before {
+	inset-inline-end: calc(0.875rem + 0.1875rem);
+}
+
+/* High contrast: the knob keeps a shape when colours are taken away. */
+@media (forced-colors: active) {
+	.switch-row::before {
+		border: 2px solid CanvasText;
+	}
+
+	.switch-row:has(:checked)::before {
+		background: CanvasText;
+	}
 }
 
 /* Picking tags, anywhere: each a big chip, the box hidden and the chip

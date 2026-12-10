@@ -57,6 +57,18 @@ export function FormGuard() {
 				fold = fold.parentElement?.closest("details") ?? null
 			)
 				fold.open = true;
+			// Still out of sight (a setting hidden by another choice, such as a
+			// loan length once the book is given away): it does not apply, so
+			// it goes back to what it was and the form is sent again.
+			if (
+				field instanceof HTMLInputElement &&
+				!field.checkVisibility() &&
+				field.value !== field.defaultValue
+			) {
+				field.value = field.defaultValue;
+				const form = field.form;
+				if (form) window.setTimeout(() => form.requestSubmit(), 0);
+			}
 		};
 		document.addEventListener("submit", onSubmit);
 		document.addEventListener("invalid", onInvalid, true);

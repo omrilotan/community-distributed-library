@@ -71,4 +71,12 @@ test.describe("adding a book", () => {
 			note: "Signed copy",
 		});
 	});
+
+	test("labels that are buttons keep their size inside a card", async ({
+		page,
+	}) => {
+		await page.goto("/shelf/add");
+		const cover = page.locator("label.picker-choose");
+		expect((await cover.boundingBox())!.height).toBeGreaterThanOrEqual(36);
+	});
 });

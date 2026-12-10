@@ -108,7 +108,14 @@ export function ThingForm({
 						<details className="fold-row">
 							<summary>
 								<span>{t.thingDetails}</span>
-								<span className="fold-value">{t.foldNone}</span>
+								<span
+									className="fold-value"
+									dir="auto"
+									data-live
+									data-none={t.foldNone}
+								>
+									{t.foldNone}
+								</span>
 							</summary>
 							<div className="fold-body thing-details">
 								<p className="callout callout-warn">{t.thingSafety}</p>

@@ -84,6 +84,7 @@ test.describe("editing your own copy", () => {
 
 	test("a wrong value in a closed fold opens it", async ({ page }) => {
 		await page.goto(`/shelf/${copyId}`);
+		await expect(page.locator("html")).toHaveAttribute("data-form-guard", "on");
 		await page
 			.locator("#loanDays")
 			.evaluate((field: HTMLInputElement) => (field.value = "500"));
@@ -134,5 +135,79 @@ test.describe("editing your own copy", () => {
 			data: { giveAway: false, lending: "lendable" },
 		});
 		await request.dispose();
+	});
+
+	test("the switch's knob moves to the end of the line, in either language", async ({
+		page,
+	}) => {
+		const knobAt = async (locale: string) => {
+			await page.context().addCookies([
+				{
+					name: "locale",
+					value: locale,
+					url: process.env.WEB_URL ?? "http://localhost:3000",
+				},
+			]);
+			await page.goto(`/shelf/${copyId}`);
+			await page
+				.locator("input[name=lending][value=lendable]")
+				.check({ force: true });
+			const row = page.locator(".switch-row");
+			if (!(await row.locator("input").isChecked())) await row.click();
+			await expect(row.locator("input")).toBeChecked();
+			const [knob, box] = await Promise.all([
+				row.evaluate((element) => {
+					const style = getComputedStyle(element, "::before");
+					return {
+						left: parseFloat(style.left),
+						width: parseFloat(style.width),
+					};
+				}),
+				row.boundingBox(),
+			]);
+			return knob.left + knob.width / 2 > box!.width / 2 ? "right" : "left";
+		};
+		expect(await knobAt("en")).toBe("right");
+		expect(await knobAt("he")).toBe("left");
+		await page.context().clearCookies({ name: "locale" });
+	});
+
+	test("a wrong loan length hidden by another choice does not stop the save", async ({
+		page,
+	}) => {
+		await page.goto(`/shelf/${copyId}`);
+		await expect(page.locator("html")).toHaveAttribute("data-form-guard", "on");
+		await page.getByLabel(/^Lend it/).check();
+		await page
+			.locator("#loanDays")
+			.evaluate((field: HTMLInputElement) => (field.value = "500"));
+		await page.getByLabel(/^Not for now/).check();
+		await page.locator("#copy-edit .save-bar button").click();
+		await expect(page.getByText("Saved.")).toBeVisible();
+		await page.getByLabel(/^Lend it/).check();
+		await page.locator("#copy-edit .save-bar button").click();
+		await expect(page.getByText("Saved.")).toBeVisible();
+	});
+
+	test("a fold shows what was just typed into it", async ({ page }) => {
+		await page.goto(`/shelf/${copyId}`);
+		await expect(page.locator("html")).toHaveAttribute("data-form-guard", "on");
+		const note = page.locator("details.fold-row", {
+			hasText: "Note for borrowers",
+		});
+		await note.locator("summary").click();
+		await page.locator("#note").fill("Coffee stain on page 3");
+		await expect(note.locator(".fold-value")).toHaveText(
+			"Coffee stain on page 3",
+		);
+		const tags = page.locator("details.fold-row", { hasText: "Tags" });
+		await tags.locator("summary").click();
+		const chip = tags.locator("label.chip-check").first();
+		const wasChecked = await chip.locator("input").isChecked();
+		await chip.click();
+		const label = (await chip.innerText()).replace("✓", "").trim();
+		if (wasChecked)
+			await expect(tags.locator(".fold-value")).not.toContainText(label);
+		else await expect(tags.locator(".fold-value")).toContainText(label);
 	});
 });

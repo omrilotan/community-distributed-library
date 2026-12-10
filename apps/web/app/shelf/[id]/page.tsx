@@ -337,8 +337,13 @@ export default async function ManageCopyPage({
 										<details className="fold-row">
 											<summary>
 												<span>{t.thingDetails}</span>
-												<span className="fold-value">
-													<bdi>{detailSummary || t.foldNone}</bdi>
+												<span
+													className="fold-value"
+													dir="auto"
+													data-live
+													data-none={t.foldNone}
+												>
+													{detailSummary || t.foldNone}
 												</span>
 											</summary>
 											<div className="fold-body thing-details">
