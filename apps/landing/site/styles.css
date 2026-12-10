@@ -273,6 +273,13 @@ main > section {
 	max-inline-size: 30rem;
 }
 
+/* Bring your own AI, said once, right under the promise. */
+.hero p.hero-ai {
+	color: var(--ink);
+	font-weight: 500;
+	margin-block-end: 1rem;
+}
+
 .actions {
 	display: flex;
 	flex-wrap: wrap;
@@ -896,6 +903,26 @@ footer {
 
 footer a {
 	color: var(--muted);
+}
+
+/* Three things you might say, in your own words. */
+.asks {
+	list-style: none;
+	padding: 0;
+	margin-block: 1.25rem;
+	display: grid;
+	gap: 0.5rem;
+}
+
+.asks li {
+	font-size: 1.125rem;
+	padding-inline-start: 1rem;
+	border-inline-start: 3px solid var(--accent);
+}
+
+/* The note for whoever runs a library, under the invitation. */
+.open .open-intro h3 {
+	margin-block: 2rem 0.5rem;
 }
 
 /* Four things an assistant does: two by two, never three and one. */
