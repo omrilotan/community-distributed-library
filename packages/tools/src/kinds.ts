@@ -33,6 +33,9 @@ export const KINDS: Record<string, { kind: Kind; destructive?: boolean }> = {
 	update_copy: { kind: "own", destructive: true },
 	join_waitlist: { kind: "own" },
 	leave_waitlist: { kind: "own", destructive: true },
+	withdraw_keep: { kind: "own" },
+	set_give_away: { kind: "own" },
+	extend_pause: { kind: "own" },
 
 	// Tags and a book's details are shared by every copy of it.
 	set_item_tags: { kind: "others", destructive: true },
@@ -45,6 +48,9 @@ export const KINDS: Record<string, { kind: Kind; destructive?: boolean }> = {
 	report_problem: { kind: "others" },
 	nudge: { kind: "others" },
 	post_loan_message: { kind: "others" },
+	ask_to_keep: { kind: "others" },
+	answer_keep: { kind: "others", destructive: true },
+	report_missed_handoff: { kind: "others" },
 
 	// The admin's view of how the library is doing: reads, and checks run
 	// again, which change nothing anybody sees.
