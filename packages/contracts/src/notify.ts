@@ -250,6 +250,8 @@ export const GiveMessage = z.object({
 	by: z.enum(["borrower", "lender"]),
 	/** The line that came with a proposal. */
 	note: z.string().nullable().optional(),
+	/** Others wait for it: the new owner's copy goes back, it is not kept. */
+	waiting: z.boolean().optional(),
 });
 
 /** A given book is on its way back to the shelf, or is back. */
@@ -262,6 +264,8 @@ export const ShelfReturnMessage = z.object({
 	bookTitle: z.string(),
 	at: Timestamp,
 	stage: z.enum(["soon", "back"]),
+	/** Others wait for it: no keeping it to themselves, only a later date. */
+	waiting: z.boolean().optional(),
 });
 
 export const Message = z.discriminatedUnion("kind", [

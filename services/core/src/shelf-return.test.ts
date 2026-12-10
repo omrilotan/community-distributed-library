@@ -52,7 +52,9 @@ const sent = async () =>
 	(
 		await (
 			env.NOTIFY as unknown as {
-				sentMessages(): Promise<{ kind: string; stage?: string; to: string }[]>;
+				sentMessages(): Promise<
+					{ kind: string; stage?: string; to: string; waiting?: boolean }[]
+				>;
 			}
 		).sentMessages()
 	).filter((message) => message.kind === "shelf_return");
@@ -64,6 +66,19 @@ const wait = (member: string) =>
 		.run();
 
 describe("a given item goes back on the shelf", () => {
+	for (const waiting of [false, true])
+		it(`the week's notice says whether others wait (${waiting})`, async () => {
+			const mail = async (waiting: boolean) => {
+				const id = await given();
+				if (waiting) await wait(NOA);
+				await pauseAt(id, now() + 6 * DAY + 3600);
+				const before = (await sent()).length;
+				await runReminders(env);
+				return (await sent()).slice(before)[0];
+			};
+			expect(await mail(waiting)).toMatchObject({ waiting });
+		});
+
 	it("the copy shows its history and date", async () => {
 		const id = await given();
 		const copy = (await as(SAM).get(`/v1/copies/${id}`)).body;

@@ -27,7 +27,7 @@ import { relayed, slotEnd } from "./routes-handoffs.ts";
 import { markRead, unreadByLoan } from "./unread.ts";
 import { joinGroupHandoff, titles } from "./loan-groups.ts";
 import { listCopies } from "./listings.ts";
-import { give } from "./gifts.ts";
+import { give, someoneWaiting } from "./gifts.ts";
 
 export const loans = new Hono<{ Bindings: Env }>();
 
@@ -703,6 +703,7 @@ function tellGive(
 	stage: "proposed" | "agreed" | "declined",
 	by: "borrower" | "lender",
 	note?: string | null,
+	waiting?: boolean,
 ) {
 	c.executionCtx.waitUntil(
 		tell(c.env, {
@@ -715,6 +716,7 @@ function tellGive(
 			stage,
 			by,
 			...(note ? { note } : {}),
+			...(waiting === undefined ? {} : { waiting }),
 		}).catch((error: unknown) => log.error("loans.notify_failed", {}, error)),
 	);
 }
@@ -813,7 +815,24 @@ loans.post("/v1/loans/:id/give/answer", async (c) => {
 	}
 	const given = await give(c.env, c.executionCtx, id, now());
 	if (!given) return json(c, movedOn());
-	tellGive(c, party, me, proposer, "agreed", by);
+	// Only the new owner is told what happens next, and whether they may keep it.
+	const where = await c.env.DB.prepare(
+		`SELECT l.community_id, e.work_id FROM loans l
+		   JOIN copies c ON c.id = l.copy_id JOIN editions e ON e.id = c.edition_id
+		  WHERE l.id = ?`,
+	)
+		.bind(id)
+		.first<{ community_id: string; work_id: string }>();
+	const waiting =
+		by === "borrower" && where
+			? (await someoneWaiting(
+					c.env,
+					where.work_id,
+					where.community_id,
+					party.borrower.id,
+				)) > 0
+			: undefined;
+	tellGive(c, party, me, proposer, "agreed", by, undefined, waiting);
 	return c.json({ newCopyId: given.newCopyId });
 });
 

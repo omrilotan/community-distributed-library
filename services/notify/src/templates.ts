@@ -283,10 +283,13 @@ function moderatorDigest(message: ModeratorDigestMessage): Rendered {
 /** Keeping an item at the end of a loan: asked, answered, or moved to the queue. */
 function loanGive(message: GiveMessage): Rendered {
 	const he = message.locale === "he";
-	// The title carries what it is, so the wording needs no "book" or "tool".
+	const things = message.libraryType === "things";
+	const noun = things ? "הפריט" : "הספר";
 	const item = he ? `«${message.bookTitle}»` : `“${message.bookTitle}”`;
 	const name = message.otherName;
-	const note = message.note ? `\n\n“${message.note}”` : "";
+	// The line that came with a proposal belongs to the proposal alone.
+	const note =
+		message.stage === "proposed" && message.note ? `\n\n“${message.note}”` : "";
 	const done = he
 		? "בעמוד ההשאלה אפשר לראות מה קרה."
 		: "The loan page shows what happened.";
@@ -325,12 +328,12 @@ function loanGive(message: GiveMessage): Rendered {
 						? {
 								subject: `${item} שלכם`,
 								lead: `${name} הסכים/ה: ${item} שלכם, אין צורך להחזיר.`,
-								tail: "הוא יישאר אצלכם 30 יום, ואז יחזור למדף הספרייה אלא אם תבחרו לשמור אותו.",
+								tail: afterPause(true, noun, message.waiting),
 							}
 						: {
 								subject: `${item} is yours`,
 								lead: `${name} said yes: ${item} is yours, and there is nothing to return.`,
-								tail: "It rests with you for 30 days, then goes back on the library shelf unless you choose to keep it.",
+								tail: afterPause(false, noun, message.waiting),
 							}
 					: he
 						? {
@@ -374,12 +377,12 @@ function loanGive(message: GiveMessage): Rendered {
 			copy = he
 				? {
 						subject: `${item} ניתן במתנה, אתם ברשימת ההמתנה`,
-						lead: `${item}, שביקשתם, ניתן במתנה ל${name}, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה שלו.`,
-						tail: "המקום נשמר לפי המועד שבו ביקשתם. כשיחזור למדף הספרייה תקבלו הצעה.",
+						lead: `${item}, שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של ${noun}.`,
+						tail: `המקום נשמר לפי המועד שבו ביקשתם. כש${noun} יחזור למדף הספרייה תקבלו הצעה.`,
 					}
 				: {
 						subject: `${item} was given away, you are on the waiting list`,
-						lead: `${item}, which you asked for, was given to ${name}, so your request is closed. You are now on the waiting list for it.`,
+						lead: `${item}, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.`,
 						tail: "You keep your place from when you asked. When it is back on the library shelf, you will be offered it.",
 					};
 			break;
@@ -387,9 +390,25 @@ function loanGive(message: GiveMessage): Rendered {
 	return wrap(message.locale, copy.subject, copy.lead, message.url, copy.tail);
 }
 
+/** What happens after a gift's pause, for the new owner; the date may move. */
+function afterPause(
+	he: boolean,
+	noun: string,
+	waiting: boolean | undefined,
+): string {
+	if (he)
+		return waiting
+			? `${noun} יישאר אצלכם 30 יום ואז יחזור למדף הספרייה, כי שכנים מחכים לו. אם צריך עוד זמן, אפשר לדחות את המועד בעמוד שלו.`
+			: `${noun} יישאר אצלכם 30 יום ואז יחזור למדף הספרייה. אם צריך עוד זמן, אפשר לדחות את המועד, או לשמור אותו לעצמכם, בעמוד שלו.`;
+	return waiting
+		? "It stays with you for 30 days, then goes back on the library shelf, as neighbours are waiting for it. If you need longer, you can push the date back on its page."
+		: "It stays with you for 30 days, then goes back on the library shelf. You can push the date back on its page, or keep it to yourself there.";
+}
+
 /** A given item is about to go back on the library shelf, or has. */
 function shelfReturn(message: ShelfReturnMessage): Rendered {
 	const he = message.locale === "he";
+	const noun = message.libraryType === "things" ? "הפריט" : "הספר";
 	const item = he ? `«${message.bookTitle}»` : `“${message.bookTitle}”`;
 	const date = new Date(message.at * 1000).toLocaleDateString(
 		he ? "he-IL" : "en-GB",
@@ -400,18 +419,22 @@ function shelfReturn(message: ShelfReturnMessage): Rendered {
 			? he
 				? {
 						subject: `${item} חוזר למדף הספרייה ב־${date}`,
-						lead: `${item}, שקיבלתם, יחזור למדף הספרייה ב־${date} וכל השכנים יוכלו לשאול אותו.`,
-						tail: "רוצים לשמור אותו? בעמוד שלו אפשר לבחור אם להשאיל אותו עכשיו או לשמור אותו לעצמכם.",
+						lead: `${item}, שקיבלתם, יחזור למדף הספרייה ב־${date} וכל השכנים יוכלו לשאול את ${noun}.`,
+						tail: message.waiting
+							? `שכנים מחכים ל${noun}. אם צריך עוד זמן, אפשר לדחות את המועד בעמוד שלו.`
+							: `אם צריך עוד זמן, אפשר לדחות את המועד בעמוד של ${noun}, או לשמור אותו לעצמכם שם.`,
 					}
 				: {
 						subject: `${item} goes back on the library shelf on ${date}`,
 						lead: `${item}, which you were given, goes back on the library shelf on ${date}, and neighbours will be able to borrow it.`,
-						tail: "Want to keep it? On its page you can lend it now or keep it to yourself.",
+						tail: message.waiting
+							? "Neighbours are waiting for it. If you need longer, you can push the date back on its page."
+							: "If you need longer, you can push the date back on its page, or keep it to yourself there.",
 					}
 			: he
 				? {
 						subject: `${item} חזר למדף הספרייה`,
-						lead: `${item} חזר למדף הספרייה, ושכנים יכולים לשאול אותו שוב.`,
+						lead: `${item} חזר למדף הספרייה, ושכנים יכולים לשאול את ${noun} שוב.`,
 						tail: "אפשר לשנות זאת בכל עת בעמוד שלו.",
 					}
 				: {
