@@ -46,13 +46,27 @@ export function FormGuard() {
 				unlock(form);
 			}
 		};
+		// A field that is wrong inside a closed fold: open the fold, so the
+		// browser can show the field and say what is wrong.
+		const onInvalid = (event: Event) => {
+			const field = event.target;
+			if (!(field instanceof Element)) return;
+			for (
+				let fold = field.closest("details");
+				fold;
+				fold = fold.parentElement?.closest("details") ?? null
+			)
+				fold.open = true;
+		};
 		document.addEventListener("submit", onSubmit);
+		document.addEventListener("invalid", onInvalid, true);
 		window.addEventListener("pageshow", onShow);
 		// Says it is listening, for anything that needs to know (the tests do).
 		document.documentElement.dataset.formGuard = "on";
 		return () => {
 			delete document.documentElement.dataset.formGuard;
 			document.removeEventListener("submit", onSubmit);
+			document.removeEventListener("invalid", onInvalid, true);
 			window.removeEventListener("pageshow", onShow);
 		};
 	}, []);
