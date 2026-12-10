@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
 	COVER_ASPECT,
 	MAX_ZOOM,
@@ -30,8 +30,20 @@ export interface CoverPickerLabels {
  *
  * The real `cover` file input exists only here, so without JavaScript no
  * cover can be attached — by design, not by accident.
+ *
+ * Given `current`, it sits on the cover it replaces: the button lies over the
+ * picture, and the frame takes the picture's place once an image is chosen.
+ * `form` ties its field to a form it is not inside.
  */
-export function CoverPicker({ labels }: { labels: CoverPickerLabels }) {
+export function CoverPicker({
+	labels,
+	current,
+	form,
+}: {
+	labels: CoverPickerLabels;
+	current?: ReactNode;
+	form?: string;
+}) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const fileRef = useRef<HTMLInputElement>(null);
 	const [image, setImage] = useState<ImageBitmap | null>(null);
@@ -149,19 +161,38 @@ export function CoverPicker({ labels }: { labels: CoverPickerLabels }) {
 		drag.current = null;
 	}
 
+	const chooser = (
+		<label className="picker-choose">
+			<input
+				type="file"
+				accept="image/*"
+				onChange={(event) => void choose(event.target.files?.[0])}
+			/>
+			<span>{image ? labels.change : labels.choose}</span>
+		</label>
+	);
+
 	return (
-		<div className="picker">
-			<label className="picker-choose">
-				<input
-					type="file"
-					accept="image/*"
-					onChange={(event) => void choose(event.target.files?.[0])}
-				/>
-				<span>{image ? labels.change : labels.choose}</span>
-			</label>
+		<div className={current ? "picker picker-on-cover" : "picker"}>
+			{current ? (
+				// The picture stays until another is chosen, the button on it.
+				<div className="picker-current" hidden={Boolean(image)}>
+					{current}
+					{chooser}
+				</div>
+			) : (
+				chooser
+			)}
 
 			{/* Submitted field. Filled with the crop on submit, never with the chosen file. */}
-			<input ref={fileRef} type="file" name="cover" hidden tabIndex={-1} />
+			<input
+				ref={fileRef}
+				type="file"
+				name="cover"
+				form={form}
+				hidden
+				tabIndex={-1}
+			/>
 
 			<canvas
 				ref={canvasRef}
@@ -199,6 +230,7 @@ export function CoverPicker({ labels }: { labels: CoverPickerLabels }) {
 							}
 						/>
 					</label>
+					{current ? chooser : null}
 					<button
 						type="button"
 						className="picker-remove"
