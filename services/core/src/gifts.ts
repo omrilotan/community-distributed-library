@@ -2,8 +2,6 @@ import { log } from "@cdl/contracts";
 import type { Env } from "./env.ts";
 import { emit } from "./events.ts";
 import { ulid } from "./ids.ts";
-import { dropStaleHandoffs } from "./stale-handoffs.ts";
-import { releaseHolds } from "./waitlist.ts";
 
 /** How long a given item stays with its new owner before it is lent again. */
 export const GIFT_PAUSE_DAYS = 30;
@@ -104,9 +102,50 @@ export async function give(
 		env.DB.prepare(
 			`UPDATE copies SET quantity = quantity - ?4 WHERE id = ?3 AND quantity > ?4 AND ${made}`,
 		).bind(newCopyId, loanId, loan.copy_id, loan.quantity),
-		// Nothing is held on a set, and C stays lendable if any is left.
-		...(whole ? [releaseHolds(env, loan.copy_id)] : []),
-		dropStaleHandoffs(env, loan.copy_id),
+		// Down to one, with that one asked for or out on a loan of the set: it
+		// is a single item from now on (single-item code reads `quantity = 1`),
+		// so its loan becomes an ordinary one and C takes the state a single
+		// item at that stage has. Otherwise a second neighbour could ask for
+		// it, or the waiting list be offered it, while it is promised or out.
+		// Its return or handover then moves C as for any single item.
+		env.DB.prepare(
+			`UPDATE loans SET of_set = 0
+			  WHERE copy_id = ?3 AND of_set = 1 AND status IN ('requested', 'accepted', 'active')
+			    AND (SELECT quantity FROM copies WHERE id = ?3 AND state != 'retired') = 1
+			    AND ${made}`,
+		).bind(newCopyId, loanId, loan.copy_id),
+		env.DB.prepare(
+			`UPDATE copies
+			    SET state = CASE WHEN EXISTS (SELECT 1 FROM loans o WHERE o.copy_id = ?3 AND o.status = 'active')
+			                     THEN 'on_loan' ELSE 'reserved' END,
+			        holder_id = coalesce((SELECT o.borrower_id FROM loans o WHERE o.copy_id = ?3 AND o.status = 'active'), owner_id)
+			  WHERE id = ?3 AND quantity = 1 AND state = 'shelved'
+			    AND EXISTS (SELECT 1 FROM loans o WHERE o.copy_id = ?3 AND o.status IN ('accepted', 'active'))
+			    AND ${made}`,
+		).bind(newCopyId, loanId, loan.copy_id),
+		// Nothing is held on a set, and C stays lendable if any is left. As
+		// releaseHolds, only for this call's gift.
+		...(whole
+			? [
+					env.DB.prepare(
+						`UPDATE waitlist SET offered_copy_id = NULL, offer_expires_at = NULL
+						  WHERE offered_copy_id = ?3 AND ${made}`,
+					).bind(newCopyId, loanId, loan.copy_id),
+				]
+			: []),
+		// As dropStaleHandoffs, only for this call's gift: handoffs on the given
+		// loan and the cancelled relays no longer have a stage to wait for.
+		env.DB.prepare(
+			`UPDATE handoffs SET status = 'cancelled'
+			  WHERE status IN ('proposed', 'agreed')
+			    AND loan_id IN (SELECT id FROM loans WHERE copy_id = ?3)
+			    AND NOT EXISTS (
+			      SELECT 1 FROM loans l
+			       WHERE l.id = handoffs.loan_id
+			         AND ((handoffs.direction = 'out' AND l.status = 'accepted')
+			           OR (handoffs.direction = 'back' AND l.status = 'active')))
+			    AND ${made}`,
+		).bind(newCopyId, loanId, loan.copy_id),
 	];
 	const written = await env.DB.batch<{ id: string }>(statements);
 	if (!written[0]?.meta.changes) return null;
