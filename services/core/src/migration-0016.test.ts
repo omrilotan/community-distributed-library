@@ -94,6 +94,7 @@ describe("migration 0016", () => {
 			"loans_accepted_waiting",
 			"loans_open_by_community",
 			"loans_requested_waiting",
+			"loans_give_active",
 		]) {
 			expect(indexes, name).toContain(name);
 		}

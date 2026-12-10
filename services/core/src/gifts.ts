@@ -152,6 +152,9 @@ export async function give(
 	const written = await env.DB.batch<{ id: string }>(statements);
 	if (!written[0]?.meta.changes) return null;
 	const cancelled = (written[5]?.results ?? []).map((row) => row.id);
+	// The outcome the feature exists for (its failure is give.failed, logged by
+	// the caller): ids and whether the whole copy went, nothing about people.
+	log.info("give.completed", { loanId, newCopyId, whole });
 
 	for (const id of [loanId, ...cancelled]) {
 		ctx.waitUntil(
@@ -183,7 +186,7 @@ export async function give(
  */
 async function tellQueued(env: Env, loanIds: string[], givenTo: string) {
 	const rows = await env.DB.prepare(
-		`SELECT m.email, m.locale, e.title, e.work_id
+		`SELECT r.borrower_id AS member_id, m.email, m.locale, e.title, e.work_id
 		   FROM loans r
 		   JOIN members m ON m.id = r.borrower_id
 		   JOIN memberships ms ON ms.member_id = r.borrower_id AND ms.community_id = r.community_id
@@ -193,6 +196,7 @@ async function tellQueued(env: Env, loanIds: string[], givenTo: string) {
 	)
 		.bind(givenTo, JSON.stringify(loanIds))
 		.all<{
+			member_id: string;
 			email: string;
 			locale: "en" | "he";
 			title: string;
@@ -210,7 +214,11 @@ async function tellQueued(env: Env, loanIds: string[], givenTo: string) {
 			stage: "queued",
 			by: "lender",
 		}).catch((error: unknown) =>
-			log.error("give.queued_notify_failed", { to: row.email }, error),
+			log.error(
+				"give.queued_notify_failed",
+				{ memberId: row.member_id },
+				error,
+			),
 		);
 }
 
@@ -279,6 +287,7 @@ export async function returnGivenToShelf(
 				.run();
 			if (!flipped.meta.changes) continue;
 			counts.back += 1;
+			log.info("shelf_return.back", { id: copy.id });
 			await onCopyAvailable(env, copy.id).catch((error: unknown) =>
 				log.error("waitlist.offer_failed", { id: copy.id }, error),
 			);

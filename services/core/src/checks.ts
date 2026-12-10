@@ -185,6 +185,33 @@ export const CHECKS: Check[] = [
 			),
 	},
 	{
+		name: "gift_unfinished",
+		runbook: "gift-unfinished.md",
+		severity: "critical",
+		means:
+			"A gift was handed over but the new owner did not get it: the loan is still open.",
+		// The hand-over tries once and the daily sweep retries: two days is both failing.
+		count: (env, at) =>
+			count(
+				env,
+				"SELECT COUNT(*) AS n FROM loans WHERE status = 'active' AND give = 1 AND started_at < ?",
+				at - 2 * DAY,
+			),
+	},
+	{
+		name: "gift_not_back",
+		runbook: "gift-unfinished.md",
+		severity: "warn",
+		means: "A given item is past its date but not back on the library shelf.",
+		// The daily pass flips it on the day; two days late means it did not.
+		count: (env, at) =>
+			count(
+				env,
+				"SELECT COUNT(*) AS n FROM copies WHERE paused_until IS NOT NULL AND paused_until < ? AND state != 'retired'",
+				at - 2 * DAY,
+			),
+	},
+	{
 		name: "push_gone",
 		runbook: "delivery-degraded.md",
 		severity: "info",
