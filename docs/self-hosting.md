@@ -254,6 +254,57 @@ Then remove `RESEND_API_KEY` from `.env`; the libraries no longer use it.
 Run `npm run provision` again with a different slug and address. Each library has its own members,
 books and data, and none of them can see another's.
 
+## Deploys in detail
+
+The `wrangler.jsonc` files describe one library for local development, with Workers named `cdl-*`.
+The libraries you run are listed in the manifest: `libraries.json` at the repository root, or the
+file `CDL_LIBRARIES` names. It holds each library's slug, address, sender, push public key, D1
+database IDs and OAuth KV namespace, plus the Cloudflare account and the shared Workers' database and
+addresses. `libraries.example.json` shows every field. Libraries are listed in release order: the
+first one gets every release first.
+
+A deploy writes one full config per library and Worker next to its template
+(`<dir>/wrangler.<slug>.json`, ignored by git) and deploys that file. Credentials come from `.env`.
+
+```sh
+set -a; . ./.env; set +a
+npm run deploy -- shared           # the shared Workers: book lookup, reports, landing page, ops
+npm run deploy -- all web          # one service, every library
+npm run deploy -- all core web     # after changing contracts or core
+npm run deploy -- our-street       # every service, one library
+```
+
+Deploy `shared` first: every library's core binds to the shared book lookup. The script checks the
+manifest first. Then, for each library in turn, it takes the Workers in binding order, notify,
+convo, core, mcp and web, and for each one applies its remote database migrations and deploys it. A
+failure stops that library before any later Worker of it deploys; the other libraries still go, and
+the run ends in failure.
+
+`npm run check:libraries` refuses a manifest that gives two libraries one Worker, route, database,
+bucket, KV namespace or push key, and any library config still carrying a local development value.
+
+To run wrangler by hand against a library, write its config first:
+`npx wrangler d1 execute our-street-core --remote -c "$(node scripts/config.mjs our-street core)" --command "SELECT 1"`.
+
+### Secrets and sending
+
+`npm run provision` sets these for a new library. To set one by hand:
+
+| Where                     | What                                                                                               | How                                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `<slug>-notify`           | `VAPID_PRIVATE_JWK`, the library's private push key                                                | `npx wrangler secret put VAPID_PRIVATE_JWK -c "$(node scripts/config.mjs <slug> notify)"`                   |
+| `<slug>-core` (optional)  | `INVITE_KEY`, any long random text: lets whoever made an invite link see it again while it is open | `openssl rand -base64 32 \| npx wrangler secret put INVITE_KEY -c "$(node scripts/config.mjs <slug> core)"` |
+| the sender's domain       | Cloudflare Email Sending turned on; the `EMAIL` binding sends through it                           | `npx wrangler email sending enable <domain>`                                                                |
+| `cdl-metadata` (optional) | `GOOGLE_BOOKS_KEY`, for more covers                                                                | `npx wrangler secret put GOOGLE_BOOKS_KEY -c "$(node scripts/config.mjs shared metadata)"`                  |
+
+Only a hash of an invite link's token lets people in. With `INVITE_KEY` set, core also keeps a copy
+sealed under that key (AES-GCM), so the member or moderator who made a link can show it again, copy
+it or print its code while it is open. The database and its backups cannot open the copy; without the
+key a link is shown once.
+
+To rotate a library's push (VAPID) keys, set a new pair and clear `push_subscriptions`; every
+browser subscribes again.
+
 ## Optional
 
 - **No nightly backup.** Each library saves a snapshot of its database to a private R2 bucket every

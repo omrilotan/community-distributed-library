@@ -1,7 +1,8 @@
 # Contributing
 
 Thank you for wanting to help. This project lets neighbours lend each other what they already own,
-and every library runs the same code, so a fix here reaches every street that runs one.
+and every library runs the same code, so a fix here reaches every street that runs one. This page
+takes you from an idea to a merged change.
 
 Everything in this repository is in the public domain under [the Unlicense](LICENSE). By sending a
 change, you agree that it is released the same way.
@@ -16,50 +17,86 @@ change, you agree that it is released the same way.
   [Report it privately](https://github.com/omrilotan/community-distributed-library/security/advisories/new)
   instead; [SECURITY.md](SECURITY.md) says what helps.
 
-## Run it
+> ### Rules that matter
+>
+> 1. **Prettier is the style.** Run `npm run format` before you push. CI runs `npm run lint` and
+>    fails on any difference.
+> 2. **A change to what a library does ships with an expectation**: a check in
+>    `services/core/src/checks.ts`, recorded in [docs/expectations.md](docs/expectations.md).
+> 3. **Nothing about a real library goes in git.** No library slugs or hosts, Worker names,
+>    production ids (Issue, version, trace, ray) or member data. The repository is public.
+> 4. **Every word a member reads is in English and Hebrew**, and in the wording of both books and
+>    things libraries (`apps/web/lib/i18n.ts`, `apps/web/lib/i18n-things.ts`).
+> 5. **CSS uses logical properties only** (`margin-inline-start`, not `margin-left`), so one layout
+>    serves both directions.
+
+## 1. Set up
 
 You need the Node version in `.nvmrc`. Then:
 
 ```sh
-npm install
-npm run dev        # migrations, then API :8787, MCP :8788, web :3000
+npm i
+npm run dev        # applies migrations, then API :8787, MCP :8788, web :3000
 npm run db:seed    # in a second terminal, once: one library and two members
 ```
 
 Open <http://localhost:3000/login> and sign in as `dana@example.com` (admin, English) or
-`sam@example.com` (member, Hebrew). Locally the form goes straight to the sign-in link instead of
-sending an email. [README.md](README.md) maps the repository and lists the other commands.
+`sam@example.com` (member, Hebrew). Locally the API runs with `DEV_AUTH`, so the form goes straight
+to the sign-in link instead of emailing it. Scripts can also send `X-Member-Id: <member id>`.
 
-## Make the change
+| Command                                                 | Does                                                                                                          |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `npm run db:seed:things`                                | Switches the local library to things and lists a few                                                          |
+| `npm run library:books` / `npm run library:things`      | Switches the local library type                                                                               |
+| `npm run db:pull -- core --library <slug>`              | Replaces a local database with a production copy; tokens and sessions are removed (stop the dev server first) |
+| `services/core/scripts/role.sh <email> moderator`       | Gives a role locally (`--remote <slug>` for a live library)                                                   |
+| `npm run dev:api`, `npm run dev:mcp`, `npm run dev:web` | Runs one side alone                                                                                           |
+| `npm run dev` in `apps/landing`                         | The front page on :3001                                                                                       |
+
+The local databases are `cdl-core`, `cdl-convo` and `cdl-metadata`, whichever library you pull.
+[README.md](README.md#layout) maps the repository.
+
+## 2. Make the change
 
 The code follows a few habits. Please keep to them; CI checks most of them.
 
 | Habit                     | What it means                                                                                                                                                                    |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Prettier is the style** | Run `npm run format`. CI fails on any difference.                                                                                                                                |
 | **Types hold**            | Run `npm run typecheck`. Unused imports and locals are errors.                                                                                                                   |
 | **Both languages**        | Every word a member reads is in `apps/web/lib/i18n.ts`, in English and Hebrew. A library of things uses its own words from `apps/web/lib/i18n-things.ts`.                        |
 | **Direction-free CSS**    | Logical properties only (`margin-inline-start`, not `margin-left`), so Hebrew and English share one layout. See [frontend conventions](packages/design/frontend-conventions.md). |
 | **Works without scripts** | Filters are links and actions are forms. Scripts only make things quicker; nothing needs one.                                                                                    |
 | **Core decides**          | `services/core` is the system of record and its `/v1` API the only way in. The web app and the MCP server call it; the shapes live in `packages/contracts`.                      |
+| **The API is described**  | A new route in core gets its entry in `packages/contracts/src/openapi.ts`, which the OpenAPI document is generated from.                                                         |
 | **Migrations only add**   | A database change is a new file in `services/core/migrations`. Never edit one that has shipped.                                                                                  |
 | **Few dependencies**      | Add one only when it saves real work, and say why in the pull request.                                                                                                           |
 | **Comments say why**      | In plain words, for the next person. What the code does, the code already says.                                                                                                  |
 
 The design principles, colours and words are in [packages/design/README.md](packages/design/README.md).
 
-## Test it
+## 3. Test it
 
 ```sh
-npm test                       # vitest everywhere; core runs in workerd against a migrated D1
+npm t                          # every suite: vitest everywhere, core in workerd against a migrated D1
+npm t -w @cdl/core -- places   # one workspace, one file (vitest matches the name)
 npm run test:e2e -w @cdl/web   # Playwright: phone, desktop and things, axe in both languages
-npm run library:things         # after the browser tests, if you were working on things
+npx playwright test e2e/loans.spec.ts --project=phone   # one browser test, in apps/web
+npm run typecheck
 ```
+
+`npm t` first runs `scripts/check-hosts.mjs`, which makes sure no Worker serves on `workers.dev` or a
+preview URL, and `scripts/check-logs.mjs`, which refuses a bare `console.*` call. The browser tests
+switch the local library to books, run the things project last, and leave it lending books;
+`npm run library:things` puts it back if you were working on things.
 
 A fix comes with a test that fails without it, in the existing test file for that module. A change
 to what a page shows comes with a look at it in both languages, on a phone and on a wide screen.
 
-## Commit it
+CI (`.github/workflows/ci.yml`) runs on every push and pull request, in two jobs: one runs types,
+Prettier, typecheck, the builds, the library check and every test; the other runs the browser tests
+against a local stack. CI does not deploy.
+
+## 4. Commit it
 
 One change per commit. The message is one plain sentence that says what changed, as a member or an
 operator would notice it, with no prefix:
@@ -70,13 +107,14 @@ Refuse webhooks aimed at this machine, a private network or a reserved range
 ```
 
 The log is the changelog, so a reader should understand each line without opening the code. A body
-below the sentence is welcome when the reason is not obvious.
+below the sentence is welcome when the reason is not obvious. Trailers (`Co-Authored-By:` and the
+like) are for changes an agent made.
 
-## Send it
+## 5. Send it
 
-Open a pull request against `main`. Say what it changes and why, and add screenshots for anything
-on screen. CI must be green. Somebody will read it, and may ask for changes, usually about words:
-they are the part members see.
+Run `npm run format` once more, then open a pull request against `main`. Say what it changes and
+why, and add screenshots for anything on screen. CI must be green. Somebody will read it, and may
+ask for changes, usually about words: they are the part members see.
 
 ## Run your own library
 

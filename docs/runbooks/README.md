@@ -4,7 +4,8 @@ One page for each alert (docs/observability-plan.md, layer 3). Each says what th
 members, where to look first, what is safe to do straight away, and gives a prompt for Claude Code
 in this repository to find and fix the cause.
 
-With the `community-library` plugin for Claude Code (README, "Run your own library"), the
+With the `community-library` plugin for Claude Code
+([README, "Run a library for your street"](../../README.md#run-a-library-for-your-street)), the
 `handle-alert` skill takes an alert email or pasted alert through its runbook within the
 [Bounds](#bounds) below, `library-status` answers "is anything wrong?", and `restore-a-library`
 follows [restore.md](restore.md).
