@@ -73,11 +73,16 @@ const markdown = (html) => {
 
 // A page's questions (<details> in section.faq) as FAQPage JSON-LD, from the
 // same text the visitor reads, so the two never drift apart.
-const plain = (html) =>
-	html
-		.replace(/<[^>]+>/g, "")
-		.replace(/\s+/g, " ")
-		.trim();
+const plain = (html) => {
+	// Strip until nothing tag-shaped is left, so a tag split by another
+	// ("<sc<b>ript>") cannot survive one pass.
+	let text = html;
+	for (let before = ""; before !== text;) {
+		before = text;
+		text = text.replace(/<[^>]*>/g, "");
+	}
+	return text.replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+};
 const faq = (html) => {
 	const section = /<section class="faq"[\s\S]*?<\/section>/.exec(html)?.[0];
 	if (!section) return html;
@@ -101,7 +106,7 @@ const faq = (html) => {
 	};
 	return html.replace(
 		"</head>",
-		`\t<script type="application/ld+json">${JSON.stringify(data)}</script>\n\t</head>`,
+		`\t<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>\n\t</head>`,
 	);
 };
 

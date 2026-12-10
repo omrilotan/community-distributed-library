@@ -897,7 +897,8 @@ async function meetingPlace(
 
 /** Six characters, no ambiguous glyphs, easy to read aloud. */
 export function handoffCode(): string {
+	// 32 letters: the low five bits of a random byte pick one, unbiased.
 	const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 	const bytes = crypto.getRandomValues(new Uint8Array(6));
-	return [...bytes].map((byte) => alphabet[byte % alphabet.length]).join("");
+	return [...bytes].map((byte) => alphabet[byte & 31]).join("");
 }

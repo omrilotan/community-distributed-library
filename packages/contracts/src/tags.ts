@@ -221,7 +221,9 @@ export function groupTags(tags: string[]): Map<string, string[]> {
 
 /** A slug from a label, when the label is already Latin. Hebrew returns "". */
 export function slugify(label: string): string {
+	// A label is short; bound it before any pattern runs over it.
 	return label
+		.slice(0, 200)
 		.normalize("NFKD")
 		.replace(/[\u0300-\u036f]/g, "")
 		.toLowerCase()
