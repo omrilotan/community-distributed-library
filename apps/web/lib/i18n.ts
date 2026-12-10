@@ -310,7 +310,7 @@ const dictionary = {
 		missedFiled:
 			"Told the moderators, and the time is off. Pick a new one when you can.",
 		giveAwayLabel: "Free to a good home",
-		giveAwayHint: "Whoever asks for it, once you agree, keeps it.",
+		giveAwayHint: "Whoever asks for it, once you agree, keeps it for good.",
 		giveAwayChip: "free to a good home",
 		askForIt: "Ask for it",
 		lendItNow: "Lend it now",
@@ -1203,7 +1203,7 @@ const dictionary = {
 		theyDidntCome: "לא הגיעו",
 		missedFiled: "המודרטורים עודכנו, והמועד בוטל. אפשר לבחור מועד חדש.",
 		giveAwayLabel: "למסירה",
-		giveAwayHint: "מי שיבקש, ותסכימו, ישמור אותו.",
+		giveAwayHint: "מי שיבקש ותסכימו לתת, יקבל אותו לתמיד.",
 		giveAwayChip: "למסירה",
 		askForIt: "לבקש במתנה",
 		lendItNow: "להשאיל כבר עכשיו",
@@ -2537,7 +2537,7 @@ function helpers(locale: Locale) {
 			he ? `לתת אותו ל־⁨${name}⁩` : `Give it to ⁨${name}⁩`,
 		giveWaitingBorrower: (n: number) =>
 			he
-				? `${n === 1 ? "שכן/ה אחד/ת מחכה" : `${n} שכנים מחכים`} לקרוא את הספר הזה. אם הוא נשאר אצלכם, הוא יחזור לספרייה כשתסיימו.`
+				? `${n === 1 ? "שכן/ה אחד/ת מחכה" : `${n} שכנים מחכים`} לקרוא את הספר הזה. אם הוא יישאר אצלכם, הוא יחזור לספרייה כשתסיימו.`
 				: `${n === 1 ? "A neighbour is" : `${n} neighbours are`} waiting to read this. If you keep it, it goes back into the library when you have finished.`,
 		giveWaitingLender: (n: number, name: string) =>
 			he

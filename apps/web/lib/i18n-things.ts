@@ -174,6 +174,7 @@ export const thingWords = {
 			"מולא מההערה שכתב/ה אחד הבעלים. השאירו רק את מה שמתאר את הפריט עצמו לפני השמירה.",
 		areaRequired: "קודם קבעו את האזור שלכם — המרחקים תלויים בו.",
 		extendWaiting: "מישהו מחכה לזה, אז רק הבעלים יכולים להאריך.",
+		giveAwayHint: "מי שיבקש ותסכימו לתת, יקבל את הפריט לתמיד.",
 		bookTurnedUp: "נמצא",
 		waitlistJoin: "עדכנו אותי כשמתפנה",
 		waitlistJoined: "אתם ברשימה. כשיתפנה תקבלו זכות ראשונים.",
@@ -270,7 +271,7 @@ export function thingHelpers(locale: "en" | "he") {
 				],
 		giveWaitingBorrower: (n: number) =>
 			he
-				? `${n === 1 ? "שכן/ה אחד/ת מחכה" : `${n} שכנים מחכים`} לשאול את הפריט הזה. אם הוא נשאר אצלכם, הוא יחזור לספרייה כשתסיימו.`
+				? `${n === 1 ? "שכן/ה אחד/ת מחכה" : `${n} שכנים מחכים`} לשאול את הפריט הזה. אם הוא יישאר אצלכם, הוא יחזור לספרייה כשתסיימו.`
 				: `${n === 1 ? "A neighbour is" : `${n} neighbours are`} waiting to borrow this. If you keep it, it goes back into the library when you have finished.`,
 		giveWaitingLender: (n: number, name: string) =>
 			he

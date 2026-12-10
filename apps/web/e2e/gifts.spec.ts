@@ -9,6 +9,7 @@ import {
 } from "@playwright/test";
 import { BORROWER, CORE, OWNER, asMember } from "./library.ts";
 import { strings } from "../lib/i18n.ts";
+import { rememberLibraryType } from "../lib/library-type.ts";
 import { dateFormat } from "../lib/dates.ts";
 
 /**
@@ -26,6 +27,25 @@ const NOA = {
 const COMMUNITY = "01J0COMMUNITY0000000FINCH";
 
 const run = promisify(execFile);
+
+// Written for either kind of library: the words expected are the ones the
+// library speaks, so read which it is before the tests are laid out.
+const library = (await fetch(`${CORE}/v1/community`)
+	.then((answer) => answer.json())
+	.catch(() => null)) as { type?: "books" | "things" } | null;
+rememberLibraryType(library?.type ?? "books");
+
+/** A book, or a thing in a library of things. */
+async function list(request: APIRequestContext, owner: string, title: string) {
+	return asMember(
+		request,
+		owner,
+		"/v1/copies",
+		library?.type === "things"
+			? { thing: { name: title, quantity: 1 } }
+			: { manual: { title, authors: ["A Giver"] } },
+	);
+}
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 
 /** A statement on the local database: what no route lets a test do. */
@@ -70,9 +90,7 @@ async function activeLoan(
 	borrower: string,
 	title: string,
 ) {
-	const copy = await asMember(request, owner, "/v1/copies", {
-		manual: { title, authors: ["A Giver"] },
-	});
+	const copy = await list(request, owner, title);
 	const loan = await asMember(request, borrower, "/v1/loans", {
 		copyId: copy.body.id,
 	});
@@ -83,6 +101,19 @@ async function activeLoan(
 		workId: copy.body.workId as string,
 		loanId: loan.body.id as string,
 	};
+}
+
+/**
+ * When core closed a loan, as the page shows it: read from core, so a run
+ * that crosses midnight still agrees with the page.
+ */
+async function closedAt(request: APIRequestContext, loanId: string) {
+	const mine = await asMember(request, BORROWER.id, "/v1/me/loans");
+	const all = [...mine.body.borrowing, ...mine.body.lending] as {
+		id: string;
+		closedAt: number;
+	}[];
+	return all.find((one) => one.id === loanId)!.closedAt * 1000;
 }
 
 /** The keep-it levers of one loan, on a page that may show several. */
@@ -143,7 +174,9 @@ for (const locale of ["en", "he"] as const) {
 			const newCopyId = yes.body.newCopyId as string;
 			await page.goto(`/loans/${loan.loanId}`);
 			await expect(
-				page.getByText(t.givenToYou(day.format(Date.now()))),
+				page.getByText(
+					t.givenToYou(day.format(await closedAt(request, loan.loanId))),
+				),
 			).toBeVisible();
 			await expect(page.locator(".chat-head .badge")).toHaveText(
 				t.loanStatus("completed", "given"),
@@ -197,8 +230,31 @@ for (const locale of ["en", "he"] as const) {
 			).toBeVisible();
 			await levers.getByRole("button", { name: t.giveItTo("Dana") }).click();
 			await expect(
-				page.getByText(t.givenTo("Dana", day.format(Date.now()))),
+				page.getByText(
+					t.givenTo("Dana", day.format(await closedAt(request, loan.loanId))),
+				),
 			).toBeVisible();
+		});
+
+		test("a borrower says yes to an offer, and lands on what is now theirs", async ({
+			page,
+			request,
+		}) => {
+			const loan = await activeLoan(
+				request,
+				OWNER.id,
+				BORROWER.id,
+				`Offered ${locale} ${Date.now()}`,
+			);
+			await asMember(request, OWNER.id, `/v1/loans/${loan.loanId}/give`, {});
+			await page.goto(`/loans/${loan.loanId}`);
+			const levers = giveFor(page, loan.loanId);
+			await expect(levers.getByText(t.theyOfferToKeep("Dana"))).toBeVisible();
+			await levers.getByRole("button", { name: t.giveYesThanks }).click();
+			await expect(page).toHaveURL(/\/shelf\/[0-9A-Z]{26}$/);
+			await expect(page.locator(".gift-pause")).toContainText(
+				t.backOnShelfOn(""),
+			);
 		});
 
 		test("free to a good home shows on the shelves, to be asked for", async ({
@@ -206,12 +262,11 @@ for (const locale of ["en", "he"] as const) {
 			request,
 		}) => {
 			// Sam switches one of their own.
-			const mine = await asMember(request, BORROWER.id, "/v1/copies", {
-				manual: {
-					title: `Mine Free ${locale} ${Date.now()}`,
-					authors: ["A Giver"],
-				},
-			});
+			const mine = await list(
+				request,
+				BORROWER.id,
+				`Mine Free ${locale} ${Date.now()}`,
+			);
 			await page.goto(`/shelf/${mine.body.id}`);
 			await page.getByLabel(t.giveAwayLabel).check();
 			await page.getByRole("button", { name: t.save }).click();
@@ -220,9 +275,7 @@ for (const locale of ["en", "he"] as const) {
 
 			// Dana's, as a neighbour sees it.
 			const title = `Dana Free ${locale} ${Date.now()}`;
-			const theirs = await asMember(request, OWNER.id, "/v1/copies", {
-				manual: { title, authors: ["A Giver"] },
-			});
+			const theirs = await list(request, OWNER.id, title);
 			expect(
 				await patch(request, OWNER.id, `/v1/copies/${theirs.body.id}`, {
 					giveAway: true,
@@ -241,12 +294,29 @@ for (const locale of ["en", "he"] as const) {
 			page,
 			request,
 		}) => {
-			const copy = await asMember(request, OWNER.id, "/v1/copies", {
-				manual: {
-					title: `No Show ${locale} ${Date.now()}`,
-					authors: ["A Giver"],
-				},
-			});
+			// A run that stopped half way leaves its loan accepted, and loans
+			// at one stage with Dana share a page: start from none.
+			const before = await asMember(request, BORROWER.id, "/v1/me/loans");
+			for (const stale of before.body.borrowing as {
+				id: string;
+				status: string;
+				copy: { title: string };
+			}[])
+				if (
+					stale.status === "accepted" &&
+					stale.copy.title.startsWith("No Show")
+				)
+					await asMember(
+						request,
+						BORROWER.id,
+						`/v1/loans/${stale.id}/cancel`,
+						{},
+					);
+			const copy = await list(
+				request,
+				OWNER.id,
+				`No Show ${locale} ${Date.now()}`,
+			);
 			const loan = await asMember(request, BORROWER.id, "/v1/loans", {
 				copyId: copy.body.id,
 			});

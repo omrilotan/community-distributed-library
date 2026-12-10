@@ -15,8 +15,10 @@ export async function POST(
 	const back = `/shelf/${encodeURIComponent(id)}`;
 	const form = await request.formData();
 
-	const pause = String(form.get("pause") ?? "");
-	if (pause) {
+	const pause = form.get("pause");
+	if (pause !== null) {
+		if (pause !== "lend" && pause !== "keep" && pause !== "extend")
+			return redirect(`${back}?error=1`);
 		const copy = `/v1/copies/${encodeURIComponent(id)}`;
 		const { status, body } =
 			pause === "extend"
@@ -31,7 +33,8 @@ export async function POST(
 						}),
 					});
 		if (status === 401) return redirect("/login");
-		if (status === 204) return redirect(`${back}?saved=${pause}`);
+		if (status === 204)
+			return redirect(`${back}?saved=${encodeURIComponent(pause)}`);
 		// Core will not let it be kept while a neighbour waits for it.
 		if (status === 409)
 			return redirect(

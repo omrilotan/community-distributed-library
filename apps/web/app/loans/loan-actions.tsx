@@ -202,6 +202,8 @@ export function GiveLevers({
 		<form action={action} method="post" className="inline" key={value}>
 			<input type="hidden" name="action" value={value} />
 			<input type="hidden" name="back" value={back} />
+			{/* Where a yes lands: the new owner goes to what is now theirs. */}
+			<input type="hidden" name="side" value={side} />
 			<button type="submit" className={kind === "primary" ? "" : kind}>
 				{label}
 			</button>

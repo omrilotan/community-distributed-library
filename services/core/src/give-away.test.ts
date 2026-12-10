@@ -146,6 +146,24 @@ describe("free to a good home", () => {
 	});
 });
 
+describe("passing it on", () => {
+	it("is not offered for something given away: there is no one to pass it on", async () => {
+		const work = (await as(DANA).get(`/v1/copies/${COPY_A}`)).body.work
+			.id as string;
+		const id = await accepted(COPY_A);
+		await as(DANA).post(`/v1/loans/${id}/handed`);
+		const relayable = async () =>
+			(await as(NOA).get(`/v1/works/${work}`)).body.copies.find(
+				(copy: { id: string }) => copy.id === COPY_A,
+			).relayable;
+		expect(await relayable()).toBe(true);
+		await giveAway(COPY_A);
+		expect(await relayable()).toBe(false);
+		await as(SAM).post(`/v1/loans/${id}/returned`);
+		await as(DANA).post(`/v1/loans/${id}/returned`);
+	});
+});
+
 describe("a gift whose transfer did not finish", () => {
 	it("is finished by the daily pass", async () => {
 		await giveAway(COPY_B);
