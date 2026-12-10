@@ -1855,7 +1855,7 @@ type Dictionary = (typeof dictionary)["en"];
 function helpers(locale: Locale) {
 	const he = locale === "he";
 	const conditions: Record<string, string> = he
-		? { new: "חדש", good: "טוב", worn: "משומש", fragile: "שביר" }
+		? { new: "חדש", good: "טוב", worn: "משומש", fragile: "רעוע" }
 		: { new: "new", good: "good", worn: "worn", fragile: "fragile" };
 	const states: Record<string, string> = he
 		? {
