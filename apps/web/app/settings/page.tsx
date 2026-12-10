@@ -248,7 +248,7 @@ export default async function SettingsPage({
 
 				{/* Pinned to the bottom of the screen while any field is in view,
 				    like the loan page's composer; it settles after the last one. */}
-				<div className="profile-save">
+				<div className="save-bar">
 					<button type="submit">{t.save}</button>
 				</div>
 			</form>

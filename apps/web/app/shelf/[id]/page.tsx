@@ -390,7 +390,9 @@ export default async function ManageCopyPage({
 						</label>
 					)}
 
-					<button type="submit">{t.save}</button>
+					<div className="save-bar">
+						<button type="submit">{t.save}</button>
+					</div>
 				</form>
 				{/* Quiet, under the form: the same changes, said in a sentence. */}
 				{me.assistantConnected ? null : (

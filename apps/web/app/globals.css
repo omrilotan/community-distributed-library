@@ -3919,10 +3919,11 @@ button.photos-act:hover {
 	margin-block-start: 0;
 }
 
-/* The profile's one Save: a bar stuck to the bottom of the screen, above
-   the tab bar, for as long as any of the form is in view, so it is never
-   lost in the middle. Past the form it settles under the last field. */
-.profile-save {
+/* A long form's one Save (the profile, your own copy): a bar stuck to the
+   bottom of the screen, above the tab bar, for as long as any of the form is
+   in view, so it is never lost in the middle. Past the form it settles under
+   the last field. */
+.save-bar {
 	position: sticky;
 	inset-block-end: var(--tabbar-space, 0px);
 	z-index: 5;
@@ -3934,12 +3935,12 @@ button.photos-act:hover {
 
 /* On a phone, clear the round Browse button that rises out of the tab bar. */
 @media (max-width: 44rem) {
-	.profile-save {
+	.save-bar {
 		padding-block-end: 1.75rem;
 	}
 }
 
-.profile-save button {
+.save-bar button {
 	inline-size: 100%;
 	justify-content: center;
 	margin: 0;
