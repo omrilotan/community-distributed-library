@@ -485,15 +485,17 @@ loans.post("/v1/loans/:id/handed", async (c) => {
 	}
 	// Handed over together, so due back together: on the longest of their
 	// lengths, so nobody's book comes back sooner than its owner allows.
-	if (handed.length > 1)
+	// A gift closes at once and has no length to count.
+	const lent = handed.filter((one) => !one.give);
+	if (lent.length > 1)
 		await c.env.DB.prepare(
 			`UPDATE loans SET due_at = ?1 WHERE status = 'active' AND started_at = ?2
 			   AND id IN (SELECT value FROM json_each(?3))`,
 		)
 			.bind(
-				at + Math.max(...handed.map((one) => one.days)) * 86_400,
+				at + Math.max(...lent.map((one) => one.days)) * 86_400,
 				at,
-				JSON.stringify(handed.map((one) => one.id)),
+				JSON.stringify(lent.map((one) => one.id)),
 			)
 			.run();
 	return c.body(null, 204);
@@ -552,8 +554,12 @@ async function handOne(
 	c.executionCtx.waitUntil(
 		emit(c.env, c.executionCtx, "copy.state_changed", { copyId: loan.copy_id }),
 	);
-	if (loan.give) await give(c.env, c.executionCtx, id, at);
-	return { id, days };
+	// The hand-over happened whatever becomes of this: the daily pass finishes it.
+	if (loan.give)
+		await give(c.env, c.executionCtx, id, at).catch((error: unknown) =>
+			log.error("give.failed", { id }, error),
+		);
+	return { id, days, give: loan.give === 1 };
 }
 
 /** The book is back with its owner. Closes the loan and reopens the shelf slot. */
