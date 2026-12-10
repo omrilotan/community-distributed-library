@@ -18,6 +18,9 @@ export default defineConfig({
 		cloudflareTest(async () => ({
 			wrangler: { configPath: "./wrangler.jsonc" },
 			miniflare: {
+				// A second, empty database for the migration test, which needs to
+				// run a migration over data written before it.
+				d1Databases: ["MIGRATION_DB"],
 				// No real network from tests: `hooks.ok` accepts, `covers.ok` serves
 				// a one-pixel PNG so cover fetching can be exercised, anything
 				// else fails.
