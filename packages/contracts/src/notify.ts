@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Locale } from "./primitives.ts";
+import { Locale, Timestamp } from "./primitives.ts";
 import { LibraryType } from "./library-types.ts";
 
 /** What `core` asks `notify` to deliver. One shape per kind; the channel decides how. */
@@ -235,6 +235,32 @@ export const AskMessage = z.object({
 	by: z.enum(["today", "week", "whenever"]).nullable(),
 });
 
+/** A loan that may end with the book kept: proposed, agreed or declined. */
+export const GiveMessage = z.object({
+	kind: z.literal("loan_give"),
+	libraryType: LibraryType.optional(),
+	to: z.email(),
+	locale: Locale,
+	url: z.url(),
+	bookTitle: z.string(),
+	otherName: z.string(),
+	stage: z.enum(["proposed", "agreed", "declined"]),
+	/** Who put it forward. */
+	by: z.enum(["borrower", "lender"]),
+});
+
+/** A given book is on its way back to the shelf, or is back. */
+export const ShelfReturnMessage = z.object({
+	kind: z.literal("shelf_return"),
+	libraryType: LibraryType.optional(),
+	to: z.email(),
+	locale: Locale,
+	url: z.url(),
+	bookTitle: z.string(),
+	at: Timestamp,
+	stage: z.enum(["soon", "back"]),
+});
+
 export const Message = z.discriminatedUnion("kind", [
 	MagicLinkMessage,
 	InvitationMessage,
@@ -253,6 +279,8 @@ export const Message = z.discriminatedUnion("kind", [
 	ContactMessage,
 	CopyDamageMessage,
 	AskMessage,
+	GiveMessage,
+	ShelfReturnMessage,
 ]);
 
 export const Delivery = z.object({
@@ -265,6 +293,8 @@ export const Delivery = z.object({
 	retry: z.boolean().optional(),
 });
 
+export type GiveMessage = z.infer<typeof GiveMessage>;
+export type ShelfReturnMessage = z.infer<typeof ShelfReturnMessage>;
 export type AskMessage = z.infer<typeof AskMessage>;
 export type ContactMessage = z.infer<typeof ContactMessage>;
 export type CopyDamageMessage = z.infer<typeof CopyDamageMessage>;

@@ -30,6 +30,8 @@ export const CopyListing = z.object({
 	ownerAway: z.boolean().default(false),
 	/** The day they are back, when they said one. */
 	ownerBackOn: z.number().int().nullable().default(null),
+	/** Free to a good home: whoever asks and is agreed keeps it. */
+	giveAway: z.boolean().default(false),
 	condition: Condition,
 	relayAllowed: z.boolean(),
 	note: z.string().nullable(),
@@ -132,6 +134,19 @@ export const CopyDetail = z.object({
 	/** A thing's photos, its owner's, the first being its picture everywhere. Empty for a book. */
 	photos: z.array(z.string()).default([]),
 	createdAt: Timestamp,
+	/** Free to a good home: whoever asks and is agreed keeps it. */
+	giveAway: z.boolean().default(false),
+	/** Paused after a give-away came back to the shelf; it returns on its own then. */
+	pausedUntil: Timestamp.nullable().default(null),
+	/** How many times that pause was pushed back. */
+	pauseExtensions: z.number().int().default(0),
+	/** Given to this owner: by whom, in which loan, and when. */
+	givenFrom: z
+		.object({ loanId: Id, giverName: z.string(), at: Timestamp })
+		.nullable()
+		.default(null),
+	/** Someone is on the waitlist for this work: extending the pause needs thought. */
+	someoneWaiting: z.boolean().default(false),
 	edition: Edition,
 	work: Work,
 	/** Title and authors are editable only when nobody else's copy shares the edition. */
@@ -145,6 +160,7 @@ export const UpdateCopy = z.object({
 	condition: Condition.optional(),
 	lending: LendingPolicy.optional(),
 	relayAllowed: z.boolean().optional(),
+	giveAway: z.boolean().optional(),
 	loanDays: z.number().int().positive().max(90).nullable().optional(),
 	note: z.string().trim().max(280).nullable().optional(),
 	coverUrl: z.url().optional(),

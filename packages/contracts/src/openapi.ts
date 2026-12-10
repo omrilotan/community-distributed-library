@@ -29,11 +29,13 @@ import { LibraryType, ThingDetails } from "./library-types.ts";
 import { Problem } from "./errors.ts";
 import {
 	AlsoLoans,
+	AnswerGive,
 	BrowseRequest,
 	BrowseResponse,
 	LoanStatus,
 	MoreFromOwner,
 	MyLoans,
+	ProposeGive,
 	RequestLoan,
 	WishlistResponse,
 	WorkPage,
@@ -627,6 +629,13 @@ export const ROUTES: readonly Route[] = [
 		body: UpdateCopy,
 	},
 	{
+		method: "post",
+		path: "/v1/copies/:id/pause/extend",
+		tag: "Shelf",
+		summary: "Keep a given book paused for longer",
+		access: "shelf:write",
+	},
+	{
 		method: "delete",
 		path: "/v1/copies/:id",
 		tag: "Shelf",
@@ -730,6 +739,30 @@ export const ROUTES: readonly Route[] = [
 		summary: "Push the due date back; borrowers only when nobody waits",
 		access: "loans:write",
 		body: ExtendLoan,
+	},
+	{
+		method: "post",
+		path: "/v1/loans/:id/give",
+		tag: "Loans",
+		summary: "Put it forward that the book stays with the borrower",
+		access: "loans:write",
+		body: ProposeGive,
+		note: "Either side may; the other answers. Not on a give-away loan, which already ends that way.",
+	},
+	{
+		method: "post",
+		path: "/v1/loans/:id/give/answer",
+		tag: "Loans",
+		summary: "Answer a proposal to give: yes, or no",
+		access: "loans:write",
+		body: AnswerGive,
+	},
+	{
+		method: "post",
+		path: "/v1/loans/:id/give/withdraw",
+		tag: "Loans",
+		summary: "Take back your own proposal to give",
+		access: "loans:write",
 	},
 	{
 		method: "post",
@@ -837,6 +870,13 @@ export const ROUTES: readonly Route[] = [
 		path: "/v1/loans/:id/handoff/confirm",
 		tag: "Handoffs",
 		summary: "Agree to the proposed time; the meeting place is revealed",
+		access: "loans:write",
+	},
+	{
+		method: "post",
+		path: "/v1/loans/:id/handoff/missed",
+		tag: "Handoffs",
+		summary: "The other side did not come: put the book back",
 		access: "loans:write",
 	},
 	{

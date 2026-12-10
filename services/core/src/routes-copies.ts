@@ -291,6 +291,12 @@ async function load(
 
 	return {
 		id: row.id,
+		// Filled in by the gifts work.
+		giveAway: false,
+		pausedUntil: null,
+		pauseExtensions: 0,
+		givenFrom: null,
+		someoneWaiting: false,
 		state: row.state,
 		condition: row.condition,
 		lending: row.lending,
