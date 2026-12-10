@@ -141,7 +141,9 @@ one-tap "they didn't come" files a report for missed handoffs.
   UTC, is in the bucket). It now also counts a snapshot taken on demand that day, so the runbook's
   "take one now" clears it. No new check: nothing new to count.
 - **Switch:** the release; roll core back.
-- **First run:** after the release, `backup_missing` on every library, recorded below.
+- **First run:** before the release, 0 on every library. After it (2026-12-10, `fleet_status`), 0
+  on every library. No on-demand backup has been taken since, so 0 shows only that the check runs;
+  `backup.test.ts` and `checks.test.ts` exercise the new names.
 
 ## Open decisions
 
