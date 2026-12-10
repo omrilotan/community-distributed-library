@@ -50,19 +50,30 @@ export async function POST(
 	// Keeping it is decided for one loan at a time, never for a group.
 	const give = GIVE[action];
 	if (give) {
-		const { status } = await core(
+		const { status, body } = await core<{ newCopyId?: string } | null>(
 			`/v1/loans/${encodeURIComponent(id)}/${give.path}`,
 			{
 				method: "POST",
 				...(give.body ? { body: JSON.stringify(give.body(form)) } : {}),
 			},
 		);
+		// The borrower who said yes now owns it: to its page, where they
+		// decide when it goes back. The lender stays with the conversation.
+		const mine =
+			status === 200 &&
+			form.get("side") === "borrower" &&
+			typeof body?.newCopyId === "string" &&
+			/^[0-9A-Z]{26}$/.test(body.newCopyId)
+				? `/shelf/${encodeURIComponent(body.newCopyId)}`
+				: null;
 		const location =
 			status === 401
 				? "/login"
-				: status === 200 || status === 204
-					? target
-					: `${target}?error=1`;
+				: mine
+					? mine
+					: status === 200 || status === 204
+						? target
+						: `${target}?error=1`;
 		return new Response(null, { status: 303, headers: { location } });
 	}
 

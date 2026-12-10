@@ -209,6 +209,8 @@ catalogue.get("/v1/works/:id", async (c) => {
 					copy.state === "on_loan" &&
 					copy.lending === "lendable" &&
 					copy.relayAllowed &&
+					// Free to a good home goes to whoever asked first: nothing to pass on.
+					!copy.giveAway &&
 					copy.owner.id !== member.id,
 				heldUntil: heldUntil.get(copy.id) ?? null,
 				heldForMe: heldForMe.get(copy.id) ?? null,
