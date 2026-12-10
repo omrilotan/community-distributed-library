@@ -123,6 +123,48 @@ describe("personal tokens and scopes", () => {
 		).toBe(201);
 	});
 
+	it("tells the site whether an assistant is connected", async () => {
+		const connected = async () =>
+			(await as(NOA).get("/v1/me")).body.assistantConnected as boolean;
+		const revokeAll = async () => {
+			const listed = await as(NOA).get("/v1/me/tokens");
+			for (const { id } of listed.body.tokens as { id: string }[]) {
+				await as(NOA).del(`/v1/me/tokens/${id}`);
+			}
+		};
+		await revokeAll();
+		expect(await connected()).toBe(false);
+
+		// Approved on the consent screen, but its app never collected it.
+		const approved = await as(NOA).post("/v1/oauth/approve", {
+			clientName: "Uncollected",
+			scopes: ["catalogue:read"],
+		});
+		expect(approved.status).toBe(201);
+		expect(await connected()).toBe(false);
+
+		const minted = await as(NOA).post("/v1/me/tokens", {
+			clientName: `assistant ${Date.now()}`,
+			scopes: ["shelf:write"],
+		});
+		expect(await connected()).toBe(true);
+
+		// Expired is as good as gone.
+		await env.DB.prepare("UPDATE access_tokens SET expires_at = ? WHERE id = ?")
+			.bind(Math.floor(Date.now() / 1000) - 60, minted.body.id)
+			.run();
+		expect(await connected()).toBe(false);
+		await env.DB.prepare(
+			"UPDATE access_tokens SET expires_at = NULL WHERE id = ?",
+		)
+			.bind(minted.body.id)
+			.run();
+		expect(await connected()).toBe(true);
+
+		await revokeAll();
+		expect(await connected()).toBe(false);
+	});
+
 	it("unknown callers get 401, not 403", async () => {
 		expect((await api(null, "GET", "/v1/me")).status).toBe(401);
 		expect((await api({ token: "nope" }, "GET", "/v1/me")).status).toBe(401);

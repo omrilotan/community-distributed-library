@@ -5,6 +5,7 @@ import { IsbnField } from "./isbn-field.tsx";
 import type { WorkCard } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
 import { requireSession } from "../../../lib/session.ts";
+import { getMe } from "../../../lib/profile.ts";
 import { Callout } from "../../ui.tsx";
 import { TagPicker } from "../../tags.tsx";
 import { vocabulary } from "../../../lib/vocabulary.ts";
@@ -52,6 +53,8 @@ export default async function AddCopyPage({
 	// A library of things adds things: a name, how many, the owner's details.
 	const things = (await library()).type === "things";
 	// The book somebody else listed that this one might be a second copy of.
+	const me = await getMe();
+	const assistantConnected = me.status === 200 && me.body.assistantConnected;
 	const twin =
 		mine && dupe
 			? (await core<WorkCard>(`/v1/works/${encodeURIComponent(dupe)}/card`))
@@ -68,13 +71,14 @@ export default async function AddCopyPage({
 					<a href="/shelf">{t.shelf}</a>
 				</Callout>
 			) : null}
-			{first ? (
+			{first ? <Callout>{t.firstBook}</Callout> : null}
+			{/* A pile goes faster through the member's own assistant: said on
+			    every visit, until they have one connected. */}
+			{assistantConnected ? null : (
 				<Callout>
-					{t.firstBook}{" "}
-					{/* A pile of books goes faster through an assistant. */}
-					{t.startAssistantShort} <a href="/connect">{t.connect}</a>
+					{t.assistantAdd} <a href="/connect">{t.assistantHow}</a>
 				</Callout>
-			) : null}
+			)}
 			{merged ? <Callout>{t.booksMerged}</Callout> : null}
 			{kept ? <Callout>{t.booksKeptApart}</Callout> : null}
 			{twin && mine && dupe ? (

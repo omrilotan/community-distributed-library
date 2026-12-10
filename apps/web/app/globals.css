@@ -4061,6 +4061,30 @@ html[data-library="things"] .book-cover img {
 	font-size: 1.0625rem;
 }
 
+/* Things to say, as they would be typed: speech bubbles, the reader's side. */
+.connect-say {
+	list-style: none;
+	padding: 0;
+	margin: 0.5rem 0 1.5rem;
+	display: grid;
+	gap: 0.5rem;
+	justify-items: start;
+}
+
+.connect-say li {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	border-end-start-radius: 0.25rem;
+	padding: 0.5rem 0.875rem;
+	max-inline-size: 34rem;
+}
+
+/* A suggestion in passing: one quiet line, never in the way. */
+.assistant-hint {
+	margin-block: 0.25rem 0.75rem;
+}
+
 .connect-address {
 	display: grid;
 	gap: 0.25rem;

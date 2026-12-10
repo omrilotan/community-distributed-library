@@ -27,7 +27,17 @@ const dictionary = {
 		cookieNote:
 			"We keep a little on your device — what signs you in, and small preferences like the language you read in. No tracking, no analytics, no advertising, and nothing about you is sold or handed on.",
 		firstBook: "Add one book you are happy to lend.",
-		startAssistantShort: "A pile of books? An assistant can list them for you.",
+		assistantAdd: "Faster: tell your assistant ‘add the books in this photo’.",
+		assistantShelf:
+			"Your assistant can list your books, keep them up to date and answer requests for them.",
+		assistantItem: "Or ask your assistant to change it.",
+		assistantHow: "How to connect one",
+		assistantMenu: "Your assistant",
+		emptyShelfHintAssistant:
+			"Type a title and author — it takes a minute. Or show your assistant a photo of the pile.",
+		connectSayTitle: "What you can say",
+		connectSayHint:
+			"Once it is connected, ask in your own words. It does the typing.",
 		setupNext: "Next",
 		setupLater: "Later",
 		setupAreaTitle: "Your name and area",
@@ -404,7 +414,7 @@ const dictionary = {
 		fallbackHanded: "Met without the code? Use “Mark as handed over” below.",
 		connectTitle: "Connect an assistant",
 		connectIntro:
-			"Let Claude, ChatGPT or another assistant use the library for you. It acts as you, and only with the permissions you allow.",
+			"Use the assistant you already have, Claude, ChatGPT or another, with the library. It acts as you, and only with the permissions you allow.",
 		connectAddress: "Server address",
 		connectSetUp: "Set it up",
 		connectDevelopers: "For developers",
@@ -936,7 +946,16 @@ const dictionary = {
 		cookieNote:
 			"אנחנו שומרים אצלכם מעט — מה שמחבר אתכם, והעדפות קטנות כמו השפה שבה אתם קוראים. בלי מעקב, בלי אנליטיקס, בלי פרסום, ושום דבר עליכם לא נמכר ולא מועבר הלאה.",
 		firstBook: "הוסיפו ספר אחד שאתם שמחים להשאיל.",
-		startAssistantShort: "ערימת ספרים? עוזר יכול לרשום אותה בשבילכם.",
+		assistantAdd: "מהר יותר: כתבו לעוזר שלכם „להוסיף את הספרים שבתמונה”.",
+		assistantShelf:
+			"העוזר שלכם יכול לרשום את הספרים שלכם, לעדכן אותם ולענות על בקשות.",
+		assistantItem: "או בקשו מהעוזר שלכם לשנות את זה.",
+		assistantHow: "איך מחברים עוזר",
+		assistantMenu: "העוזר שלכם",
+		emptyShelfHintAssistant:
+			"הקלידו כותרת ומחבר — זה לוקח דקה. או הראו לעוזר שלכם תמונה של הערימה.",
+		connectSayTitle: "מה אפשר לבקש",
+		connectSayHint: "אחרי החיבור, מבקשים במילים שלכם. העוזר עושה את ההקלדה.",
 		setupNext: "הבא",
 		setupLater: "אחר כך",
 		setupAreaTitle: "השם והאזור שלכם",
@@ -1292,7 +1311,7 @@ const dictionary = {
 		fallbackHanded: "נפגשתם בלי קוד? השתמשו ב״סימון: נמסר״ למטה.",
 		connectTitle: "חיבור עוזר",
 		connectIntro:
-			"Claude, ChatGPT או עוזר אחר יכולים להשתמש בספרייה בשבילכם. הם פועלים בשמכם, ורק עם ההרשאות שתאשרו.",
+			"השתמשו בעוזר שכבר יש לכם, Claude, ‏ChatGPT או אחר, גם בספרייה. הוא פועל בשמכם, ורק עם ההרשאות שתאשרו.",
 		connectAddress: "כתובת השרת",
 		connectSetUp: "הגדרה",
 		connectDevelopers: "למפתחים",
@@ -2021,6 +2040,20 @@ function helpers(locale: Locale) {
 						silver: "Silver",
 						asbestos: "Asbestos",
 					})[id],
+		/** Things to say to an assistant, for the top of the connect page. */
+		connectExamples: he
+			? [
+					"להוסיף למדף שלי את הספרים שבתמונה",
+					"אילו ספרים שלי מושאלים עכשיו, ומתי הם חוזרים?",
+					"למישהו בסביבה יש את „ההוביט”? לבקש אותו בשבילי",
+					"אני בחופשה עד ה־20: שאף אחד לא יבקש את הספרים שלי עד אז",
+				]
+			: [
+					"Add the books in this photo to my shelf",
+					"Which of my books are out, and when are they due back?",
+					"Does anyone nearby have The Hobbit? Ask for it for me",
+					"I am away until the 20th: hold my books until then",
+				],
 		/** What a connected assistant can and cannot do, for the connect page. */
 		assistantCan: he
 			? [
