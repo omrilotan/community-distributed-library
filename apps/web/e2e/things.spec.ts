@@ -49,10 +49,21 @@ test.describe("a library of things", () => {
 		await expect(page.locator("html")).toHaveAttribute("data-form-guard", "on");
 		const name = `Ladder ${Date.now()}`;
 		await page.locator("#name").fill(name);
+		// Details are folded away: open them.
+		await page
+			.locator("details.fold-row", { has: page.locator("#brand") })
+			.locator("summary")
+			.click();
 		await page.locator("#brand").fill("Werner");
 		await page.locator("#needs").fill("A second pair of hands");
 		await page.locator("#link").fill("https://www.wernerco.com/ladders");
-		await page.locator("input[value='category:tools']").check({ force: true });
+		const tools = page.locator("input[value='category:tools']");
+		await page
+			.locator("details.fold-row", { has: tools })
+			.locator("summary")
+			.click();
+		await page.locator("label.chip-check", { has: tools }).click();
+		await expect(tools).toBeChecked();
 		await page
 			.locator("form[action='/api/copies'] button[type=submit]")
 			.click();
@@ -68,6 +79,8 @@ test.describe("a library of things", () => {
 			BORROWER.id,
 			`/v1/copies/${mine.id}`,
 		);
+		// Adding a thing asks the lending question too; Lend it by default.
+		expect(detail.body).toMatchObject({ lending: "lendable", giveAway: false });
 		expect(detail.body.details).toEqual({
 			brand: "Werner",
 			needs: "A second pair of hands",

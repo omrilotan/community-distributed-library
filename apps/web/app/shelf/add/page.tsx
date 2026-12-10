@@ -7,10 +7,15 @@ import { core } from "../../../lib/core.ts";
 import { requireSession } from "../../../lib/session.ts";
 import { getMe } from "../../../lib/profile.ts";
 import { Callout } from "../../ui.tsx";
-import { TagPicker } from "../../tags.tsx";
 import { vocabulary } from "../../../lib/vocabulary.ts";
 import { library } from "../../../lib/library.ts";
 import { ThingForm } from "./thing-form.tsx";
+import {
+	ConditionButtons,
+	LendingCard,
+	NoteCard,
+	TagFold,
+} from "../copy-form.tsx";
 import { titled } from "../../../lib/page-title.ts";
 
 export const generateMetadata = titled((t) => t.addCopy);
@@ -55,6 +60,14 @@ export default async function AddCopyPage({
 	// The book somebody else listed that this one might be a second copy of.
 	const me = await getMe();
 	const assistantConnected = me.status === 200 && me.body.assistantConnected;
+	// What an empty loan length means: the owner's own, else the library's.
+	const loanDaysDefault =
+		me.status === 200
+			? (me.body.loanDays ? t.loanDaysYours : t.loanDaysLibrary).replace(
+					"{n}",
+					String(me.body.loanDays ?? me.body.community.loanDays),
+				)
+			: "";
 	const twin =
 		mine && dupe
 			? (await core<WorkCard>(`/v1/works/${encodeURIComponent(dupe)}/card`))
@@ -131,7 +144,13 @@ export default async function AddCopyPage({
 				<Callout tone="warn">{t.mergeFailed}</Callout>
 			) : null}
 			{things ? (
-				<ThingForm t={t} vocab={vocab} locale={locale} count={count} />
+				<ThingForm
+					t={t}
+					vocab={vocab}
+					locale={locale}
+					count={count}
+					loanDaysDefault={loanDaysDefault}
+				/>
 			) : (
 				<BookForm />
 			)}
@@ -147,87 +166,76 @@ export default async function AddCopyPage({
 				<form action="/api/copies" method="post" encType="multipart/form-data">
 					<input type="hidden" name="n" value={count} />
 					<p className="form-key">{t.requiredKey}</p>
-					<label htmlFor="title">{t.title}</label>
-					<input
-						id="title"
-						name="title"
-						maxLength={200}
-						type="text"
-						dir="auto"
-						required
-						defaultValue={title ?? ""}
-						placeholder={t.titlePlaceholder}
-					/>
-
-					<label htmlFor="authors">{t.authors}</label>
-					<input
-						id="authors"
-						name="authors"
-						type="text"
-						dir="auto"
-						required
-						defaultValue={authors ?? ""}
-						placeholder={t.authorsPlaceholder}
-					/>
-
-					<label htmlFor="condition">{t.condition}</label>
-					<select id="condition" name="condition" defaultValue="good">
-						{(["new", "good", "worn", "fragile"] as const).map((value) => (
-							<option key={value} value={value}>
-								{t.conditionName(value)}
-							</option>
-						))}
-					</select>
-
-					<p className="picker-label">{t.cover}</p>
-					<CoverPicker
-						labels={{
-							choose: t.coverChoose,
-							change: t.coverChange,
-							remove: t.coverRemove,
-							zoom: t.coverZoom,
-							hint: t.coverHint,
-						}}
-					/>
-
-					<TagPicker vocab={vocab} locale={locale} legend={t.tagsLegend} />
-
-					<label htmlFor="note">{t.note}</label>
-					<input
-						id="note"
-						name="note"
-						type="text"
-						dir="auto"
-						maxLength={280}
-						placeholder={t.notePlaceholder}
-					/>
-
-					<label className="check">
-						<input
-							name="relayAllowed"
-							type="checkbox"
-							value="on"
-							defaultChecked
+					<div className="form-cards">
+						<section className="form-card">
+							<h2>{t.cardBook}</h2>
+							<div>
+								<label htmlFor="title">{t.title}</label>
+								<input
+									id="title"
+									name="title"
+									maxLength={200}
+									type="text"
+									dir="auto"
+									required
+									defaultValue={title ?? ""}
+									placeholder={t.titlePlaceholder}
+								/>
+							</div>
+							<div>
+								<label htmlFor="authors">{t.authors}</label>
+								<input
+									id="authors"
+									name="authors"
+									type="text"
+									dir="auto"
+									required
+									defaultValue={authors ?? ""}
+									placeholder={t.authorsPlaceholder}
+								/>
+							</div>
+							<ConditionButtons t={t} selected="good" />
+							<div>
+								<p className="picker-label">{t.cover}</p>
+								<CoverPicker
+									labels={{
+										choose: t.coverChoose,
+										change: t.coverChange,
+										remove: t.coverRemove,
+										zoom: t.coverZoom,
+										hint: t.coverHint,
+									}}
+								/>
+							</div>
+							{/* Last: most books here have no ISBN the providers know. */}
+							<IsbnField
+								initial={isbn ?? ""}
+								labels={{
+									isbn: t.isbn,
+									lookingUp: t.lookingUp,
+									notFound: t.isbnNotFound,
+									notIsbn: t.notIsbn,
+									found: t.isbnFound,
+									placeholder: t.isbnPlaceholder,
+								}}
+							/>
+							<div className="card-rows">
+								<TagFold t={t} vocab={vocab} locale={locale} selected={[]} />
+							</div>
+						</section>
+						<NoteCard t={t} note={null} placeholder={t.notePlaceholder} />
+						<LendingCard
+							t={t}
+							choice="lendable"
+							loanDays={null}
+							loanDaysDefault={loanDaysDefault}
+							relay
 						/>
-						{t.relay}
-					</label>
+					</div>
 
-					{/* Last: most books here have no ISBN the providers know. */}
-					<IsbnField
-						initial={isbn ?? ""}
-						labels={{
-							isbn: t.isbn,
-							lookingUp: t.lookingUp,
-							notFound: t.isbnNotFound,
-							notIsbn: t.notIsbn,
-							found: t.isbnFound,
-							placeholder: t.isbnPlaceholder,
-						}}
-					/>
-
-					<button type="submit" className="wide-on-phone">
-						{t.save}
-					</button>
+					<div className="save-bar">
+						<button type="submit">{t.save}</button>
+					</div>
 				</form>
 			</>
 		);

@@ -1,6 +1,7 @@
 import type { CopyDetail, CoverUploadResponse } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
 import { uploadPhotos } from "../../../lib/photos.ts";
+import { lendingFields } from "../../../lib/lending-choice.ts";
 
 /**
  * Translates the HTML form into the same `POST /v1/copies` call any other
@@ -63,6 +64,11 @@ export async function POST(request: Request): Promise<Response> {
 				}
 			: null;
 
+	// One lending question on the form. Core takes the gift flag only on an
+	// edit, so a gift is listed as lendable first and marked right after.
+	const { lending, giveAway } = lendingFields(form.get("lending"), null);
+	const loanDays = Number(text("loanDays")) || undefined;
+
 	const payload = {
 		...thing,
 		...(thing ? {} : isbn13.length === 13 ? { isbn13 } : {}),
@@ -72,6 +78,8 @@ export async function POST(request: Request): Promise<Response> {
 		condition: String(form.get("condition") ?? "good"),
 		relayAllowed: form.get("relayAllowed") === "on",
 		...(form.get("note") ? { note: String(form.get("note")) } : {}),
+		...(lending ? { lending } : {}),
+		...(loanDays ? { loanDays } : {}),
 	};
 
 	const { status, body } = await core<{ id: string; workId: string }>(
@@ -89,6 +97,18 @@ export async function POST(request: Request): Promise<Response> {
 			status: 303,
 			headers: { location: "/shelf/add?error=1" },
 		});
+	if (giveAway) {
+		const gift = await core(`/v1/copies/${encodeURIComponent(body.id)}`, {
+			method: "PATCH",
+			body: JSON.stringify({ giveAway: true }),
+		});
+		// Listed, but not yet as a gift: its own page says so and can fix it.
+		if (gift.status !== 204)
+			return new Response(null, {
+				status: 303,
+				headers: { location: `/shelf/${encodeURIComponent(body.id)}?error=1` },
+			});
+	}
 	// Tags live on the book, so they are set after the copy resolves its work.
 	const tags = form.getAll("tags").map(String);
 	if (tags.length) {

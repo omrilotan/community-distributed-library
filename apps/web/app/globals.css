@@ -2283,12 +2283,6 @@ button.toggle:hover {
 	font-weight: 400;
 }
 
-.chip-check input {
-	inline-size: 0.9rem;
-	block-size: 0.9rem;
-	margin: 0;
-}
-
 .chips {
 	display: flex;
 	flex-wrap: wrap;
@@ -2650,6 +2644,13 @@ button.toggle:hover {
 	grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
 	gap: 0.75rem;
 	margin-block: 0.75rem;
+}
+
+.stats-list > div {
+	padding: 0.625rem 0.75rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
 }
 
 .stats-list dt {
@@ -3977,7 +3978,8 @@ button.photos-act:hover {
 
 /* Inside a card the section names lead; field labels step back. */
 .form-card label,
-.form-card legend {
+.form-card legend,
+.form-card .picker-label {
 	margin: 0 0 0.25rem;
 	padding: 0;
 	color: var(--muted);
@@ -4193,13 +4195,13 @@ button.photos-act:hover {
 	background-position: 100% center;
 }
 
-/* Tags inside a card: each a big chip, the box hidden and the chip itself
-   showing whether it is chosen. */
-.form-card .filter-chips {
+/* Picking tags, anywhere: each a big chip, the box hidden and the chip
+   itself showing whether it is chosen. */
+.filter-chips:has(.chip-check) {
 	gap: 0.375rem;
 }
 
-.form-card label.chip-check {
+label.chip-check {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -4211,19 +4213,19 @@ button.photos-act:hover {
 	cursor: pointer;
 }
 
-.form-card .chip-check input {
+.chip-check input {
 	position: absolute;
 	opacity: 0;
 	pointer-events: none;
 }
 
 /* Chosen says so in shape too, not only in colour. */
-.form-card .chip-check:has(:checked)::before {
+.chip-check:has(:checked)::before {
 	content: "✓";
 	margin-inline-end: 0.375rem;
 }
 
-.form-card .chip-check:has(:focus-visible) {
+.chip-check:has(:focus-visible) {
 	outline: 2px solid var(--accent);
 	outline-offset: 1px;
 }

@@ -7,7 +7,6 @@ import { requireProfile } from "../../../lib/profile.ts";
 import { CoverPicker } from "../add/cover-picker.tsx";
 import { PhotosPicker } from "../add/photos-picker.tsx";
 import { Callout, Empty } from "../../ui.tsx";
-import { TagPicker } from "../../tags.tsx";
 import { Stats } from "../../stats.tsx";
 import { vocabulary } from "../../../lib/vocabulary.ts";
 import { PlainCover } from "../../plain-cover.tsx";
@@ -15,6 +14,12 @@ import { library } from "../../../lib/library.ts";
 import { dateFormat } from "../../../lib/dates.ts";
 import { titled } from "../../../lib/page-title.ts";
 import { currentChoice } from "../../../lib/lending-choice.ts";
+import {
+	ConditionButtons,
+	LendingCard,
+	NoteCard,
+	TagFold,
+} from "../copy-form.tsx";
 
 export const generateMetadata = titled((t) => t.shelf);
 
@@ -63,16 +68,6 @@ export default async function ManageCopyPage({
 	);
 
 	// What a folded row shows while it is closed.
-	const chosenTags = vocab.tags.filter((tag) =>
-		copy.work.tags.includes(tag.slug),
-	);
-	const tagSummary = chosenTags.length
-		? chosenTags
-				.slice(0, 2)
-				.map((tag) => tag.labels[locale])
-				.join(", ") +
-			(chosenTags.length > 2 ? ` +${chosenTags.length - 2}` : "")
-		: t.foldNone;
 	// A picture set without photos (by a moderator, before photos were kept)
 	// is still its picture: kept, not lost.
 	const keptPhotos = copy.photos.length
@@ -293,41 +288,17 @@ export default async function ManageCopyPage({
 								<p className="muted">{t.editionSharedHint}</p>
 							)}
 
-							<fieldset className="choice-buttons">
-								<legend>{t.condition}</legend>
-								<div>
-									{(["new", "good", "worn", "fragile"] as const).map(
-										(value) => (
-											<label key={value}>
-												<input
-													type="radio"
-													name="condition"
-													value={value}
-													defaultChecked={copy.condition === value}
-												/>
-												<span>{t.conditionName(value)}</span>
-											</label>
-										),
-									)}
-								</div>
-							</fieldset>
+							<ConditionButtons t={t} selected={copy.condition} />
 
 							<div className="card-rows">
 								<input type="hidden" name="workId" value={copy.work.id} />
-								<details className="fold-row">
-									<summary>
-										<span>{things ? t.categoryLegend : t.foldTags}</span>
-										<span className="fold-value">{tagSummary}</span>
-									</summary>
-									<div className="fold-body">
-										<TagPicker
-											vocab={vocab}
-											locale={locale}
-											selected={copy.work.tags}
-											legend={things ? t.categoryLegend : t.tagsLegend}
-										/>
-									</div>
-								</details>
+								<TagFold
+									t={t}
+									vocab={vocab}
+									locale={locale}
+									selected={copy.work.tags}
+									things={things}
+								/>
 								{/* A thing's photos and its details: kept or changed in place. */}
 								{things ? (
 									<>
@@ -394,102 +365,18 @@ export default async function ManageCopyPage({
 							</div>
 						</section>
 
-						<div className="form-card folds">
-							<details className="fold-row">
-								<summary>
-									<span>{t.noteForBorrowers}</span>
-									<span className="fold-value">
-										<bdi>{copy.note || t.foldNone}</bdi>
-									</span>
-								</summary>
-								<div className="fold-body">
-									<label htmlFor="note" className="sr-only">
-										{t.noteForBorrowers}
-									</label>
-									<input
-										id="note"
-										name="note"
-										type="text"
-										dir="auto"
-										maxLength={280}
-										defaultValue={copy.note ?? ""}
-									/>
-								</div>
-							</details>
-						</div>
+						<NoteCard t={t} note={copy.note} />
 
-						<section className="form-card">
-							<h2>{t.cardLending}</h2>
-							{/* One question for core's two fields: giving away is
-							    lending where the borrower keeps it. */}
-							<fieldset className="choice-rows">
-								<legend className="sr-only">{t.cardLending}</legend>
-								<div>
-									{(
-										[
-											["lendable", t.choiceLend, t.choiceLendHint],
-											["paused", t.choicePaused, t.choicePausedHint],
-											["reference", t.choiceReference, t.choiceReferenceHint],
-											["gift", t.choiceGift, t.choiceGiftHint],
-										] as const
-									).map(([value, name, hint]) => (
-										<label key={value}>
-											<input
-												type="radio"
-												name="lending"
-												value={value}
-												defaultChecked={choice === value}
-												disabled={locked}
-											/>
-											<span className="choice-name">{name}</span>
-											<span className="choice-hint">{hint}</span>
-										</label>
-									))}
-								</div>
-							</fieldset>
-							{locked ? <p className="muted">{t.copyLockedHint}</p> : null}
-							{/* Sent only when it changed: saving other fields leaves a
-							    gift's pause as it is. */}
-							<input type="hidden" name="lendingWas" value={choice} />
-							<div className="card-rows lend-only">
-								<details className="fold-row">
-									<summary>
-										<span>{t.loanLength}</span>
-										<span className="fold-value">
-											{copy.loanDays
-												? t.loanLengthDays(copy.loanDays)
-												: loanDaysDefault}
-										</span>
-									</summary>
-									<div className="fold-body">
-										<label htmlFor="loanDays">{t.loanDays}</label>
-										<input
-											id="loanDays"
-											name="loanDays"
-											type="number"
-											min={1}
-											max={90}
-											defaultValue={copy.loanDays ?? ""}
-											// Empty: the owner's own length, else the library's.
-											placeholder={loanDaysDefault}
-										/>
-									</div>
-								</details>
-								{/* A set always comes back to its owner. */}
-								{copy.quantity > 1 ? null : (
-									<label className="switch-row">
-										<span>{t.relay}</span>
-										<input
-											name="relayAllowed"
-											type="checkbox"
-											role="switch"
-											value="on"
-											defaultChecked={copy.relayAllowed}
-										/>
-									</label>
-								)}
-							</div>
-						</section>
+						<LendingCard
+							t={t}
+							choice={choice}
+							was={choice}
+							locked={locked}
+							loanDays={copy.loanDays}
+							loanDaysDefault={loanDaysDefault}
+							// A set always comes back to its owner.
+							relay={copy.quantity > 1 ? null : copy.relayAllowed}
+						/>
 					</div>
 
 					<div className="save-bar">
