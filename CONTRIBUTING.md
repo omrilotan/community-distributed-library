@@ -125,7 +125,10 @@ yet is said in English, so a language can start with a handful of words and grow
 can follow these steps as well as a person can.
 
 1. **Make the folder** `packages/languages/src/<code>/`, where `<code>` is the language's code
-   (`fr`, `ar`, `ru`), with three files.
+   (`fr`, `ar`, `ru`), with three files. A code with a region is small letters with a hyphen
+   (`pt-br`): name the folder so, import it under a name with no hyphen
+   (`import * as ptBr from "./pt-br/index.ts";`) and list it with the code in quotes
+   (`partial: { "pt-br": ptBr }`).
 
    `meta.ts`: the language's name in itself, the way it reads, and its script (`"latin"`,
    `"hebrew"`, or `"other"`, which is shown in the reader's own fonts).
@@ -203,9 +206,9 @@ can follow these steps as well as a person can.
 5. **Check it.** `npm run format`, then `npm run types` once (it writes the Worker types the
    type check needs), `npm run typecheck`, and `npm t`. The first `npm t` writes the language's
    record files (`apps/web/lib/__records__/*.<code>.json` and
-   `services/notify/src/__records__/emails.<code>.json`): commit them with the words. They hold
-   every string as the language says it today, English included, so they are long. If none is
-   written (a harness that sets `CI`), or after a later change of wording, record them:
+   `services/notify/src/__records__/emails.<code>.json`): commit them with the words. While
+   the language is partial they hold only what it says itself, so a change to the English words
+   never touches them. If none is written (a harness that sets `CI`), or after a later change of wording, record them:
    `npm t -w @cdl/web -- strings-record -u`, `npm t -w @cdl/web -- pages-record -u`,
    `npm t -w @cdl/notify -- emails-record -u`.
 

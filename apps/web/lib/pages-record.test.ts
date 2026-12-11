@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { languages } from "@cdl/languages";
 import { locales, pages, type Locale } from "./i18n.ts";
 import { forThings } from "./legal-things.ts";
 
@@ -51,9 +52,23 @@ function record(locale: Locale) {
 	};
 }
 
+/**
+ * A language that is only partly translated records the pages it has
+ * written itself: the others are English's, whole, and are English's record.
+ */
+function written(locale: Locale) {
+	const all = record(locale);
+	const own = languages.own(locale);
+	return own
+		? Object.fromEntries(
+				Object.entries(all).filter(([page]) => own.pages.includes(page)),
+			)
+		: all;
+}
+
 for (const locale of locales) {
 	test(`every long page, ${locale}`, async () => {
-		const text = JSON.stringify(record(locale), null, "\t") + "\n";
+		const text = JSON.stringify(written(locale), null, "\t") + "\n";
 		await expect(text).toMatchFileSnapshot(
 			`./__records__/pages.${locale}.json`,
 		);

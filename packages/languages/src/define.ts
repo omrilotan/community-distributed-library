@@ -57,6 +57,19 @@ export interface Languages<W, G, Code extends string, E = object> {
 	/** Whether the language is listed as partial: some of it is said in English. */
 	partial(code: string): boolean;
 	/** The words for a library of books, or of things. */
+	/**
+	 * Which words a partial language says itself, by name: its strings (of
+	 * books, and those it says differently of things), its long pages and its
+	 * messages. `null` for a language that says everything. What a record of
+	 * a partial language keeps, so that a change to the English words is not
+	 * a change to it.
+	 */
+	own(code: string): {
+		web: string[];
+		things: string[];
+		pages: string[];
+		emails: string[];
+	} | null;
 	web(code: string, type: "books" | "things"): W;
 	/** The long pages: each one the language's own, or English, whole. */
 	pages(code: string): G;
@@ -136,6 +149,20 @@ export function defineOver<
 			)[],
 			meta: (code) => listed.get(code)?.meta ?? list.fallback.meta,
 			partial: (code) => Object.hasOwn(list.partial as object, code),
+			own(code) {
+				if (!Object.hasOwn(list.partial as object, code)) return null;
+				const pack = listed.get(code);
+				const said = (table: object | undefined) =>
+					Object.entries(table ?? {})
+						.filter(([, value]) => !blank(value))
+						.map(([name]) => name);
+				return {
+					web: said(pack?.web),
+					things: said(pack?.things),
+					pages: said(pack?.pages),
+					emails: said(pack?.emails),
+				};
+			},
 			web(code, type) {
 				const key = `${known(code)}:${type}`;
 				const kept = merged.get(key);

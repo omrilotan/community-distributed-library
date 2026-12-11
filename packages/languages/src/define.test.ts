@@ -283,3 +283,43 @@ test("an entry left blank is said in English, like one left out", () => {
 		kinds: { new: "new", worn: "xx worn" },
 	});
 });
+
+test("a partial language can say which words are its own", () => {
+	const languages = list({
+		web: { bye: "Xx", greeting: "", kinds: { worn: "xx worn" } },
+		things: { greeting: "Xx, thing" },
+		pages: { terms: { title: "Xx terms", body: "Xx." } },
+		emails: { bye: () => ({ subject: "Xx", lead: "Xx." }) },
+	});
+	expect(languages.own("xx")).toEqual({
+		web: ["bye", "kinds"],
+		things: ["greeting"],
+		pages: ["terms"],
+		emails: ["bye"],
+	});
+});
+
+test("a language that says everything has no list of its own words", () => {
+	const languages = list({});
+	expect(languages.own("en")).toBeNull();
+	expect(languages.own("he")).toBeNull();
+	expect(languages.own("zz")).toBeNull();
+	expect(languages.own("xx")).toEqual({
+		web: [],
+		things: [],
+		pages: [],
+		emails: [],
+	});
+});
+
+test("a code with a region is a language like any other", () => {
+	const languages = defineOver<Web, Things, Pages, Emails>()({
+		fallback: english,
+		complete: { he: hebrew },
+		partial: { "pt-br": { meta: made, web: { bye: "Tchau" } } },
+	});
+	expect(languages.codes).toEqual(["en", "he", "pt-br"]);
+	expect(languages.web("pt-br", "books").bye).toBe("Tchau");
+	expect(languages.web("pt-br", "books").greeting).toBe("Hello");
+	expect(languages.partial("pt-br")).toBe(true);
+});

@@ -11,13 +11,19 @@ import { render } from "./templates.ts";
  * files in __records__ are what members are sent today; a change to one is a
  * change to what they read, and shows in review as exactly that.
  *
+ * A language records the messages it has words for. One it has not
+ * translated is sent whole in English, and is English's record.
+ *
  * To record a deliberate change: `npm t -w @cdl/notify -- emails-record -u`.
  */
 for (const locale of codes) {
 	test(`every message, ${locale}`, async () => {
 		const out: Record<string, unknown> = {};
-		for (const name of Object.keys(samples).sort())
-			out[name] = render(Message.parse({ ...samples[name], locale }));
+		for (const name of Object.keys(samples).sort()) {
+			const sample = samples[name]!;
+			if (languages.email(locale, sample.kind).code !== locale) continue;
+			out[name] = render(Message.parse({ ...sample, locale }));
+		}
 		await expect(JSON.stringify(out, null, "\t") + "\n").toMatchFileSnapshot(
 			`./__records__/emails.${locale}.json`,
 		);

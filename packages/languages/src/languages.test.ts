@@ -71,3 +71,12 @@ test("a tag a library starts with is named by the packs when its row is not", ()
 	);
 	expect(languages.tag("category:tools", {}, ["xx"])).toBe("Tools");
 });
+
+/**
+ * A code is what an address, a cookie, a tag's label and an assistant's tool
+ * all carry: small letters, with a hyphen before a region ("pt-br").
+ */
+test("every code is small letters, with a hyphen before a region", () => {
+	for (const code of languages.codes)
+		expect(code, code).toMatch(/^[a-z]{2,3}(-[a-z0-9]+)*$/);
+});

@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import type { LibraryType } from "@cdl/contracts";
+import { languages } from "@cdl/languages";
 import { locales, strings, type Locale } from "./i18n.ts";
 import { rememberLibraryType } from "./library-type.ts";
 import { samples } from "./strings-samples.ts";
@@ -10,6 +11,10 @@ import { samples } from "./strings-samples.ts";
  * __records__ are what members read today; a change to one is a change to what
  * they read, and shows in review as exactly that.
  *
+ * A language that is only partly translated records the words it says
+ * itself and no others: what it says in English is English's record, and a
+ * change to the English words is not a change to it.
+ *
  * To record a deliberate change: `npm t -w @cdl/web -- strings-record -u`.
  */
 function record(locale: Locale, type: LibraryType): Record<string, unknown> {
@@ -17,7 +22,11 @@ function record(locale: Locale, type: LibraryType): Record<string, unknown> {
 	const words = strings(locale) as unknown as Record<string, unknown>;
 	const calls = samples as unknown as Record<string, unknown[][]>;
 	const out: Record<string, unknown> = {};
-	for (const key of Object.keys(words).sort()) {
+	const own = languages.own(locale);
+	const names = own
+		? [...new Set([...own.web, ...(type === "things" ? own.things : [])])]
+		: Object.keys(words);
+	for (const key of names.sort()) {
 		const word = words[key];
 		if (typeof word !== "function") {
 			out[key] = word;
