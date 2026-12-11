@@ -184,8 +184,10 @@ no prefix. Body when the reason is not obvious. Add the trailers your harness as
 
 ## Plugin skills
 
-`.claude/skills/`, listed in `.claude-plugin/plugin.json`, shipped as the `community-library`
-plugin. They serve operators, most of whom are not developers. Use them when the request matches:
+The skills are in `.claude/skills/`. The folder `.claude/` is the `community-library` plugin: its
+manifest is `.claude/.claude-plugin/plugin.json`, and the repository's
+`.claude-plugin/marketplace.json` points at it. The skills serve operators, most of whom are not
+developers. Use them when the request matches:
 
 | Skill               | When                                                                  |
 | ------------------- | --------------------------------------------------------------------- |
@@ -196,4 +198,7 @@ plugin. They serve operators, most of whom are not developers. Use them when the
 | `make-admin`        | Give someone a role, or someone is locked out.                        |
 | `restore-a-library` | Data lost, deleted or broken by mistake.                              |
 
-When you change a skill, keep `claude plugin validate .` passing.
+When you change a skill, keep `claude plugin validate .` and
+`claude plugin validate .claude --profile directory` passing. Nothing but the skills, the manifest,
+the icon, a README and the licence goes in `.claude/`: the plugin directory takes that folder whole,
+and refuses a file over 5 MiB.

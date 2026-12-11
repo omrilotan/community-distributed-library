@@ -138,7 +138,7 @@ service bindings.
 | `packages/design`    | Design tokens, logo, principles, frontend conventions                                |
 | `scripts/`           | The list of libraries, provision, deploy, checks, local dev, pulling a database down |
 | `docs/`              | Self-hosting, expectations, runbooks, observability                                  |
-| `.claude/skills/`    | The operator skills, shipped as the `community-library` plugin (`.claude-plugin/`)   |
+| `.claude/skills/`    | The operator skills, shipped as the `community-library` plugin (`.claude/`)          |
 
 Naming: shared things say `cdl` (`@cdl/*`, `cdl-metadata`, `cdl-reports`, `cdl-landing`); a
 library's own Workers and stores are `<slug>-<service>`, for example `our-street-core`.

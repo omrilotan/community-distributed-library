@@ -1,0 +1,61 @@
+# Community Library
+
+Open and run your own Community Distributed Libraries from Claude Code: neighbourhood lending
+libraries where neighbours lend each other what they already own, each on your own domain and your
+own Cloudflare account. No programming.
+
+## Install
+
+In Claude Code:
+
+```text
+/plugin install community-library --marketplace omrilotan/community-distributed-library
+```
+
+On a Claude Code older than 2.1.275, in two steps:
+
+```text
+/plugin marketplace add omrilotan/community-distributed-library
+/plugin install community-library@community-distributed-library
+```
+
+Then ask Claude to open a library.
+
+## What you need
+
+- A domain on Cloudflare and the Workers Paid plan (US$5 a month, email included).
+- About twenty minutes for the first library.
+
+## What it does
+
+Ask in plain words; the plugin picks the skill.
+
+| Ask                                        | Skill               |
+| ------------------------------------------ | ------------------- |
+| "Open a library for my street"             | `open-a-library`    |
+| "Update my libraries"                      | `update-libraries`  |
+| "How are my libraries?"                    | `library-status`    |
+| An alert email, pasted in                  | `handle-alert`      |
+| "Make this person an admin", or a lock-out | `make-admin`        |
+| "We deleted something by mistake"          | `restore-a-library` |
+
+Opening a library downloads the library's code from GitHub into a folder you choose and releases it
+to your Cloudflare account, one step at a time. The other skills work in that folder.
+
+## What it asks before doing
+
+- Your Cloudflare key goes from a file on your computer straight into the command. It is never
+  typed into the chat.
+- Nothing is created, released or changed on your account before you say yes to that step.
+- Members' details stay in your library's database. The skills show counts, never rows.
+
+## Your data
+
+The plugin collects nothing and sends nothing to its author. Commands run on your computer and
+reach two places: GitHub, to download the code, and Cloudflare, on your own account.
+
+## More
+
+- The project: <https://community-distributed-library.com>
+- Doing it by hand: [docs/self-hosting.md](https://github.com/omrilotan/community-distributed-library/blob/main/docs/self-hosting.md)
+- The code: <https://github.com/omrilotan/community-distributed-library>

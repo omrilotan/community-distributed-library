@@ -233,5 +233,5 @@ That is not contributing, but it is the point. In Claude Code, add the plugin
 `/plugin install community-library@community-distributed-library`) and ask Claude to open a
 library, or follow [docs/self-hosting.md](docs/self-hosting.md).
 
-The plugin's skills live in `.claude/skills/`, which `.claude-plugin/plugin.json` lists, so working
-in a clone loads them too: one copy serves both.
+The plugin is the folder `.claude/`: its skills live in `.claude/skills/`, where working in a clone
+loads them too, so one copy serves both.

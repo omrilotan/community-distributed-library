@@ -16,13 +16,5 @@
     "neighbourhood",
     "cloudflare",
     "self-hosting"
-  ],
-  "skills": [
-    "./.claude/skills/open-a-library",
-    "./.claude/skills/update-libraries",
-    "./.claude/skills/library-status",
-    "./.claude/skills/handle-alert",
-    "./.claude/skills/make-admin",
-    "./.claude/skills/restore-a-library"
   ]
 }

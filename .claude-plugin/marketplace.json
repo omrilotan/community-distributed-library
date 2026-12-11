@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "community-library",
-      "source": "./",
+      "source": "./.claude",
       "description": "Open, update, check, repair and restore your own Community Distributed Libraries, one plain step at a time."
     }
   ]

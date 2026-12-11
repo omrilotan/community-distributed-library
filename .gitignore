@@ -12,6 +12,9 @@ dist
 .notes
 # Your own agent settings and skills; only this project's skills are shared
 .claude/*
+!.claude/.claude-plugin/
+!.claude/README.md
+!.claude/LICENSE
 !.claude/skills/
 .claude/skills/*
 !.claude/skills/open-a-library/
