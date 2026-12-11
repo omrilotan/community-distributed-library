@@ -128,3 +128,85 @@ describe.each(["books", "things"] as const)(
 		});
 	},
 );
+
+describe("the moderators' tag tools", () => {
+	const named = (name: string) => {
+		const found = moderatorTools("books").find((tool) => tool.name === name);
+		if (!found) throw new Error(`no tool ${name}`);
+		return found;
+	};
+	const takes = (name: string, input: unknown) =>
+		z.object(named(name).input).safeParse(input).success;
+	/** Runs a tool, and says what it asked of core. */
+	const asked = async (name: string, input: Record<string, unknown>) => {
+		const calls: unknown[][] = [];
+		await named(name).run(input as never, {
+			call: (async (...args: unknown[]) => {
+				calls.push(args);
+				return { status: 200, body: {} };
+			}) as never,
+			upload: (async () => ({ status: 200, body: {} })) as never,
+		});
+		return calls;
+	};
+
+	it("take a tag's labels keyed by language code, one being enough", () => {
+		const tag = { namespace: "genre", value: "poetry" };
+		expect(takes("add_tag", { ...tag, labels: { he: "שירה" } })).toBe(true);
+		expect(
+			takes("add_tag", { ...tag, labels: { en: "Poetry", "pt-br": "Poesia" } }),
+		).toBe(true);
+		// A list of labels, or one label with no language, is the old shape.
+		expect(takes("add_tag", { ...tag, labels: "Poetry" })).toBe(false);
+		expect(takes("add_tag", { ...tag, label: "Poetry" })).toBe(false);
+		expect(takes("add_tag", { ...tag, labels: { HE: "שירה" } })).toBe(false);
+		expect(takes("add_tag", { ...tag, labels: { he: "" } })).toBe(false);
+		expect(takes("add_tag", { ...tag, labels: { he: "x".repeat(41) } })).toBe(
+			false,
+		);
+	});
+
+	it("take a group's labels the same way, when a tag opens a new group", () => {
+		expect(
+			takes("add_tag", {
+				namespace: "mood",
+				namespaceLabels: { he: "אווירה" },
+				value: "calm",
+				labels: { he: "רגוע" },
+			}),
+		).toBe(true);
+		expect(takes("rename_tag_group", { namespace: "genre" })).toBe(false);
+		expect(
+			takes("rename_tag_group", { namespace: "genre", labels: { en: "Kind" } }),
+		).toBe(true);
+	});
+
+	it("leave a tag's labels alone when an edit names none", () => {
+		expect(takes("edit_tag", { tag: "genre:poetry", value: "verse" })).toBe(
+			true,
+		);
+	});
+
+	it("send the labels to core as they were given", async () => {
+		const labels = { he: "שירה" };
+		expect(
+			await asked("add_tag", { namespace: "genre", value: "poetry", labels }),
+		).toEqual([
+			[
+				"/v1/admin/tags",
+				{
+					method: "POST",
+					body: { namespace: "genre", value: "poetry", labels },
+				},
+			],
+		]);
+		expect(await asked("edit_tag", { tag: "genre:poetry", labels })).toEqual([
+			["/v1/admin/tags/genre%3Apoetry", { method: "PATCH", body: { labels } }],
+		]);
+		expect(
+			await asked("rename_tag_group", { namespace: "genre", labels }),
+		).toEqual([
+			["/v1/admin/tag-namespaces/genre", { method: "PATCH", body: { labels } }],
+		]);
+	});
+});

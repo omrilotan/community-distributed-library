@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { BORROWER, OWNER, asMember } from "./library.ts";
+import { BORROWER, CORE, OWNER, asMember } from "./library.ts";
 
 /**
  * A moderator keeping the vocabulary without waiting for a suggestion: add a
@@ -68,6 +68,76 @@ test.describe("a moderator's tags", () => {
 			page.locator(".tag-list summary", { hasText: renamed }),
 		).toHaveCount(0);
 		expect(page.url()).toBe(url);
+	});
+
+	test("a tag named in one language only goes by that name in the tagging queue", async ({
+		page,
+		request,
+	}) => {
+		// Named in Hebrew only, as a moderator of a Hebrew library would.
+		const only = `only-${value}`;
+		const name = `רק בעברית ${value}`;
+		const added = await asMember(request, OWNER.id, "/v1/admin/tags", {
+			namespace: "genre",
+			value: only,
+			labels: { he: name },
+		});
+		expect(added.status).toBeLessThan(300);
+		try {
+			// Whatever language the queue is read in: the one name there is, not
+			// a blank chip and not the slug.
+			await page.goto("/admin/tagging?only=all");
+			const chip = page.locator(`label.chip:has(input[value='genre:${only}'])`);
+			await expect(chip).toHaveCount(1);
+			await expect(chip).toContainText(name);
+		} finally {
+			await request.fetch(
+				`${CORE}/v1/admin/tags/${encodeURIComponent(`genre:${only}`)}`,
+				{ method: "DELETE", headers: { "X-Member-Id": OWNER.id } },
+			);
+		}
+	});
+
+	test("a suggestion fills in the approve form, in the language it was made in", async ({
+		page,
+		request,
+	}) => {
+		const label = `Suggested ${value}`;
+		const proposed = await asMember(request, OWNER.id, "/v1/tags/proposals", {
+			namespace: "genre",
+			label,
+		});
+		expect(proposed.status).toBeLessThan(300);
+		const waiting = await asMember(
+			request,
+			OWNER.id,
+			"/v1/admin/tag-proposals",
+		);
+		const proposal = (
+			waiting.body.proposals as { id: string; label: string; locale: string }[]
+		).find((one) => one.label === label);
+		expect(proposal).toBeTruthy();
+		try {
+			await page.goto("/admin/tags");
+			const card = page.locator("article.card", { hasText: label });
+			await expect(card).toHaveCount(1);
+			// Written once, in the language the member wrote it in; the other
+			// language is the moderator's to add, and is not made up.
+			const other = proposal!.locale === "he" ? "en" : "he";
+			await expect(
+				card.locator(`form.approve input[name='label-${proposal!.locale}']`),
+			).toHaveValue(label);
+			await expect(
+				card.locator(`form.approve input[name='label-${other}']`),
+			).toHaveValue("");
+		} finally {
+			await asMember(
+				request,
+				OWNER.id,
+				`/v1/admin/tag-proposals/${proposal!.id}/decline`,
+				{},
+			);
+		}
 	});
 
 	test("can tag a book that is not theirs", async ({ page }) => {
