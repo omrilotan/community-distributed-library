@@ -35,6 +35,10 @@ const WORDS: Record<string, [string, string]> = {
 	report: ["report for the moderators", "reports for the moderators"],
 	report_update: ["update on a report", "updates on reports"],
 	librarian_digest: ["overdue summary for moderators", "overdue summaries"],
+	invite_joined: [
+		"neighbour who joined from their invite",
+		"neighbours who joined from their invites",
+	],
 };
 
 /** The line an answer ends with, or nothing when nothing is new. */

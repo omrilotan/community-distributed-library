@@ -42,6 +42,7 @@ by email. Bounds and `can_wait` are proposals until the owner approves them (`ap
 | `covers_external`      | Covers older than two days still live on another site.              | 0        | 15 min | weekly digest    | 1 week                     |
 | `gift_not_back`        | A given item is past its date but not back on the library shelf.    | 0        | 15 min | weekly digest    | 1 week                     |
 | `languages_not_built`  | The library chose a language this release does not build.           | 0        | 15 min | weekly digest    | 1 week                     |
+| `invite_join_untold`   | A neighbour joined from a one-person invite; the inviter not told.  | 0        | 15 min | weekly digest    | 1 week                     |
 | `push_gone`            | Browsers threw away push subscriptions in the last day.             | 0        | 15 min | weekly digest    | info only                  |
 
 The first four are the promises the product exists to keep: a member can sign in, a loan request
@@ -177,6 +178,32 @@ one-tap "they didn't come" files a report for missed handoffs.
 - **First run:** not run: the check needs migration 0017. Before the release it is "not
   runnable". Core's tests exercise it (`checks.test.ts`), and `languages-open.test.ts` the paths
   it guards.
+
+### 2026-12-11: whoever invited a neighbour hears when they join (contracts, notify, core, mcp)
+
+- **Change:** a member who made a one-person invite was told nothing when it was used; they had to
+  look at their settings. Core now tells them when the neighbour's membership is made: a
+  notification on their phone, or an email, in their own language, with the neighbour's name as
+  it stands (the part of their address before the @, until they choose one) and a link to their
+  invites. It is kept as news, so an assistant can say so too; the notice keeps no name. A link
+  made for many (an event, a sign on the street) tells nobody at each join.
+- **Expectation:** `invite_join_untold` (warn, 0): a neighbour who joined from a one-person invite
+  between a day and 15 minutes ago, whose inviter is still a member and has no `invite_joined`
+  notice from that time. Telling keeps the notice before it sends, so the check says "core never
+  tried"; whether the message then arrived is `emails_stuck` and `emails_given_up`. Runbook:
+  [delivery-degraded.md](runbooks/delivery-degraded.md#invite_join_untold).
+- **Outcome events:** `invite.join_told` (info: invite id), `invite.join_untold` (info: invite id,
+  reason `for_many` or `inviter_gone`), `invite.join_tell_failed` (error: invite id). Ids only.
+- **Worst thing it could newly do wrong:** stop a neighbour joining because the telling failed.
+  The telling runs after the membership is made and its failure is caught and logged; the join
+  answers the same either way.
+- **Switch:** none but the release. Release order matters: notify first (it must know the new
+  kind, or it refuses the message and the inviter hears nothing), then core; `scripts/deploy.mjs`
+  releases them in that order. Rolling core back stops the messages; nothing stored changes shape.
+- **Release:** not released yet.
+- **First run:** not run. On the day of the release the check may count a neighbour who joined
+  in the day before it, once, and clears itself within a day. Core's tests exercise the join, the
+  news and the check (`invite-joined.test.ts`); notify's the words in both languages.
 
 ## Open decisions
 

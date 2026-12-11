@@ -127,6 +127,12 @@ describe("the line itself", () => {
 		expect(newsLine({})).toBeNull();
 		expect(newsLine({ handoff: 1 })).toMatch(/1 handover update\./);
 		expect(newsLine({ report: 3 })).toMatch(/3 reports for the moderators/);
+		expect(newsLine({ invite_joined: 1 })).toMatch(
+			/1 neighbour who joined from their invite\./,
+		);
+		expect(newsLine({ invite_joined: 2 })).toMatch(
+			/2 neighbours who joined from their invites/,
+		);
 		// A kind this server does not know yet is still counted.
 		expect(newsLine({ something_new: 2 })).toMatch(/2 other notices/);
 	});

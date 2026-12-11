@@ -175,12 +175,16 @@ export async function inviteState(
 export async function consumeInvite(
 	env: Env,
 	id: string,
-): Promise<{ community_id: string; created_by: string } | null> {
+): Promise<{
+	community_id: string;
+	created_by: string;
+	max_uses: number;
+} | null> {
 	return env.DB.prepare(
 		`UPDATE invites SET uses = uses + 1
 		  WHERE id = ?2 AND ${OPEN} AND ${VOUCHED}
-		  RETURNING community_id, created_by`,
+		  RETURNING community_id, created_by, max_uses`,
 	)
 		.bind(now(), id)
-		.first<{ community_id: string; created_by: string }>();
+		.first<{ community_id: string; created_by: string; max_uses: number }>();
 }

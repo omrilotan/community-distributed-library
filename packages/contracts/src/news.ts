@@ -4,7 +4,8 @@ import { Id, Timestamp } from "./primitives.ts";
 /**
  * The notices the library keeps as news: everything it tells a member about
  * their loans, the things they wait for and, for moderators, what needs
- * them. Not sign-in links, invitations or messages to the library.
+ * them, and a neighbour joining from their invite. Not sign-in links,
+ * invitations or messages to the library.
  */
 export const NEWS_KINDS = [
 	"loan_request",
@@ -21,6 +22,7 @@ export const NEWS_KINDS = [
 	"report",
 	"report_update",
 	"librarian_digest",
+	"invite_joined",
 ] as const;
 export const NewsKind = z.enum(NEWS_KINDS);
 

@@ -237,6 +237,31 @@ export const CHECKS: Check[] = [
 		},
 	},
 	{
+		name: "invite_join_untold",
+		runbook: "delivery-degraded.md",
+		severity: "warn",
+		means:
+			"A neighbour joined from a one-person invite in the last day, and whoever invited them was not told.",
+		// Telling keeps a notice first (notify.ts), so a join with none near it
+		// means core never tried. Whether it then arrived is for emails_stuck
+		// and emails_given_up. A link made for many tells nobody.
+		count: (env, at) =>
+			count(
+				env,
+				`SELECT count(*) AS n FROM members m
+				   JOIN invites i ON i.id = m.invited_via
+				   JOIN members b ON b.id = i.created_by
+				  WHERE i.max_uses = 1 AND b.deactivated_at IS NULL
+				    AND m.created_at BETWEEN ?1 AND ?2
+				    AND NOT EXISTS (
+				      SELECT 1 FROM notices n
+				       WHERE n.member_id = i.created_by AND n.kind = 'invite_joined'
+				         AND n.created_at BETWEEN m.created_at - 60 AND m.created_at + 900)`,
+				at - DAY,
+				at - 15 * 60,
+			),
+	},
+	{
 		name: "push_gone",
 		runbook: "delivery-degraded.md",
 		severity: "info",

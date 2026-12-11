@@ -34,7 +34,8 @@ import { denied, json, tooMany } from "./problem.ts";
 import { seals } from "./seal.ts";
 import { callerIp, take } from "./rate-limit.ts";
 import { areaName, resolvePlace } from "./places.ts";
-import { spoken, theLibrary } from "./library.ts";
+import { spoken, theLibrary, type Locale } from "./library.ts";
+import { tell } from "./notify.ts";
 import { communityCentre } from "./routes-places.ts";
 import { unreadByLoan } from "./unread.ts";
 
@@ -323,6 +324,7 @@ async function signIn(
 		]);
 		member = { id, open: 1 };
 		isNew = true;
+		await tellInviter(c.env, { ...invite, id: link.invite_id }, link.email);
 	}
 
 	const session = await createSession(c.env, member.id);
@@ -332,6 +334,44 @@ async function signIn(
 		expiresAt: session.expiresAt,
 		isNew,
 	});
+}
+
+/**
+ * Whoever made a one-person invite hears that their neighbour is in. A link
+ * made for many (an event, a sign on the street) tells nobody at each join.
+ * Never the reason a join fails: the new member is in either way.
+ */
+async function tellInviter(
+	env: Env,
+	invite: { id: string; created_by: string; max_uses: number },
+	joinedEmail: string,
+): Promise<void> {
+	if (invite.max_uses !== 1) {
+		log.info("invite.join_untold", { id: invite.id, reason: "for_many" });
+		return;
+	}
+	try {
+		const inviter = await env.DB.prepare(
+			"SELECT email, locale FROM members WHERE id = ? AND deactivated_at IS NULL",
+		)
+			.bind(invite.created_by)
+			.first<{ email: string; locale: Locale }>();
+		if (!inviter) {
+			log.info("invite.join_untold", { id: invite.id, reason: "inviter_gone" });
+			return;
+		}
+		await tell(env, {
+			kind: "invite_joined",
+			to: inviter.email,
+			locale: inviter.locale,
+			url: `${env.APP_URL}/settings#invite`,
+			// What they are called until they choose a name: as their row has it.
+			memberName: joinedEmail.split("@")[0] ?? "",
+		});
+		log.info("invite.join_told", { id: invite.id });
+	} catch (error) {
+		log.error("invite.join_tell_failed", { id: invite.id }, error);
+	}
 }
 
 auth.post("/v1/auth/logout", async (c) => {

@@ -276,3 +276,39 @@ describe("gifts", () => {
 			expect(text(kind)).not.toMatch(/ל(הספר|הפריט)/);
 	});
 });
+
+describe("a neighbour joined from your invite", () => {
+	const joined = (locale: "en" | "he", memberName = "Rina") =>
+		render({
+			kind: "invite_joined",
+			to: "sam@example.com",
+			locale,
+			url: "https://library.example.org/settings#invite",
+			memberName,
+		});
+
+	for (const locale of ["en", "he"] as const) {
+		it(`names them, in the subject and the first line, with the link (${locale})`, () => {
+			const rendered = joined(locale);
+			expect(rendered.subject).toContain("Rina");
+			// What a phone shows under the title: the first line.
+			const first = rendered.text.split("\n").find((line) => line.trim())!;
+			expect(first).toContain("Rina");
+			expect(first).not.toBe(rendered.subject);
+			expect(rendered.text).toContain(
+				"https://library.example.org/settings#invite",
+			);
+		});
+	}
+
+	it("is in the reader's language", () => {
+		expect(joined("en").subject).toBe("Rina joined from your invite");
+		expect(joined("he").subject).toMatch(/[\u0590-\u05ff]/);
+		expect(joined("he").subject).not.toMatch(/joined|invite/);
+	});
+
+	it("keeps the subject to one line, whatever a name carries", () => {
+		const rendered = joined("en", "Rina\r\nBcc: everyone@example.com");
+		expect(rendered.subject).not.toMatch(/[\r\n]/);
+	});
+});

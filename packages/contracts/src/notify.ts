@@ -31,6 +31,17 @@ export const InvitationMessage = z.object({
 	expiresInDays: z.number().int().positive(),
 });
 
+/** A neighbour used the one-person invite this member made, and is in. */
+export const InviteJoinedMessage = z.object({
+	kind: z.literal("invite_joined"),
+	to: z.email(),
+	locale: Locale,
+	/** Their invites, where the neighbour is listed. */
+	url: z.url(),
+	/** What the new member is called so far. */
+	memberName: z.string(),
+});
+
 /** A member checking that this device shows the library's notifications. */
 export const PushTestMessage = z.object({
 	kind: z.literal("push_test"),
@@ -271,6 +282,7 @@ export const ShelfReturnMessage = z.object({
 export const Message = z.discriminatedUnion("kind", [
 	MagicLinkMessage,
 	InvitationMessage,
+	InviteJoinedMessage,
 	PushTestMessage,
 	LoanRequestMessage,
 	LoanDecisionMessage,
@@ -302,6 +314,7 @@ export const Delivery = z.object({
 
 export type GiveMessage = z.infer<typeof GiveMessage>;
 export type ShelfReturnMessage = z.infer<typeof ShelfReturnMessage>;
+export type InviteJoinedMessage = z.infer<typeof InviteJoinedMessage>;
 export type AskMessage = z.infer<typeof AskMessage>;
 export type ContactMessage = z.infer<typeof ContactMessage>;
 export type CopyDamageMessage = z.infer<typeof CopyDamageMessage>;

@@ -19,6 +19,7 @@ import type {
 	ReportMessage,
 	ReportUpdateMessage,
 	ShelfReturnMessage,
+	InviteJoinedMessage,
 } from "@cdl/contracts";
 
 export interface Rendered {
@@ -75,6 +76,8 @@ function compose(message: Message): Rendered {
 			return loanGive(message);
 		case "shelf_return":
 			return shelfReturn(message);
+		case "invite_joined":
+			return inviteJoined(message);
 	}
 }
 
@@ -101,6 +104,24 @@ function magicLink(message: MagicLinkMessage): Rendered {
 		copy.tail,
 		message.code ? { label: copy.code, value: message.code } : undefined,
 	);
+}
+
+/** The neighbour a member invited has joined. */
+function inviteJoined(message: InviteJoinedMessage): Rendered {
+	const name = message.memberName;
+	const copy =
+		message.locale === "he"
+			? {
+					subject: `${name} בספרייה, בזכות ההזמנה שלכם`,
+					lead: `ההזמנה שלכם נוצלה: ${name} עכשיו בין חברי הספרייה.`,
+					tail: "שלום ממישהו מוכר הוא התחלה טובה. ההזמנות שלכם נמצאות בעמוד ההגדרות.",
+				}
+			: {
+					subject: `${name} joined from your invite`,
+					lead: `${name} used your invite and is now a member of the library.`,
+					tail: "A hello from someone they know is a good start. Your invites are on your settings page.",
+				};
+	return wrap(message.locale, copy.subject, copy.lead, message.url, copy.tail);
 }
 
 /** Only ever pushed: it checks a device, so it never becomes an email. */
