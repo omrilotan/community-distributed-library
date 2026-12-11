@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
 import { pages, strings, type Locale } from "../../lib/i18n.ts";
 import { PageHead } from "../ui.tsx";
-import { contactAddress, operator } from "../../lib/operator.ts";
+import { contactAddress } from "../../lib/operator.ts";
+import { libraryWords } from "../../lib/library.ts";
 import { libraryType } from "../../lib/library-type.ts";
 import { forThings } from "../../lib/legal-things.ts";
 import { titled } from "../../lib/page-title.ts";
@@ -17,9 +18,9 @@ export default async function PrivacyPage() {
 	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
 	const t = strings(locale);
 	const contact = contactAddress();
-	const operatorName = await operator(locale);
+	const { name } = await libraryWords(locale);
 	const page = pages(locale).privacy;
-	const written = page.sections({ operatorName, contact });
+	const written = page.sections({ library: name, contact });
 
 	// A library of things says the same of things (lib/legal-things.ts);
 	// a passage with no place there is left out.

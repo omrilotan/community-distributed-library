@@ -14,6 +14,25 @@ test("a library of things changes words the interface has, and no others", () =>
 	expect(Object.keys(en.things).filter((key) => !(key in en.web))).toEqual([]);
 });
 
+/**
+ * A legal page is one language's, whole. It is handed the library's name and
+ * says who answers for the library in its own words; were the admin's title a
+ * separate entry, a language with the terms and without the title would open
+ * its terms in English.
+ */
+for (const [code, language] of Object.entries({ en, ...complete })) {
+	test(`${code}'s terms and privacy notice name the library's admin themselves`, () => {
+		const said = { library: "Our Street Library", contact: "x@example.org" };
+		for (const page of [language.pages.terms, language.pages.privacy]) {
+			const text = JSON.stringify(page.sections(said));
+			expect(text).toContain("Our Street Library");
+			expect(text).toContain("x@example.org");
+			expect(text).not.toContain("undefined");
+		}
+		expect(Object.keys(language.pages)).not.toContain("operator");
+	});
+}
+
 for (const [code, language] of Object.entries(complete)) {
 	test(`${code} has every string English has`, () => {
 		expect(Object.keys(en.web).filter((key) => !(key in language.web))).toEqual(

@@ -5,9 +5,9 @@
  * be worse than either.
  */
 
-/** Who the legal pages name, and where they say to write. */
+/** What the legal pages are told: the library's name, and where to write. */
 export interface Facts {
-	operatorName: string;
+	library: string;
 	contact: string;
 }
 
@@ -31,6 +31,12 @@ const shownTo = (close: boolean) =>
 	close
 		? "It shows up for your neighbours straight away. Your address is shown only to the neighbour you lend to, once you have both agreed on the loan."
 		: "It shows up for your neighbours straight away, with your rough area and the distance, never your address.";
+
+/**
+ * Who the legal pages name. UK data protection law wants a controller
+ * somebody can identify and reach; the library's admin answers for its data.
+ */
+const admin = (name: string) => `The admin of ${name}`;
 
 const termsOfThings: Passage[] = [
 	[
@@ -201,155 +207,161 @@ export const pages = {
 	/** The terms. `things` is what a library of things says differently. */
 	terms: {
 		sections: ({
-			operatorName,
+			library,
 			contact,
-		}: Facts): [heading: string, body: string][] => [
-			[
-				"What this is",
-				"A neighbourhood library. Members lend each other books they own. The site only keeps the record: who offers what, who asked, who agreed, and who holds a book right now.",
-			],
-			[
-				"Who runs it",
-				`${operatorName} run the library. There is no company behind it and nobody makes money from it. For anything at all — these terms, your data, or asking for something to be taken down — write to ${contact}. You are writing to a person rather than a support desk, so allow a few days.`,
-			],
-			[
-				"Who can join",
-				"Members aged 18 or over, invited by a member. There are no accounts for children: a parent lists and borrows children's books for the family and stays responsible for what happens around that. An account held by someone under 18 will be closed.",
-			],
-			[
-				"The books are your own",
-				"Your books stay your responsibility. This site is not a party to a loan, does not guarantee a book comes back, and takes no responsibility whatsoever for the books themselves — for loss, damage, theft, delay, or the state a book comes back in. Lending is at the owner's own risk. If something happens, settle it between you. Moderators can help; they do not rule and they do not compensate.",
-			],
-			[
-				"Between neighbours",
-				"Every loan is a direct agreement between two members. The site only records what was agreed.",
-			],
-			[
-				"Meeting in person",
-				"You arrange the time and place yourselves. Pick somewhere you are comfortable — many people prefer a public spot, and nobody has to give out a home address. The library is not present at a handover, does not check members beyond the invitation that brought them in, and is not responsible for what happens there. Use the judgement you would use with any neighbour.",
-			],
-			[
-				"No money",
-				"No fees, no deposits, no fines. Asking for payment for a loan breaks these terms.",
-			],
-			[
-				"What we keep",
-				"Your email, a display name, a rough area (about 300 m) that other members see, the meeting place you write yourself — if that is your address, then that is what is stored — the books you list, and the messages on each loan. A meeting place is shown only to the other side of a loan, and only once you have both agreed a time. Messages are deleted 90 days after a loan closes. You can ask for your account to be deleted at any time; past loans are kept without your name. The full account — what is kept, who it reaches, and for how long — is on the privacy page.",
-			],
-			[
-				"Cookies",
-				"Cookies, all of them ours: what signs you in, and small preferences such as the language you read in. No tracking, no analytics, no advertising — which is why there is nothing here to accept or refuse. On pages with a map, the map tiles come from OpenStreetMap, so their server sees that you asked for them.",
-			],
-			[
-				"Covers and content",
-				`Books, covers and notes come from members or from public book databases. We keep our own copy of a cover so that a page here does not point at somebody else's server. If you hold the rights to an image or a piece of text and would rather it were not here, write to ${contact} and it goes.`,
-			],
-			[
-				"Conduct",
-				"Be fair and be kind. Reporting a problem on a loan opens that conversation to the moderators, so they can settle it. Moderators can suspend or close an account — for harassment, for using the library to trade, or for an account that is not a real person from this community. A closed account loses access to the catalogue and to its messages.",
-			],
-			[
-				"No promises about the service",
-				"The library is provided as it is. We do not promise it will be available, that a notification will arrive in time, or that nothing will ever be lost, and we may change it or close it. Nothing here limits liability for death or personal injury caused by negligence, or for fraud — the law does not allow that to be limited. Beyond that, and as far as the law allows, we are not liable for any loss arising from your use of the library.",
-			],
-			[
-				"Law",
-				"These terms are governed by the law of England and Wales, and its courts.",
-			],
-			[
-				"Changes",
-				"These terms may change before the library opens to more communities. A material change goes out by email.",
-			],
-		],
+		}: Facts): [heading: string, body: string][] => {
+			const operatorName = admin(library);
+			return [
+				[
+					"What this is",
+					"A neighbourhood library. Members lend each other books they own. The site only keeps the record: who offers what, who asked, who agreed, and who holds a book right now.",
+				],
+				[
+					"Who runs it",
+					`${operatorName} run the library. There is no company behind it and nobody makes money from it. For anything at all — these terms, your data, or asking for something to be taken down — write to ${contact}. You are writing to a person rather than a support desk, so allow a few days.`,
+				],
+				[
+					"Who can join",
+					"Members aged 18 or over, invited by a member. There are no accounts for children: a parent lists and borrows children's books for the family and stays responsible for what happens around that. An account held by someone under 18 will be closed.",
+				],
+				[
+					"The books are your own",
+					"Your books stay your responsibility. This site is not a party to a loan, does not guarantee a book comes back, and takes no responsibility whatsoever for the books themselves — for loss, damage, theft, delay, or the state a book comes back in. Lending is at the owner's own risk. If something happens, settle it between you. Moderators can help; they do not rule and they do not compensate.",
+				],
+				[
+					"Between neighbours",
+					"Every loan is a direct agreement between two members. The site only records what was agreed.",
+				],
+				[
+					"Meeting in person",
+					"You arrange the time and place yourselves. Pick somewhere you are comfortable — many people prefer a public spot, and nobody has to give out a home address. The library is not present at a handover, does not check members beyond the invitation that brought them in, and is not responsible for what happens there. Use the judgement you would use with any neighbour.",
+				],
+				[
+					"No money",
+					"No fees, no deposits, no fines. Asking for payment for a loan breaks these terms.",
+				],
+				[
+					"What we keep",
+					"Your email, a display name, a rough area (about 300 m) that other members see, the meeting place you write yourself — if that is your address, then that is what is stored — the books you list, and the messages on each loan. A meeting place is shown only to the other side of a loan, and only once you have both agreed a time. Messages are deleted 90 days after a loan closes. You can ask for your account to be deleted at any time; past loans are kept without your name. The full account — what is kept, who it reaches, and for how long — is on the privacy page.",
+				],
+				[
+					"Cookies",
+					"Cookies, all of them ours: what signs you in, and small preferences such as the language you read in. No tracking, no analytics, no advertising — which is why there is nothing here to accept or refuse. On pages with a map, the map tiles come from OpenStreetMap, so their server sees that you asked for them.",
+				],
+				[
+					"Covers and content",
+					`Books, covers and notes come from members or from public book databases. We keep our own copy of a cover so that a page here does not point at somebody else's server. If you hold the rights to an image or a piece of text and would rather it were not here, write to ${contact} and it goes.`,
+				],
+				[
+					"Conduct",
+					"Be fair and be kind. Reporting a problem on a loan opens that conversation to the moderators, so they can settle it. Moderators can suspend or close an account — for harassment, for using the library to trade, or for an account that is not a real person from this community. A closed account loses access to the catalogue and to its messages.",
+				],
+				[
+					"No promises about the service",
+					"The library is provided as it is. We do not promise it will be available, that a notification will arrive in time, or that nothing will ever be lost, and we may change it or close it. Nothing here limits liability for death or personal injury caused by negligence, or for fraud — the law does not allow that to be limited. Beyond that, and as far as the law allows, we are not liable for any loss arising from your use of the library.",
+				],
+				[
+					"Law",
+					"These terms are governed by the law of England and Wales, and its courts.",
+				],
+				[
+					"Changes",
+					"These terms may change before the library opens to more communities. A material change goes out by email.",
+				],
+			];
+		},
 		things: termsOfThings,
 	},
 	/** The privacy notice. `things` is what a library of things says differently. */
 	privacy: {
 		sections: ({
-			operatorName,
+			library,
 			contact,
-		}: Facts): [heading: string, paragraphs: string[]][] => [
-			[
-				"Who is responsible",
+		}: Facts): [heading: string, paragraphs: string[]][] => {
+			const operatorName = admin(library);
+			return [
 				[
-					`${operatorName}. For anything about your own data — a copy of it, a correction, deletion, or an objection — write to ${contact}.`,
+					"Who is responsible",
+					[
+						`${operatorName}. For anything about your own data — a copy of it, a correction, deletion, or an objection — write to ${contact}.`,
+					],
 				],
-			],
-			[
-				"What is kept",
 				[
-					"Your email address, your display name, and the language you read in.",
-					"A rough area, rounded to about 300 m, which other members see as a distance. Not your address.",
-					"A meeting place, if you write one. It is shown only to the other side of a loan, and only once you have both agreed a time.",
-					"The books you list: title, author, condition, notes and tags, and a cover if you upload one or one is found.",
-					"Your loans: who asked, who agreed, the dates, the handover codes, and the messages on the thread.",
-					"If you turn notifications on, your browser's push subscription — the service address and its encryption keys.",
-					"Sign-in: one-shot sign-in links, your open sessions, and when you were last active.",
-					"If you connect an AI assistant, the token that lets it act for you, until you disconnect it.",
-					"Short-lived counters that stop abuse, holding an IP address or an email address. They are pruned automatically when the window ends, daily.",
-					"A nightly snapshot of the database, kept 30 days and then deleted.",
+					"What is kept",
+					[
+						"Your email address, your display name, and the language you read in.",
+						"A rough area, rounded to about 300 m, which other members see as a distance. Not your address.",
+						"A meeting place, if you write one. It is shown only to the other side of a loan, and only once you have both agreed a time.",
+						"The books you list: title, author, condition, notes and tags, and a cover if you upload one or one is found.",
+						"Your loans: who asked, who agreed, the dates, the handover codes, and the messages on the thread.",
+						"If you turn notifications on, your browser's push subscription — the service address and its encryption keys.",
+						"Sign-in: one-shot sign-in links, your open sessions, and when you were last active.",
+						"If you connect an AI assistant, the token that lets it act for you, until you disconnect it.",
+						"Short-lived counters that stop abuse, holding an IP address or an email address. They are pruned automatically when the window ends, daily.",
+						"A nightly snapshot of the database, kept 30 days and then deleted.",
+					],
 				],
-			],
-			[
-				"What it is used for",
 				[
-					"Running the library: showing who holds what, carrying loan requests, and sending the messages those need. That is the legitimate interest we rely on, and without it there is no service.",
-					"Push notifications go only to people who asked for them, and can be switched off at any time.",
-					"No advertising, no selling of data, and nothing passed to anybody who wants to sell you something.",
+					"What it is used for",
+					[
+						"Running the library: showing who holds what, carrying loan requests, and sending the messages those need. That is the legitimate interest we rely on, and without it there is no service.",
+						"Push notifications go only to people who asked for them, and can be switched off at any time.",
+						"No advertising, no selling of data, and nothing passed to anybody who wants to sell you something.",
+					],
 				],
-			],
-			[
-				"Who else sees it",
 				[
-					"Other members of your community: your display name, your rough area, the books you list, and the messages you write on a loan.",
-					"A moderator, if a loan is reported: the report opens that conversation to them, so they can settle what happened. Nothing else opens a thread, and they cannot write in it.",
-					"Cloudflare hosts the site, the database and the covers, and sends the email, on our behalf. So it also sees your email address and what each message says.",
-					"If you turn notifications on, your browser's push service (Google, Apple or Mozilla) carries them. The contents are encrypted as far as your device.",
-					"On pages with a map, the tiles come from OpenStreetMap, so their server sees your IP address and roughly which area you looked at.",
-					"To name your area, our server asks postcodes.io in the UK, Zippopotam.us for US ZIP codes, and OpenStreetMap's Nominatim elsewhere. What goes is what you typed or a point rounded to about 300 m, never you.",
-					"When you look up an ISBN we ask Google Books and Open Library. The number goes, you do not. Our own server fetches the cover image and keeps a copy, so your browser never talks to them.",
-					"If you connect an AI assistant, what it reads from the library also reaches its vendor, under their terms.",
-					"Technical fault reports — network failures and security-policy refusals — go to our own reporting endpoint. They carry page addresses and errors, not the contents of your account.",
+					"Who else sees it",
+					[
+						"Other members of your community: your display name, your rough area, the books you list, and the messages you write on a loan.",
+						"A moderator, if a loan is reported: the report opens that conversation to them, so they can settle what happened. Nothing else opens a thread, and they cannot write in it.",
+						"Cloudflare hosts the site, the database and the covers, and sends the email, on our behalf. So it also sees your email address and what each message says.",
+						"If you turn notifications on, your browser's push service (Google, Apple or Mozilla) carries them. The contents are encrypted as far as your device.",
+						"On pages with a map, the tiles come from OpenStreetMap, so their server sees your IP address and roughly which area you looked at.",
+						"To name your area, our server asks postcodes.io in the UK, Zippopotam.us for US ZIP codes, and OpenStreetMap's Nominatim elsewhere. What goes is what you typed or a point rounded to about 300 m, never you.",
+						"When you look up an ISBN we ask Google Books and Open Library. The number goes, you do not. Our own server fetches the cover image and keeps a copy, so your browser never talks to them.",
+						"If you connect an AI assistant, what it reads from the library also reaches its vendor, under their terms.",
+						"Technical fault reports — network failures and security-policy refusals — go to our own reporting endpoint. They carry page addresses and errors, not the contents of your account.",
+					],
 				],
-			],
-			[
-				"How long",
 				[
-					"Account details — for as long as the account exists.",
-					"Messages on a loan thread — deleted 90 days after the loan closes.",
-					"Abuse counters — up to a day.",
-					"A note of each notification the library sent you (what kind, about which title, and when; not its words) — 30 days. It is how an AI assistant you connect can tell you what is new.",
-					"Backups — 30 days.",
-					"After an account is deleted, what remains is the loan record itself, without your name, so a book's history stays whole.",
+					"How long",
+					[
+						"Account details — for as long as the account exists.",
+						"Messages on a loan thread — deleted 90 days after the loan closes.",
+						"Abuse counters — up to a day.",
+						"A note of each notification the library sent you (what kind, about which title, and when; not its words) — 30 days. It is how an AI assistant you connect can tell you what is new.",
+						"Backups — 30 days.",
+						"After an account is deleted, what remains is the loan record itself, without your name, so a book's history stays whole.",
+					],
 				],
-			],
-			[
-				"Your rights",
 				[
-					`You can ask for a copy of your data, have it corrected, ask for it to be deleted, object to our use of it, or ask for it in a portable form. Write to ${contact} and we will deal with it within a month.`,
-					"If our answer does not satisfy you, you can complain to the Information Commissioner’s Office (ico.org.uk), the UK regulator.",
+					"Your rights",
+					[
+						`You can ask for a copy of your data, have it corrected, ask for it to be deleted, object to our use of it, or ask for it in a portable form. Write to ${contact} and we will deal with it within a month.`,
+						"If our answer does not satisfy you, you can complain to the Information Commissioner’s Office (ico.org.uk), the UK regulator.",
+					],
 				],
-			],
-			[
-				"Security",
 				[
-					"There are no passwords: you sign in with a one-shot link sent to your email. We never ask for or hold payment details.",
-					"The connection is encrypted, and the cookie that signs you in is scoped to this site alone.",
+					"Security",
+					[
+						"There are no passwords: you sign in with a one-shot link sent to your email. We never ask for or hold payment details.",
+						"The connection is encrypted, and the cookie that signs you in is scoped to this site alone.",
+					],
 				],
-			],
-			[
-				"Age",
 				[
-					"Accounts are for people aged 18 or over. We do not knowingly collect anything about children; if something of the sort has reached us, write and it will be deleted.",
+					"Age",
+					[
+						"Accounts are for people aged 18 or over. We do not knowingly collect anything about children; if something of the sort has reached us, write and it will be deleted.",
+					],
 				],
-			],
-			[
-				"Changes",
 				[
-					"A material change to this page goes out by email before it takes effect.",
+					"Changes",
+					[
+						"A material change to this page goes out by email before it takes effect.",
+					],
 				],
-			],
-		],
+			];
+		},
 		things: privacyOfThings,
 	},
 	/** Something on our side failed while making a page. */
@@ -359,8 +371,6 @@ export const pages = {
 		again: "Try again",
 		home: "Front page",
 	},
-	/** Who answers for the library's data: its admin. */
-	operator: (name: string) => `The admin of ${name}`,
 };
 
 export type Pages = typeof pages;

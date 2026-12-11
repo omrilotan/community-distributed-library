@@ -165,9 +165,9 @@ export function strings(locale: Locale): Strings {
 }
 
 /**
- * The long pages' prose (about, connect, terms, privacy), the error page's
- * words and the admin's name: each page in the reader's language, or in
- * English where that language has not written it.
+ * The long pages' prose (about, connect, terms, privacy) and the error page's
+ * words: each page in the reader's language, or in English where that
+ * language has not written it.
  */
 export function pages(locale: Locale): Pages {
 	return languages.pages(locale);
