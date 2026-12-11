@@ -5,6 +5,7 @@
   "dependencies": {
     "@cdl/contracts": "*",
     "@cdl/design": "*",
+    "@cdl/languages": "*",
     "@cdl/tools": "*",
     "@fontsource-variable/heebo": "^5.3.0",
     "@fontsource/heebo": "^5.3.0",

@@ -1,0 +1,17 @@
+{
+  "name": "@cdl/languages",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Every word a library says, one folder per language. English is whole and is the fallback; any other language is listed as complete or partial.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.12"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

@@ -1,9 +1,11 @@
 import type { SuggestedAccent } from "@cdl/contracts";
+import { languages } from "@cdl/languages";
 import { libraryType } from "./library-type.ts";
 import { thingHelpers, thingStates, thingWords } from "./i18n-things.ts";
 import { dateFormat } from "./dates.ts";
 export const locales = ["en", "he"] as const;
 export type Locale = (typeof locales)[number];
+void languages.codes;
 
 /**
  * Direction is set once, on <html>. Nothing else in the app branches on it —
