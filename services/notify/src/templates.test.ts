@@ -303,7 +303,7 @@ describe("a neighbour joined from your invite", () => {
 
 	it("is in the reader's language", () => {
 		expect(joined("en").subject).toBe("Rina joined from your invite");
-		expect(joined("he").subject).toMatch(/[\u0590-\u05ff]/);
+		expect(joined("he").subject).toBe("Rina הצטרפו לספרייה בזכותכם");
 		expect(joined("he").subject).not.toMatch(/joined|invite/);
 	});
 

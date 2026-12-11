@@ -112,9 +112,9 @@ function inviteJoined(message: InviteJoinedMessage): Rendered {
 	const copy =
 		message.locale === "he"
 			? {
-					subject: `${name} בספרייה, בזכות ההזמנה שלכם`,
-					lead: `ההזמנה שלכם נוצלה: ${name} עכשיו בין חברי הספרייה.`,
-					tail: "שלום ממישהו מוכר הוא התחלה טובה. ההזמנות שלכם נמצאות בעמוד ההגדרות.",
+					subject: `${name} הצטרפו לספרייה בזכותכם`,
+					lead: `${name} נענו להזמנה שלכם, ועכשיו הם חלק מהספרייה.`,
+					tail: "כדאי לומר שלום: פנים מוכרות עוזרות להתחיל. ההזמנות שלכם מחכות בעמוד ההגדרות.",
 				}
 			: {
 					subject: `${name} joined from your invite`,
