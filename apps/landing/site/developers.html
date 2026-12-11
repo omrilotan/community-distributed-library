@@ -72,6 +72,13 @@
 			type="font/woff2"
 			crossorigin
 		/>
+		<link
+			rel="preload"
+			as="image"
+			href="/images/developers-drawn.webp"
+			type="image/webp"
+			fetchpriority="high"
+		/>
 		<link rel="stylesheet" href="/styles.css" />
 	</head>
 	<body>
@@ -101,6 +108,17 @@
 						is no central API and nothing to sign up for here.
 					</p>
 				</div>
+				<picture>
+					<source srcset="/images/developers-drawn.webp" type="image/webp" />
+					<img
+						class="hero-photo"
+						src="/images/developers-drawn.jpg"
+						width="1200"
+						height="900"
+						alt="An illustration of a workbench under a window: a small card-catalogue cabinet with one drawer pulled open, a cable running from it to an open laptop, a mug, a screwdriver, a spanner and a stack of paperbacks, with a trailing plant at one end."
+						fetchpriority="high"
+					/>
+				</picture>
 			</section>
 
 			<section class="run dev">

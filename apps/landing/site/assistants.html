@@ -88,6 +88,13 @@
 			type="font/woff2"
 			crossorigin
 		/>
+		<link
+			rel="preload"
+			as="image"
+			href="/images/assistants-drawn.webp"
+			type="image/webp"
+			fetchpriority="high"
+		/>
 		<link rel="stylesheet" href="/styles.css" />
 	</head>
 	<body>
@@ -117,6 +124,17 @@
 						takes about a minute.
 					</p>
 				</div>
+				<picture>
+					<source srcset="/images/assistants-drawn.webp" type="image/webp" />
+					<img
+						class="hero-photo"
+						src="/images/assistants-drawn.jpg"
+						width="1200"
+						height="900"
+						alt="An illustration of a neighbour in an armchair talking to their phone, an empty speech bubble above each of them, a cat asleep on the arm of the chair, and beside them a low shelf of paperbacks, a drill, a board game and a rolled tent."
+						fetchpriority="high"
+					/>
+				</picture>
 			</section>
 
 			<section class="guide">

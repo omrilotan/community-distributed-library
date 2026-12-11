@@ -543,8 +543,8 @@ main > section.elsewhere {
 	}
 }
 
-/* The assistant guide (assistants.html): an introduction with no photo, then
-   numbered steps, each a phone screen beside its words. */
+/* The assistant guide (assistants.html): an introduction with its drawing,
+   then numbered steps, each a phone screen beside its words. */
 .guide-intro {
 	padding-block-end: 0 !important;
 }
