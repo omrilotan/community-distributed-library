@@ -455,4 +455,34 @@ describe("the weekly digest", () => {
 		expect(text).toMatch(/our-street .*\n- the backup job is late/);
 		expect(text).not.toMatch(/@/);
 	});
+
+	it("says how many joined in the week, and how many by a shared link", async () => {
+		const { env: e } = env();
+		const numbers: Record<string, number> = {
+			members: 12,
+			joins_7d: 3,
+			joins_by_shared_link_7d: 2,
+		};
+		(e as unknown as { ANALYTICS_SQL: unknown }).ANALYTICS_SQL = {
+			query: async () => ({
+				data: Object.entries(numbers).map(([metric, value]) => ({
+					metric,
+					value,
+				})),
+			}),
+		};
+		expect(await digest(e)).toMatch(
+			/12 members \(3 joined this week, 2 of them by a shared link; 0 active\)/,
+		);
+	});
+
+	it("leaves the joins out of a week when nobody joined", async () => {
+		const { env: e } = env();
+		(e as unknown as { ANALYTICS_SQL: unknown }).ANALYTICS_SQL = {
+			query: async () => ({ data: [{ metric: "members", value: 12 }] }),
+		};
+		const text = await digest(e);
+		expect(text).toMatch(/12 members \(0 active\)/);
+		expect(text).not.toMatch(/joined/);
+	});
 });

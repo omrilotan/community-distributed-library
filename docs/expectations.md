@@ -320,6 +320,26 @@ one-tap "they didn't come" files a report for missed handoffs.
   exercise the join, the news and the check (`invite-joined.test.ts`); notify's the words in both
   languages. Not done: a join from a one-person invite on staging, end to end.
 
+### 2026-12-11: the weekly email counts the week's joins, and those by a shared link (core, ops)
+
+- **Change:** a join from an invite link that many people can use (an event, a sign on the street)
+  tells nobody as it happens, so whoever made the link had no way to learn that it worked short of
+  reading the member list. The Monday email to admins now says how many joined each library in
+  the week and how many of them came by such a link ("12 members (3 joined this week, 2 of them by
+  a shared link; 9 active)"). A week when nobody joined reads as it did before. Counts only.
+- **Expectation:** none new. The two numbers (`joins_7d`, `joins_by_shared_link_7d`) are counted
+  by the daily `snapshot` job with the rest of the line; a snapshot that does not run is already a
+  late job (26 hours), and a digest that is not sent is `digest.not_sent`.
+- **Outcome events:** none new; the numbers are `snapshot` points in `cdl_events`.
+- **Worst thing it could newly do wrong:** make the snapshot job fail, and with it every number in
+  the line. Each count is one read of tables the job already reads; core's test runs the job
+  against a migrated database with joins of each kind.
+- **Switch:** none but the release. Core first (it counts), then ops (it reads); in the other
+  order the email leaves the joins out, as for a week with none.
+- **Release:** not yet.
+- **First run:** not yet. The numbers first appear after the 03:20 UTC snapshot that follows the
+  release, and in the email the Monday after.
+
 ## Open decisions
 
 1. **On call.** Nobody is on call: alerts are email to the library's admins and the operator, read

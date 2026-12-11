@@ -87,7 +87,12 @@ async function weekNumbers(env: Env, slug: string): Promise<string | null> {
 		});
 		const get = (name: string) =>
 			data.find((row) => row.metric === name)?.value ?? 0;
-		return `${get("members")} members (${get("members_active_7d")} active), ${get("items")} items, ${get("requests_7d")} requests (${get("requests_agreed_7d")} agreed), ${get("loans_overdue")} overdue`;
+		const joins = get("joins_7d");
+		const shared = get("joins_by_shared_link_7d");
+		const joined = joins
+			? `${joins} joined this week${shared ? `, ${shared} of them by a shared link` : ""}; `
+			: "";
+		return `${get("members")} members (${joined}${get("members_active_7d")} active), ${get("items")} items, ${get("requests_7d")} requests (${get("requests_agreed_7d")} agreed), ${get("loans_overdue")} overdue`;
 	} catch {
 		return null;
 	}

@@ -189,6 +189,20 @@ export async function snapshotNumbers(
 			"SELECT COUNT(*) AS n FROM invites WHERE created_at > ?",
 			at - 7 * DAY,
 		),
+		// A join by a one-person invite tells its inviter (invite_joined). A
+		// link shared with many (a street sign, an event) tells nobody as it
+		// happens: the week's count is how its maker hears.
+		joins_7d: await one(
+			"SELECT COUNT(*) AS n FROM memberships WHERE joined_at > ?",
+			at - 7 * DAY,
+		),
+		joins_by_shared_link_7d: await one(
+			`SELECT COUNT(*) AS n FROM memberships ms
+			   JOIN members m ON m.id = ms.member_id
+			   JOIN invites i ON i.id = m.invited_via
+			  WHERE ms.joined_at > ? AND i.max_uses > 1`,
+			at - 7 * DAY,
+		),
 		asks_7d: await one(
 			"SELECT COUNT(*) AS n FROM asks WHERE created_at > ?",
 			at - 7 * DAY,

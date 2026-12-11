@@ -373,7 +373,7 @@ export const TOOLS: Tool[] = [
 				metric: {
 					type: "string",
 					description:
-						"members, members_active_7d, members_active_30d, items, items_lendable, items_on_loan, loans_overdue, requests_7d, requests_agreed_7d, answer_median_s, invites_7d, asks_7d, asks_taken_7d",
+						"members, members_active_7d, members_active_30d, items, items_lendable, items_on_loan, loans_overdue, requests_7d, requests_agreed_7d, answer_median_s, invites_7d, joins_7d, joins_by_shared_link_7d, asks_7d, asks_taken_7d",
 				},
 				weeks: { type: "number", description: "Default 4" },
 			},
