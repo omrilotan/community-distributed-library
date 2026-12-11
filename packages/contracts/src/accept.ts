@@ -13,10 +13,17 @@ export function prefersMarkdown(accept: string): boolean {
 	let rank = -1;
 	for (const part of accept.split(",")) {
 		const [type = "", ...params] = part.trim().toLowerCase().split(";");
+		// A weight is a number from 0 to 1. More than 1 counts as 1; anything
+		// that is no number (q=abc, q=1.2.3, q=-1) is no wish for that type.
 		const q = params
-			.map((param) => /^\s*q=([\d.]+)\s*$/.exec(param)?.[1])
-			.find(Boolean);
-		const weight = q === undefined ? 1 : Number(q);
+			.map((param) => /^\s*q=(.*?)\s*$/.exec(param)?.[1])
+			.find((value) => value !== undefined);
+		const weight =
+			q === undefined
+				? 1
+				: /^\d+(\.\d*)?$/.test(q)
+					? Math.min(1, Number(q))
+					: 0;
 		const named = type.trim();
 		if (named === "text/markdown") markdown = weight;
 		// The most specific of text/html, text/* and */* is what HTML is worth.

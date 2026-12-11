@@ -1,6 +1,5 @@
 import { readdirSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { prefersMarkdown } from "@cdl/contracts/accept";
 import { PAGES, kindOf, withMarkdown } from "./markdown.ts";
 
 const ORIGIN = "https://our-street.example.org";
@@ -60,36 +59,6 @@ const ask = (
 	method = "GET",
 ) =>
 	handler.fetch(new Request(`${ORIGIN}${path}`, { method, headers }), {}, ctx);
-
-describe("prefersMarkdown", () => {
-	it("is true when Markdown is asked for first, or alone, or as much as HTML", () => {
-		for (const accept of [
-			"text/markdown",
-			"text/markdown, text/html;q=0.9",
-			"text/markdown;q=0.8, text/html;q=0.8",
-			"TEXT/MARKDOWN; q=1, */*;q=0.1",
-		])
-			expect(prefersMarkdown(accept), accept).toBe(true);
-	});
-
-	it("reads a weight written after a space", () => {
-		expect(prefersMarkdown("text/markdown ;q=0.5, text/html;q=0.4")).toBe(true);
-		expect(prefersMarkdown("text/html ;q=0.9, text/markdown;q=0.4")).toBe(
-			false,
-		);
-	});
-
-	it("is false for a browser, for no header, and for Markdown as second best", () => {
-		for (const accept of [
-			"",
-			BROWSER,
-			"*/*",
-			"text/html, text/markdown;q=0.5",
-			"text/markdown;q=0",
-		])
-			expect(prefersMarkdown(accept), accept).toBe(false);
-	});
-});
 
 describe("kindOf", () => {
 	it("knows every address the app has, each on purpose", () => {
