@@ -22,6 +22,7 @@ person who runs libraries is the **operator**; their list of libraries is the ma
 | `npm t`                                         | Every suite. Run before you say a change is done.                                          |
 | `npm t -w @cdl/<name> -- <file>`                | One workspace, files matching a name (vitest).                                             |
 | `npm run test:e2e -w @cdl/web`                  | Playwright, when a page changes. Needs the local stack (it starts one if none is running). |
+| `npm run types`                                 | Once after cloning, and when a Worker's bindings change: the types the type check needs.   |
 | `npm run typecheck`                             | Every change to TypeScript.                                                                |
 | `npm run format`                                | Before every commit. `npm run lint` is the same check without writing; CI fails on a diff. |
 | `npm run build`                                 | When a build could break: the web app, the landing page (`-w @cdl/landing`), contracts.    |
@@ -145,10 +146,12 @@ wider:
   language that is dropped never fails a page or an email.
 - To add a language, follow [CONTRIBUTING.md](CONTRIBUTING.md#add-a-language) step by step: a
   folder `packages/languages/src/<code>/` with `meta.ts`, `web.ts` (typed `Loose<Web>`, only what
-  is translated) and `index.ts`; the folder under `partial` in `src/index.ts`; the code in
-  `codes.ts`; `npm run languages` for what is left; `npm run typecheck` and `npm t`, and commit
-  the record files the first run writes. Nothing else names a language: if a type error points at
-  a page, that page is wrong, not the language.
+  is translated) and `index.ts`; the folder under `partial` in `src/index.ts`; the code at the
+  end of `codes` in `codes.ts`; `npm run languages` for what is left; `npm run typecheck` and
+  `npm t`, and commit the record files the first run writes (with `CI` set, the three `-u`
+  commands write them). Nothing else names a language: if the type check or a test outside the
+  language's own folder fails, that code is wrong, not the language. Say so; do not bend the
+  language to fit it.
 - Never add a `locale === "he"`, or name a language anywhere in `apps/web` (a test checks): a
   language is a folder, not a branch. Its
   name, direction and script come from `languageName`, `direction` and `meta.ts`. Where the app must decide

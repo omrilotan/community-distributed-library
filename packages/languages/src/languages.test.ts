@@ -1,13 +1,13 @@
 import { expect, test } from "vitest";
 import * as en from "./en/index.ts";
 import * as he from "./he/index.ts";
-import { languages } from "./index.ts";
+import { languages, packs } from "./index.ts";
 
 /**
  * The languages this codebase lists. The type check already holds a complete
  * language to every string; these say the same of the folders as they run.
  */
-const complete = { he };
+const complete = packs.complete;
 
 test("a library of things changes words the interface has, and no others", () => {
 	expect(Object.keys(en.things).length).toBeGreaterThan(0);

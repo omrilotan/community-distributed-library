@@ -125,7 +125,7 @@ yet is said in English, so a language can start with a handful of words and grow
 can follow these steps as well as a person can.
 
 1. **Make the folder** `packages/languages/src/<code>/`, where `<code>` is the language's code
-   (`fr`, `ar`, `pt-BR`), with three files.
+   (`fr`, `ar`, `ru`), with three files.
 
    `meta.ts`: the language's name in itself, the way it reads, and its script (`"latin"`,
    `"hebrew"`, or `"other"`, which is shown in the reader's own fonts).
@@ -158,39 +158,65 @@ can follow these steps as well as a person can.
 
 2. **List it.** In `packages/languages/src/index.ts`, import the folder
    (`import * as fr from "./fr/index.ts";`) and add it under `partial` (`partial: { fr }`). In
-   `packages/languages/src/codes.ts`, add its code to `codes`. A test fails when the two differ.
+   `packages/languages/src/codes.ts`, add its code at the end of `codes`: the order is English,
+   the complete languages, then the partial ones, as `index.ts` lists them. A test fails when the
+   two differ.
 
 3. **See what is left:** `npm run languages` prints, for every language, how much is translated
    and each string that is missing.
 
-4. **Translate, in any order.** Each further file is typed the same way and gets its own line in
-   your `index.ts`:
+4. **Translate, in any order.** Each further file exports a constant named after the file, takes
+   its type from the English file of the same name, and gets its own line in your `index.ts`:
 
-   | File        | What it holds                                          | Type                     |
-   | ----------- | ------------------------------------------------------ | ------------------------ |
-   | `web.ts`    | Every page's words                                     | `Loose<Web>`             |
-   | `things.ts` | What a library of things says differently              | `Loose<Things>`          |
-   | `pages.ts`  | The long pages (about, terms, privacy): each one whole | `Partial<Pages>`         |
-   | `emails.ts` | Emails and notifications: each message whole           | `Partial<Emails>`        |
-   | `tags.ts`   | The names of the tags every library starts with        | `Record<string, string>` |
+   | File        | What it holds                                          | Exports  | Type                     |
+   | ----------- | ------------------------------------------------------ | -------- | ------------------------ |
+   | `web.ts`    | Every page's words                                     | `web`    | `Loose<Web>`             |
+   | `things.ts` | What a library of things says differently              | `things` | `Loose<Things>`          |
+   | `pages.ts`  | The long pages (about, terms, privacy): each one whole | `pages`  | `Partial<Pages>`         |
+   | `emails.ts` | Emails and notifications: each message whole           | `emails` | `Partial<Emails>`        |
+   | `tags.ts`   | The names of the tags every library starts with        | `tags`   | `Record<string, string>` |
 
-   A sentence that takes a name or a number is a function: copy it whole and translate the words
-   inside. Keep sentences plain and short, and speak to everyone: where the language marks
-   gender, choose the form that leaves nobody out.
+   For example, `emails.ts` with one message, and its line in `index.ts`
+   (`export { emails } from "./emails.ts";`):
 
-5. **Check it.** `npm run typecheck`, then `npm t`. The first run writes the language's record
-   files (`apps/web/lib/__records__/*.<code>.json` and
-   `services/notify/src/__records__/emails.<code>.json`): commit them with the words. After a
-   later change of wording, record it again: `npm t -w @cdl/web -- strings-record -u`,
-   `npm t -w @cdl/web -- pages-record -u`, `npm t -w @cdl/notify -- emails-record -u`.
+   ```ts
+   import type { Emails, Words } from "../en/emails.ts";
+
+   export const emails: Partial<Emails> = {
+     push_test: (): Words => ({
+       subject: "Les notifications fonctionnent",
+       lead: "Voici à quoi ressemble une notification de la bibliothèque.",
+       tail: "",
+     }),
+   };
+   ```
+
+   - A sentence that takes a name or a number is a function: copy it whole and translate the
+     words inside. Some use a small helper from the top of the English file (`plural` in
+     `web.ts` and `things.ts`): copy the helper too, or write your own if the language counts
+     differently.
+   - Leave out what is not translated yet. An entry left blank is said in English too, but an
+     entry that is not there is easier to see.
+   - Keep sentences plain and short, and speak to everyone: where the language marks gender,
+     choose the form that leaves nobody out.
+
+5. **Check it.** `npm run format`, then `npm run types` once (it writes the Worker types the
+   type check needs), `npm run typecheck`, and `npm t`. The first `npm t` writes the language's
+   record files (`apps/web/lib/__records__/*.<code>.json` and
+   `services/notify/src/__records__/emails.<code>.json`): commit them with the words. They hold
+   every string as the language says it today, English included, so they are long. If none is
+   written (a harness that sets `CI`), or after a later change of wording, record them:
+   `npm t -w @cdl/web -- strings-record -u`, `npm t -w @cdl/web -- pages-record -u`,
+   `npm t -w @cdl/notify -- emails-record -u`.
 
 6. **Look at it.** `npm run dev`, sign in as `dana@example.com`, tick the language in the admin's
    settings, and switch to it from the menu. A right-to-left language needs nothing more than
    `dir: "rtl"`: the layout follows.
 
-7. **When every string is there,** move the language from `partial` to `complete` in `index.ts`
-   and type its files as `Web`, `Things`, `Pages` and `Emails`, as `he/` does. From then on the
-   type check fails when it lacks a string English has.
+7. **When `npm run languages` says 100%,** move the language from `partial` to `complete` in
+   `index.ts` and type its files as `Web`, `Things`, `Pages`, `Emails` and `Tags`, as `he/` does.
+   From then on the type check fails when it lacks a string English has. (The type check names
+   only the first few that are missing; `npm run languages` is the whole list.)
 
 A library's admin chooses which of the built languages their library offers, so a new language
 reaches nobody until an admin ticks it.

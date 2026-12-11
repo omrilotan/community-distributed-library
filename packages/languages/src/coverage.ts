@@ -10,6 +10,8 @@ const FILES = ["web", "things", "pages", "tags", "emails"] as const;
 
 type Folder = Partial<Record<(typeof FILES)[number] | "meta", unknown>>;
 
+import { blank } from "./define.ts";
+
 const isObject = (value: unknown): value is Record<string, unknown> =>
 	typeof value === "object" && value !== null && !Array.isArray(value);
 
@@ -38,22 +40,33 @@ function at(value: unknown, path: string): unknown {
 export function coverage(
 	reference: Folder,
 	own: Folder,
-): { total: number; translated: number; missing: Record<string, string[]> } {
+): {
+	total: number;
+	translated: number;
+	missing: Record<string, string[]>;
+	/** Names the language has and English does not: a slip of the key, mostly. */
+	unknown: Record<string, string[]>;
+} {
 	let total = 0;
 	let translated = 0;
 	const missing: Record<string, string[]> = {};
+	const unknown: Record<string, string[]> = {};
 	for (const file of FILES) {
-		const lacking = leaves(reference[file]).filter((path) => {
+		const asked = leaves(reference[file]);
+		const lacking = asked.filter((path) => {
 			total++;
-			const said = at(own[file], path);
-			// An empty string is a string nobody wrote.
-			if (said === undefined || said === null || said === "") return true;
+			// Left blank is left out (define.ts says it in English).
+			if (blank(at(own[file], path))) return true;
 			translated++;
 			return false;
 		});
 		if (lacking.length) missing[`${file}.ts`] = lacking;
+		const extra = leaves(own[file]).filter(
+			(path) => at(reference[file], path) === undefined,
+		);
+		if (extra.length) unknown[`${file}.ts`] = extra;
 	}
-	return { total, translated, missing };
+	return { total, translated, missing, unknown };
 }
 
 /** The lines to print: every language built here, the reference first. */
@@ -70,12 +83,23 @@ export function report(packs: {
 	];
 	for (const kind of ["complete", "partial"] as const)
 		for (const [code, folder] of Object.entries(packs[kind])) {
-			const { total, translated, missing } = coverage(packs.fallback, folder);
+			const { total, translated, missing, unknown } = coverage(
+				packs.fallback,
+				folder,
+			);
 			lines.push(
 				`${code}  ${name(folder)}  ${kind}: ${translated} of ${total} (${Math.floor((translated / total) * 100)}%)`,
 			);
 			for (const [file, paths] of Object.entries(missing))
-				lines.push(`    ${file}, ${paths.length} missing: ${paths.join(", ")}`);
+				lines.push(
+					`    ${file}, ${paths.length} missing${file === "pages.ts" ? " (a page counts only when it is whole)" : ""}:`,
+					...paths.map((path) => `        ${path}`),
+				);
+			for (const [file, paths] of Object.entries(unknown))
+				lines.push(
+					`    ${file}, ${paths.length} that English does not have:`,
+					...paths.map((path) => `        ${path}`),
+				);
 		}
 	return lines;
 }

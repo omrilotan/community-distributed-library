@@ -135,7 +135,7 @@ describe("the library's words", () => {
 
 		// Only the languages a library can speak, and nothing endless.
 		for (const bad of [
-			{ fr: { name: "Bibliothèque" } },
+			{ xx: { name: "Bibliothèque" } },
 			{ en: { about: "x".repeat(1001) } },
 			{ en: { name: "" } },
 			{ en: { shortName: "x".repeat(21) } },
@@ -219,7 +219,7 @@ describe("the library's languages", () => {
 			"en",
 			"he",
 		]);
-		for (const bad of [[], ["fr"], ["en", "en"]])
+		for (const bad of [[], ["xx"], ["en", "en"]])
 			expect(await save({ languages: bad })).toBe(422);
 	});
 });
@@ -267,7 +267,7 @@ describe("the library's language", () => {
 			(
 				await as(DANA).patch("/v1/admin/settings", {
 					...before,
-					defaultLocale: "fr",
+					defaultLocale: "xx",
 				})
 			).status,
 		).toBe(422);

@@ -197,14 +197,30 @@ export function defineOver<
 const isTable = (value: unknown): value is Record<string, unknown> =>
 	typeof value === "object" && value !== null && !Array.isArray(value);
 
+/** Nothing said: no value, a string of spaces, or a list with nothing in it. */
+export const blank = (value: unknown): boolean =>
+	value === undefined ||
+	value === null ||
+	(typeof value === "string" && value.trim() === "") ||
+	(Array.isArray(value) && value.length === 0);
+
 /** Lays `top` over `base`: a table of names one name at a time, the rest whole. */
 function over(base: object, top: object | undefined): object {
 	if (!top) return base;
 	const out: Record<string, unknown> = { ...base };
 	for (const [key, value] of Object.entries(top)) {
+		// Left blank is left out: said by what lies under it.
+		if (blank(value)) continue;
 		const under = out[key];
 		out[key] =
-			isTable(value) && isTable(under) ? { ...under, ...value } : value;
+			isTable(value) && isTable(under)
+				? {
+						...under,
+						...Object.fromEntries(
+							Object.entries(value).filter(([, name]) => !blank(name)),
+						),
+					}
+				: value;
 	}
 	return out;
 }

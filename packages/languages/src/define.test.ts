@@ -272,3 +272,14 @@ test("a message of a kind nobody wrote has no words, whatever it is called", () 
 		for (const code of ["en", "he", "xx"])
 			expect(languages.email(code, kind as never).say).toBeUndefined();
 });
+
+test("an entry left blank is said in English, like one left out", () => {
+	const languages = list({
+		web: { greeting: "", bye: "Xx", kinds: { new: "", worn: "xx worn" } },
+	});
+	expect(languages.web("xx", "books")).toEqual({
+		greeting: "Hello",
+		bye: "Xx",
+		kinds: { new: "new", worn: "xx worn" },
+	});
+});

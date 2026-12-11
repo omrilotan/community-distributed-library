@@ -175,10 +175,10 @@ fixes are welcome. Want something this project will not build? Take the code and
   with the words. `npm run languages` shows how far each language is.
 - **An idea or a fix:** [open an issue](https://github.com/omrilotan/community-distributed-library/issues/new?template=suggestion.md),
   or send a pull request ([CONTRIBUTING.md](CONTRIBUTING.md)).
-- **Something else entirely:** fork it. A fork keeps whichever languages and features it wants.
+- **Something else entirely:** fork it, and make of it what you need.
 
 ## License
 
 Released into the public domain under [the Unlicense](LICENSE). It covers this project's own
-work. The fonts it uses (Heebo and Outfit, SIL Open Font License) and the icons (Phosphor, MIT)
-keep their own licences.
+work. The fonts it uses (Heebo and Outfit, SIL Open Font License), the icons (Phosphor, MIT)
+and its other dependencies keep their own licences.

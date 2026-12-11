@@ -38,6 +38,7 @@ describe("coverage", () => {
 			total: 9,
 			translated: 9,
 			missing: {},
+			unknown: {},
 		});
 	});
 
@@ -57,6 +58,22 @@ describe("coverage", () => {
 				"tags.ts": ["fiction"],
 				"emails.ts": ["invitation"],
 			},
+			unknown: {},
+		});
+	});
+
+	it("does not count an empty list or a blank string as translated", () => {
+		const blank = { web: { hello: "   ", count: english.web.count, days: [] } };
+		expect(coverage(english, blank).missing["web.ts"]).toEqual([
+			"hello",
+			"days",
+		]);
+	});
+
+	it("says which names a language has that English does not", () => {
+		const extra = { ...english, tags: { fiction: "Fikcio", ficton: "Fikcio" } };
+		expect(coverage(english, extra).unknown).toEqual({
+			"tags.ts": ["ficton"],
 		});
 	});
 
@@ -92,11 +109,19 @@ describe("report", () => {
 		expect(lines).toEqual([
 			"en  English  the reference: 9 strings",
 			"zz  Zz  partial: 1 of 9 (11%)",
-			"    web.ts, 2 missing: count, days",
-			"    things.ts, 1 missing: hello",
-			"    pages.ts, 3 missing: about.title, about.steps, about.open.body",
-			"    tags.ts, 1 missing: fiction",
-			"    emails.ts, 1 missing: invitation",
+			"    web.ts, 2 missing:",
+			"        count",
+			"        days",
+			"    things.ts, 1 missing:",
+			"        hello",
+			"    pages.ts, 3 missing (a page counts only when it is whole):",
+			"        about.title",
+			"        about.steps",
+			"        about.open.body",
+			"    tags.ts, 1 missing:",
+			"        fiction",
+			"    emails.ts, 1 missing:",
+			"        invitation",
 		]);
 	});
 });
