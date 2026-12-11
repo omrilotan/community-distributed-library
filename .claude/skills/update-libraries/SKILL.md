@@ -61,31 +61,37 @@ token in Cloudflare (**My Profile** > **API Tokens**, edit), then check again. O
 ## 4. Back up every library
 
 Each library already saves a snapshot every night, and Cloudflare keeps 30 days of each database
-(D1 Time Travel). Take a fresh one now, so the copy is from just before the release.
+(D1 Time Travel). Take a fresh snapshot now, or mark the moment, so there is a way back to just
+before the release.
 
 - **With the ops MCP** (tools such as `fleet_status`, `take_backup`): say "I'll take a backup of
   every library now", and on their yes call `take_backup` with `confirm: true` for each slug in
   `libraries.json`. Each should come back with a key such as `d1/<today>T<time>.sql`.
-- **Without it:** save a copy of each library's database on this computer, outside the code folder.
-  It holds members' details: never open or print it, and tell them to keep the folder private.
-  While a copy is being made (a few seconds each) that library cannot answer its members, so a
-  page opened in that moment shows an error and an alert email may follow: tell them so first,
-  and pick a quiet hour.
+- **Without it:** mark the moment instead of making a copy. Cloudflare keeps every minute of each
+  database for 30 days, so a release that goes wrong is undone by going back to the minute before
+  it. Nothing of the members' lands on this computer, and no library stops answering meanwhile.
+  Ask each database for its bookmark, the name of this moment:
 
   ```sh
-  mkdir -p ~/cdl-backups && chmod 700 ~/cdl-backups
-  set -a; . ./.env; set +a; for slug in $(node -p 'require("./libraries.json").libraries.map((l) => l.slug).join(" ")'); do npx wrangler d1 export "$slug-core" --remote -c "$(node scripts/config.mjs "$slug" core)" --output ~/cdl-backups/"$slug"-core-$(date -u +%Y%m%dT%H%M%SZ).sql || break; done
+  set -a; . ./.env; set +a; for slug in $(node -p 'require("./libraries.json").libraries.map((l) => l.slug).join(" ")'); do printf '%s  ' "$slug"; npx wrangler d1 time-travel info "$slug-core" -c "$(node scripts/config.mjs "$slug" core)" --json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).bookmark' || break; done
   ```
 
-  Once every copy is saved, remove this skill's own copies older than 30 days. The name pattern
-  matches only the copies made above (`<slug>-core-<time>Z.sql`), never a copy saved before a
-  restore (`…-before-restore-…`), which stays until the person deletes it:
+  It prints one line per library: its name and a bookmark. Keep those lines until the release is
+  checked (step 10); tell the person to keep them too. Going back to one is the
+  `restore-a-library` skill, **With Time Travel**. If a line has no bookmark, stop: that library
+  has no way back yet.
+
+  An earlier version of this skill saved copies of the databases in `~/cdl-backups`. If that
+  folder is there, its files hold members' details: never open or print them. Remove this
+  skill's own copies older than 30 days. The name pattern matches only those
+  (`<slug>-core-<time>Z.sql`), never a copy saved before a restore (`…-before-restore-…`), which
+  stays until the person deletes it:
 
   ```sh
-  find ~/cdl-backups -maxdepth 1 -type f -name '*-core-[0-9]*T[0-9]*Z.sql' -mtime +30 -print -delete
+  [ -d ~/cdl-backups ] && find ~/cdl-backups -maxdepth 1 -type f -name '*-core-[0-9]*T[0-9]*Z.sql' -mtime +30 -print -delete
   ```
 
-  The ones in the cloud need nothing: each library removes its snapshots older than 30 days itself.
+  The snapshots in the cloud need nothing: each library removes those older than 30 days itself.
 
 If a backup fails, stop and find out why (the `handle-alert` skill's `backup-missing` runbook)
 before releasing.
