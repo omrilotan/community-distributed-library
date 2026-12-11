@@ -9,6 +9,11 @@ export interface Pack<W, T, G> {
 	web: W;
 	things: T;
 	pages: G;
+	/**
+	 * The tags every library starts with, by slug, and their groups, by id.
+	 * A language without a name for one leaves it to the tag's own labels.
+	 */
+	tags?: Readonly<Record<string, string>>;
 }
 
 /**
@@ -30,6 +35,7 @@ export interface PartialPack<W, T, G> {
 	things?: Loose<T>;
 	/** Each long page whole, or not at all. */
 	pages?: Partial<G>;
+	tags?: Readonly<Record<string, string>>;
 }
 
 export type Language = Pack<Web, Things, Pages>;
@@ -49,6 +55,18 @@ export interface Languages<W, G, Code extends string> {
 	web(code: string, type: "books" | "things"): W;
 	/** The long pages: each one the language's own, or English, whole. */
 	pages(code: string): G;
+	/**
+	 * What to call a tag or a tag group (`key`: its slug or id), given the
+	 * labels its row has, keyed by language. `wanted` is whose languages to
+	 * try, in order: the reader's, then the library's. For each, and then for
+	 * English: the row's label, else the name that language gives a tag every
+	 * library starts with. Then any label the row has; then the key itself.
+	 */
+	tag(
+		key: string,
+		labels: Readonly<Record<string, string>>,
+		wanted: readonly string[],
+	): string;
 }
 
 /**
@@ -113,6 +131,28 @@ export function defineOver<
 				].reduce<object>(over, list.fallback.web) as W;
 				merged.set(key, words);
 				return words;
+			},
+			tag(key, labels, wanted) {
+				// Only a table's own entries: a tag may be named "constructor".
+				const said = (table: object | undefined, name: string) => {
+					const text =
+						table && Object.hasOwn(table, name)
+							? (table as Record<string, unknown>)[name]
+							: undefined;
+					return typeof text === "string"
+						? text.trim() || undefined
+						: undefined;
+				};
+				for (const code of [...wanted, FALLBACK]) {
+					const pack = code === FALLBACK ? list.fallback : listed.get(code);
+					const name = said(labels, code) ?? said(pack?.tags, key);
+					if (name) return name;
+				}
+				return (
+					Object.keys(labels)
+						.map((code) => said(labels, code))
+						.find(Boolean) ?? key
+				);
 			},
 			pages(code) {
 				const key = known(code);

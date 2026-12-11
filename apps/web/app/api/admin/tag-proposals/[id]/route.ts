@@ -1,6 +1,7 @@
+import { labelsFrom } from "../../../../../lib/tag-form.ts";
 import { core } from "../../../../../lib/core.ts";
 
-/** Approve (settling slug and both labels) or decline a member's suggestion. */
+/** Approve (settling the slug and the labels) or decline a member's suggestion. */
 export async function POST(
 	request: Request,
 	context: { params: Promise<{ id: string }> },
@@ -26,30 +27,14 @@ export async function POST(
 	}
 	if (action !== "approve") return new Response("bad action", { status: 400 });
 
-	const namespaceLabelEn = String(form.get("namespaceLabelEn") ?? "").trim();
-	const namespaceLabelHe = String(form.get("namespaceLabelHe") ?? "").trim();
+	const namespaceLabels = labelsFrom(form, "namespaceLabel");
 	const { status, body } = await core<{ tag: string }>(`${at}/approve`, {
 		method: "POST",
 		body: JSON.stringify({
 			namespace: String(form.get("namespace") ?? "").trim(),
 			value: String(form.get("value") ?? "").trim(),
-			// Only the library's languages are on the form; an empty one is left out.
-			labels: {
-				...(String(form.get("labelEn") ?? "").trim()
-					? { en: String(form.get("labelEn")).trim() }
-					: {}),
-				...(String(form.get("labelHe") ?? "").trim()
-					? { he: String(form.get("labelHe")).trim() }
-					: {}),
-			},
-			...(namespaceLabelEn || namespaceLabelHe
-				? {
-						namespaceLabels: {
-							...(namespaceLabelEn ? { en: namespaceLabelEn } : {}),
-							...(namespaceLabelHe ? { he: namespaceLabelHe } : {}),
-						},
-					}
-				: {}),
+			labels: labelsFrom(form, "label"),
+			...(Object.keys(namespaceLabels).length ? { namespaceLabels } : {}),
 		}),
 	});
 	return redirect(

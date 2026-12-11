@@ -101,7 +101,7 @@ export const web = {
 	tagSuggestFailed: "Could not send that suggestion.",
 	suggestTag: "Missing a tag? Suggest one",
 	suggestTagHint:
-		"Write it in your own words. A moderator turns it into a tag in both languages, and it appears on this book once they do.",
+		"Write it in your own words. A moderator turns it into a tag in the library's languages, and it appears on this book once they do.",
 	suggestTagLabel: "Under which label",
 	suggestTagValue: "The tag",
 	suggestNewLabel: "A new label…",
@@ -112,8 +112,7 @@ export const web = {
 	approveTag: "Approve",
 	declineTag: "Decline",
 	tagSlug: "Slug (a-z, dashes)",
-	tagLabelEn: "English label",
-	tagLabelHe: "Hebrew label",
+	tagLabelIn: (language: string) => `Label: ${language}`,
 	newLabelSlug: "New label slug",
 	suggestedBy: "suggested by",
 	forBook: "on",
@@ -124,7 +123,7 @@ export const web = {
 	tagGroup: "Group",
 	tagNewGroup: "A new group",
 	tagNewGroupHint:
-		"Only for a new group: a slug, and its name in both languages.",
+		"Only for a new group: a slug, and its name in the library's languages.",
 	tagAddButton: "Add tag",
 	renameGroup: "Rename this group",
 	tagRemove: "Remove this tag",

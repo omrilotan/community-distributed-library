@@ -288,7 +288,7 @@ describe("a thing's photos", () => {
 });
 
 describe("labels in the library's languages", () => {
-	it("take one language, and the other is filled from it", async () => {
+	it("take one language, and the old columns are filled from it", async () => {
 		await env.DB.prepare(
 			"UPDATE memberships SET role = 'moderator' WHERE member_id = ? AND community_id = ?",
 		)

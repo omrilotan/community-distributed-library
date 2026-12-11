@@ -9,6 +9,7 @@ const english = {
 	meta: { name: "English", dir: "ltr" as const, script: "latin" as const },
 	web: { greeting: "Hello", bye: "Bye", kinds: { new: "new", worn: "worn" } },
 	things: { greeting: "Hello, thing", kinds: { worn: "well used" } },
+	tags: { genre: "Genre", "genre:poetry": "Poetry" },
 	pages: {
 		terms: { title: "Terms", body: "Be kind." },
 		privacy: { title: "Privacy", body: "We keep little." },
@@ -25,6 +26,7 @@ const hebrew = {
 		kinds: { new: "חדש", worn: "משומש" },
 	},
 	things: { greeting: "שלום, חפץ", kinds: { worn: "בשימוש" } },
+	tags: { genre: "ז׳אנר", "genre:poetry": "שירה" },
 	pages: {
 		terms: { title: "תנאים", body: "היו נדיבים." },
 		privacy: { title: "פרטיות", body: "אנחנו שומרים מעט." },
@@ -36,6 +38,7 @@ const list = (partial: {
 	web?: Loose<Web>;
 	things?: Things;
 	pages?: Partial<Pages>;
+	tags?: Record<string, string>;
 }) =>
 	defineOver<Web, Things, Pages>()({
 		fallback: english,
@@ -174,4 +177,55 @@ test("English cannot be listed a second time", () => {
 			partial: {},
 		}),
 	).toThrow(/en/);
+});
+
+/**
+ * A tag's label: the row's own in the reader's language, else the name that
+ * language's pack gives a tag every library starts with; then the same for
+ * the library's language, then for English; then any label the row has.
+ */
+test("a tag is shown in the reader's language when its row has a label in it", () => {
+	const languages = list({ tags: { "genre:poetry": "Xx poetry" } });
+	expect(
+		languages.tag("genre:poetry", { en: "Poems", xx: "Mine" }, ["xx", "he"]),
+	).toBe("Mine");
+});
+
+test("a tag every library starts with takes its name from the reader's pack when its row has none", () => {
+	const languages = list({ tags: { "genre:poetry": "Xx poetry" } });
+	expect(
+		languages.tag("genre:poetry", { en: "Poetry", he: "שירה" }, ["xx", "he"]),
+	).toBe("Xx poetry");
+});
+
+test("a tag with no label in the reader's language is shown in the library's, then in English", () => {
+	const languages = list({});
+	const labels = { en: "Quiet", he: "שקט" };
+	expect(languages.tag("mood:quiet", labels, ["xx", "he"])).toBe("שקט");
+	expect(languages.tag("mood:quiet", labels, ["xx", "zz"])).toBe("Quiet");
+	// English may be the pack's, for a tag every library starts with.
+	expect(languages.tag("genre", {}, ["xx"])).toBe("Genre");
+});
+
+test("a tag with a label in one language only is shown in it, whoever reads", () => {
+	const languages = list({});
+	expect(languages.tag("mood:quiet", { he: "שקט" }, ["xx", "en"])).toBe("שקט");
+	expect(languages.tag("mood:quiet", { yy: "Yy" }, ["xx"])).toBe("Yy");
+});
+
+test("a tag named like something every object has is still only a tag", () => {
+	const languages = list({});
+	expect(languages.tag("constructor", { en: "Builder" }, ["he", "xx"])).toBe(
+		"Builder",
+	);
+	expect(languages.tag("toString", {}, ["he"])).toBe("toString");
+	expect(languages.tag("genre", { en: 7 as unknown as string }, ["xx"])).toBe(
+		"Genre",
+	);
+});
+
+test("a tag with no label at all is shown by its name, not as nothing", () => {
+	const languages = list({});
+	expect(languages.tag("mood:quiet", {}, ["xx"])).toBe("mood:quiet");
+	expect(languages.tag("mood:quiet", { en: "  " }, [])).toBe("mood:quiet");
 });

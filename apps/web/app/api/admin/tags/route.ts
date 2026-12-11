@@ -1,8 +1,9 @@
 import { core } from "../../../../lib/core.ts";
+import { labelsFrom } from "../../../../lib/tag-form.ts";
 
 /**
  * A moderator adding a tag. The group is either one that exists, or — when
- * "new group" is chosen — the slug and two names given alongside.
+ * "new group" is chosen — the slug and its names given alongside.
  */
 export async function POST(request: Request): Promise<Response> {
 	const form = await request.formData();
@@ -14,23 +15,10 @@ export async function POST(request: Request): Promise<Response> {
 		body: JSON.stringify({
 			namespace,
 			value: text("value"),
-			// Only the library's languages are on the form; an empty one is left out.
-			labels: {
-				...(text("labelEn") ? { en: text("labelEn") } : {}),
-				...(text("labelHe") ? { he: text("labelHe") } : {}),
-			},
+			labels: labelsFrom(form, "label"),
 			...(chosen
 				? {}
-				: {
-						namespaceLabels: {
-							...(text("namespaceLabelEn")
-								? { en: text("namespaceLabelEn") }
-								: {}),
-							...(text("namespaceLabelHe")
-								? { he: text("namespaceLabelHe") }
-								: {}),
-						},
-					}),
+				: { namespaceLabels: labelsFrom(form, "namespaceLabel") }),
 		}),
 	});
 	return redirect(

@@ -6,6 +6,7 @@ import {
 	TAG_IN_COMMUNITY,
 } from "./community-catalogue.ts";
 import { now } from "./ids.ts";
+import { storedLabels } from "./tag-labels.ts";
 
 /**
  * The vocabulary, with how many works in this community carry each tag. One
@@ -20,16 +21,17 @@ export async function vocabulary(
 ): Promise<Vocabulary & { counts: Map<string, number> }> {
 	const [namespaces, tags, counts] = await Promise.all([
 		env.DB.prepare(
-			`SELECT id, label_en, label_he, builtin FROM tag_namespaces n
+			`SELECT id, labels, label_en, label_he, builtin FROM tag_namespaces n
 			  WHERE ${NAMESPACE_FOR_LIBRARY} ORDER BY position, id`,
 		).all<{
 			id: string;
+			labels: string | null;
 			label_en: string;
 			label_he: string;
 			builtin: number;
 		}>(),
 		env.DB.prepare(
-			`SELECT t.slug, t.namespace, t.value, t.label_en, t.label_he, t.builtin
+			`SELECT t.slug, t.namespace, t.value, t.labels, t.label_en, t.label_he, t.builtin
 			   FROM tags t JOIN tag_namespaces n ON n.id = t.namespace
 			  WHERE ${TAG_IN_COMMUNITY}
 			  ORDER BY n.position, n.id, t.position, t.value`,
@@ -39,6 +41,7 @@ export async function vocabulary(
 				slug: string;
 				namespace: string;
 				value: string;
+				labels: string | null;
 				label_en: string;
 				label_he: string;
 				builtin: number;
@@ -61,14 +64,14 @@ export async function vocabulary(
 	return {
 		namespaces: namespaces.results.map((row) => ({
 			id: row.id,
-			labels: { en: row.label_en, he: row.label_he },
+			labels: storedLabels(row),
 			builtin: row.builtin === 1,
 		})),
 		tags: tags.results.map((row) => ({
 			slug: row.slug,
 			namespace: row.namespace,
 			value: row.value,
-			labels: { en: row.label_en, he: row.label_he },
+			labels: storedLabels(row),
 			builtin: row.builtin === 1,
 			works: used.get(row.slug) ?? 0,
 		})),

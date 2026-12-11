@@ -114,7 +114,7 @@ export function memberTools(type: LibraryType): Tool[] {
 			"list_tags",
 			say(
 				"The library's tag vocabulary: labels, their values, and how many books carry each. Tags are curated, not free text — to use a tag that is not here, suggest it with propose_tag.",
-				"The library's categories: their labels in English and Hebrew, and how many things carry each. Categories are curated, not free text — to use one that is not here, suggest it with propose_tag.",
+				"The library's categories: their labels, keyed by language, and how many things carry each. Categories are curated, not free text — to use one that is not here, suggest it with propose_tag.",
 			),
 			{},
 			(_, { call }) => call("/v1/tags"),

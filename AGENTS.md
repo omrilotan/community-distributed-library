@@ -138,11 +138,15 @@ wider:
   `@cdl/languages/codes` only, never the words. A library's admin ticks which built languages it
   offers; what is stored is settled against what is built on every read (`settle`, `speak`), so a
   language that is dropped never fails a page or an email.
-- Never add a `locale === "he"`, or name a language anywhere in `apps/web` (a test checks; the
-  tags page is the one exception, until tags move): a language is a folder, not a branch. Its
+- Never add a `locale === "he"`, or name a language anywhere in `apps/web` (a test checks): a
+  language is a folder, not a branch. Its
   name, direction and script come from `languageName`, `direction` and `meta.ts`. Where the app must decide
   which wording a state calls for, the decision goes in `helpers()` in `apps/web/lib/i18n.ts`, once,
   and each wording is an entry in the language folders.
+- A tag's labels are keyed by language code (`labels`, migration 0018); a moderator writes one per
+  language the library offers. A page never chooses between them: `vocabulary()` and `named()`
+  (`apps/web/lib/tag-names.ts`) give every tag and group its one `label` for the reader. The tags
+  every library starts with are named in each language folder's `tags.ts`.
 - Pages get words from `strings(locale)` and `pages(locale)` in `apps/web/lib/i18n.ts`, on the
   server. A `"use client"` file never imports them (a test checks): pass it the strings it needs.
 - After a deliberate change of wording, record it: `npm t -w @cdl/web -- strings-record -u`, or

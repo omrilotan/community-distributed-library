@@ -4,18 +4,24 @@ import {
 	taggingOnly,
 	type TaggingOnly,
 } from "@cdl/contracts";
+import { cookies } from "next/headers";
 import { core } from "../../../../lib/core.ts";
+import { isLocale } from "../../../../lib/i18n.ts";
+import { library } from "../../../../lib/library.ts";
 
 /**
  * Save one book's tags and move on. New values typed into a group become tags
- * first (labelled in both languages with what was typed; the Tags page is
- * where a translation is refined), then the book gets its full set.
+ * first (labelled in the language of whoever typed it; the Tags page is
+ * where a translation is added), then the book gets its full set.
  */
 export async function POST(request: Request): Promise<Response> {
 	const form = await request.formData();
 	const workId = String(form.get("workId") ?? "");
 	const only = taggingOnly(form.get("only"));
 	const at = Math.max(0, Number(form.get("at") ?? 0) || 0);
+	// The language a new value is typed in: the one its writer reads in.
+	const asked = (await cookies()).get("locale")?.value;
+	const written = isLocale(asked) ? asked : (await library()).defaultLocale;
 	const tags = new Set(form.getAll("tags").map(String));
 
 	for (const [key, raw] of form.entries()) {
@@ -34,7 +40,7 @@ export async function POST(request: Request): Promise<Response> {
 				body: JSON.stringify({
 					namespace,
 					value,
-					labels: { en: label, he: label },
+					labels: { [written]: label },
 				}),
 			},
 		);

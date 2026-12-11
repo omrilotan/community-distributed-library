@@ -23,12 +23,14 @@ export function moderatorTools(type: LibraryType): Tool[] {
 			body,
 		});
 
-	// Labels in the languages the library offers; one is enough where it offers
-	// one, and core fills the other.
-	const labels = z.object({
-		en: z.string().min(1).max(40).optional(),
-		he: z.string().min(1).max(40).optional(),
-	});
+	// Labels keyed by language code, in the languages the library offers. One
+	// is enough: a reader of another language is shown the one there is.
+	const labels = z.record(
+		z
+			.string()
+			.regex(/^[a-z]{2,3}(-[a-z0-9]+)*$/, "a language code, such as en"),
+		z.string().min(1).max(40),
+	);
 	const slug = z.string().regex(/^[a-z][a-z0-9-]{0,39}$/, "lowercase, a-z0-9-");
 
 	return [
@@ -91,7 +93,7 @@ export function moderatorTools(type: LibraryType): Tool[] {
 
 		tool(
 			"add_tag",
-			"Moderators: add a tag to the vocabulary without a member suggesting it. `namespace` is an existing group (see list_tags) or a new one, in which case also give namespaceLabels, its name. `value` is the tag's slug within the group. Give labels in the languages the library offers (en, he); one is enough in a library that offers one.",
+			"Moderators: add a tag to the vocabulary without a member suggesting it. `namespace` is an existing group (see list_tags) or a new one, in which case also give namespaceLabels, its name. `value` is the tag's slug within the group. Give labels keyed by language code, in the languages the library offers (for example en, he); one is enough.",
 			{
 				namespace: slug,
 				namespaceLabels: labels.optional(),

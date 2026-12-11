@@ -1,9 +1,11 @@
-import type { TagDefinition, Vocabulary } from "@cdl/contracts";
+import type { Named, Vocab } from "../lib/tag-names.ts";
+import type { TagDefinition as Definition } from "@cdl/contracts";
 import { Funnel } from "@phosphor-icons/react/dist/ssr/Funnel";
 import type { Locale } from "../lib/i18n.ts";
 
-/** The vocabulary comes from core; nothing about tags is compiled in. */
-export type Vocab = Vocabulary;
+/** The vocabulary comes from core, each tag named for whoever reads. */
+export type { Vocab };
+type TagDefinition = Named<Definition>;
 
 const byNamespace = (vocab: Vocab, only?: (tag: TagDefinition) => boolean) =>
 	vocab.namespaces
@@ -105,7 +107,7 @@ export function SelectedTags({
 					data-tag={tag.slug}
 					rel="nofollow"
 				>
-					{tag.labels[locale]}
+					{tag.label}
 				</a>
 			))}
 			{children}
@@ -154,7 +156,7 @@ export function SuggestedTags({
 					data-tag={tag.slug}
 					rel="nofollow"
 				>
-					{tag.labels[locale]}
+					{tag.label}
 				</a>
 			))}
 		</div>
@@ -229,7 +231,7 @@ export function TagFilter({
 			<div className="filters-panel">
 				{offered.map((group) => (
 					<div className="filter-row" key={group.namespace.id}>
-						<span className="muted">{group.namespace.labels[locale]}</span>
+						<span className="muted">{group.namespace.label}</span>
 						<div className="filter-chips">
 							{group.tags.map((tag) => (
 								<a
@@ -240,7 +242,7 @@ export function TagFilter({
 									data-tag={tag.slug}
 									rel="nofollow"
 								>
-									{tag.labels[locale]}
+									{tag.label}
 								</a>
 							))}
 						</div>
@@ -280,11 +282,11 @@ export function TagChips({
 			{shown.map((tag) =>
 				link ? (
 					<a className="chip" key={tag.slug} href={`/?tags=${tag.slug}`}>
-						{tag.labels[locale]}
+						{tag.label}
 					</a>
 				) : (
 					<span className="chip" key={tag.slug}>
-						{tag.labels[locale]}
+						{tag.label}
 					</span>
 				),
 			)}
@@ -315,7 +317,7 @@ export function TagPicker({
 				<div className="filter-row" key={group.namespace.id}>
 					{/* One group (a things library's categories): the legend names it. */}
 					{groups.length > 1 ? (
-						<span className="muted">{group.namespace.labels[locale]}</span>
+						<span className="muted">{group.namespace.label}</span>
 					) : null}
 					<div className="filter-chips">
 						{group.tags.map((tag) => (
@@ -326,7 +328,7 @@ export function TagPicker({
 									value={tag.slug}
 									defaultChecked={chosen.has(tag.slug)}
 								/>
-								<span>{tag.labels[locale]}</span>
+								<span>{tag.label}</span>
 							</label>
 						))}
 					</div>
@@ -373,7 +375,7 @@ export function SuggestTag({
 				<select id="suggest-namespace" name="namespace" defaultValue="">
 					{vocab.namespaces.map((namespace) => (
 						<option value={namespace.id} key={namespace.id}>
-							{namespace.labels[locale]}
+							{namespace.label}
 						</option>
 					))}
 					<option value="">{labels.newLabel}</option>

@@ -59,6 +59,42 @@ describe("the checks", () => {
 		}
 	});
 
+	it("tag_label_missing counts a tag or a group whose labels are gone, empty or out of step", async () => {
+		const check = CHECKS.find((one) => one.name === "tag_label_missing")!;
+		expect(check.severity).toBe("warn");
+		expect(await check.count(env, at())).toBe(0);
+		const tag = (labels: string | null) =>
+			env.DB.prepare("UPDATE tags SET labels = ? WHERE slug = 'genre:poetry'")
+				.bind(labels)
+				.run();
+		const row = await env.DB.prepare(
+			"SELECT labels, label_en FROM tags WHERE slug = 'genre:poetry'",
+		).first<{ labels: string; label_en: string }>();
+		for (const broken of [
+			null,
+			"not json",
+			"{}",
+			'"abc"',
+			'["abc"]',
+			'{"en":""}',
+			'{"en":7}',
+			// The old column says one thing and the labels another.
+			JSON.stringify({ en: `${row!.label_en} once` }),
+		]) {
+			await tag(broken);
+			expect(await check.count(env, at()), String(broken)).toBe(1);
+		}
+		// A label in one language only is a whole tag.
+		await env.DB.prepare(
+			`UPDATE tags SET labels = '{"he":"שירה"}', label_en = 'שירה', label_he = 'שירה' WHERE slug = 'genre:poetry'`,
+		).run();
+		expect(await check.count(env, at())).toBe(0);
+		await env.DB.prepare(
+			"UPDATE tag_namespaces SET labels = '{}' WHERE id = 'genre'",
+		).run();
+		expect(await check.count(env, at())).toBe(1);
+	});
+
 	it("alert when sign-in emails fail, once per check", async () => {
 		const errors = vi.spyOn(console, "error").mockImplementation(() => {});
 		await tally(env, "sign_in_mail_failed");

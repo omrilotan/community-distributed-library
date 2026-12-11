@@ -2,12 +2,12 @@
 
 **From:** the weekly digest and the ops tools: `copy_loan_mismatch` (a copy on loan with no active
 loan, or shelved while lent), `loan_no_handoff` (a loan agreed two weeks ago with no handover
-proposed) or `languages_not_built` (below).
+proposed), `languages_not_built` or `tag_label_missing` (both below).
 
 **Means** (the first two): a request answered 200 but changed only half of what it should have.
 Members may see a book as out when it is home, or wait on a loan nobody can hand over.
-`languages_not_built` is a different kind of drift and has its own section below; the first look,
-the safe step and the fix prompt notes here are not for it.
+`languages_not_built` and `tag_label_missing` are different kinds of drift and have their own
+sections below; the first look, the safe step and the fix prompt notes here are not for them.
 
 ## First look
 
@@ -48,6 +48,35 @@ ticked again if the language ever returns.
 
 **Fix prompt:** none of the notes below apply. Compare `packages/languages/src/codes.ts` at the
 released version with what the library stored, and say which of the two is wrong.
+
+## `tag_label_missing`
+
+**Means:** a tag or a tag group has no label that can be read (`labels` is empty, not JSON, or
+holds no text), or its `labels` say something else than the old column for the same language
+(`label_en`, `label_he`). Nothing is blank for members: a page that cannot read `labels` shows
+the old columns. But a rename may not have reached every reader.
+
+**First look:** which rows, and why each is counted. Ids only; a label is a word a moderator
+wrote, so do not paste the rows anywhere.
+
+```sh
+npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+  --command "SELECT kind, id, why FROM (SELECT 'tag' AS kind, slug AS id, CASE WHEN labels IS NULL THEN 'none' WHEN NOT json_valid(labels) THEN 'not json' WHEN json_type(labels) != 'object' THEN 'not an object' WHEN NOT EXISTS (SELECT 1 FROM json_each(labels) WHERE type = 'text' AND value != '') THEN 'empty' WHEN json_extract(labels, '$.en') IS NOT NULL AND json_extract(labels, '$.en') != label_en THEN 'en out of step' WHEN json_extract(labels, '$.he') IS NOT NULL AND json_extract(labels, '$.he') != label_he THEN 'he out of step' END AS why FROM tags UNION ALL SELECT 'group', id, CASE WHEN labels IS NULL THEN 'none' WHEN NOT json_valid(labels) THEN 'not json' WHEN json_type(labels) != 'object' THEN 'not an object' WHEN NOT EXISTS (SELECT 1 FROM json_each(labels) WHERE type = 'text' AND value != '') THEN 'empty' WHEN json_extract(labels, '$.en') IS NOT NULL AND json_extract(labels, '$.en') != label_en THEN 'en out of step' WHEN json_extract(labels, '$.he') IS NOT NULL AND json_extract(labels, '$.he') != label_he THEN 'he out of step' END FROM tag_namespaces) WHERE why IS NOT NULL"
+```
+
+It lists exactly the rows the check counts. A tag with a label in one language only is whole,
+and is not listed.
+
+**Usual cause:** the triggers of migration 0018 are gone (`SELECT name FROM sqlite_master WHERE
+type = 'trigger'` should list four), so a write by an older release left `labels` behind; or a
+row was edited by hand.
+
+**Safe now:** nothing to do for members. A moderator saving the tag again on **Moderation ›
+Tags** writes its labels whole and clears it. Rewriting `labels` from the old columns in the
+database is a change to production data: ask the owner first.
+
+**Fix prompt:** none of the notes below apply. Say which rows the check counts and whether the
+four triggers exist; do not edit the check.
 
 ## Fix prompt notes
 

@@ -237,6 +237,31 @@ export const CHECKS: Check[] = [
 		},
 	},
 	{
+		name: "tag_label_missing",
+		runbook: "data-drift.md",
+		severity: "warn",
+		means:
+			"A tag or a tag group has no label that can be read, or its labels disagree with the columns the release before reads.",
+		// A page shows the old columns then (tag-labels.ts), so nothing is
+		// blank: but a rename did not reach every reader. CASE, so that nothing
+		// asks a broken value for its parts.
+		count: (env) =>
+			count(
+				env,
+				`SELECT ${["tags", "tag_namespaces"]
+					.map(
+						(table) => `(SELECT count(*) FROM ${table} WHERE CASE
+				   WHEN labels IS NULL OR NOT json_valid(labels) THEN 1
+				   WHEN json_type(labels) != 'object' THEN 1
+				   WHEN NOT EXISTS (SELECT 1 FROM json_each(labels) WHERE type = 'text' AND value != '') THEN 1
+				   WHEN json_extract(labels, '$.en') IS NOT NULL AND json_extract(labels, '$.en') != label_en THEN 1
+				   WHEN json_extract(labels, '$.he') IS NOT NULL AND json_extract(labels, '$.he') != label_he THEN 1
+				   ELSE 0 END = 1)`,
+					)
+					.join(" + ")} AS n`,
+			),
+	},
+	{
 		name: "invite_join_untold",
 		runbook: "delivery-degraded.md",
 		severity: "warn",

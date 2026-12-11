@@ -1,6 +1,8 @@
 import type { PublicListing, PublicShelves, Vocabulary } from "@cdl/contracts";
 import { parseTags } from "@cdl/contracts";
 import { core } from "../lib/core.ts";
+import { library } from "../lib/library.ts";
+import { named } from "../lib/tag-names.ts";
 import { coverTransition } from "../lib/cover-transition.ts";
 import type { Locale, Strings } from "../lib/i18n.ts";
 import { MembersOnly } from "./members-only.tsx";
@@ -55,8 +57,15 @@ export async function GuestShelves({
 	const size = Math.min(Math.max(asked || PAGE, PAGE), MOST);
 
 	const [vocab, listing] = await Promise.all([
-		core<Vocabulary>("/v1/public/tags", { token: null }).then((reply) =>
-			reply.status === 200 ? reply.body : NO_VOCABULARY,
+		Promise.all([
+			core<Vocabulary>("/v1/public/tags", { token: null }),
+			library(),
+		]).then(([reply, info]) =>
+			named(
+				reply.status === 200 ? reply.body : NO_VOCABULARY,
+				locale,
+				info.defaultLocale,
+			),
 		),
 		(async () => {
 			const query = new URLSearchParams({

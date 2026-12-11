@@ -1,7 +1,8 @@
+import { labelsFrom } from "../../../../../lib/tag-form.ts";
 import { core } from "../../../../../lib/core.ts";
 import { formReply } from "../../../../../lib/form-reply.ts";
 
-/** Rename a tag (its slug and both labels), or take it out altogether. */
+/** Rename a tag (its slug and its labels), or take it out altogether. */
 export async function POST(
 	request: Request,
 	context: { params: Promise<{ slug: string }> },
@@ -28,11 +29,7 @@ export async function POST(
 		method: "PATCH",
 		body: JSON.stringify({
 			value: text("value"),
-			// Only the library's languages are on the form; an empty one is left out.
-			labels: {
-				...(text("labelEn") ? { en: text("labelEn") } : {}),
-				...(text("labelHe") ? { he: text("labelHe") } : {}),
-			},
+			labels: labelsFrom(form, "label"),
 		}),
 	});
 	return formReply(

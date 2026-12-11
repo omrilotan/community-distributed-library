@@ -1,0 +1,32 @@
+import type { Tags } from "../en/tags.ts";
+
+/** The tags and tag groups every library starts with, in Hebrew. */
+export const tags: Tags = {
+	language: "שפה",
+	audience: "קהל יעד",
+	genre: "ז׳אנר",
+	category: "קטגוריה",
+	"language:he": "עברית",
+	"language:en": "אנגלית",
+	"language:other": "שפה אחרת",
+	"audience:children": "ילדים",
+	"audience:teen": "נוער",
+	"audience:adult": "מבוגרים",
+	"genre:fiction": "פרוזה",
+	"genre:nonfiction": "עיון",
+	"genre:poetry": "שירה",
+	"genre:comics": "קומיקס",
+	"genre:religion": "יהדות ודת",
+	"genre:reference": "עזר",
+	"genre:cooking": "בישול",
+	"genre:biography": "ביוגרפיה",
+	"category:tools": "כלי עבודה",
+	"category:garden": "גינה",
+	"category:camping": "קמפינג",
+	"category:party": "אירועים ומסיבות",
+	"category:kitchen": "מטבח",
+	"category:bikes": "אופניים",
+	"category:sport": "ספורט ופנאי",
+	"category:kids": "ילדים",
+	"category:home": "בית",
+};

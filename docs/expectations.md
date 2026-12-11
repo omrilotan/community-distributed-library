@@ -43,6 +43,7 @@ by email. Bounds and `can_wait` are proposals until the owner approves them (`ap
 | `gift_not_back`        | A given item is past its date but not back on the library shelf.    | 0        | 15 min | weekly digest    | 1 week                     |
 | `languages_not_built`  | The library chose a language this release does not build.           | 0        | 15 min | weekly digest    | 1 week                     |
 | `invite_join_untold`   | A neighbour joined from a one-person invite; the inviter not told.  | 0        | 15 min | weekly digest    | 1 week                     |
+| `tag_label_missing`    | A tag or tag group has no readable label, or two that disagree.     | 0        | 15 min | weekly digest    | 1 week                     |
 | `push_gone`            | Browsers threw away push subscriptions in the last day.             | 0        | 15 min | weekly digest    | info only                  |
 
 The first four are the promises the product exists to keep: a member can sign in, a loan request
@@ -146,6 +147,48 @@ one-tap "they didn't come" files a report for missed handoffs.
 - **First run:** before the release, 0 on every library. After it (2026-12-10, `fleet_status`), 0
   on every library. No on-demand backup has been taken since, so 0 shows only that the check runs;
   `backup.test.ts` and `checks.test.ts` exercise the new names.
+
+### 2026-12-11: a tag's labels in any language (contracts, core, web, packs)
+
+- **Change:** a tag and a tag group had an English and a Hebrew label, two columns. They now have
+  `labels`, one JSON object keyed by language code (migration 0018), filled from the two columns.
+  A moderator writes a label in each language the library offers; the API and the assistant
+  tools take at least one, and refuse a language that is not built. What is stored is what was
+  written: a tag written in Hebrew only stores no English label. A reader sees the label in
+  their own language, else the library's, else English, else any there is; the tags every
+  library starts with are named by the language packs (`tags.ts`) where their row has no label
+  in a language. The old columns stay, and every write fills them (its own language, else
+  English, else any), for the release before.
+- **While the old columns exist** the API's answer still carries an English and a Hebrew label
+  for every tag: the one written, or the old column's copy. The web release before this one
+  reads those two directly, so web can be rolled back alone and no tag goes blank. With two
+  languages built a reader sees the same either way. When a later migration drops the old
+  columns, the answer becomes exactly what was written.
+- **The copy made of the old columns** has one exception: in a library of one language, a tag a
+  moderator made with the same words in both columns keeps that one language only. The other
+  was a copy the release before made, and as a label it would stay behind at the next rename.
+- **Expectation:** `tag_label_missing` (warn, 0): a tag or a group whose `labels` is missing,
+  unreadable, not an object or empty, or says something else than the old column for the same
+  language. A page is given the old columns when `labels` cannot be read, so a tag is never
+  blank. Runbook: [data-drift.md](runbooks/data-drift.md#tag_label_missing). No outcome event:
+  tag edits are in the moderation log already, and the check reads the rows themselves.
+- **Worst thing it could newly do wrong:** a tag shows no name, or the name it had before a
+  rename. The first cannot happen while the old columns are there. The second is what a
+  rollback of core would cause, so the migration adds four triggers: a tag or group written by
+  the release before (old columns only) gets or updates its `labels` in the same statement. A
+  write that brings its own `labels` is left alone.
+- **Switch:** none but the release. Core or web can each be rolled back alone. After a rollback
+  of core, a tag renamed in a library of one language holds the new words under both languages
+  (the release before writes both columns); nothing is lost.
+- **Rulings made while building, for the owner to overturn:** every offered language's field
+  stays required on the moderators' page (the API asks for one); an edit lays labels over what
+  is stored and never removes a language; a value typed in the tagging queue is labelled in the
+  language its writer reads in; the field labels read "Label: English", "Label: עברית"; two
+  hints that said "in both languages" now say "in the library's languages" (one of them, under
+  "Missing a tag? Suggest one", is read by members).
+- **Release:** not yet released.
+- **First run:** not yet. Before the release the check cannot run (it needs the new column).
+  Rehearsed on a copy of staging on 2026-12-11: every table's row count unchanged.
 
 ### 2026-12-11: a library's languages come from the languages built (contracts, core, web)
 

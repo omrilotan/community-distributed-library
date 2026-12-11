@@ -1,9 +1,18 @@
 import { cookies } from "next/headers";
 import type { TagProposal, Vocabulary } from "@cdl/contracts";
+import type { ReactNode } from "react";
 import { slugify } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
 import { library } from "../../../lib/library.ts";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import {
+	direction,
+	languageName,
+	strings,
+	type Locale,
+	type Strings,
+} from "../../../lib/i18n.ts";
+import { labelField } from "../../../lib/tag-form.ts";
+import { named } from "../../../lib/tag-names.ts";
 import { Callout, Empty, PageHead } from "../../ui.tsx";
 import { AdminTabs } from "../tabs.tsx";
 import { moderatorOrNull } from "../guard.ts";
@@ -15,8 +24,9 @@ export const generateMetadata = titled((t) => `${t.tagProposals} · ${t.admin}`)
 
 /**
  * Suggestions from members, and the vocabulary they would join. Approving is
- * an edit: the moderator settles the slug and both labels, because a suggestion
- * arrives in one language and the catalogue is read in two.
+ * an edit: the moderator settles the slug and the labels, because a suggestion
+ * arrives in one language and the catalogue is read in every language the
+ * library offers.
  */
 export default async function AdminTags({
 	searchParams,
@@ -33,8 +43,9 @@ export default async function AdminTags({
 	const { error, approved, added, saved, removed } = await searchParams;
 	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
 	const t = strings(locale);
-	// Labels only in the languages the library offers (core fills the other).
-	const offers = (await library()).languages;
+	// Labels only in the languages the library offers.
+	const info = await library();
+	const offers = info.languages;
 	if (!me) return <Empty title={t.moderatorsOnly} />;
 
 	const [proposals, vocab] = await Promise.all([
@@ -44,8 +55,11 @@ export default async function AdminTags({
 	const all = proposals.status === 200 ? proposals.body.proposals : [];
 	const pending = all.filter((one) => one.status === "pending");
 	const settled = all.filter((one) => one.status !== "pending");
-	const vocabulary =
-		vocab.status === 200 ? vocab.body : { namespaces: [], tags: [] };
+	const vocabulary = named(
+		vocab.status === 200 ? vocab.body : { namespaces: [], tags: [] },
+		locale,
+		info.defaultLocale,
+	);
 	const when = dateFormat(locale, { dateStyle: "medium" });
 
 	return (
@@ -93,7 +107,7 @@ export default async function AdminTags({
 								{proposal.namespace
 									? (vocabulary.namespaces.find(
 											(one) => one.id === proposal.namespace,
-										)?.labels[locale] ?? proposal.namespace)
+										)?.label ?? proposal.namespace)
 									: `${t.suggestNewLabel} ${proposal.namespaceLabel ?? ""}`}
 								{" · "}
 								{t.suggestedBy} <bdi>{proposal.proposedBy.displayName}</bdi>
@@ -132,28 +146,12 @@ export default async function AdminTags({
 								)}
 								{proposal.namespace ? null : (
 									<>
-										{offers.includes("en") ? (
-											<label>
-												{t.tagLabelEn}
-												<input
-													name="namespaceLabelEn"
-													type="text"
-													dir="ltr"
-													required
-												/>
-											</label>
-										) : null}
-										{offers.includes("he") ? (
-											<label>
-												{t.tagLabelHe}
-												<input
-													name="namespaceLabelHe"
-													type="text"
-													dir="rtl"
-													required
-												/>
-											</label>
-										) : null}
+										<LabelFields
+											kind="namespaceLabel"
+											offers={offers}
+											t={t}
+											required
+										/>
 									</>
 								)}
 								<label>
@@ -166,34 +164,13 @@ export default async function AdminTags({
 										defaultValue={suggestedSlug}
 									/>
 								</label>
-								{offers.includes("en") ? (
-									<label>
-										{t.tagLabelEn}
-										<input
-											name="labelEn"
-											type="text"
-											dir="ltr"
-											required
-											defaultValue={
-												proposal.locale === "en" ? proposal.label : ""
-											}
-										/>
-									</label>
-								) : null}
-								{offers.includes("he") ? (
-									<label>
-										{t.tagLabelHe}
-										<input
-											name="labelHe"
-											type="text"
-											dir="rtl"
-											required
-											defaultValue={
-												proposal.locale === "he" ? proposal.label : ""
-											}
-										/>
-									</label>
-								) : null}
+								<LabelFields
+									kind="label"
+									offers={offers}
+									t={t}
+									required
+									values={{ [proposal.locale]: proposal.label }}
+								/>
 								<div className="actions">
 									<button type="submit">{t.approveTag}</button>
 								</div>
@@ -242,7 +219,7 @@ export default async function AdminTags({
 						>
 							{vocabulary.namespaces.map((namespace) => (
 								<option value={namespace.id} key={namespace.id}>
-									{namespace.labels[locale]}
+									{namespace.label}
 								</option>
 							))}
 							<option value="">{t.tagNewGroup}</option>
@@ -261,28 +238,12 @@ export default async function AdminTags({
 									dir="ltr"
 								/>
 							</div>
-							{offers.includes("en") ? (
-								<div className="field">
-									<label htmlFor="tag-group-en">{t.tagLabelEn}</label>
-									<input
-										id="tag-group-en"
-										name="namespaceLabelEn"
-										type="text"
-										dir="ltr"
-									/>
-								</div>
-							) : null}
-							{offers.includes("he") ? (
-								<div className="field">
-									<label htmlFor="tag-group-he">{t.tagLabelHe}</label>
-									<input
-										id="tag-group-he"
-										name="namespaceLabelHe"
-										type="text"
-										dir="rtl"
-									/>
-								</div>
-							) : null}
+							<LabelFields
+								kind="namespaceLabel"
+								offers={offers}
+								t={t}
+								id="tag-group"
+							/>
 						</div>
 					</fieldset>
 					<div className="tag-fields">
@@ -296,30 +257,7 @@ export default async function AdminTags({
 								required
 							/>
 						</div>
-						{offers.includes("en") ? (
-							<div className="field">
-								<label htmlFor="tag-en">{t.tagLabelEn}</label>
-								<input
-									id="tag-en"
-									name="labelEn"
-									type="text"
-									dir="ltr"
-									required
-								/>
-							</div>
-						) : null}
-						{offers.includes("he") ? (
-							<div className="field">
-								<label htmlFor="tag-he">{t.tagLabelHe}</label>
-								<input
-									id="tag-he"
-									name="labelHe"
-									type="text"
-									dir="rtl"
-									required
-								/>
-							</div>
-						) : null}
+						<LabelFields kind="label" offers={offers} t={t} id="tag" required />
 					</div>
 					<div className="actions">
 						<button type="submit">{t.tagAddButton}</button>
@@ -334,7 +272,7 @@ export default async function AdminTags({
 				return (
 					<section className="tag-group" key={namespace.id}>
 						<h3>
-							{namespace.labels[locale]} <code dir="ltr">{namespace.id}</code>
+							{namespace.label} <code dir="ltr">{namespace.id}</code>
 						</h3>
 						<details className="tag-edit">
 							<summary className="muted">{t.renameGroup}</summary>
@@ -345,36 +283,14 @@ export default async function AdminTags({
 								className="tag-add-form tag-edit-form"
 							>
 								<div className="tag-fields">
-									{offers.includes("en") ? (
-										<div className="field">
-											<label htmlFor={`group-en-${namespace.id}`}>
-												{t.tagLabelEn}
-											</label>
-											<input
-												id={`group-en-${namespace.id}`}
-												name="labelEn"
-												type="text"
-												dir="ltr"
-												required
-												defaultValue={namespace.labels.en}
-											/>
-										</div>
-									) : null}
-									{offers.includes("he") ? (
-										<div className="field">
-											<label htmlFor={`group-he-${namespace.id}`}>
-												{t.tagLabelHe}
-											</label>
-											<input
-												id={`group-he-${namespace.id}`}
-												name="labelHe"
-												type="text"
-												dir="rtl"
-												required
-												defaultValue={namespace.labels.he}
-											/>
-										</div>
-									) : null}
+									<LabelFields
+										kind="label"
+										offers={offers}
+										t={t}
+										id={`group-${namespace.id}`}
+										required
+										values={namespace.labels}
+									/>
 								</div>
 								<div className="actions">
 									<button type="submit" className="secondary">
@@ -392,7 +308,7 @@ export default async function AdminTags({
 										<details>
 											<summary>
 												<span className="chip">
-													{tag.labels[locale]}
+													{tag.label}
 													{tag.works ? ` · ${tag.works}` : ""}
 												</span>
 											</summary>
@@ -414,32 +330,14 @@ export default async function AdminTags({
 															defaultValue={tag.value}
 														/>
 													</div>
-													{offers.includes("en") ? (
-														<div className="field">
-															<label htmlFor={`en-${id}`}>{t.tagLabelEn}</label>
-															<input
-																id={`en-${id}`}
-																name="labelEn"
-																type="text"
-																dir="ltr"
-																required
-																defaultValue={tag.labels.en}
-															/>
-														</div>
-													) : null}
-													{offers.includes("he") ? (
-														<div className="field">
-															<label htmlFor={`he-${id}`}>{t.tagLabelHe}</label>
-															<input
-																id={`he-${id}`}
-																name="labelHe"
-																type="text"
-																dir="rtl"
-																required
-																defaultValue={tag.labels.he}
-															/>
-														</div>
-													) : null}
+													<LabelFields
+														kind="label"
+														offers={offers}
+														t={t}
+														id={`edit-${id}`}
+														required
+														values={tag.labels}
+													/>
 												</div>
 												<div className="actions">
 													<button type="submit" className="secondary">
@@ -497,4 +395,51 @@ export default async function AdminTags({
 			) : null}
 		</main>
 	);
+}
+
+/**
+ * A label field for every language the library offers, each named after its
+ * language and written in that language's direction. Bare, a field is a label
+ * around its input; with an `id`, a boxed field with the label beside it.
+ */
+function LabelFields({
+	kind,
+	offers,
+	t,
+	id,
+	required = false,
+	values = {},
+}: {
+	kind: "label" | "namespaceLabel";
+	offers: readonly string[];
+	t: Strings;
+	id?: string;
+	required?: boolean;
+	values?: Readonly<Record<string, string>>;
+}): ReactNode {
+	return offers.map((code) => {
+		const input = (
+			<input
+				{...(id ? { id: `${id}-${code}` } : {})}
+				name={labelField(kind, code)}
+				type="text"
+				lang={code}
+				dir={direction(code)}
+				required={required}
+				defaultValue={values[code] ?? ""}
+			/>
+		);
+		const label = t.tagLabelIn(languageName(code));
+		return id ? (
+			<div className="field" key={code}>
+				<label htmlFor={`${id}-${code}`}>{label}</label>
+				{input}
+			</div>
+		) : (
+			<label key={code}>
+				{label}
+				{input}
+			</label>
+		);
+	});
 }

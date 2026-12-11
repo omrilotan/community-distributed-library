@@ -66,6 +66,7 @@ export const samples: Samples = {
 	counterpartSuspendedBody: name,
 	composerSuspended: name,
 	externalSite: [["example.org"]],
+	tagLabelIn: [["English"], ["עברית"]],
 	setOf: counts,
 	partOfSet: pairs,
 	meetingDetails: [["Thu 17:00"]],

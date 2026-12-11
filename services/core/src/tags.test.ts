@@ -740,3 +740,219 @@ describe("tag limits", () => {
 		expect((await as(SAM).get(`/v1/browse?tags=${many}`)).status).toBe(200);
 	});
 });
+
+describe("tag labels in any language", () => {
+	const one = async (slug: string) =>
+		(await as(SAM).get("/v1/tags")).body.tags.find(
+			(tag: any) => tag.slug === slug,
+		);
+	const kept = (slug: string) =>
+		env.DB.prepare("SELECT labels, label_en, label_he FROM tags WHERE slug = ?")
+			.bind(slug)
+			.first<{ labels: string; label_en: string; label_he: string }>();
+
+	it("keeps only the languages a moderator wrote, and answers in English and Hebrew all the same", async () => {
+		const made = await as(DANA).post("/v1/admin/tags", {
+			namespace: "genre",
+			value: "hebrew-only",
+			labels: { he: "רק עברית" },
+		});
+		expect(made.status).toBe(201);
+		// The web release before this one reads an English and a Hebrew label
+		// off every tag: while the old columns exist, the answer has both.
+		expect((await one("genre:hebrew-only")).labels).toEqual({
+			en: "רק עברית",
+			he: "רק עברית",
+		});
+		const row = await kept("genre:hebrew-only");
+		expect(JSON.parse(row!.labels)).toEqual({ he: "רק עברית" });
+		expect([row!.label_en, row!.label_he]).toEqual(["רק עברית", "רק עברית"]);
+	});
+
+	it("gives a new group its name in the languages written", async () => {
+		const made = await as(DANA).post("/v1/admin/tags", {
+			namespace: "shelf-mark",
+			namespaceLabels: { en: "Shelf mark" },
+			value: "top",
+			labels: { en: "Top" },
+		});
+		expect(made.status).toBe(201);
+		const group = (await as(SAM).get("/v1/tags")).body.namespaces.find(
+			(namespace: any) => namespace.id === "shelf-mark",
+		);
+		expect(group.labels).toEqual({ en: "Shelf mark", he: "Shelf mark" });
+		const row = await env.DB.prepare(
+			"SELECT labels FROM tag_namespaces WHERE id = 'shelf-mark'",
+		).first<{ labels: string }>();
+		expect(JSON.parse(row!.labels)).toEqual({ en: "Shelf mark" });
+	});
+
+	it("refuses a label in a language this code base does not build", async () => {
+		for (const labels of [{ xx: "Nowhere" }, { en: "Fine", xx: "Nowhere" }])
+			expect(
+				(
+					await as(DANA).post("/v1/admin/tags", {
+						namespace: "genre",
+						value: "unbuilt-language",
+						labels,
+					})
+				).status,
+			).toBe(422);
+	});
+
+	it("lays an edit over what the tag had, one language at a time", async () => {
+		await as(DANA).post("/v1/admin/tags", {
+			namespace: "genre",
+			value: "laid-over",
+			labels: { en: "Laid over", he: "מונח מעל" },
+		});
+		const edited = await as(DANA).patch("/v1/admin/tags/genre:laid-over", {
+			labels: { he: "מונח" },
+		});
+		expect(edited.status).toBe(200);
+		expect((await one("genre:laid-over")).labels).toEqual({
+			en: "Laid over",
+			he: "מונח",
+		});
+		const row = await kept("genre:laid-over");
+		expect([row!.label_en, row!.label_he]).toEqual(["Laid over", "מונח"]);
+	});
+
+	it("lays a group's new name over what it had", async () => {
+		await as(DANA).post("/v1/admin/tags", {
+			namespace: "binding",
+			namespaceLabels: { en: "Binding", he: "כריכה" },
+			value: "soft",
+			labels: { en: "Soft" },
+		});
+		const edited = await as(DANA).patch("/v1/admin/tag-namespaces/binding", {
+			labels: { he: "סוג כריכה" },
+		});
+		expect(edited.status).toBe(204);
+		const group = (await as(SAM).get("/v1/tags")).body.namespaces.find(
+			(namespace: any) => namespace.id === "binding",
+		);
+		expect(group.labels).toEqual({ en: "Binding", he: "סוג כריכה" });
+		expect(
+			await env.DB.prepare(
+				"SELECT label_en, label_he FROM tag_namespaces WHERE id = 'binding'",
+			).first(),
+		).toEqual({ label_en: "Binding", label_he: "סוג כריכה" });
+	});
+
+	it("gives every tag the library starts with its two labels", async () => {
+		const fiction = await one("genre:fiction");
+		expect(Object.keys(fiction.labels).sort()).toEqual(["en", "he"]);
+		const row = await kept("genre:fiction");
+		expect(JSON.parse(row!.labels)).toEqual({
+			en: row!.label_en,
+			he: row!.label_he,
+		});
+	});
+
+	const fromBefore = () =>
+		env.DB.batch([
+			env.DB.prepare(
+				`INSERT INTO tag_namespaces (id, label_en, label_he, builtin, position, created_at)
+				 VALUES ('era', 'Era', 'תקופה', 0, 900, 1)`,
+			),
+			env.DB.prepare(
+				`INSERT INTO tags (id, namespace, value, slug, label_en, label_he, builtin, position, created_at)
+				 VALUES ('01J0TAG0000000000000ERAOLD', 'era', 'old', 'era:old', 'Old', 'ישן', 0, 10, 1)`,
+			),
+			env.DB.prepare(
+				`INSERT INTO tag_communities (tag_id, community_id, created_at)
+				 SELECT '01J0TAG0000000000000ERAOLD', community_id, 1 FROM memberships WHERE member_id = ? LIMIT 1`,
+			).bind(SAM),
+		]);
+
+	describe("written by the release before, which knows only the old columns", () => {
+		it("a new tag and a new group get their labels", async () => {
+			await fromBefore();
+			const vocab = (await as(SAM).get("/v1/tags")).body;
+			expect(
+				vocab.namespaces.find((namespace: any) => namespace.id === "era")
+					.labels,
+			).toEqual({ en: "Era", he: "תקופה" });
+			expect(
+				vocab.tags.find((tag: any) => tag.slug === "era:old").labels,
+			).toEqual({ en: "Old", he: "ישן" });
+		});
+
+		it("a rename reaches the labels, and leaves another language's alone", async () => {
+			await fromBefore();
+			await env.DB.batch([
+				env.DB.prepare(
+					`UPDATE tags SET labels = json_set(labels, '$.xx', 'Kept') WHERE slug = 'era:old'`,
+				),
+				env.DB.prepare(
+					"UPDATE tags SET label_en = 'Older' WHERE slug = 'era:old'",
+				),
+				env.DB.prepare(
+					"UPDATE tag_namespaces SET label_he = 'עידן' WHERE id = 'era'",
+				),
+			]);
+			expect(JSON.parse((await kept("era:old"))!.labels)).toEqual({
+				en: "Older",
+				he: "ישן",
+				xx: "Kept",
+			});
+			const row = await env.DB.prepare(
+				"SELECT labels FROM tag_namespaces WHERE id = 'era'",
+			).first<{ labels: string }>();
+			expect(JSON.parse(row!.labels)).toEqual({ en: "Era", he: "עידן" });
+		});
+	});
+
+	it("shows the old columns when what is stored cannot be read", async () => {
+		await fromBefore();
+		await env.DB.prepare(
+			"UPDATE tags SET labels = 'not json' WHERE slug = 'era:old'",
+		).run();
+		expect((await one("era:old")).labels).toEqual({ en: "Old", he: "ישן" });
+		// A label in a language that is not built is not passed on.
+		await env.DB.prepare(
+			`UPDATE tags SET labels = '{"en":"Older","xx":"Kept","he":7}' WHERE slug = 'era:old'`,
+		).run();
+		expect((await one("era:old")).labels).toEqual({ en: "Older", he: "ישן" });
+	});
+
+	it("keeps a label in a language this build lacks through an edit", async () => {
+		await fromBefore();
+		await env.DB.batch([
+			env.DB.prepare(
+				`UPDATE tags SET labels = '{"en":"Old","he":"ישן","xx":"Kept"}' WHERE slug = 'era:old'`,
+			),
+			env.DB.prepare(
+				`UPDATE tag_namespaces SET labels = '{"en":"Era","he":"תקופה","xx":"Kept"}' WHERE id = 'era'`,
+			),
+		]);
+		expect(
+			(
+				await as(DANA).patch("/v1/admin/tags/era:old", {
+					labels: { en: "Aged" },
+				})
+			).status,
+		).toBe(200);
+		expect(JSON.parse((await kept("era:old"))!.labels)).toEqual({
+			en: "Aged",
+			he: "ישן",
+			xx: "Kept",
+		});
+		expect(
+			(
+				await as(DANA).patch("/v1/admin/tag-namespaces/era", {
+					labels: { he: "עידן" },
+				})
+			).status,
+		).toBe(204);
+		const group = await env.DB.prepare(
+			"SELECT labels FROM tag_namespaces WHERE id = 'era'",
+		).first<{ labels: string }>();
+		expect(JSON.parse(group!.labels)).toEqual({
+			en: "Era",
+			he: "עידן",
+			xx: "Kept",
+		});
+	});
+});

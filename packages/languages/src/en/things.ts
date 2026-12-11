@@ -28,7 +28,7 @@ export const things = {
 	manageCopy: "Manage this item",
 	cardBook: "The item",
 	suggestTagHint:
-		"Write it in your own words. A moderator turns it into a category in both languages, and it appears on this item once they do.",
+		"Write it in your own words. A moderator turns it into a category in the library's languages, and it appears on this item once they do.",
 	tagRemoveHint: "It comes off every item that carries it.",
 	tagBuiltin: "Built in: the library starts with it, so it stays.",
 	tagRemoved: "Removed, and taken off every item that had it.",

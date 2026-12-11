@@ -193,7 +193,7 @@ export function TagFold({
 	const summary = chosen.length
 		? chosen
 				.slice(0, 2)
-				.map((tag) => tag.labels[locale])
+				.map((tag) => tag.label)
 				.join(", ") + (chosen.length > 2 ? ` +${chosen.length - 2}` : "")
 		: t.foldNone;
 	return (

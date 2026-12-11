@@ -1346,7 +1346,7 @@ export const ROUTES: readonly Route[] = [
 		path: "/v1/admin/tag-proposals/:id/approve",
 		tag: "Moderator",
 		summary:
-			"Approve a suggestion: settle its slug and both labels, then apply it to the book it came from",
+			"Approve a suggestion: settle its slug and its labels, then apply it to the book it came from",
 		access: "moderator",
 		body: ApproveTag,
 		response: z.object({ tag: Tag }),

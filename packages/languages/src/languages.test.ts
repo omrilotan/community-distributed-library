@@ -50,3 +50,24 @@ for (const [code, language] of Object.entries(complete)) {
 		expect(languages.codes).toContain(code);
 	});
 }
+
+/**
+ * The tags every library starts with have a row with an English and a Hebrew
+ * label, and none in a language added later: the packs name them.
+ */
+for (const [code, language] of Object.entries(complete)) {
+	test(`${code} names every tag a library starts with`, () => {
+		expect(Object.keys(language.tags).sort()).toEqual(
+			Object.keys(en.tags).sort(),
+		);
+		for (const name of Object.values(language.tags))
+			expect(name.trim()).not.toBe("");
+	});
+}
+
+test("a tag a library starts with is named by the packs when its row is not", () => {
+	expect(languages.tag("genre:poetry", {}, ["he"])).toBe(
+		he.tags["genre:poetry"],
+	);
+	expect(languages.tag("category:tools", {}, ["xx"])).toBe("Tools");
+});

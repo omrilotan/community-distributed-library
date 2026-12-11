@@ -63,10 +63,8 @@ test("a picture is drawn in a language the font can write, else the library's, e
  * A language is a folder in packages/languages. The app asks that package for
  * a language's name, direction and script, and never names one itself: a page
  * that compares a code to "he" is a page a third language would not reach.
- * The tags page still does, until tags get their labels from the packs.
  */
 test("the app names no language but the fallback", () => {
-	const LATER = new Set(["app/admin/tags/page.tsx"]);
 	const files: string[] = [];
 	const walk = (folder: string) => {
 		for (const entry of readdirSync(folder, { withFileTypes: true })) {
@@ -89,8 +87,7 @@ test("the app names no language but the fallback", () => {
 	files.push(join(web, "proxy.ts"));
 	const naming = files
 		.filter((file) => /["'`]he["'`]|עברית/.test(readFileSync(file, "utf8")))
-		.map((file) => relative(web, file))
-		.filter((file) => !LATER.has(file));
+		.map((file) => relative(web, file));
 	expect(naming).toEqual([]);
 });
 

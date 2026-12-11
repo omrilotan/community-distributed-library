@@ -34,6 +34,12 @@ test.describe("a moderator's tags", () => {
 		await page.locator("details.tag-add > summary").click();
 		await page.locator("#tag-group").selectOption("genre");
 		await page.locator("#tag-value").fill(value);
+		// A field for each language the library offers, named after the
+		// language and written in its direction.
+		await expect(page.locator("label[for='tag-en']")).toContainText("English");
+		await expect(page.locator("label[for='tag-he']")).toContainText("עברית");
+		await expect(page.locator("#tag-he")).toHaveAttribute("dir", "rtl");
+		await expect(page.locator("#tag-he")).toHaveAttribute("lang", "he");
 		await page.locator("#tag-en").fill(shelf);
 		await page.locator("#tag-he").fill("מדף ניסיון");
 		await page.locator("details.tag-add button[type='submit']").click();
@@ -45,7 +51,7 @@ test.describe("a moderator's tags", () => {
 		const chip = page.locator(".tag-list summary", { hasText: shelf });
 		await chip.click();
 		const open = page.locator(".tag-list details[open]");
-		await open.locator("input[name='labelEn']").fill(renamed);
+		await open.locator("input[name='label-en']").fill(renamed);
 		await open.locator("button.secondary").click();
 		await expect(
 			page.locator(".tag-list summary", { hasText: renamed }),

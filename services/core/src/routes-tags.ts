@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { FALLBACK, isCode } from "@cdl/languages/codes";
 import {
 	ApproveTag,
 	CreateTag,
@@ -25,6 +26,7 @@ import {
 } from "./tags.ts";
 import { TAG_IN_COMMUNITY, tagSharedWith } from "./community-catalogue.ts";
 import { record } from "./audit.ts";
+import { keptLabels, writtenLabels, type Labelled } from "./tag-labels.ts";
 
 export const tags = new Hono<{ Bindings: Env }>();
 /** The whole vocabulary, plus how many works carry each tag here. */
@@ -165,7 +167,7 @@ tags.get("/v1/admin/tag-proposals", async (c) => {
 });
 
 /**
- * Approving is an edit: the moderator settles the slug and both labels, because
+ * Approving is an edit: the moderator settles the slug and the labels, because
  * a suggestion arrives in one language and the vocabulary needs two.
  */
 tags.post("/v1/admin/tag-proposals/:id/approve", async (c) => {
@@ -292,7 +294,7 @@ tags.patch("/v1/admin/tags/:slug", async (c) => {
 	if (!parsed.success) return json(c, problem(422, "Invalid tag"));
 	const old = c.req.param("slug");
 	const row = await c.env.DB.prepare(
-		`SELECT t.id, t.namespace, t.value, t.label_en, t.label_he, t.builtin
+		`SELECT t.id, t.namespace, t.value, t.labels, t.label_en, t.label_he, t.builtin
 		   FROM tags t WHERE t.slug = ? AND ${TAG_IN_COMMUNITY}`,
 	)
 		.bind(old, who.communityId)
@@ -300,6 +302,7 @@ tags.patch("/v1/admin/tags/:slug", async (c) => {
 			id: string;
 			namespace: string;
 			value: string;
+			labels: string | null;
 			label_en: string;
 			label_he: string;
 			builtin: number;
@@ -328,16 +331,16 @@ tags.patch("/v1/admin/tags/:slug", async (c) => {
 		if (taken)
 			return json(c, problem(409, "Name taken", "Another tag has that name"));
 	}
+	// What is given is laid over what the tag had: a language not on the
+	// moderator's form keeps its label.
+	const labels = writtenLabels({
+		...keptLabels(row),
+		...parsed.data.labels,
+	});
 	await c.env.DB.batch([
 		c.env.DB.prepare(
-			"UPDATE tags SET value = ?, slug = ?, label_en = ?, label_he = ? WHERE id = ?",
-		).bind(
-			value,
-			slug,
-			parsed.data.labels?.en ?? row.label_en,
-			parsed.data.labels?.he ?? row.label_he,
-			row.id,
-		),
+			"UPDATE tags SET value = ?, slug = ?, labels = ?, label_en = ?, label_he = ? WHERE id = ?",
+		).bind(value, slug, labels.labels, labels.en, labels.he, row.id),
 		c.env.DB.prepare("UPDATE work_tags SET tag = ? WHERE tag = ?").bind(
 			slug,
 			old,
@@ -444,12 +447,21 @@ tags.patch("/v1/admin/tag-namespaces/:id", async (c) => {
 			c,
 			problem(409, "Shared label", "Other communities use this label too"),
 		);
-	const result = await c.env.DB.prepare(
-		"UPDATE tag_namespaces SET label_en = ?, label_he = ? WHERE id = ?",
+	const row = await c.env.DB.prepare(
+		"SELECT labels, label_en, label_he FROM tag_namespaces WHERE id = ?",
 	)
-		.bind(parsed.data.labels.en, parsed.data.labels.he, c.req.param("id"))
+		.bind(c.req.param("id"))
+		.first<Labelled>();
+	if (!row) return json(c, problem(404, "No such label"));
+	const labels = writtenLabels({
+		...keptLabels(row),
+		...parsed.data.labels,
+	});
+	await c.env.DB.prepare(
+		"UPDATE tag_namespaces SET labels = ?, label_en = ?, label_he = ? WHERE id = ?",
+	)
+		.bind(labels.labels, labels.en, labels.he, c.req.param("id"))
 		.run();
-	if (!result.meta.changes) return json(c, problem(404, "No such label"));
 	await forget(c.env, vocabularyKey(who.communityId));
 	return c.body(null, 204);
 });
@@ -499,7 +511,7 @@ async function list(
 		namespace: row.namespace,
 		namespaceLabel: row.namespace_label,
 		label: row.label,
-		locale: row.locale === "he" ? "he" : "en",
+		locale: isCode(row.locale) ? row.locale : FALLBACK,
 		note: row.note,
 		tag: row.tag,
 		proposedBy: { id: row.member_id, displayName: row.display_name },
@@ -535,9 +547,9 @@ async function ensureTag(
 	env: Env,
 	input: {
 		namespace: string;
-		namespaceLabels?: { en: string; he: string } | undefined;
+		namespaceLabels?: Record<string, string> | undefined;
 		value: string;
-		labels: { en: string; he: string };
+		labels: Record<string, string>;
 		createdBy: string;
 		/** The community it is added for; others may already have it. */
 		communityId: string;
@@ -552,18 +564,20 @@ async function ensureTag(
 		.bind(namespace)
 		.first();
 	if (!existingNamespace) {
-		if (!namespaceLabels) return { problem: "a new label needs both names" };
+		if (!namespaceLabels) return { problem: "a new label needs a name" };
+		const named = writtenLabels(namespaceLabels);
 		const next = await env.DB.prepare(
 			"SELECT coalesce(max(position), 0) + 10 AS position FROM tag_namespaces",
 		).first<{ position: number }>();
 		await env.DB.prepare(
-			`INSERT INTO tag_namespaces (id, label_en, label_he, builtin, position, created_at)
-			 VALUES (?, ?, ?, 0, ?, ?)`,
+			`INSERT INTO tag_namespaces (id, labels, label_en, label_he, builtin, position, created_at)
+			 VALUES (?, ?, ?, ?, 0, ?, ?)`,
 		)
 			.bind(
 				namespace,
-				namespaceLabels.en,
-				namespaceLabels.he,
+				named.labels,
+				named.en,
+				named.he,
 				next?.position ?? 100,
 				now(),
 			)
@@ -589,6 +603,7 @@ async function ensureTag(
 	}
 
 	const id = ulid();
+	const written = writtenLabels(labels);
 	const next = await env.DB.prepare(
 		"SELECT coalesce(max(position), 0) + 10 AS position FROM tags WHERE namespace = ?",
 	)
@@ -596,15 +611,16 @@ async function ensureTag(
 		.first<{ position: number }>();
 	await env.DB.batch([
 		env.DB.prepare(
-			`INSERT INTO tags (id, namespace, value, slug, label_en, label_he, builtin, position, created_at, created_by)
-			 VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?)`,
+			`INSERT INTO tags (id, namespace, value, slug, labels, label_en, label_he, builtin, position, created_at, created_by)
+			 VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?)`,
 		).bind(
 			id,
 			namespace,
 			value,
 			slug,
-			labels.en,
-			labels.he,
+			written.labels,
+			written.en,
+			written.he,
 			next?.position ?? 100,
 			now(),
 			input.createdBy,

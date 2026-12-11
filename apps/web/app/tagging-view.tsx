@@ -1,4 +1,5 @@
-import type { TaggingOnly, TaggingStep, Vocabulary } from "@cdl/contracts";
+import type { TaggingOnly, TaggingStep } from "@cdl/contracts";
+import type { Vocab } from "../lib/tag-names.ts";
 import type { Locale, Strings } from "../lib/i18n.ts";
 import { Empty } from "./ui.tsx";
 import { PlainCover } from "./plain-cover.tsx";
@@ -21,7 +22,7 @@ export function TaggingView({
 	hint,
 }: {
 	step: TaggingStep | null;
-	vocab: Vocabulary;
+	vocab: Vocab;
 	locale: Locale;
 	t: Strings;
 	/** The page's own path, for the filter and Back / Skip links. */
@@ -71,7 +72,7 @@ export function TaggingView({
 							href={href({ only: `missing:${group.id}`, at: 0 })}
 							aria-current={only === `missing:${group.id}` ? "true" : undefined}
 						>
-							{t.taggingMissing(group.labels[locale])}
+							{t.taggingMissing(group.label)}
 						</a>
 					))}
 				</span>
@@ -83,7 +84,7 @@ export function TaggingView({
 						only === "all"
 							? t.taggingNone
 							: missing
-								? t.taggingMissingDone(missing.labels[locale])
+								? t.taggingMissingDone(missing.label)
 								: t.taggingDone
 					}
 				/>
@@ -127,7 +128,7 @@ export function TaggingView({
 						);
 						return (
 							<div className="filter-row" key={namespace.id}>
-								<span className="muted">{namespace.labels[locale]}</span>
+								<span className="muted">{namespace.label}</span>
 								<span className="filter-chips">
 									{tags.map((tag) => (
 										<label className="chip chip-check" key={tag.slug}>
@@ -137,7 +138,7 @@ export function TaggingView({
 												value={tag.slug}
 												defaultChecked={chosen.has(tag.slug)}
 											/>
-											<span>{tag.labels[locale]}</span>
+											<span>{tag.label}</span>
 										</label>
 									))}
 									{namespace.id === "language" ? null : (
@@ -147,8 +148,8 @@ export function TaggingView({
 											name={`new:${namespace.id}`}
 											dir="auto"
 											maxLength={40}
-											aria-label={t.taggingNewValue(namespace.labels[locale])}
-											placeholder={t.taggingNewValue(namespace.labels[locale])}
+											aria-label={t.taggingNewValue(namespace.label)}
+											placeholder={t.taggingNewValue(namespace.label)}
 										/>
 									)}
 								</span>

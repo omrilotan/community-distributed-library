@@ -1,3 +1,4 @@
+import { isCode } from "@cdl/languages/codes";
 import { z } from "zod";
 import { Id, Locale, Timestamp } from "./primitives.ts";
 
@@ -19,28 +20,28 @@ export const Namespace = z
 	.string()
 	.regex(/^[a-z][a-z0-9-]{0,29}$/, "lowercase, a-z0-9-, up to 30");
 
-export const TagLabels = z.object({
-	en: z.string().trim().min(1).max(40),
-	he: z.string().trim().min(1).max(40),
-});
+const Label = z.string().trim().min(1).max(40);
+
+/**
+ * A tag's labels, keyed by language code ("en", "he", any language the code
+ * base builds). Which one a reader sees is the reader's side to choose: their
+ * own language, else the library's, else English, else any there is. For now
+ * an answer always has "en" and "he" (the one written, or a copy of another),
+ * for the web release before this one; that ends with the old columns.
+ */
+export const TagLabels = z.record(z.string(), Label);
 
 /**
  * Labels as a moderator writes them: in the languages their library offers,
- * at least one. A library in one language has no use for the other, so the
- * missing one takes the given one's words; the vocabulary always holds both.
+ * at least one, each a language built here. What is not written is not made
+ * up: a tag with a Hebrew label only has no English one.
  */
-export const TagLabelsInput = z
-	.object({
-		en: z.string().trim().min(1).max(40).optional(),
-		he: z.string().trim().min(1).max(40).optional(),
-	})
-	.refine((labels) => Boolean(labels.en ?? labels.he), {
-		message: "a label in at least one language",
-	})
-	.transform((labels) => ({
-		en: (labels.en ?? labels.he)!,
-		he: (labels.he ?? labels.en)!,
-	}));
+export const TagLabelsInput = TagLabels.refine(
+	(labels) => Object.keys(labels).length > 0,
+	{ message: "a label in at least one language" },
+).refine((labels) => Object.keys(labels).every((code) => isCode(code)), {
+	message: "a language this library's code does not build",
+});
 
 export const TagNamespace = z.object({
 	id: Slug,
@@ -82,7 +83,7 @@ export const TagCount = z.object({
 /**
  * A suggestion. Either a value inside a namespace that exists, or a whole new
  * label — a member types what they mean in their own language and a moderator
- * turns it into a slug and both labels.
+ * turns it into a slug and its labels.
  */
 export const ProposeTag = z
 	.object({
@@ -116,7 +117,7 @@ export const TagProposal = z.object({
 
 /**
  * Approving is an edit, not a rubber stamp: the moderator settles the slug and
- * both labels. Hebrew is not transliterated (decision 0010), so a suggestion
+ * the labels. Hebrew is not transliterated (decision 0010), so a suggestion
  * written in Hebrew needs its `value` typed by hand.
  */
 export const ApproveTag = z.object({
