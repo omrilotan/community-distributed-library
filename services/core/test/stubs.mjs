@@ -9,6 +9,7 @@ const threads = new Map();
 
 /** Every message core handed to notify, in order. */
 const sent = [];
+const pushed = [];
 
 /** Loans whose threads core said were closed, and when. */
 const closedThreads = new Map();
@@ -57,8 +58,19 @@ export default class Stub extends WorkerEntrypoint {
 	sentMessages() {
 		return sent;
 	}
-	/** notify. An endpoint ending in /refusing stands for a push service that says no. */
-	push(subscriptions) {
+	/** What notify was asked to push, for tests to read back. */
+	pushedMessages() {
+		return pushed;
+	}
+	/**
+	 * notify. An endpoint ending in /refusing stands for a push service that
+	 * says no. A language notify does not build is refused, as the real one
+	 * refuses it (its Message.parse).
+	 */
+	push(subscriptions, message) {
+		if (!["en", "he"].includes(message?.locale))
+			throw new Error(`notify refuses the language ${message?.locale}`);
+		pushed.push(message);
 		const refusing = (one) => one.endpoint.endsWith("/refusing");
 		const delivered = subscriptions.filter((one) => !refusing(one));
 		return {

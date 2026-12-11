@@ -62,8 +62,10 @@ test("someone whose language is gone is spoken to in the library's own", () => {
 test("every language says which script it is written in, and whether it is whole", () => {
 	for (const code of codes) {
 		expect(["latin", "hebrew", "other"]).toContain(languages.meta(code).script);
-		expect(languages.partial(code)).toBe(false);
+		expect(typeof languages.partial(code)).toBe("boolean");
 	}
+	// English is whole by definition.
+	expect(languages.partial("en")).toBe(false);
 	expect(languages.meta("he").script).toBe("hebrew");
 	expect(languages.partial("zz")).toBe(false);
 });

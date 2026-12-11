@@ -22,7 +22,7 @@ import type { Env } from "./env.ts";
 import { viewerWith, type Viewer } from "./auth.ts";
 import { ulid, now } from "./ids.ts";
 import { denied, json } from "./problem.ts";
-import { theLibrary, type Locale } from "./library.ts";
+import { spoken, theLibrary, type Locale } from "./library.ts";
 import { countPushes, PUSH_REFUSALS, tell } from "./notify.ts";
 import { emit } from "./events.ts";
 import { searchKey } from "./normalise.ts";
@@ -284,7 +284,7 @@ async function announce(env: Env, asker: Viewer, askId: string, what: string) {
 			{
 				kind: "ask",
 				to: first.email,
-				locale: first.locale,
+				locale: await spoken(env, first.locale),
 				url: `${env.APP_URL}/asks/${askId}`,
 				stage: "new",
 				what,

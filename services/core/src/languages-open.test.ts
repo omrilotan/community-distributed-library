@@ -155,6 +155,107 @@ describe("where a library's languages are kept", () => {
 	});
 });
 
+const pushed = async () =>
+	(
+		env.NOTIFY as unknown as {
+			pushedMessages(): Promise<{ kind: string; locale: string }[]>;
+		}
+	).pushedMessages();
+
+const subscribe = (member: string, name: string) =>
+	env.DB.prepare(
+		`INSERT INTO push_subscriptions (id, member_id, endpoint, p256dh, auth, created_at)
+		 VALUES (?, ?, ?, 'k', 'a', 1)`,
+	)
+		.bind(`sub-${name}`, member, `https://push.example/${name}`)
+		.run();
+
+describe("a notification on someone's phone", () => {
+	afterEach(() => env.DB.prepare("DELETE FROM push_subscriptions").run());
+
+	it("is in the library's language when theirs is no longer offered", async () => {
+		await env.DB.batch([
+			env.DB.prepare(
+				"UPDATE communities SET languages_offered = 'en', language_default = 'en' WHERE id = ?",
+			).bind(FINCH),
+			env.DB.prepare("UPDATE members SET locale = 'he'"),
+		]);
+		await subscribe(DANA, "dana");
+		await subscribe(SAM, "sam");
+		const already = (await pushed()).length;
+		await activeLoan(SAM, DANA, COPY_B);
+		await heard();
+		const since = (await pushed()).slice(already);
+		expect(since.length).toBeGreaterThan(0);
+		expect(since.map((message) => message.locale)).toEqual(
+			since.map(() => "en"),
+		);
+	});
+
+	it("still arrives when their stored language is no longer built", async () => {
+		await env.DB.prepare("UPDATE members SET locale = 'xx'").run();
+		await subscribe(SAM, "sam-test");
+		const already = (await pushed()).length;
+		const tried = await as(SAM).post("/v1/me/push/test", {
+			endpoint: "https://push.example/sam-test",
+		});
+		expect(tried.status).toBe(200);
+		expect((await pushed()).slice(already).map((m) => m.locale)).toEqual([
+			"en",
+		]);
+	});
+});
+
+describe("the library's words in a language no longer built", () => {
+	it("are kept through a save, for the day the language is back", async () => {
+		await admin();
+		await env.DB.prepare("UPDATE communities SET texts = ? WHERE id = ?")
+			.bind(
+				JSON.stringify({ en: { tagline: "Lend a book" }, xx: { name: "Xx" } }),
+				FINCH,
+			)
+			.run();
+		const { texts: _, ...settings } = (await as(DANA).get("/v1/admin/settings"))
+			.body;
+		expect(
+			(
+				await as(DANA).patch("/v1/admin/settings", {
+					...settings,
+					texts: { en: { tagline: "Lend a tool" } },
+				})
+			).status,
+		).toBe(204);
+		const row = await env.DB.prepare(
+			"SELECT texts FROM communities WHERE id = ?",
+		)
+			.bind(FINCH)
+			.first<{ texts: string }>();
+		expect(JSON.parse(row!.texts)).toEqual({
+			en: { tagline: "Lend a tool" },
+			xx: { name: "Xx" },
+		});
+	});
+});
+
+describe("the language to write in, when the library cannot be read", () => {
+	it("is the one stored, so an email is still sent", async () => {
+		const { spoken } = await import("./library.ts");
+		await env.DB.prepare(
+			`INSERT INTO communities (id, slug, name, centre_lat, centre_lng, radius_m, join_policy, loan_days, created_at)
+			 VALUES ('01J0COMMUNITY000000SECOND', 'second', 'Second', 0, 0, 1000, 'invite', 21, 1)`,
+		).run();
+		try {
+			expect(await spoken(env, "he")).toBe("he");
+			expect(await spoken(env, "xx")).toBe("en");
+			expect(await spoken(env, null)).toBe("en");
+		} finally {
+			await env.DB.prepare(
+				"DELETE FROM communities WHERE id = '01J0COMMUNITY000000SECOND'",
+			).run();
+		}
+	});
+});
+
 describe("someone whose language the library no longer offers", () => {
 	it("gets a sign-in email in the library's own", async () => {
 		await env.DB.prepare(

@@ -42,7 +42,7 @@ import { containing, searchKey } from "./normalise.ts";
 import { dropStaleHandoffs } from "./stale-handoffs.ts";
 import { onCopyAvailable, releaseHolds } from "./waitlist.ts";
 import { codes } from "@cdl/languages/codes";
-import { offered, readTexts, theLibrary } from "./library.ts";
+import { offered, readTexts, storedTexts, theLibrary } from "./library.ts";
 import { resolvePlace } from "./places.ts";
 import * as ops from "./ops.ts";
 import { CHECKS } from "./checks.ts";
@@ -470,11 +470,11 @@ admin.patch("/v1/admin/settings", async (c) => {
 	if (!current) return json(c, problem(404, "No such library"));
 	// What it offers now, of the languages built: one it stored and this code
 	// no longer builds is not kept. Stored in the order they are built.
-	const now = offered(current.languages_offered, current.language_default);
+	const kept = offered(current.languages_offered, current.language_default);
 	const offering = languages
 		? codes.filter((code) => languages.includes(code))
-		: now.languages;
-	const opensIn = defaultLocale ?? now.defaultLocale;
+		: kept.languages;
+	const opensIn = defaultLocale ?? kept.defaultLocale;
 	// A new centre: the point given, or the typed name placed near the old one.
 	const point = centre
 		? centre.lat !== undefined && centre.lng !== undefined
@@ -511,10 +511,11 @@ admin.patch("/v1/admin/settings", async (c) => {
 			compact === undefined ? null : compact ? 1 : 0,
 			weekStart ?? null,
 			// Per language: words for a language left out of the change stay, so
-			// offering one language for a while does not lose the other's.
+			// offering one language for a while does not lose the other's, and
+			// neither does a release that does not build it.
 			texts === undefined
 				? null
-				: JSON.stringify({ ...readTexts(current.texts), ...texts }),
+				: JSON.stringify({ ...storedTexts(current.texts), ...texts }),
 			point?.lat ?? null,
 			point?.lng ?? null,
 			centre?.label || null,

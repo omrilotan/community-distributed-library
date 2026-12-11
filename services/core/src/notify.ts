@@ -107,7 +107,13 @@ export async function tell(
 	const library = await env.DB.prepare("SELECT type FROM communities LIMIT 1")
 		.first<{ type: LibraryType }>()
 		.catch(() => null);
-	message = { ...message, libraryType: library?.type ?? "books" } as Message;
+	// In the member's language while the library offers it, else the
+	// library's own: the push, the email and the one that follows a push.
+	message = {
+		...message,
+		libraryType: library?.type ?? "books",
+		locale: await spoken(env, message.locale),
+	} as Message;
 	const member = await env.DB.prepare("SELECT id FROM members WHERE email = ?")
 		.bind(message.to)
 		.first<{ id: string }>();

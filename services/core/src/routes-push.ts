@@ -1,4 +1,4 @@
-import type { Locale } from "./library.ts";
+import { spoken, type Locale } from "./library.ts";
 import { Hono } from "hono";
 import { problem } from "@cdl/contracts";
 import type { Env } from "./env.ts";
@@ -117,7 +117,7 @@ push.post("/v1/me/push/test", async (c) => {
 		{
 			kind: "push_test",
 			to: row.email,
-			locale: row.locale,
+			locale: await spoken(c.env, row.locale),
 			url: `${c.env.APP_URL}/settings`,
 		},
 	);

@@ -3,7 +3,13 @@ import {
 	type LibraryTexts,
 	type LibraryType,
 } from "@cdl/contracts";
-import { settle, speak, type Code } from "@cdl/languages/codes";
+import {
+	FALLBACK,
+	isCode,
+	settle,
+	speak,
+	type Code,
+} from "@cdl/languages/codes";
 import type { Env } from "./env.ts";
 
 /** A language this code base builds. */
@@ -32,8 +38,27 @@ export async function spoken(
 	env: Env,
 	stored: string | null | undefined,
 ): Promise<Locale> {
-	const library = await theLibrary(env);
+	// Never the reason a message is not sent: when the library cannot be
+	// read, their own language if it is built, else English.
+	const library = await theLibrary(env).catch(() => null);
+	if (!library) return isCode(stored) ? stored : FALLBACK;
 	return speak(stored, library.languages, library.defaultLocale) as Locale;
+}
+
+/**
+ * The library's stored words as they are, every key: what a save lays its
+ * changes over, so words in a language this release does not build are still
+ * there when the language is back.
+ */
+export function storedTexts(stored: string): Record<string, unknown> {
+	try {
+		const parsed: unknown = JSON.parse(stored);
+		return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+			? (parsed as Record<string, unknown>)
+			: {};
+	} catch {
+		return {};
+	}
 }
 
 /** The library this database belongs to: one library per deployment. */

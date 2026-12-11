@@ -17,10 +17,12 @@ export async function GET(request: Request): Promise<Response> {
 	const url = new URL(request.url);
 	const info = await library();
 	const asked = url.searchParams.get("lang");
-	// In a language the picture's font can write: the one asked for, else
-	// the library's first, else English.
-	const own = info.languages[0] ?? "en";
-	const locale = drawable(isLocale(asked) ? asked : own, own) as Locale;
+	// The language asked for, else the library's first; and for one the
+	// picture's font cannot write, the library's default, else English.
+	const locale = drawable(
+		isLocale(asked) ? asked : (info.languages[0] ?? "en"),
+		info.defaultLocale,
+	) as Locale;
 	const words = await libraryWords(locale);
 	const name = words.name || "Community Library";
 	const accent = Accent.safeParse(info.accent).success ? info.accent : null;
