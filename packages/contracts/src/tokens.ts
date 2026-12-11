@@ -15,33 +15,6 @@ export const SCOPES = [
 ] as const;
 export const Scope = z.enum(SCOPES);
 
-export const SCOPE_DESCRIPTIONS: Record<
-	(typeof SCOPES)[number],
-	{ en: string; he: string }
-> = {
-	"catalogue:read": {
-		en: "Browse and search the shelves",
-		he: "עיון וחיפוש במדפים",
-	},
-	"shelf:read": { en: "See your items", he: "צפייה בפריטים שלך" },
-	"shelf:write": {
-		en: "Add and edit your items",
-		he: "הוספה ועריכה של הפריטים שלך",
-	},
-	"loans:read": { en: "See your loans", he: "צפייה בהשאלות שלך" },
-	"loans:write": {
-		en: "Request items and answer requests",
-		he: "בקשת פריטים ומענה לבקשות",
-	},
-	"messages:read": { en: "Read loan conversations", he: "קריאת שיחות השאלה" },
-	"messages:write": {
-		en: "Send messages on loans",
-		he: "שליחת הודעות בהשאלות",
-	},
-	"profile:read": { en: "See your name and area", he: "צפייה בשם ובאזור שלך" },
-	admin: { en: "Moderator actions", he: "פעולות מודרציה" },
-};
-
 /** The consent screen approving a client for a set of scopes. */
 export const ApproveClient = z.object({
 	clientName: z.string().trim().min(1).max(80),

@@ -22,3 +22,18 @@ test("the email Worker names no language, and holds no words of one", () => {
 		);
 	assert.deepEqual(naming, []);
 });
+
+/**
+ * Words belong in the language folders. A table of them written here, one
+ * entry per language, is typed for the languages of the day and breaks the
+ * type check the day somebody adds another.
+ */
+test("the contracts hold no table of words per language", () => {
+	const contracts = join(import.meta.dirname, "../../packages/contracts/src");
+	const tables = readdirSync(contracts)
+		.filter((name) => /\.ts$/.test(name) && !/\.test\.ts$/.test(name))
+		.filter((name) =>
+			/\bhe: (string|["'`])/.test(readFileSync(join(contracts, name), "utf8")),
+		);
+	assert.deepEqual(tables, []);
+});

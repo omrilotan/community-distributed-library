@@ -1266,6 +1266,17 @@
 	"saveContactWhy": "so the next one reaches your inbox.",
 	"saved": "Saved.",
 	"scanHint": "Title and author are enough. If the book has an ISBN, add it at the end: it often brings the cover with it.",
+	"scopes": {
+		"catalogue:read": "Browse and search the shelves",
+		"shelf:read": "See your items",
+		"shelf:write": "Add and edit your items",
+		"loans:read": "See your loans",
+		"loans:write": "Request items and answer requests",
+		"messages:read": "Read loan conversations",
+		"messages:write": "Send messages on loans",
+		"profile:read": "See your name and area",
+		"admin": "Moderator actions"
+	},
 	"search": "Search",
 	"searchPlaceholder": "What are you looking for?",
 	"sections": "Sections",

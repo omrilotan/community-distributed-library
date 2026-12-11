@@ -65,8 +65,15 @@ test("an email says which language it is in, and which way it reads", () => {
 		const also = render(
 			Message.parse({ ...samples["push_test"], locale: code }),
 		);
-		const says = `<html lang="${code}" dir="${languages.meta(code).dir}">`;
-		expect(sent.html).toContain(says);
-		expect(also.html).toContain(says);
+		// A language with no words for a message sends it whole in English.
+		for (const [email, kind] of [
+			[sent, "contact"],
+			[also, "push_test"],
+		] as const) {
+			const spoken = languages.email(code, kind).code;
+			expect(email.html).toContain(
+				`<html lang="${spoken}" dir="${languages.meta(spoken).dir}">`,
+			);
+		}
 	}
 });

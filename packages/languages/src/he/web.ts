@@ -1225,5 +1225,16 @@ export const web: Web = {
 	givenFrom: (name: string, date: string) =>
 		`ניתן על ידי ⁨${name}⁩ דרך הספרייה, ${date}`,
 	backOnShelfOn: (date: string) => `חוזר למדף הספרייה ב־${date}`,
+	scopes: {
+		"catalogue:read": "עיון וחיפוש במדפים",
+		"shelf:read": "צפייה בפריטים שלך",
+		"shelf:write": "הוספה ועריכה של הפריטים שלך",
+		"loans:read": "צפייה בהשאלות שלך",
+		"loans:write": "בקשת פריטים ומענה לבקשות",
+		"messages:read": "קריאת שיחות השאלה",
+		"messages:write": "שליחת הודעות בהשאלות",
+		"profile:read": "צפייה בשם ובאזור שלך",
+		admin: "פעולות מודרציה",
+	},
 	dateTags: { awayBack: "he", webhookLast: "he-IL", inviteDay: "he" },
 };

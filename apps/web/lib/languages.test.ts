@@ -128,3 +128,11 @@ describe("what core says a library offers", () => {
 		});
 	});
 });
+
+test("every permission an assistant can ask for is described, in every language", async () => {
+	const { SCOPES } = await import("@cdl/contracts");
+	const { strings } = await import("./i18n.ts");
+	for (const code of locales)
+		for (const scope of SCOPES)
+			expect(strings(code).scopes[scope], `${code} ${scope}`).toBeTruthy();
+});

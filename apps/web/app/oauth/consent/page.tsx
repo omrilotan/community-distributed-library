@@ -1,6 +1,5 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { SCOPE_DESCRIPTIONS } from "@cdl/contracts";
 import { strings, type Locale } from "../../../lib/i18n.ts";
 import { requireProfile } from "../../../lib/profile.ts";
 import { sessionToken } from "../../../lib/session.ts";
@@ -76,7 +75,7 @@ export default async function ConsentPage({
 									// to tick. Text an assistant reads can try to steer it.
 									defaultChecked={value.endsWith(":read")}
 								/>
-								{SCOPE_DESCRIPTIONS[value][locale]}
+								{t.scopes[value]}
 							</label>
 						</li>
 					))}

@@ -1281,6 +1281,18 @@ export const web = {
 	givenFrom: (name: string, date: string) =>
 		`Given by ⁨${name}⁩ through the library, ${date}`,
 	backOnShelfOn: (date: string) => `Back on the library shelf on ${date}`,
+	/** What each permission lets an assistant or a token do, by its scope. */
+	scopes: {
+		"catalogue:read": "Browse and search the shelves",
+		"shelf:read": "See your items",
+		"shelf:write": "Add and edit your items",
+		"loans:read": "See your loans",
+		"loans:write": "Request items and answer requests",
+		"messages:read": "Read loan conversations",
+		"messages:write": "Send messages on loans",
+		"profile:read": "See your name and area",
+		admin: "Moderator actions",
+	},
 	/** How this language writes a date where the app formats one itself (BCP 47). */
 	dateTags: { awayBack: "en", webhookLast: "en-GB", inviteDay: "en-GB" },
 };

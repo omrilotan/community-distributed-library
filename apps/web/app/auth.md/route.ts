@@ -1,4 +1,5 @@
-import { SCOPE_DESCRIPTIONS, SCOPES } from "@cdl/contracts";
+import { SCOPES } from "@cdl/contracts";
+import { strings } from "../../lib/i18n.ts";
 import { library, libraryWords } from "../../lib/library.ts";
 import { appBase, mcpBase } from "../../lib/site.ts";
 
@@ -18,7 +19,7 @@ export async function GET(): Promise<Response> {
 	const things = info.type === "things" ? "things" : "books";
 	const scopes = SCOPES.map(
 		(scope) =>
-			`- \`${scope}\`: ${SCOPE_DESCRIPTIONS[scope].en}${scope === "admin" ? " (offered to moderators only)" : ""}`,
+			`- \`${scope}\`: ${strings("en").scopes[scope]}${scope === "admin" ? " (offered to moderators only)" : ""}`,
 	).join("\n");
 
 	const text = `# ${name} auth.md

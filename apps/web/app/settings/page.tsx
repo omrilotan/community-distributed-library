@@ -3,7 +3,6 @@ import { getMe } from "../../lib/profile.ts";
 import { DeviceMobile } from "@phosphor-icons/react/dist/ssr/DeviceMobile";
 import { Robot } from "@phosphor-icons/react/dist/ssr/Robot";
 import {
-	SCOPE_DESCRIPTIONS,
 	type Availability,
 	type MemberStats,
 	type MyInvite,
@@ -369,9 +368,7 @@ export default async function SettingsPage({
 									<strong>{app.clientName}</strong>
 								</bdi>
 								<div className="muted">
-									{app.scopes
-										.map((scope) => SCOPE_DESCRIPTIONS[scope][locale])
-										.join(" · ")}
+									{app.scopes.map((scope) => t.scopes[scope]).join(" · ")}
 								</div>
 								<div className="muted">
 									{t.connectedOn(when.format(app.createdAt * 1000))}

@@ -8,12 +8,7 @@ import { core } from "../../lib/core.ts";
 import { sessionToken } from "../../lib/session.ts";
 import { TokenForm } from "./token-form.tsx";
 import { WebhookForm } from "./webhook-form.tsx";
-import {
-	EVENT_KINDS,
-	SCOPES,
-	SCOPE_DESCRIPTIONS,
-	type WebhookView,
-} from "@cdl/contracts";
+import { EVENT_KINDS, SCOPES, type WebhookView } from "@cdl/contracts";
 import { moderates } from "../../lib/view-as.ts";
 import { titled } from "../../lib/page-title.ts";
 import { shownOnce } from "../../lib/shown-once.ts";
@@ -168,7 +163,7 @@ export default async function ConnectPage({
 						<TokenForm
 							scopes={SCOPES.map((scope) => ({
 								name: scope,
-								description: SCOPE_DESCRIPTIONS[scope][locale],
+								description: t.scopes[scope],
 							}))}
 							moderator={moderates(me.role)}
 							made={await shownOnce("token")}
