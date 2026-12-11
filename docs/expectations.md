@@ -196,8 +196,16 @@ one-tap "they didn't come" files a report for missed handoffs.
   book's page and each one's Markdown, as it already let them read `/about`: what a visitor who
   is not signed in may read, such an assistant may read. Search and training crawlers
   stay shut out of everything.
-- **Release:** not yet released.
-- **First run:** not yet. On the local library: each kind of address answered as above.
+- **Release:** `b69f248`, 2026-12-11: shared Workers 16:16 UTC, the trial library 16:17, every
+  library by 16:21. No database change.
+- **First run:** 2026-12-11, after the release, on each of the three libraries, asked by nobody
+  with `Accept: text/markdown`: front door, about, terms, privacy and a shared item's card 200;
+  a member's page 401; the sign-in page 406; an address with no page 404; all Markdown, in
+  English with a Hebrew cookie. The same pages as HTML: 200, with `Vary: Accept` and the `Link`
+  to their Markdown. The website: Markdown and HTML as asked. Before the release these
+  addresses answered HTML to every request, so there is no earlier value to compare. No
+  `markdown.failed` and no new Issue; every library's checks as they were. Not yet tried: a
+  signed-in member's page (406), by a person.
 
 ### 2026-12-11: a tag's labels in any language (contracts, core, web, packs)
 
