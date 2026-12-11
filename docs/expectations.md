@@ -146,6 +146,31 @@ one-tap "they didn't come" files a report for missed handoffs.
   on every library. No on-demand backup has been taken since, so 0 shows only that the check runs;
   `backup.test.ts` and `checks.test.ts` exercise the new names.
 
+### 2026-12-11: a library's languages come from the languages built (contracts, core, web)
+
+- **Change:** which languages a library may offer was "English and Hebrew", written into the
+  contracts, two `CHECK`s in the database, the settings page, the language switch and the proxy. It
+  is now whatever `packages/languages` builds. Two new columns (`languages_offered`,
+  `language_default`, migration 0017) hold a library's choice; the old ones stay untouched for the
+  release before. What is stored is settled against what is built on every read. An admin ticks
+  languages instead of choosing one of three combinations.
+- **Expectation:** `languages_not_built` (warn, 0): a library that stored a language this release
+  does not build, or opens in one it does not offer. Nothing fails for members when it is 1: they
+  are offered fewer languages than the admin chose. Runbook:
+  [data-drift.md](runbooks/data-drift.md#languages_not_built). No outcome event: saving settings
+  already writes the moderation log, and the check reads the stored choice itself.
+- **Worst thing it could newly do wrong:** a library that offered Hebrew stops offering it, or
+  opens in English, after the release. The migration copies each library's choice across, and the
+  check counts a library whose choice is not built. A Hebrew reader would also be switched to
+  English if the web Worker were released before core's migration ran; core is released first.
+- **Switch:** none but the release. Rolling back is safe: the old columns were never written by
+  the new code, so the release before reads what it last stored. A change of languages made
+  after the release is not seen by the release before.
+- **Release:** not released yet.
+- **First run:** not run: the check needs migration 0017. Before the release it is "not
+  runnable". Core's tests exercise it (`checks.test.ts`), and `languages-open.test.ts` the paths
+  it guards.
+
 ## Open decisions
 
 1. **On call.** Nobody is on call: alerts are email to the library's admins and the operator, read
