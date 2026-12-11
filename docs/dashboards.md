@@ -1,7 +1,8 @@
 # Dashboards
 
-Three views of the libraries, for the operator (docs/observability-plan.md, layer 2). They are for
-looking: when something feels wrong, after a fix ships, or once a week. Alerts do not depend on them.
+Three views of the libraries and one of the front page, for the operator
+(docs/observability-plan.md, layer 2). They are for looking: when something feels wrong, after a fix
+ships, or once a week. Alerts do not depend on them.
 
 Cloudflare has no API for Custom Dashboards yet, so they are made by hand, once, in **Analytics &
 Logs → Dashboards**. Each chart below says which dataset it reads and gives the sentence to type into
@@ -10,12 +11,13 @@ are also what the ops tools read, so a question to the ops MCP gives the same nu
 
 ## Where the numbers come from
 
-| Source                                  | What is in it                                                                 | Kept     |
-| --------------------------------------- | ----------------------------------------------------------------------------- | -------- |
-| Workers Observability — Logs            | Every log event (`event`, `level`, fields) and invocation, sampled per Worker | 7 days   |
-| Workers Observability — Traces          | Spans across web → core → notify/convo, sampled per Worker and by trace rules | 7 days   |
-| `cdl_events` (Analytics Engine)         | Requests by route, domain events, checks, jobs, the daily snapshot (core)     | 3 months |
-| D1, per library (`check_results`, jobs) | The latest check values and job runs, exact                                   | 30 d     |
+| Source                                        | What is in it                                                                    | Kept     |
+| --------------------------------------------- | -------------------------------------------------------------------------------- | -------- |
+| Workers Observability — Logs                  | Every log event (`event`, `level`, fields) and invocation, sampled per Worker    | 7 days   |
+| Workers Observability — Traces                | Spans across web → core → notify/convo, sampled per Worker and by trace rules    | 7 days   |
+| `cdl_events` (Analytics Engine)               | Requests by route, domain events, checks, jobs, the daily snapshot (core)        | 3 months |
+| D1, per library (`check_results`, jobs)       | The latest check values and job runs, exact                                      | 30 d     |
+| Zone analytics (`httpRequestsAdaptiveGroups`) | Every request to the front page's domain: path, status, content type, user agent | 30 days  |
 
 Through the Analytics SQL API every query needs a time range, and none may `ORDER BY` once it names columns with `AS`. In `cdl_events`, every count is `SUM(_sample_interval * double4)`: `double4` is our own weight (1
 for anything kept in full, `1 / rate` for sampled reads), and `_sample_interval` is Analytics
@@ -88,6 +90,54 @@ FROM cdl_events
 WHERE blob1 = 'request' AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY library, surface
 ```
+
+## 4. The front page: who reads it
+
+Before writing more for agents on the front page (`apps/landing`), look at who asks. The domain's
+own analytics already tell a page sent as Markdown from one sent as HTML, so the Worker logs nothing
+for this. Ask the GraphQL Analytics API (`POST /client/v4/graphql`, a token with **Analytics: Read**
+on the zone), once for each `filter` below:
+
+```graphql
+query ($zone: String!, $since: Time!, $until: Time!) {
+  viewer {
+    zones(filter: { zoneTag: $zone }) {
+      httpRequestsAdaptiveGroups(
+        limit: 50
+        orderBy: [count_DESC]
+        filter: {
+          datetime_geq: $since
+          datetime_leq: $until
+          requestSource: "eyeball"
+          clientRequestHTTPHost: "community-distributed-library.com"
+          edgeResponseStatus: 200
+          edgeResponseContentTypeName: "md"
+        }
+      ) {
+        count
+        dimensions {
+          clientRequestPath
+          userAgent
+        }
+      }
+    }
+  }
+}
+```
+
+| Question                           | In place of `edgeResponseContentTypeName: "md"`                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------- |
+| Who gets a page as Markdown        | as written: a page asked for with `Accept: text/markdown`, or by its `.md` address |
+| Who reads `llms.txt`               | `clientRequestPath: "/llms.txt"`                                                   |
+| Who reads the manifest             | `clientRequestPath: "/.well-known/ard.json"`                                       |
+| How many people read the pages     | `edgeResponseContentTypeName: "html"`, `clientRequestPath_in: ["/", "/guide", …]`  |
+| Which crawlers come, and how often | `userAgent_like: "%bot%"`, with only `userAgent` under `dimensions`                |
+
+`count` is Cloudflare's estimate from its own sample, already weighted: never multiply it.
+A person's assistant names itself (`Claude-User`, `ChatGPT-User`); a crawler for search or training
+is another kind of visit (`ClaudeBot`, `GPTBot`, `OAI-SearchBot`). Your own checks show up as
+`curl`. Most other requests to the domain are scanners trying `/.env` and `/wp-login.php`: leave them
+out of any count of readers.
 
 ## Sampling
 
