@@ -8,8 +8,11 @@ import * as he from "./he/index.ts";
  * check fails when it lacks one; a language under `partial` may lack any, and
  * says those in English.
  *
- * To add a language: copy src/en to src/<code>, translate what you can, and
- * list it here under `partial`. A fork lists whichever languages it keeps.
+ * To add a language's words: copy src/en to src/<code>, translate what you
+ * can, and list it here under `partial`. A fork lists whichever languages it
+ * keeps. Listing a language gives the app its words; which languages a library
+ * may offer its members is still the app's own list (contracts and settings),
+ * which today knows English and Hebrew.
  */
 export const languages = define({
 	fallback: en,

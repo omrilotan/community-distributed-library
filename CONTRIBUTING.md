@@ -26,7 +26,8 @@ change, you agree that it is released the same way.
 > 3. **Nothing about a real library goes in git.** No library slugs or hosts, Worker names,
 >    production ids (Issue, version, trace, ray) or member data. The repository is public.
 > 4. **Every word a member reads is in English and Hebrew**, and in the wording of both books and
->    things libraries (`apps/web/lib/i18n.ts`, `apps/web/lib/i18n-things.ts`).
+>    things libraries. The words live in one folder per language, `packages/languages/src/en` and
+>    `he`: `web.ts`, and `things.ts` for what a library of things says differently.
 > 5. **CSS uses logical properties only** (`margin-inline-start`, not `margin-left`), so one layout
 >    serves both directions.
 
@@ -60,17 +61,17 @@ The local databases are `cdl-core`, `cdl-convo` and `cdl-metadata`, whichever li
 
 The code follows a few habits. Please keep to them; CI checks most of them.
 
-| Habit                     | What it means                                                                                                                                                                    |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Types hold**            | Run `npm run typecheck`. Unused imports and locals are errors.                                                                                                                   |
-| **Both languages**        | Every word a member reads is in `apps/web/lib/i18n.ts`, in English and Hebrew. A library of things uses its own words from `apps/web/lib/i18n-things.ts`.                        |
-| **Direction-free CSS**    | Logical properties only (`margin-inline-start`, not `margin-left`), so Hebrew and English share one layout. See [frontend conventions](packages/design/frontend-conventions.md). |
-| **Works without scripts** | Filters are links and actions are forms. Scripts only make things quicker; nothing needs one.                                                                                    |
-| **Core decides**          | `services/core` is the system of record and its `/v1` API the only way in. The web app and the MCP server call it; the shapes live in `packages/contracts`.                      |
-| **The API is described**  | A new route in core gets its entry in `packages/contracts/src/openapi.ts`, which the OpenAPI document is generated from.                                                         |
-| **Migrations only add**   | A database change is a new file in `services/core/migrations`. Never edit one that has shipped.                                                                                  |
-| **Few dependencies**      | Add one only when it saves real work, and say why in the pull request.                                                                                                           |
-| **Comments say why**      | In plain words, for the next person. What the code does, the code already says.                                                                                                  |
+| Habit                     | What it means                                                                                                                                                                                                                                                           |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Types hold**            | Run `npm run typecheck`. Unused imports and locals are errors.                                                                                                                                                                                                          |
+| **Both languages**        | Every word a member reads on a page is in `packages/languages/src/<language>/`, in English and Hebrew: `web.ts`, `things.ts` for what a library of things says differently, `pages.ts` for the long pages. The type check fails when Hebrew lacks a string English has. |
+| **Direction-free CSS**    | Logical properties only (`margin-inline-start`, not `margin-left`), so Hebrew and English share one layout. See [frontend conventions](packages/design/frontend-conventions.md).                                                                                        |
+| **Works without scripts** | Filters are links and actions are forms. Scripts only make things quicker; nothing needs one.                                                                                                                                                                           |
+| **Core decides**          | `services/core` is the system of record and its `/v1` API the only way in. The web app and the MCP server call it; the shapes live in `packages/contracts`.                                                                                                             |
+| **The API is described**  | A new route in core gets its entry in `packages/contracts/src/openapi.ts`, which the OpenAPI document is generated from.                                                                                                                                                |
+| **Migrations only add**   | A database change is a new file in `services/core/migrations`. Never edit one that has shipped.                                                                                                                                                                         |
+| **Few dependencies**      | Add one only when it saves real work, and say why in the pull request.                                                                                                                                                                                                  |
+| **Comments say why**      | In plain words, for the next person. What the code does, the code already says.                                                                                                                                                                                         |
 
 The design principles, colours and words are in [packages/design/README.md](packages/design/README.md).
 

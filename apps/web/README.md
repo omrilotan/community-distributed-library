@@ -23,8 +23,8 @@ app/                 routes (server components by default); also icons, manifest
 app/api/             form targets: call core, then redirect; v1/[...path] is the bearer-only API proxy
 app/admin/           moderation and library settings
 app/*.tsx            small client components: filters, pickers, menus, guards
-lib/i18n.ts          every string, English and Hebrew
-lib/i18n-things.ts   the words a library of things uses instead
+lib/i18n.ts          the door to the words (strings, pages), and the strings the app assembles
+lib/__records__/     every string as members read it today; a test fails when one changes
 lib/                 session, core client, library settings, maps, images, helpers
 proxy.ts             CSP nonce, Origin check on POST, noindex, ?lang=, remembered filters, security headers
 public/              service worker (push only), setup screenshots
@@ -41,8 +41,10 @@ e2e/                 Playwright: phone, desktop and things projects; axe in both
   in `<bdi>` or `dir="auto"`. See `packages/design/frontend-conventions.md`.
 - **Tokens, not colours.** Every colour, radius and the font come from
   `packages/design/tokens.css`. Principles are in `packages/design/README.md`.
-- **Words.** Every string is in `lib/i18n.ts` in both languages; functions go in `helpers()`, not the
-  dictionary. A things library overrides wording in `lib/i18n-things.ts`.
+- **Words.** Every string is in `packages/languages/src/<language>/web.ts`, in both languages; a
+  things library overrides wording in `things.ts` beside it, and the long pages' prose is in
+  `pages.ts`. Server code gets them from `strings(locale)` and `pages(locale)` in `lib/i18n.ts`;
+  nothing here branches on a language, and no `"use client"` file imports words.
 - **Traits, not types.** Ask `traits(type).sets`, not `type === "things"`.
 - **Required fields** carry `required`; the label gets its asterisk from CSS.
 

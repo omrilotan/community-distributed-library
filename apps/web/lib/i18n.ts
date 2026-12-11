@@ -2,7 +2,11 @@ import type { SuggestedAccent } from "@cdl/contracts";
 import { languages, type Pages, type Web } from "@cdl/languages";
 import { libraryType } from "./library-type.ts";
 import { dateFormat } from "./dates.ts";
-export const locales = ["en", "he"] as const;
+/**
+ * The languages this codebase speaks: the folders of @cdl/languages, English
+ * first. Nothing in this file knows one by name.
+ */
+export const locales = languages.codes;
 export type Locale = (typeof locales)[number];
 
 /**
@@ -10,7 +14,7 @@ export type Locale = (typeof locales)[number];
  * logical CSS does the rest (packages/design/frontend-conventions.md).
  */
 export function direction(locale: Locale): "ltr" | "rtl" {
-	return locale === "he" ? "rtl" : "ltr";
+	return languages.meta(locale).dir;
 }
 
 /** A name from a table of names, when the table has it. */

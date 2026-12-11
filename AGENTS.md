@@ -33,18 +33,18 @@ More local commands (switching books and things, pulling a database down, giving
 
 ## Where things live
 
-| Path                                     | What                                                                                 |
-| ---------------------------------------- | ------------------------------------------------------------------------------------ |
-| `services/core/`                         | System of record and the `/v1` API. The only way to data; everything else calls it.  |
-| `services/core/migrations/`              | Database changes. Add a file; never edit one that has shipped.                       |
-| `services/core/src/checks.ts`            | Expectations: one count that should be 0 each.                                       |
-| `packages/contracts/`                    | Zod schemas, the OpenAPI document (`src/openapi.ts`), library types, `log`.          |
-| `packages/tools/`                        | The assistant tools, one list for MCP and WebMCP.                                    |
-| `apps/web/lib/i18n.ts`, `i18n-things.ts` | Every word a member reads.                                                           |
-| `packages/design/`                       | Tokens, principles, [frontend conventions](packages/design/frontend-conventions.md). |
-| `scripts/`                               | Manifest handling (`libraries.mjs`), provision, deploy, checks, dev, probe.          |
-| `docs/runbooks/`                         | One page per alert, and the [Bounds](docs/runbooks/README.md#bounds).                |
-| `.claude/skills/`                        | The operator skills, shipped as the `community-library` plugin.                      |
+| Path                                 | What                                                                                 |
+| ------------------------------------ | ------------------------------------------------------------------------------------ |
+| `services/core/`                     | System of record and the `/v1` API. The only way to data; everything else calls it.  |
+| `services/core/migrations/`          | Database changes. Add a file; never edit one that has shipped.                       |
+| `services/core/src/checks.ts`        | Expectations: one count that should be 0 each.                                       |
+| `packages/contracts/`                | Zod schemas, the OpenAPI document (`src/openapi.ts`), library types, `log`.          |
+| `packages/tools/`                    | The assistant tools, one list for MCP and WebMCP.                                    |
+| `packages/languages/src/<language>/` | Every word a member reads on a page, one folder per language.                        |
+| `packages/design/`                   | Tokens, principles, [frontend conventions](packages/design/frontend-conventions.md). |
+| `scripts/`                           | Manifest handling (`libraries.mjs`), provision, deploy, checks, dev, probe.          |
+| `docs/runbooks/`                     | One page per alert, and the [Bounds](docs/runbooks/README.md#bounds).                |
+| `.claude/skills/`                    | The operator skills, shipped as the `community-library` plugin.                      |
 
 The full map is in [README.md](README.md#layout).
 
@@ -130,8 +130,15 @@ wider:
 
 ## Words and layout
 
-- Every user-facing string goes in `apps/web/lib/i18n.ts` in English **and** Hebrew. If a library
-  of things would say it differently, add the override in `apps/web/lib/i18n-things.ts`.
+- Every user-facing string goes in `packages/languages/src/en/web.ts` **and** `he/web.ts` (the type
+  check fails when Hebrew lacks one). If a library of things would say it differently, add the
+  override in `things.ts` beside each. Prose for a long page goes in `pages.ts`.
+- Never add a `locale === "he"`: a language is a folder, not a branch. Where the app must decide
+  which wording a state calls for, the decision goes in `helpers()` in `apps/web/lib/i18n.ts`, once,
+  and each wording is an entry in the language folders.
+- Pages get words from `strings(locale)` and `pages(locale)` in `apps/web/lib/i18n.ts`, on the
+  server. A `"use client"` file never imports them (a test checks): pass it the strings it needs.
+- After a deliberate change of wording, record it: `npm t -w @cdl/web -- strings-record -u`.
 - Ask `traits(type)`, not `type === "things"`.
 - CSS: logical properties only (`margin-inline-start`, `inset-inline-end`, `text-align: start`);
   never `[dir="rtl"]`. User text in `<bdi>` or `dir="auto"`.
