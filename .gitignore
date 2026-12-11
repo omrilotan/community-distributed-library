@@ -21,6 +21,8 @@ dist
 !.claude/skills/handle-alert/
 !.claude/skills/restore-a-library/
 skills-lock.json
+# Working papers for a change in progress (designs, build plans); what lasts goes in the docs
+docs/superpowers/
 worker-configuration.d.ts
 project/
 test-results/
