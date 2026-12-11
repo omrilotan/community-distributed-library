@@ -6,7 +6,7 @@ import { defineOver, type Loose } from "./define.ts";
  * (`web`) and what a library of things says differently (`things`).
  */
 const english = {
-	meta: { name: "English", dir: "ltr" as const },
+	meta: { name: "English", dir: "ltr" as const, script: "latin" as const },
 	web: { greeting: "Hello", bye: "Bye", kinds: { new: "new", worn: "worn" } },
 	things: { greeting: "Hello, thing", kinds: { worn: "well used" } },
 	pages: {
@@ -18,7 +18,7 @@ type Web = typeof english.web;
 type Things = Loose<Web>;
 type Pages = typeof english.pages;
 const hebrew = {
-	meta: { name: "עברית", dir: "rtl" as const },
+	meta: { name: "עברית", dir: "rtl" as const, script: "hebrew" as const },
 	web: {
 		greeting: "שלום",
 		bye: "להתראות",
@@ -30,7 +30,7 @@ const hebrew = {
 		privacy: { title: "פרטיות", body: "אנחנו שומרים מעט." },
 	},
 };
-const made = { name: "Made up", dir: "ltr" as const };
+const made = { name: "Made up", dir: "ltr" as const, script: "latin" as const };
 
 const list = (partial: {
 	web?: Loose<Web>;

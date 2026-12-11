@@ -43,6 +43,8 @@ export interface Languages<W, G, Code extends string> {
 	codes: readonly Code[];
 	/** A language nobody listed is English. */
 	meta(code: string): Meta;
+	/** Whether the language is listed as partial: some of it is said in English. */
+	partial(code: string): boolean;
 	/** The words for a library of books, or of things. */
 	web(code: string, type: "books" | "things"): W;
 	/** The long pages: each one the language's own, or English, whole. */
@@ -99,6 +101,7 @@ export function defineOver<
 				typeof FALLBACK | (keyof C & string) | (keyof P & string)
 			)[],
 			meta: (code) => listed.get(code)?.meta ?? list.fallback.meta,
+			partial: (code) => Object.hasOwn(list.partial as object, code),
 			web(code, type) {
 				const key = `${known(code)}:${type}`;
 				const kept = merged.get(key);

@@ -10,9 +10,9 @@ import * as he from "./he/index.ts";
  *
  * To add a language's words: copy src/en to src/<code>, translate what you
  * can, and list it here under `partial`. A fork lists whichever languages it
- * keeps. Listing a language gives the app its words; which languages a library
- * may offer its members is still the app's own list (contracts and settings),
- * which today knows English and Hebrew.
+ * keeps, and gives codes.ts the same codes: contracts, core and the scripts
+ * read that file to know a language without carrying its words. A library's
+ * admin then ticks which of the built languages their library offers.
  */
 export const languages = define({
 	fallback: en,
