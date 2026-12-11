@@ -186,9 +186,14 @@ one-tap "they didn't come" files a report for missed handoffs.
   language its writer reads in; the field labels read "Label: English", "Label: עברית"; two
   hints that said "in both languages" now say "in the library's languages" (one of them, under
   "Missing a tag? Suggest one", is read by members).
-- **Release:** not yet released.
-- **First run:** not yet. Before the release the check cannot run (it needs the new column).
-  Rehearsed on a copy of staging on 2026-12-11: every table's row count unchanged.
+- **Release:** commit `f07da98` on `main`, 2026-12-11. Backups first, then the migration rehearsed
+  on a copy of every library (every table's row count unchanged, foreign keys whole). The shared
+  Workers at 14:33 UTC, the trial library at 14:34, then every library by 14:38.
+- **First run:** before the release the check could not run (it needs the new column). After it,
+  run by hand on every library through the ops tools, 14:35 to 14:40 UTC: 0 on each. Counted in
+  each database as well: no tag and no group without `labels`, four triggers. The trial library's
+  front page names its tags. No request answered 5xx in the half hour around the release. No
+  moderator has edited a tag since, so the page with one field per language has run in tests only.
 
 ### 2026-12-11: a library's languages come from the languages built (contracts, core, web)
 
