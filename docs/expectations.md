@@ -336,9 +336,11 @@ one-tap "they didn't come" files a report for missed handoffs.
   against a migrated database with joins of each kind.
 - **Switch:** none but the release. Core first (it counts), then ops (it reads); in the other
   order the email leaves the joins out, as for a week with none.
-- **Release:** not yet.
-- **First run:** not yet. The numbers first appear after the 03:20 UTC snapshot that follows the
-  release, and in the email the Monday after.
+- **Release:** commit `4dbee81` on `main`: the shared Workers and staging at 20:34–20:35 UTC on
+  2026-12-11, the other two libraries by 20:39 UTC.
+- **First run:** not yet. Before the release the numbers did not exist. They first appear after
+  the 03:20 UTC snapshot on 2026-12-12, and in the email on Monday 2026-12-14. After the release
+  every library answers, no job is late and no check changed.
 
 ## Open decisions
 
