@@ -2,7 +2,7 @@
 // Copies site/ to dist/ and inlines the icons: every <svg data-icon="name">
 // in a page gets the Phosphor glyph of that name inside it, so each page
 // ships as one HTML file with no icon requests and no script. Each page gets
-// a Markdown twin, and the sitemap gets its dates.
+// a Markdown twin and a link to it, and the sitemap gets its dates.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -240,10 +240,22 @@ for (const [page, source] of pages) {
 		(_, name, attrs) =>
 			`<svg${attrs} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${glyph(name)}</svg>`,
 	);
-	writeFileSync(`${dist}/${page}`, html);
-	if (page !== "404.html") {
-		writeFileSync(`${dist}/${page.replace(/\.html$/, ".md")}`, markdown(html));
+	if (page === "404.html") {
+		writeFileSync(`${dist}/${page}`, html);
+		continue;
 	}
+	// The page says where its Markdown twin is, and where the list of what an
+	// agent can use here is (site/.well-known/ard.json), for an agent that
+	// reads the HTML and never sees a header.
+	const twin = page.replace(/\.html$/, ".md");
+	writeFileSync(
+		`${dist}/${page}`,
+		html.replace(
+			"</head>",
+			`\t<link rel="alternate" type="text/markdown" href="/${twin}" />\n\t\t<link rel="ard" href="/.well-known/ard.json" />\n\t</head>`,
+		),
+	);
+	writeFileSync(`${dist}/${twin}`, markdown(html));
 }
 
 // The sitemap's dates, from each page's last commit, so they are never left

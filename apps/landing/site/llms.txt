@@ -9,13 +9,17 @@
 - A library's pages offer the same tools over WebMCP (`document.modelContext`), so an AI assistant built into the member's browser can use them while the member is signed in.
 - The code is in the public domain (the Unlicense). Anyone can run a library for their own street on a Cloudflare account (Workers Paid plan), which also sends its email.
 - In Claude Code, the `community-library` plugin sets up a new library step by step, with no programming needed: `/plugin marketplace add omrilotan/community-distributed-library`, then `/plugin install community-library@community-distributed-library`, then ask Claude to open a library. It fetches the code itself, and later updates libraries, reports how they are doing, handles alerts and restores lost data.
+- Any other coding agent that can run commands (Codex, Cursor, Gemini CLI and the like) can open a library by the same steps: the skill is plain Markdown at https://raw.githubusercontent.com/omrilotan/community-distributed-library/main/.claude/skills/open-a-library/SKILL.md. It asks the person before it makes anything in their Cloudflare account, and never takes a key in the chat.
+- Who it suits: people who live near enough to meet (a street, a block of flats, a village, a neighbourhood), with one person to run the library and a neighbour or two to moderate. It is the wrong tool for selling or renting, for sending things by post, for strangers across a city, and for one collection kept in one place. A handful of neighbours who manage in a group chat do not need it yet.
 
 ## Links
 
-- [Run your own library](https://community-distributed-library.com/open-a-library): a one-minute video, what opening a library takes (a domain on Cloudflare, the Workers Paid plan, about twenty minutes), and the two ways to do it (the Claude Code plugin, or the guide by hand)
+- [Run your own library](https://community-distributed-library.com/open-a-library): a one-minute video, what opening a library takes (a domain on Cloudflare, the Workers Paid plan, about twenty minutes), the two ways to do it (the Claude Code plugin, or the guide by hand), and who a library suits
 - [Connect your assistant](https://community-distributed-library.com/assistants): adding a library's MCP server to Claude, ChatGPT or another assistant, signing in, and choosing what it may do
 - [API and MCP server](https://community-distributed-library.com/developers): for developers: each library's MCP server (OAuth sign-in), WebMCP tools, REST API (OpenAPI, personal tokens) and signed webhooks
 - [Source code](https://github.com/omrilotan/community-distributed-library): the repository
 - [Run your own library: the guide](https://community-distributed-library.com/guide): every step of opening a library by hand, from the Cloudflare token to the first deploy, and how to keep it running
+
+What an agent can use here is listed at https://community-distributed-library.com/.well-known/ard.json (Agentic Resource Discovery). Each library lists its own MCP server and API the same way, at its own address.
 
 Each page here is also Markdown: ask for it with `Accept: text/markdown`, or add `.md` to its address (`/index.md` for the front page).

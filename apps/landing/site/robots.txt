@@ -6,4 +6,6 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://community-distributed-library.com/sitemap.xml
+# What an agent can use here (Agentic Resource Discovery).
+Agentmap: https://community-distributed-library.com/.well-known/ard.json
 # LLMs: https://community-distributed-library.com/llms.txt

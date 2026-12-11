@@ -18,6 +18,10 @@
   Content-Type: text/html; charset=utf-8
 /guide
   Content-Type: text/html; charset=utf-8
+# Read by agents and registries from anywhere.
+/.well-known/ard.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
