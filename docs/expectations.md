@@ -161,11 +161,18 @@ one-tap "they didn't come" files a report for missed handoffs.
   already writes the moderation log, and the check reads the stored choice itself.
 - **Worst thing it could newly do wrong:** a library that offered Hebrew stops offering it, or
   opens in English, after the release. The migration copies each library's choice across, and the
-  check counts a library whose choice is not built. A Hebrew reader would also be switched to
-  English if the web Worker were released before core's migration ran; core is released first.
+  check counts a library whose choice is not built. Core's Worker must not run before its
+  migration; `scripts/deploy.mjs` applies the migration first and stops the library if it fails.
 - **Switch:** none but the release. Rolling back is safe: the old columns were never written by
   the new code, so the release before reads what it last stored. A change of languages made
-  after the release is not seen by the release before.
+  after the release is not seen by the release before. **The reverse holds too:** the new columns
+  are filled once, by the migration. A change of languages saved while the release before is
+  running (core rolled back, or core's deploy failed after its migration ran) goes to the old
+  columns only, and the new code would then show the older choice. Before releasing core again
+  after either, copy the choice across once more, per library:
+  `UPDATE communities SET languages_offered = languages, language_default = default_locale`
+  (a change to production data: ask the owner first). The check cannot see this case: both
+  choices are built.
 - **Release:** not released yet.
 - **First run:** not run: the check needs migration 0017. Before the release it is "not
   runnable". Core's tests exercise it (`checks.test.ts`), and `languages-open.test.ts` the paths

@@ -4,8 +4,10 @@
 loan, or shelved while lent), `loan_no_handoff` (a loan agreed two weeks ago with no handover
 proposed) or `languages_not_built` (below).
 
-**Means:** a request answered 200 but changed only half of what it should have. Members may see a
-book as out when it is home, or wait on a loan nobody can hand over.
+**Means** (the first two): a request answered 200 but changed only half of what it should have.
+Members may see a book as out when it is home, or wait on a loan nobody can hand over.
+`languages_not_built` is a different kind of drift and has its own section below; the first look,
+the safe step and the fix prompt notes here are not for it.
 
 ## First look
 
@@ -38,8 +40,14 @@ npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug
 **Usual cause:** a release that dropped a language (a fork that keeps fewer), or a roll back to
 a release from before a language was added.
 
-**Safe now:** nothing to do for members. The admin saving **Moderation › Settings** stores what
-is built and clears it. If the language should be there, the fix is the release, not the data.
+**Safe now:** nothing to do for members. If the language should be there, the fix is the
+release, not the data: release the version that builds it and the check clears. If the language
+is gone for good, the admin saving **Moderation › Settings** stores only what is built and clears
+the check; that removes the tick for the missing language (its words are kept), so it has to be
+ticked again if the language ever returns.
+
+**Fix prompt:** none of the notes below apply. Compare `packages/languages/src/codes.ts` at the
+released version with what the library stored, and say which of the two is wrong.
 
 ## Fix prompt notes
 
