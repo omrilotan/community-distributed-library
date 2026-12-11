@@ -1,6 +1,7 @@
 import { SCOPES } from "@cdl/contracts";
 import { strings } from "../../lib/i18n.ts";
 import { library, libraryWords } from "../../lib/library.ts";
+import { ownWords } from "../../lib/page-markdown.ts";
 import { appBase, mcpBase } from "../../lib/site.ts";
 
 /**
@@ -14,7 +15,9 @@ import { appBase, mcpBase } from "../../lib/site.ts";
 export async function GET(): Promise<Response> {
 	const site = appBase().replace(/\/$/, "");
 	const mcp = mcpBase();
-	const [info, words] = await Promise.all([library(), libraryWords("en")]);
+	const [info, typed] = await Promise.all([library(), libraryWords("en")]);
+	// As plain text: a name cannot write a heading or a link into this file.
+	const words = ownWords(typed);
 	const name = words.name || "Neighbourhood library";
 	const things = info.type === "things" ? "things" : "books";
 	const scopes = SCOPES.map(

@@ -1,5 +1,6 @@
 import { readdirSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { withEdgeCache } from "./edge-cache.ts";
 import { PAGES, kindOf, withMarkdown } from "./markdown.ts";
 
 const ORIGIN = "https://our-street.example.org";
@@ -457,5 +458,105 @@ describe("everyone else", () => {
 			expect(inner.asked.at(-1)).toBe(request);
 			expect(response.headers.get("vary")).toBeNull();
 		}
+	});
+});
+
+/**
+ * As the Worker stacks them (worker.ts): Markdown first, the edge's copy of
+ * public pages behind it. A stored page is one address's answer to a plain
+ * visit, so neither kind of reader may be handed the other's copy.
+ */
+describe("with the edge's copy of public pages behind it", () => {
+	let store: Map<string, Response>;
+	const waits: Promise<unknown>[] = [];
+	const waiting = {
+		waitUntil(promise: Promise<unknown>) {
+			waits.push(promise);
+		},
+		passThroughOnException() {},
+	} as unknown as ExecutionContext;
+
+	beforeEach(() => {
+		store = new Map();
+		waits.length = 0;
+		vi.stubGlobal("__BUILD_STAMP__", "b1");
+		vi.stubGlobal("caches", {
+			default: {
+				match: async (key: Request) => store.get(key.url)?.clone(),
+				put: async (key: Request, response: Response) => {
+					store.set(key.url, response);
+				},
+			},
+		});
+	});
+	afterEach(() => vi.unstubAllGlobals());
+
+	/** A public page and its twin, both of which the edge may keep. */
+	const pages = () =>
+		app((request) => {
+			const twin = new URL(request.url).pathname.endsWith(".md");
+			return new Response(twin ? "# About\n" : "<html>about</html>", {
+				headers: {
+					"content-type": twin
+						? "text/markdown; charset=utf-8"
+						: "text/html; charset=utf-8",
+					"cache-control": "no-store",
+					"cdn-cache-control": "max-age=3600",
+				},
+			});
+		});
+	const visit = async (
+		handler: ReturnType<typeof withMarkdown>,
+		accept: string,
+	) => {
+		const response = await handler.fetch(
+			new Request(`${ORIGIN}/about`, { headers: { accept } }),
+			{},
+			waiting,
+		);
+		await Promise.all(waits);
+		return response;
+	};
+
+	it("an agent is not handed the page stored for a browser", async () => {
+		const handler = withMarkdown(withEdgeCache(pages()), ROUTES);
+		expect(await (await visit(handler, BROWSER)).text()).toBe(
+			"<html>about</html>",
+		);
+		const agent = await visit(handler, "text/markdown");
+		expect(agent.headers.get("content-type")).toBe(
+			"text/markdown; charset=utf-8",
+		);
+		expect(await agent.text()).toBe("# About\n");
+	});
+
+	it("a browser is not handed the Markdown stored for an agent", async () => {
+		const handler = withMarkdown(withEdgeCache(pages()), ROUTES);
+		expect(await (await visit(handler, "text/markdown")).text()).toBe(
+			"# About\n",
+		);
+		const browser = await visit(handler, BROWSER);
+		expect(browser.headers.get("content-type")).toBe(
+			"text/html; charset=utf-8",
+		);
+		expect(await browser.text()).toBe("<html>about</html>");
+		// The stored page still tells the browser where its Markdown is.
+		const again = await visit(handler, BROWSER);
+		expect(again.headers.get("x-cdl-cache")).toBe("hit");
+		expect(again.headers.get("vary")).toContain("Accept");
+		expect(again.headers.get("link")).toBe(
+			'</about.md>; rel="alternate"; type="text/markdown"',
+		);
+	});
+
+	it("an agent's answer is nobody's to keep, though its text came from the store", async () => {
+		const inner = pages();
+		const handler = withMarkdown(withEdgeCache(inner), ROUTES);
+		await visit(handler, "text/markdown");
+		const second = await visit(handler, "text/markdown");
+		expect(second.headers.get("cache-control")).toBe("no-store");
+		expect(await second.text()).toBe("# About\n");
+		// The twin was written once; the second answer is the edge's copy.
+		expect(inner.asked).toHaveLength(1);
 	});
 });

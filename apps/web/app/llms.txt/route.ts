@@ -7,6 +7,7 @@ import {
 	REPOSITORY,
 } from "../../lib/site.ts";
 import { hintText } from "../../lib/agent-hint.ts";
+import { ownWords } from "../../lib/page-markdown.ts";
 
 /**
  * For an agent sent here by a member: what this is, and the door built for it.
@@ -20,7 +21,9 @@ import { hintText } from "../../lib/agent-hint.ts";
 export async function GET(): Promise<Response> {
 	const site = appBase().replace(/\/$/, "");
 	const mcp = `${mcpBase()}/mcp`;
-	const [info, words] = await Promise.all([library(), libraryWords("en")]);
+	const [info, typed] = await Promise.all([library(), libraryWords("en")]);
+	// As plain text: a name cannot write a heading or a link into this file.
+	const words = ownWords(typed);
 	const things = info.type === "things" ? "things" : "books";
 	// What the library says of itself: its line, and its longer words.
 	const about = words.about ? `\n${words.about}\n` : "";
