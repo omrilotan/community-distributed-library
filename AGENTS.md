@@ -156,6 +156,10 @@ wider:
 - After a deliberate change of wording, record it: `npm t -w @cdl/web -- strings-record -u`, or
   `pages-record -u` for a long page. The browser tests keep the long pages' text too: delete the
   page's files under `apps/web/e2e/fixtures/words/` and run `RECORD=1 npm run test:e2e -w @cdl/web`.
+- A request that prefers Markdown gets Markdown, in English, chosen in the Worker before any page
+  runs (`apps/web/lib/markdown.ts`). A new folder under `apps/web/app` is given its kind there
+  (a test fails until it is): what anybody may read, a page for a person, or a page for
+  members. Nothing of a member's ever goes into a Markdown answer.
 - Ask `traits(type)`, not `type === "things"`.
 - CSS: logical properties only (`margin-inline-start`, `inset-inline-end`, `text-align: start`);
   never `[dir="rtl"]`. User text in `<bdi>` or `dir="auto"`.

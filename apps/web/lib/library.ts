@@ -56,6 +56,15 @@ const UNKNOWN: LibraryInfo = {
 	accent: null,
 };
 
+/**
+ * Whether core answered for the library. A page for a person renders either
+ * way; what is written in the library's name for somebody to keep (its
+ * terms as Markdown) waits until it has.
+ */
+export function answered(info: LibraryInfo): boolean {
+	return info !== UNKNOWN;
+}
+
 export async function library(): Promise<LibraryInfo> {
 	if (known && known.until > Date.now()) return known.value;
 	try {

@@ -8,6 +8,12 @@ error the code logged.
 `email.send_failed` or `check.failed emails_stuck`. Events that have their own runbook name it in
 their `runbook` field.
 
+`markdown.failed <kind>`: an agent asked for Markdown and the library could not write the answer
+(a reading page's text, a shared book's card, the front door's `llms.txt`); the agent got one
+plain line and 500. People's pages are not affected. Usual cause: core did not answer, so look at
+core's own Issues for the same minute first. The web Worker keeps about one request in four, so
+one Issue may stand for several failures.
+
 ## First look
 
 - Open the Issue from the email: the occurrences, the stack trace (source-mapped to `src/`), and

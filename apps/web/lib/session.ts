@@ -1,14 +1,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { SESSION_COOKIE } from "./session-cookie.ts";
 
-/**
- * The `__Host-` prefix is a browser-enforced promise: Secure, Path=/, and no
- * Domain, so the cookie belongs to this hostname alone. On a shared parent
- * domain that matters — a sibling community's subdomain can set a cookie on
- * the parent, and without the prefix a forged one of the same name would be
- * sent to us alongside the real one.
- */
-export const SESSION_COOKIE = "__Host-session";
+export { SESSION_COOKIE };
 
 /** The bearer token for core, or null when signed out. */
 export async function sessionToken(): Promise<string | null> {

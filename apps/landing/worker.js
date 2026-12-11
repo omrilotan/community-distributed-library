@@ -10,6 +10,7 @@
  * request the file comes from the assets whole, and the part asked for goes
  * back as 206. Without one, the file streams through untouched.
  */
+import { prefersMarkdown } from "@cdl/contracts/accept";
 const TWINS = {
 	"/": "/index.md",
 	"/assistants": "/assistants.md",
@@ -107,30 +108,4 @@ async function page(request, env, twin) {
 		);
 	}
 	return response;
-}
-
-/**
- * Whether Accept names text/markdown, and likes it at least as much as HTML.
- * A browser never names it, so it always gets HTML; an agent that asks for
- * Markdown first, or only, gets Markdown.
- */
-function prefersMarkdown(accept) {
-	let markdown = 0;
-	let html = 0;
-	let rank = -1;
-	for (const part of accept.split(",")) {
-		const [type, ...params] = part.trim().toLowerCase().split(";");
-		const q = params
-			.map((param) => /^\s*q=([\d.]+)\s*$/.exec(param)?.[1])
-			.find(Boolean);
-		const weight = q === undefined ? 1 : Number(q);
-		if (type === "text/markdown") markdown = weight;
-		// The most specific of text/html, text/* and */* is what HTML is worth.
-		const specific = ["*/*", "text/*", "text/html"].indexOf(type);
-		if (specific > rank) {
-			rank = specific;
-			html = weight;
-		}
-	}
-	return markdown > 0 && markdown >= html;
 }

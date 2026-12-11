@@ -4,7 +4,7 @@ import { PageHead } from "../ui.tsx";
 import { contactAddress } from "../../lib/operator.ts";
 import { libraryWords } from "../../lib/library.ts";
 import { libraryType } from "../../lib/library-type.ts";
-import { forThings } from "../../lib/legal-things.ts";
+import { legalSections } from "../../lib/legal-things.ts";
 import { titled } from "../../lib/page-title.ts";
 
 export const generateMetadata = titled((t) => t.terms);
@@ -15,23 +15,21 @@ export default async function TermsPage() {
 	const t = strings(locale);
 	const contact = contactAddress();
 	const { name } = await libraryWords(locale);
-	const page = pages(locale).terms;
-	const written = page.sections({ library: name, contact });
 	// A library of things says the same of things (lib/legal-things.ts).
-	const sections =
-		libraryType() === "things"
-			? written.map(([heading, body]) => [
-					forThings(page.things, heading),
-					forThings(page.things, body),
-				])
-			: written;
+	const sections = legalSections(
+		pages(locale).terms,
+		{ library: name, contact },
+		libraryType(),
+	);
 	return (
 		<main className="narrow" style={{ maxInlineSize: "40rem" }}>
 			<PageHead title={t.terms} />
-			{sections.map(([heading, body]) => (
+			{sections.map(([heading, paragraphs]) => (
 				<section key={heading}>
 					<h2>{heading}</h2>
-					<p>{body}</p>
+					{paragraphs.map((paragraph) => (
+						<p key={paragraph}>{paragraph}</p>
+					))}
 				</section>
 			))}
 			<p>

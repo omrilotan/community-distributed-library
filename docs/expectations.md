@@ -148,6 +148,55 @@ one-tap "they didn't come" files a report for missed handoffs.
   on every library. No on-demand backup has been taken since, so 0 shows only that the check runs;
   `backup.test.ts` and `checks.test.ts` exercise the new names.
 
+### 2026-12-11: a library answers a request that prefers Markdown with Markdown (web, contracts, landing)
+
+- **Change:** a request whose `Accept` names `text/markdown` and weighs it at least as much as
+  HTML (an agent; never a browser) is answered with Markdown, in English, by each library as by
+  the project's website (one rule, `@cdl/contracts/accept`). The front door and `/connect`: the
+  library's `llms.txt`. `/about`, `/terms`, `/privacy`: that page's own text, also at `/about.md`
+  and so on. A shared book or thing: its public card (title, authors, the library's name). A
+  page for members: a signpost to the tools, 401 with no session and 406 with one. A page for a
+  person to act on (sign in, join, the sign-in link itself): a signpost, 406. No page: 404.
+  `llms.txt` now carries the library's tagline and its about text. Every answer that depends on
+  `Accept` says `Vary: Accept`, and a public page's HTML names its Markdown in a `Link` header
+  (`rel="alternate"`); otherwise a browser's page is as it was. On the website the shared rule
+  also reads a weight written after a space (`text/markdown ;q=0.5`), which the old copy did not.
+- **Worst thing it could newly do wrong:** hand an agent something of a member's. Tests hold
+  what prevents it: the answer is chosen in the Worker before any page runs
+  (`apps/web/lib/markdown.ts`), from the address read as the router reads it; a page is never
+  rendered for an address that is a page; and the public texts are fetched with no cookie and
+  no token. An address that is no page (the API, a file) goes to the app as it always did; if
+  the app has nothing there and answers with its HTML not-found page, the agent gets the plain
+  Markdown 404 in its place.
+- **Outcome event:** `markdown.answered`, with the kind of answer (`front`, `reading`, `card`,
+  `person`, `members`, `missing`) and its status. Not the address, which may name a book or
+  carry a sign-in link, and nothing of who asked. It is a log line of the web Worker, kept at
+  that Worker's head rate (0.25 unless the manifest says otherwise), so each kept line stands
+  for 4 answers: good for volumes, not for exact counts.
+- **Expectation:** no answer fails. `markdown.failed` (an error, keyed by kind) is logged when a
+  public text could not be written, and the agent gets one plain line and the links, 500. That
+  includes core not answering: a reading page's text and a card are not written without the
+  library's name and type. An address nobody could read (a malformed book id) is a 404, not a
+  failure. The error becomes a Workers Issue for the library's admins; runbook
+  [new-failure.md](runbooks/new-failure.md). There is no check in `checks.ts`: nothing is
+  stored that a count could be taken of.
+- **What the head rate does to the alert:** `markdown.failed` is logged by the web Worker, so
+  only about one failing request in four is kept, and the first failures may pass unseen. The
+  stream behind it that is never sampled is core's: when core is the cause (the usual one), its
+  own errors are logged in full and its 5xx answers are always kept. A fault in the web
+  Worker's own Markdown code has no such stream.
+- **Switch:** none but the release; roll the library's web Worker back.
+- **Rulings made while building, for the owner to overturn:** a 401 carries no
+  `WWW-Authenticate` (the page takes a cookie, and naming a scheme would promise a token that
+  does not work there); the card leaves out how many copies there are and how many wait;
+  negotiated answers are `no-store`; `robots.txt` is unchanged, so an assistant fetching for a
+  person is still told to stay away from `/terms`, `/privacy` and a shared book.
+- **Open decisions:** whether the web Worker's logs rate should be 1 (`sampling` in the
+  manifest), so that every Markdown answer and every failure is kept; whether `robots.txt`
+  should let the named assistants read the three Markdown texts and a shared book's card.
+- **Release:** not yet released.
+- **First run:** not yet. On the local library: each kind of address answered as above.
+
 ### 2026-12-11: a tag's labels in any language (contracts, core, web, packs)
 
 - **Change:** a tag and a tag group had an English and a Hebrew label, two columns. They now have

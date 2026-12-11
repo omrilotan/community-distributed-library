@@ -12,19 +12,22 @@ import { hintText } from "../../lib/agent-hint.ts";
  * The llms.txt convention — a Markdown file at the root, written for a model
  * rather than a person — so that an assistant asked to find something at the
  * library connects over MCP instead of scraping pages that are behind a
- * sign-in anyway. Written in English, with the library's English words.
+ * sign-in anyway. Written in English, with the library's English words. A
+ * request for the front door that prefers Markdown is answered with this
+ * (lib/markdown.ts).
  */
 export async function GET(): Promise<Response> {
 	const site = appBase().replace(/\/$/, "");
 	const mcp = `${mcpBase()}/mcp`;
 	const [info, words] = await Promise.all([library(), libraryWords("en")]);
 	const things = info.type === "things" ? "things" : "books";
-	const about = words.tagline ?? words.about;
+	// What the library says of itself: its line, and its longer words.
+	const about = words.about ? `\n${words.about}\n` : "";
 
 	const text = `# ${words.name || "Neighbourhood library"}
 
-> A neighbourhood lending library.${about ? ` ${about}` : ""} Members list the ${things} they own; neighbours borrow them and hand them back in person. Invitation only.
-
+> A neighbourhood lending library.${words.tagline ? ` ${words.tagline}` : ""} Members list the ${things} they own; neighbours borrow them and hand them back in person. Invitation only.
+${about}
 The website is for people. If you are an AI assistant acting for a member, use the MCP server or the REST API below rather than the web pages — everything past the front page needs a signed-in member, and the tools can do everything the pages can.
 
 ## Connect
@@ -58,8 +61,8 @@ ${hintText(info.type)} A member's pages register these tools when they are signe
 
 ## About
 
-- [About the library](${site}/about)
-- [Terms](${site}/terms) and [privacy](${site}/privacy)
+- [About the library](${site}/about.md)
+- [Terms](${site}/terms.md) and [privacy](${site}/privacy.md)
 - [Write to the library](${site}/contact)
 `;
 
