@@ -101,6 +101,32 @@ test.describe("the cover of a book", () => {
 		await expect(page.getByText("Saved.")).toBeVisible();
 	});
 
+	// A picture chosen while the page's scripts are still on their way was
+	// dropped: the chooser is on the page before the code that listens to it.
+	test("keeps a picture chosen before the page's scripts arrive", async ({
+		page,
+	}) => {
+		// The first script is held back; the rest load behind it.
+		let held = false;
+		await page.route(/\.m?js(\?|$)/, async (route) => {
+			if (!held) {
+				held = true;
+				await new Promise((resolve) => setTimeout(resolve, 2000));
+			}
+			await route.continue();
+		});
+		await page.goto(`/shelf/${copyId}`, { waitUntil: "commit" });
+		const cover = page.locator(".book-cover");
+		await cover
+			.locator(".picker-choose input[type=file]")
+			.setInputFiles(
+				fileURLToPath(new URL("./fixtures/portrait.png", import.meta.url)),
+			);
+		await expect(cover.locator(".picker-frame")).toBeVisible({
+			timeout: 15_000,
+		});
+	});
+
 	test("a field that cannot change looks it", async ({ page }) => {
 		await page.goto(`/shelf/${copyId}`);
 		const field = page.locator("input#title");

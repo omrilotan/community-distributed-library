@@ -46,6 +46,7 @@ export function CoverPicker({
 }) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const fileRef = useRef<HTMLInputElement>(null);
+	const chooserRef = useRef<HTMLInputElement>(null);
 	const [image, setImage] = useState<ImageBitmap | null>(null);
 	const [view, setView] = useState<View>({ zoom: 1, offsetX: 0, offsetY: 0 });
 	const [frame, setFrame] = useState<Size>({ width: 0, height: 0 });
@@ -135,6 +136,15 @@ export function CoverPicker({
 		setView(centred(bitmap, frame));
 	}
 
+	// The chooser is on the page before this code is: a picture chosen in
+	// that moment told nobody. Take it now.
+	useEffect(() => {
+		const waiting = chooserRef.current?.files?.[0];
+		if (waiting) void choose(waiting);
+		// Once, when the page's scripts arrive.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
 	function onPointerDown(event: React.PointerEvent<HTMLCanvasElement>) {
 		if (!image) return;
 		event.currentTarget.setPointerCapture(event.pointerId);
@@ -164,6 +174,7 @@ export function CoverPicker({
 	const chooser = (
 		<label className="picker-choose">
 			<input
+				ref={chooserRef}
 				type="file"
 				accept="image/*"
 				onChange={(event) => void choose(event.target.files?.[0])}
