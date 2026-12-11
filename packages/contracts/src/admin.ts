@@ -1,7 +1,8 @@
+import { codes, type Code } from "@cdl/languages/codes";
 import { z } from "zod";
 import { Accent } from "./accent.ts";
 import { Email } from "./auth.ts";
-import { Id, Timestamp } from "./primitives.ts";
+import { Id, Locale, Timestamp } from "./primitives.ts";
 
 /** Moderator-only surface. Everything here is scoped to the moderator's community. */
 
@@ -269,10 +270,30 @@ export const LibraryText = z.object({
 	about: z.string().trim().min(1).max(1000).optional(),
 });
 
-/** The library's words, by language. */
+/** The library's words, by language: any language built, and no other key. */
 export const LibraryTexts = z
-	.object({ en: LibraryText.optional(), he: LibraryText.optional() })
+	.object(
+		Object.fromEntries(
+			codes.map((code) => [code, LibraryText.optional()]),
+		) as Record<Code, z.ZodOptional<typeof LibraryText>>,
+	)
 	.strict();
+
+/**
+ * Stored words, read leniently, one language at a time: words in a language
+ * no longer built, or that no longer fit, are left out and the rest are kept.
+ */
+export function readLibraryTexts(stored: unknown): LibraryTexts {
+	if (!stored || typeof stored !== "object") return {};
+	const texts: LibraryTexts = {};
+	for (const code of codes) {
+		const said = (stored as Record<string, unknown>)[code];
+		if (said === undefined) continue;
+		const parsed = LibraryText.safeParse(said);
+		if (parsed.success) texts[code] = parsed.data;
+	}
+	return texts;
+}
 
 export type LibraryText = z.infer<typeof LibraryText>;
 export type LibraryTexts = z.infer<typeof LibraryTexts>;
@@ -287,15 +308,16 @@ export const LibrarySettings = z.object({
 	/** How long a member's invite link stays good. */
 	memberInviteDays: z.number().int().min(1).max(30),
 	/** What the site opens in for somebody who has not chosen a language. Left out, it stays. */
-	defaultLocale: z.enum(["en", "he"]).optional(),
+	defaultLocale: Locale.optional(),
 	/**
-	 * The languages the library offers; the default must be one of them. With
-	 * one, the site has no language switch. Left out, they stay.
+	 * The languages the library offers, of those built; the default must be
+	 * one of them. With one, the site has no language switch. Left out, they
+	 * stay.
 	 */
 	languages: z
-		.array(z.enum(["en", "he"]))
+		.array(Locale)
 		.min(1)
-		.max(2)
+		.max(codes.length)
 		.refine((list) => new Set(list).size === list.length)
 		.optional(),
 	/**

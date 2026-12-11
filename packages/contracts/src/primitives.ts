@@ -1,3 +1,4 @@
+import { codes } from "@cdl/languages/codes";
 import { z } from "zod";
 
 /** ULID: 26 chars, Crockford base32, sortable by creation time. */
@@ -8,8 +9,11 @@ export const Id = z
 /** Unix epoch seconds, UTC. Every timestamp in the system is this. */
 export const Timestamp = z.number().int().nonnegative();
 
-/** BCP 47, restricted to what the UI ships. */
-export const Locale = z.enum(["en", "he"]);
+/**
+ * A language this code base builds: the codes in packages/languages, which
+ * is the one place that lists them.
+ */
+export const Locale = z.enum(codes);
 
 /** ISBN-13 digits only, check digit not verified here. */
 export const Isbn13 = z.string().regex(/^\d{13}$/, "expected 13 digits");
