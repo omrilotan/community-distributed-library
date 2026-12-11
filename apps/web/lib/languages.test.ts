@@ -1,13 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { expect, test } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import {
+	chosenLanguages,
 	direction,
 	drawable,
 	isLocale,
 	languageName,
 	locales,
+	offeredHere,
 	otherLanguages,
 } from "./i18n.ts";
 
@@ -90,4 +92,42 @@ test("the app names no language but the fallback", () => {
 		.map((file) => relative(web, file))
 		.filter((file) => !LATER.has(file));
 	expect(naming).toEqual([]);
+});
+
+describe("the languages an admin ticked", () => {
+	it("are read one tick each", () => {
+		expect(chosenLanguages(["en", "he"], "he")).toEqual({
+			languages: ["en", "he"],
+			error: null,
+		});
+	});
+
+	it("are read from a page opened before there were ticks, which sent one list", () => {
+		expect(chosenLanguages(["en,he"], "en")).toEqual({
+			languages: ["en", "he"],
+			error: null,
+		});
+	});
+
+	it("say which rule was broken, so the admin is not left guessing", () => {
+		expect(chosenLanguages([], "en").error).toBe("languages");
+		expect(chosenLanguages([""], "en").error).toBe("languages");
+		expect(chosenLanguages(["en"], "he").error).toBe("default");
+	});
+});
+
+describe("what core says a library offers", () => {
+	it("opens in an offered language when the default it names is not offered", () => {
+		expect(offeredHere(["he"], "en")).toEqual({
+			languages: ["he"],
+			defaultLocale: "he",
+		});
+	});
+
+	it("leaves out a language this build does not have", () => {
+		expect(offeredHere(["en", "xx"], "xx")).toEqual({
+			languages: ["en"],
+			defaultLocale: "en",
+		});
+	});
 });

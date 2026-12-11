@@ -1,5 +1,6 @@
 import type { SuggestedAccent } from "@cdl/contracts";
 import { languages, type Pages, type Web } from "@cdl/languages";
+import { settle } from "@cdl/languages/codes";
 import { libraryType } from "./library-type.ts";
 import { dateFormat } from "./dates.ts";
 /**
@@ -30,6 +31,44 @@ export const isPartial = (code: string): boolean => languages.partial(code);
 /** Whether the app's own font carries the language's Hebrew letters. */
 export const writtenInHebrew = (code: string): boolean =>
 	languages.meta(code).script === "hebrew";
+
+/**
+ * What core says a library offers, settled against what this build has, by
+ * the rule core itself uses: a language not built is left out, and a default
+ * that is not offered gives way to the first that is.
+ */
+export function offeredHere(
+	offered: readonly string[] | undefined,
+	preferred: string | undefined,
+): { languages: Locale[]; defaultLocale: Locale } {
+	return settle(offered ?? [], preferred, locales) as {
+		languages: Locale[];
+		defaultLocale: Locale;
+	};
+}
+
+/**
+ * The languages an admin ticked on the settings form, and which rule the
+ * choice breaks, if any: none ticked, or a default that is not among them. A
+ * page opened before there were ticks sends one list, "a,b": read that too.
+ */
+export function chosenLanguages(
+	ticked: readonly string[],
+	preferred: string,
+): { languages: string[]; error: "languages" | "default" | null } {
+	const chosen = ticked
+		.flatMap((value) => value.split(","))
+		.map((code) => code.trim())
+		.filter(Boolean);
+	return {
+		languages: chosen,
+		error: !chosen.length
+			? "languages"
+			: chosen.includes(preferred)
+				? null
+				: "default",
+	};
+}
 
 /**
  * The languages to switch to: every one the library offers but the one being

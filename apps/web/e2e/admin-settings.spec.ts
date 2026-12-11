@@ -119,6 +119,26 @@ test.describe("the library's settings", () => {
 		await expect(page.locator(".brand-short")).toHaveText("Library");
 	});
 
+	test("says which rule was broken when no language is ticked, and saves nothing", async ({
+		page,
+	}) => {
+		await page.goto("/admin/settings");
+		const ticks = page.locator("#languages input[type='checkbox']");
+		const before = await ticks.evaluateAll((all) =>
+			all.map((tick) => (tick as HTMLInputElement).checked),
+		);
+		for (const tick of await ticks.all()) await tick.setChecked(false);
+		await page.locator(".settings-form button[type='submit']").click();
+		await expect(page).toHaveURL(/error=languages/);
+		await expect(page.getByText("Tick at least one language.")).toBeVisible();
+		// What the library offered is still ticked.
+		expect(
+			await ticks.evaluateAll((all) =>
+				all.map((tick) => (tick as HTMLInputElement).checked),
+			),
+		).toEqual(before);
+	});
+
 	test("offers one language, and the switch goes", async ({
 		page,
 		browser,
@@ -127,14 +147,14 @@ test.describe("the library's settings", () => {
 			await page.goto("/admin/settings");
 			// A tick per language the code base builds, each by its own name.
 			const ticks = page.locator("#languages input[type='checkbox']");
-			await expect(page.locator("#languages label")).toHaveText([
-				"English",
-				"עברית",
-			]);
-			await expect(page.locator("#defaultLocale option")).toHaveText([
-				"English",
-				"עברית",
-			]);
+			// However many are built: English always among them, and the
+			// default chosen from the same list.
+			const names = await page.locator("#languages label").allInnerTexts();
+			expect(names.length).toBeGreaterThanOrEqual(2);
+			expect(names.map((name) => name.trim())).toContain("English");
+			await expect(page.locator("#defaultLocale option")).toHaveCount(
+				names.length,
+			);
 			for (const tick of await ticks.all())
 				await tick.setChecked(
 					languages.split(",").includes((await tick.getAttribute("value"))!),

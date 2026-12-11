@@ -671,6 +671,9 @@ export const web = {
 		"Roughly how far from the middle its members live. Where everyone lives close by, no distances are shown, but this still keeps place suggestions near.",
 	settingsLanguages: "Languages the library offers",
 	settingsLanguagePartial: "partly translated",
+	settingsNoLanguage: "Tick at least one language. Nothing was saved.",
+	settingsDefaultNotOffered:
+		"The default language has to be one of the languages ticked. Nothing was saved.",
 	settingsLanguagesHint:
 		"With one language there is no language switch, and every page is in it. The default language has to be one of these.",
 	settingsAccent: "The library's colour",
@@ -689,7 +692,7 @@ export const web = {
 	setupNameTitle: "Your name",
 	setupNameHint: "How your neighbours will know you.",
 	settingsLanguageHint:
-		"What the site opens in for someone who has not chosen a language. Anyone can switch from the menu, and a link can carry ?lang=he or ?lang=en.",
+		"What the site opens in for someone who has not chosen a language. Anyone can switch from the menu, and a link can carry a language's code, as in ?lang=en.",
 	settingsLoanDays:
 		"How long a loan lasts, in days (unless the owner says otherwise)",
 	settingsInvitesOpen: "Invite links a member may have open at once",

@@ -1,5 +1,5 @@
 import { core } from "../../../../lib/core.ts";
-import { locales } from "../../../../lib/i18n.ts";
+import { chosenLanguages, locales } from "../../../../lib/i18n.ts";
 import { forgetLibrary } from "../../../../lib/library.ts";
 
 /** Save the library's settings. Core checks the admin and every value. */
@@ -18,6 +18,20 @@ export async function POST(request: Request): Promise<Response> {
 		}
 		texts[language] = text;
 	}
+	// Which languages, and the one the library opens in: said here, in the
+	// form's own words, before core would refuse them with no reason given.
+	const defaultLocale = String(form.get("defaultLocale") ?? locales[0]);
+	const chosen = chosenLanguages(
+		form.getAll("languages").map(String),
+		defaultLocale,
+	);
+	if (chosen.error)
+		return new Response(null, {
+			status: 303,
+			headers: {
+				location: `/admin/settings?error=${chosen.error}#languages`,
+			},
+		});
 	const { status } = await core("/v1/admin/settings", {
 		method: "PATCH",
 		body: JSON.stringify({
@@ -25,9 +39,8 @@ export async function POST(request: Request): Promise<Response> {
 			loanDays: number("loanDays"),
 			memberInvitesOpen: number("memberInvitesOpen"),
 			memberInviteDays: number("memberInviteDays"),
-			defaultLocale: String(form.get("defaultLocale") ?? "en"),
-			// One tick per language; none ticked is refused by core.
-			languages: form.getAll("languages").map(String),
+			defaultLocale,
+			languages: chosen.languages,
 			// Where the library is: the place picker's name, and its point when
 			// a suggestion or the map gave one (a name alone, core places).
 			...centre(form),

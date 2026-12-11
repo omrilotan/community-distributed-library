@@ -65,7 +65,13 @@ export default async function SettingsPage({
 			<AdminTabs t={t} current="settings" admin />
 			{params.saved ? <Callout>{t.settingsSaved}</Callout> : null}
 			{params.error ? (
-				<Callout tone="warn">{t.adminActionFailed}</Callout>
+				<Callout tone="warn">
+					{params.error === "languages"
+						? t.settingsNoLanguage
+						: params.error === "default"
+							? t.settingsDefaultNotOffered
+							: t.adminActionFailed}
+				</Callout>
 			) : null}
 			{admins < 2 ? (
 				<Callout tone="warn">

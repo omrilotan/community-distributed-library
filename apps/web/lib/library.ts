@@ -5,7 +5,7 @@ import {
 	type LibraryType,
 } from "@cdl/contracts";
 import { coreRaw } from "./core.ts";
-import { locales, type Locale } from "./i18n.ts";
+import { locales, offeredHere, type Locale } from "./i18n.ts";
 import { rememberLibraryType } from "./library-type.ts";
 
 /** What the site needs to know about the library it belongs to. */
@@ -64,18 +64,18 @@ export async function library(): Promise<LibraryInfo> {
 		});
 		if (!response.ok) return UNKNOWN;
 		const body = (await response.json()) as Partial<LibraryInfo>;
-		const languages = (body.languages ?? []).filter((l): l is Locale =>
-			locales.includes(l as Locale),
-		);
+		// Core says nothing of languages only when it is older than this
+		// page: then every built language, as when it does not answer.
+		const speaks = body.languages?.length
+			? offeredHere(body.languages, body.defaultLocale)
+			: { languages: UNKNOWN.languages, defaultLocale: locales[0]! };
 		const value: LibraryInfo = {
 			name: body.name ?? "",
 			type: LIBRARY_TYPES.includes(body.type as LibraryType)
 				? (body.type as LibraryType)
 				: "books",
-			languages: languages.length ? languages : UNKNOWN.languages,
-			defaultLocale: locales.includes(body.defaultLocale as Locale)
-				? (body.defaultLocale as Locale)
-				: "en",
+			languages: speaks.languages,
+			defaultLocale: speaks.defaultLocale,
 			texts: body.texts ?? {},
 			compact: body.compact === true,
 			weekStart:
