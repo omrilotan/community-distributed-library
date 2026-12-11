@@ -174,10 +174,15 @@ one-tap "they didn't come" files a report for missed handoffs.
   `UPDATE communities SET languages_offered = languages, language_default = default_locale`
   (a change to production data: ask the owner first). The check cannot see this case: both
   choices are built.
-- **Release:** not released yet.
-- **First run:** not run: the check needs migration 0017. Before the release it is "not
-  runnable". Core's tests exercise it (`checks.test.ts`), and `languages-open.test.ts` the paths
-  it guards.
+- **Release:** commit `9faf57a` on `main`. Backups first, then the migration rehearsed on a copy
+  of every library (every table's row count unchanged), then shared, staging at 12:53 UTC on
+  2026-12-11 and the other two libraries at 12:54–12:57 UTC.
+- **First run:** before the release the check was not runnable (it needs migration 0017). After
+  it, on 2026-12-11: `languages_not_built` 0 on staging and on the other two libraries. Each
+  library's stored choice was read before and after the copy and is the same (one offers English
+  and Hebrew and opens in Hebrew; two offer English). The Hebrew one still answers right to left
+  with its link to English; an English-only one shows no language link. Not done: an admin
+  ticking languages in production.
 
 ### 2026-12-11: whoever invited a neighbour hears when they join (contracts, notify, core, mcp)
 
@@ -200,10 +205,13 @@ one-tap "they didn't come" files a report for missed handoffs.
 - **Switch:** none but the release. Release order matters: notify first (it must know the new
   kind, or it refuses the message and the inviter hears nothing), then core; `scripts/deploy.mjs`
   releases them in that order. Rolling core back stops the messages; nothing stored changes shape.
-- **Release:** not released yet.
-- **First run:** not run. On the day of the release the check may count a neighbour who joined
-  in the day before it, once, and clears itself within a day. Core's tests exercise the join, the
-  news and the check (`invite-joined.test.ts`); notify's the words in both languages.
+- **Release:** commit `9faf57a` on `main`, with the languages change above: staging at 12:53 UTC
+  on 2026-12-11, the other two libraries at 12:54–12:57 UTC.
+- **First run:** before the release the check did not exist. After it, on 2026-12-11:
+  `invite_join_untold` 0 on staging and on the other two libraries. There has been no join from a
+  one-person invite since the release, so 0 shows only that the runner works. Core's tests
+  exercise the join, the news and the check (`invite-joined.test.ts`); notify's the words in both
+  languages. Not done: a join from a one-person invite on staging, end to end.
 
 ## Open decisions
 
