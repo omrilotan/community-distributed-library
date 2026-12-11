@@ -1,4 +1,5 @@
 import { core } from "../../../lib/core.ts";
+import { isLocale } from "../../../lib/i18n.ts";
 
 /**
  * The profile's one Save: name, area, how you lend and the language, and,
@@ -86,7 +87,8 @@ export async function POST(request: Request): Promise<Response> {
 		status: 303,
 		headers: {
 			location,
-			"set-cookie": `locale=${locale === "he" ? "he" : "en"}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`,
+			// Read back by the proxy, which keeps it only while the library offers it.
+			"set-cookie": `locale=${isLocale(locale) ? locale : "en"}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`,
 		},
 	});
 }

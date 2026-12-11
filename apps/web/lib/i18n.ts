@@ -13,8 +13,52 @@ export type Locale = (typeof locales)[number];
  * Direction is set once, on <html>. Nothing else in the app branches on it —
  * logical CSS does the rest (packages/design/frontend-conventions.md).
  */
-export function direction(locale: Locale): "ltr" | "rtl" {
+export function direction(locale: string): "ltr" | "rtl" {
 	return languages.meta(locale).dir;
+}
+
+/** Whether this is a language built here. */
+export const isLocale = (value: unknown): value is Locale =>
+	typeof value === "string" && (locales as readonly string[]).includes(value);
+
+/** A language's name as it writes it itself: what a switch to it says. */
+export const languageName = (code: string): string => languages.meta(code).name;
+
+/** Listed as partial: some of it is still said in English. */
+export const isPartial = (code: string): boolean => languages.partial(code);
+
+/** Whether the app's own font carries the language's Hebrew letters. */
+export const writtenInHebrew = (code: string): boolean =>
+	languages.meta(code).script === "hebrew";
+
+/**
+ * The languages to switch to: every one the library offers but the one being
+ * read, each by its own name. One with two languages, none with one.
+ */
+export function otherLanguages(
+	current: string,
+	offered: readonly string[],
+	name: (code: string) => string = languageName,
+): { code: string; name: string; href: string }[] {
+	return offered
+		.filter((code) => code !== current)
+		.map((code) => ({ code, name: name(code), href: `/locale/${code}` }));
+}
+
+/**
+ * The language a picture the server draws (the share card, the join sign) is
+ * written in. Its font has Latin and Hebrew; a language in another script is
+ * drawn in the library's own language, and in English if that has no letters
+ * in the font either.
+ */
+export function drawable(
+	asked: string,
+	fallback: string,
+	script: (code: string) => string = (code) => languages.meta(code).script,
+): string {
+	const can = (code: string) => script(code) !== "other";
+	// English is first in the list, and its letters are in every font.
+	return can(asked) ? asked : can(fallback) ? fallback : locales[0]!;
 }
 
 /** A name from a table of names, when the table has it. */

@@ -26,7 +26,8 @@ export async function POST(request: Request): Promise<Response> {
 			memberInvitesOpen: number("memberInvitesOpen"),
 			memberInviteDays: number("memberInviteDays"),
 			defaultLocale: String(form.get("defaultLocale") ?? "en"),
-			languages: String(form.get("languages") ?? "en,he").split(","),
+			// One tick per language; none ticked is refused by core.
+			languages: form.getAll("languages").map(String),
 			// Where the library is: the place picker's name, and its point when
 			// a suggestion or the map gave one (a name alone, core places).
 			...centre(form),

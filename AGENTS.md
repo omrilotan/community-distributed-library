@@ -133,7 +133,14 @@ wider:
 - Every user-facing string goes in `packages/languages/src/en/web.ts` **and** `he/web.ts` (the type
   check fails when Hebrew lacks one). If a library of things would say it differently, add the
   override in `things.ts` beside each. Prose for a long page goes in `pages.ts`.
-- Never add a `locale === "he"`: a language is a folder, not a branch. Where the app must decide
+- A language is built when it has a folder, a line in `packages/languages/src/index.ts` and its
+  code in `codes.ts` (a test fails when the two differ). Contracts, core and `scripts/` import
+  `@cdl/languages/codes` only, never the words. A library's admin ticks which built languages it
+  offers; what is stored is settled against what is built on every read (`settle`, `speak`), so a
+  language that is dropped never fails a page or an email.
+- Never add a `locale === "he"`, or name a language anywhere in `apps/web` (a test checks; the
+  tags page is the one exception, until tags move): a language is a folder, not a branch. Its
+  name, direction and script come from `languageName`, `direction` and `meta.ts`. Where the app must decide
   which wording a state calls for, the decision goes in `helpers()` in `apps/web/lib/i18n.ts`, once,
   and each wording is an entry in the language folders.
 - Pages get words from `strings(locale)` and `pages(locale)` in `apps/web/lib/i18n.ts`, on the

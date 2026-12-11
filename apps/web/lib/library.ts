@@ -41,11 +41,14 @@ export interface LibraryWords {
 const TTL_MS = process.env.NODE_ENV === "production" ? 60_000 : 0;
 let known: { value: LibraryInfo; until: number } | null = null;
 
-/** Core not answering: a page still renders, in English, without a name. */
+/**
+ * Core not answering: a page still renders, without a name, in the language
+ * the reader already chose (any built one), and in English for anyone else.
+ */
 const UNKNOWN: LibraryInfo = {
 	name: "",
 	type: "books",
-	languages: ["en", "he"],
+	languages: [...locales],
 	defaultLocale: "en",
 	texts: {},
 	compact: false,

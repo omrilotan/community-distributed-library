@@ -1,0 +1,93 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { expect, test } from "vitest";
+import {
+	direction,
+	drawable,
+	isLocale,
+	languageName,
+	locales,
+	otherLanguages,
+} from "./i18n.ts";
+
+const web = fileURLToPath(new URL("..", import.meta.url));
+
+/** A made-up third language, each called by its own name. */
+const name = (code: string) =>
+	({ en: "English", he: "עברית", xx: "Xxish" })[code]!;
+
+test("with two languages the switch offers the other one", () => {
+	expect(otherLanguages("en", ["en", "he"], name)).toEqual([
+		{ code: "he", name: "עברית", href: "/locale/he" },
+	]);
+	expect(otherLanguages("he", ["en", "he"], name)).toEqual([
+		{ code: "en", name: "English", href: "/locale/en" },
+	]);
+});
+
+test("with more it lists every other one, each by its own name", () => {
+	expect(otherLanguages("he", ["en", "he", "xx"], name)).toEqual([
+		{ code: "en", name: "English", href: "/locale/en" },
+		{ code: "xx", name: "Xxish", href: "/locale/xx" },
+	]);
+});
+
+test("a library in one language has no switch", () => {
+	expect(otherLanguages("en", ["en"], name)).toEqual([]);
+});
+
+test("every language built names itself and says which way it reads", () => {
+	for (const code of locales) {
+		expect(languageName(code).length).toBeGreaterThan(0);
+		expect(["ltr", "rtl"]).toContain(direction(code));
+		expect(isLocale(code)).toBe(true);
+	}
+	expect(isLocale("xx")).toBe(false);
+	expect(isLocale(undefined)).toBe(false);
+	// A code nobody built reads as English does, and nothing fails.
+	expect(direction("xx")).toBe("ltr");
+});
+
+test("a picture is drawn in a language the font can write, else the library's, else English", () => {
+	const script = (code: string) =>
+		({ en: "latin", he: "hebrew", xx: "other" })[code] ?? "latin";
+	expect(drawable("he", "en", script)).toBe("he");
+	expect(drawable("xx", "he", script)).toBe("he");
+	expect(drawable("xx", "xx", script)).toBe("en");
+});
+
+/**
+ * A language is a folder in packages/languages. The app asks that package for
+ * a language's name, direction and script, and never names one itself: a page
+ * that compares a code to "he" is a page a third language would not reach.
+ * The tags page still does, until tags get their labels from the packs.
+ */
+test("the app names no language but the fallback", () => {
+	const LATER = new Set(["app/admin/tags/page.tsx"]);
+	const files: string[] = [];
+	const walk = (folder: string) => {
+		for (const entry of readdirSync(folder, { withFileTypes: true })) {
+			const path = join(folder, entry.name);
+			if (entry.isDirectory()) {
+				if (
+					!["__records__", "node_modules", ".next", "e2e"].includes(entry.name)
+				)
+					walk(path);
+			} else if (
+				/\.tsx?$/.test(entry.name) &&
+				!/\.test\.tsx?$/.test(entry.name) &&
+				entry.name !== "strings-samples.ts"
+			)
+				files.push(path);
+		}
+	};
+	walk(join(web, "app"));
+	walk(join(web, "lib"));
+	files.push(join(web, "proxy.ts"));
+	const naming = files
+		.filter((file) => /["'`]he["'`]|עברית/.test(readFileSync(file, "utf8")))
+		.map((file) => relative(web, file))
+		.filter((file) => !LATER.has(file));
+	expect(naming).toEqual([]);
+});

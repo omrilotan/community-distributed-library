@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import type { InviteSummary } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import { direction, strings, type Locale } from "../../../lib/i18n.ts";
 import { LinkReady } from "../../link-ready.tsx";
 import { library, libraryWords } from "../../../lib/library.ts";
 import { brandColours } from "../../../lib/accent.ts";
@@ -113,7 +113,7 @@ export default async function AdminInvites({
 						sign={{
 							spec: {
 								colour: brandColours(accent).light,
-								rtl: locale === "he",
+								rtl: direction(locale) === "rtl",
 								words: {
 									name: words.name || me.community.name,
 									tagline: words.tagline,

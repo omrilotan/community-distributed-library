@@ -125,7 +125,20 @@ test.describe("the library's settings", () => {
 	}) => {
 		const choose = async (languages: string) => {
 			await page.goto("/admin/settings");
-			await page.locator("#languages").selectOption(languages);
+			// A tick per language the code base builds, each by its own name.
+			const ticks = page.locator("#languages input[type='checkbox']");
+			await expect(page.locator("#languages label")).toHaveText([
+				"English",
+				"עברית",
+			]);
+			await expect(page.locator("#defaultLocale option")).toHaveText([
+				"English",
+				"עברית",
+			]);
+			for (const tick of await ticks.all())
+				await tick.setChecked(
+					languages.split(",").includes((await tick.getAttribute("value"))!),
+				);
 			await page.locator("#defaultLocale").selectOption("en");
 			await page.locator(".settings-form button[type='submit']").click();
 			await expect(page).toHaveURL(/saved=1/);

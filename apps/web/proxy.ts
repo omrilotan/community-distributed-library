@@ -141,16 +141,15 @@ export const ROBOTS_HEADER = "x-cdl-robots";
 const ROBOTS = "noindex, nofollow";
 
 /**
- * `?lang=he` (or `en`) in any address: a link that opens in that language,
+ * `?lang=<code>` in any address, for a language the library offers: a link that opens in that language,
  * for sharing the library with somebody in theirs. It is kept, like the
  * menu's switch keeps it, so the pages after open the same way.
  */
-function languageAsked(url: URL): "he" | "en" | null {
-	const lang = url.searchParams.get("lang");
-	return lang === "he" || lang === "en" ? lang : null;
+function languageAsked(url: URL): string | null {
+	return url.searchParams.get("lang");
 }
 
-function rememberLanguage(response: NextResponse, lang: "he" | "en") {
+function rememberLanguage(response: NextResponse, lang: string) {
 	response.cookies.set("locale", lang, {
 		path: "/",
 		httpOnly: true,
@@ -248,8 +247,8 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 	}
 	// Only a language the library offers counts, asked for or remembered.
 	const info = await library();
-	const offered = (value: string | undefined): value is "en" | "he" =>
-		info.languages.includes(value as "en" | "he");
+	const offered = (value: string | undefined): value is string =>
+		(info.languages as readonly string[]).includes(value ?? "");
 	const asked = languageAsked(new URL(request.url));
 	const lang = offered(asked ?? undefined) ? asked : null;
 	const remembered = rememberedFilters(request);

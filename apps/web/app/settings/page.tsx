@@ -15,7 +15,7 @@ import { pushLabels } from "../../lib/push-labels.ts";
 import { InviteForm } from "../invite-form.tsx";
 import { Stats } from "../stats.tsx";
 import { core } from "../../lib/core.ts";
-import { strings, type Locale } from "../../lib/i18n.ts";
+import { languageName, strings, type Locale } from "../../lib/i18n.ts";
 import { requireSession, signedOut } from "../../lib/session.ts";
 import { AreaPicker, MEMBER_REACH_M } from "../area-picker.tsx";
 import { Callout } from "../ui.tsx";
@@ -233,12 +233,11 @@ export default async function SettingsPage({
 						<>
 							<label htmlFor="locale">{t.language}</label>
 							<select id="locale" name="locale" defaultValue={locale}>
-								{offered.includes("en") ? (
-									<option value="en">English</option>
-								) : null}
-								{offered.includes("he") ? (
-									<option value="he">עברית</option>
-								) : null}
+								{offered.map((code) => (
+									<option value={code} lang={code} key={code}>
+										{languageName(code)}
+									</option>
+								))}
 							</select>
 						</>
 					) : (

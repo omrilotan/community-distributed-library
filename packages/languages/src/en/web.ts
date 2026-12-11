@@ -670,9 +670,7 @@ export const web = {
 	settingsRadiusHint:
 		"Roughly how far from the middle its members live. Where everyone lives close by, no distances are shown, but this still keeps place suggestions near.",
 	settingsLanguages: "Languages the library offers",
-	settingsLanguagesBoth: "English and Hebrew",
-	settingsLanguagesEn: "English only",
-	settingsLanguagesHe: "Hebrew only",
+	settingsLanguagePartial: "partly translated",
 	settingsLanguagesHint:
 		"With one language there is no language switch, and every page is in it. The default language has to be one of these.",
 	settingsAccent: "The library's colour",

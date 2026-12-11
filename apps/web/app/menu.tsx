@@ -19,7 +19,6 @@ interface Labels {
 	assistant: string;
 	invite: string;
 	signOut: string;
-	otherLocale: string;
 }
 
 /**
@@ -31,16 +30,17 @@ export function Menu({
 	labels,
 	isModerator,
 	moderation = 0,
-	otherLocaleHref,
-	otherLocaleLang,
+	otherLanguages,
 }: {
 	labels: Labels;
 	isModerator: boolean;
 	/** Suggestions and reports waiting for a moderator: its own count, not Loans'. */
 	moderation?: number;
-	/** The other language's switch; none when the library offers one language. */
-	otherLocaleHref: string | null;
-	otherLocaleLang: string;
+	/**
+	 * The languages to switch to, each by its own name: one when the library
+	 * offers two, none when it offers one.
+	 */
+	otherLanguages: { code: string; name: string; href: string }[];
 }) {
 	const menu = useRef<HTMLDetailsElement>(null);
 	const pathname = usePathname();
@@ -174,18 +174,19 @@ export function Menu({
 				<a href="/settings">{labels.profile}</a>
 				{/* Bring your own: what to say to it, and how to connect it. */}
 				<a href="/connect">{labels.assistant}</a>
-				{otherLocaleHref ? (
+				{otherLanguages.map((other) => (
 					<a
 						href={
 							back
-								? `${otherLocaleHref}?back=${encodeURIComponent(back)}`
-								: otherLocaleHref
+								? `${other.href}?back=${encodeURIComponent(back)}`
+								: other.href
 						}
-						lang={otherLocaleLang}
+						lang={other.code}
+						key={other.code}
 					>
-						{labels.otherLocale}
+						{other.name}
 					</a>
-				) : null}
+				))}
 				{canInstall ? (
 					<button
 						type="button"

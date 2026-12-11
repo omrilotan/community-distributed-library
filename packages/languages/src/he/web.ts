@@ -633,9 +633,7 @@ export const web: Web = {
 	settingsRadiusHint:
 		"בערך כמה רחוק מהאמצע גרים החברים. כשכולם גרים קרוב לא מוצגים מרחקים, אבל זה עדיין שומר את ההצעות לקרובות.",
 	settingsLanguages: "השפות שהספרייה מציעה",
-	settingsLanguagesBoth: "עברית ואנגלית",
-	settingsLanguagesEn: "אנגלית בלבד",
-	settingsLanguagesHe: "עברית בלבד",
+	settingsLanguagePartial: "מתורגמת בחלקה",
 	settingsLanguagesHint:
 		"עם שפה אחת אין מעבר בין שפות, וכל העמודים בה. שפת ברירת המחדל צריכה להיות אחת מהן.",
 	settingsAccent: "הצבע של הספרייה",

@@ -6,7 +6,15 @@ import {
 } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
 import { library } from "../../../lib/library.ts";
-import { formatDistance, strings, type Locale } from "../../../lib/i18n.ts";
+import {
+	direction,
+	formatDistance,
+	isPartial,
+	languageName,
+	locales,
+	strings,
+	type Locale,
+} from "../../../lib/i18n.ts";
 import { AreaPicker } from "../../area-picker.tsx";
 import { Callout, Empty, PageHead } from "../../ui.tsx";
 import { AdminTabs } from "../tabs.tsx";
@@ -89,15 +97,10 @@ export default async function SettingsPage({
 						const text = current.texts?.[language] ?? {};
 						const id = (field: string) => `text-${language}-${field}`;
 						// The fields are in their language; the labels stay in the reader's.
-						const own = {
-							lang: language,
-							dir: language === "he" ? "rtl" : "ltr",
-						} as const;
+						const own = { lang: language, dir: direction(language) } as const;
 						return (
 							<fieldset key={language}>
-								<legend lang={language}>
-									{language === "he" ? "עברית" : "English"}
-								</legend>
+								<legend lang={language}>{languageName(language)}</legend>
 								<label htmlFor={id("name")}>{t.settingsTextName}</label>
 								<input
 									id={id("name")}
@@ -238,17 +241,29 @@ export default async function SettingsPage({
 					defaultValue={current.memberInviteDays}
 				/>
 
-				<label htmlFor="languages">{t.settingsLanguages}</label>
-				<select
-					id="languages"
-					name="languages"
-					defaultValue={(current.languages ?? ["en", "he"]).join(",")}
-				>
-					<option value="en,he">{t.settingsLanguagesBoth}</option>
-					<option value="en">{t.settingsLanguagesEn}</option>
-					<option value="he">{t.settingsLanguagesHe}</option>
-				</select>
-				<p className="muted">{t.settingsLanguagesHint}</p>
+				{/* Every language this code base builds, each by its own name. */}
+				<fieldset id="languages" aria-describedby="languages-hint">
+					<legend>{t.settingsLanguages}</legend>
+					{locales.map((code) => (
+						<label className="check" key={code}>
+							<input
+								type="checkbox"
+								name="languages"
+								value={code}
+								defaultChecked={(current.languages ?? locales).includes(code)}
+							/>
+							<span>
+								<bdi lang={code}>{languageName(code)}</bdi>
+								{isPartial(code) ? (
+									<span className="muted"> ({t.settingsLanguagePartial})</span>
+								) : null}
+							</span>
+						</label>
+					))}
+				</fieldset>
+				<p className="muted" id="languages-hint">
+					{t.settingsLanguagesHint}
+				</p>
 
 				<label htmlFor="defaultLocale">{t.settingsLanguage}</label>
 				<select
@@ -256,8 +271,11 @@ export default async function SettingsPage({
 					name="defaultLocale"
 					defaultValue={current.defaultLocale}
 				>
-					<option value="en">English</option>
-					<option value="he">עברית</option>
+					{locales.map((code) => (
+						<option value={code} lang={code} key={code}>
+							{languageName(code)}
+						</option>
+					))}
 				</select>
 				<p className="muted">{t.settingsLanguageHint}</p>
 

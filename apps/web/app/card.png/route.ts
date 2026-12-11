@@ -1,7 +1,7 @@
 import { Accent } from "@cdl/contracts";
 import { brandColours } from "../../lib/accent.ts";
 import { cardPng } from "../../lib/card.ts";
-import { locales, type Locale } from "../../lib/i18n.ts";
+import { drawable, isLocale, type Locale } from "../../lib/i18n.ts";
 import { library, libraryWords } from "../../lib/library.ts";
 import { appBase } from "../../lib/site.ts";
 
@@ -16,10 +16,11 @@ const made = new Map<string, Uint8Array<ArrayBuffer>>();
 export async function GET(request: Request): Promise<Response> {
 	const url = new URL(request.url);
 	const info = await library();
-	const asked = url.searchParams.get("lang") as Locale;
-	const locale: Locale = locales.includes(asked)
-		? asked
-		: (info.languages[0] ?? "en");
+	const asked = url.searchParams.get("lang");
+	// In a language the picture's font can write: the one asked for, else
+	// the library's first, else English.
+	const own = info.languages[0] ?? "en";
+	const locale = drawable(isLocale(asked) ? asked : own, own) as Locale;
 	const words = await libraryWords(locale);
 	const name = words.name || "Community Library";
 	const accent = Accent.safeParse(info.accent).success ? info.accent : null;

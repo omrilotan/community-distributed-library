@@ -1,4 +1,4 @@
-import { strings } from "../../lib/i18n.ts";
+import { direction, strings } from "../../lib/i18n.ts";
 import { library, libraryWords } from "../../lib/library.ts";
 import { brandColours, iconHref } from "../../lib/accent.ts";
 
@@ -15,7 +15,7 @@ export async function GET(): Promise<Response> {
 		short_name: short,
 		...(words.tagline ? { description: words.tagline } : {}),
 		lang: defaultLocale,
-		dir: defaultLocale === "he" ? "rtl" : "ltr",
+		dir: direction(defaultLocale),
 		// The same as start_url, which is the identity browsers already use.
 		id: "/",
 		start_url: "/",

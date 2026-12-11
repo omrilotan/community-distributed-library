@@ -11,8 +11,10 @@ import "./globals.css";
 import {
 	direction,
 	locales,
+	otherLanguages,
 	pages,
 	strings,
+	writtenInHebrew,
 	type Locale,
 } from "../lib/i18n.ts";
 import { library, libraryWords } from "../lib/library.ts";
@@ -81,7 +83,8 @@ export default async function RootLayout({
 	const words = await libraryWords(locale);
 	// A library in one language has nothing to switch to.
 	const info = await library();
-	const bilingual = info.languages.length > 1;
+	// Every other language the library offers, each by its own name.
+	const others = otherLanguages(locale, info.languages);
 	// The library's own colour, over the house green.
 	const accent = accentCss(info.accent);
 	const images = imagesOrigin();
@@ -131,7 +134,7 @@ export default async function RootLayout({
 					href={heeboLatin}
 					crossOrigin="anonymous"
 				/>
-				{locale === "he" ? (
+				{writtenInHebrew(locale) ? (
 					<link
 						rel="preload"
 						as="font"
@@ -238,10 +241,7 @@ export default async function RootLayout({
 							<Menu
 								isModerator={isModerator}
 								moderation={moderation}
-								otherLocaleHref={
-									bilingual ? `/locale/${locale === "he" ? "en" : "he"}` : null
-								}
-								otherLocaleLang={locale === "he" ? "en" : "he"}
+								otherLanguages={others}
 								labels={{
 									install: t.installApp,
 									installIos: t.installIos,
@@ -257,20 +257,16 @@ export default async function RootLayout({
 									assistant: t.assistantMenu,
 									invite: t.inviteTitle,
 									signOut: t.signOut,
-									otherLocale: locale === "he" ? "English" : "עברית",
 								}}
 							/>
 						) : (
 							<nav className="nav" aria-label={t.accountNav}>
 								<a href="/login">{t.signIn}</a>
-								{bilingual ? (
-									<a
-										href={`/locale/${locale === "he" ? "en" : "he"}`}
-										lang={locale === "he" ? "en" : "he"}
-									>
-										{locale === "he" ? "English" : "עברית"}
+								{others.map((other) => (
+									<a href={other.href} lang={other.code} key={other.code}>
+										{other.name}
 									</a>
-								) : null}
+								))}
 							</nav>
 						)}
 					</div>
