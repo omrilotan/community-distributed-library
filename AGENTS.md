@@ -138,7 +138,9 @@ wider:
   and each wording is an entry in the language folders.
 - Pages get words from `strings(locale)` and `pages(locale)` in `apps/web/lib/i18n.ts`, on the
   server. A `"use client"` file never imports them (a test checks): pass it the strings it needs.
-- After a deliberate change of wording, record it: `npm t -w @cdl/web -- strings-record -u`.
+- After a deliberate change of wording, record it: `npm t -w @cdl/web -- strings-record -u`, or
+  `pages-record -u` for a long page. The browser tests keep the long pages' text too: delete the
+  page's files under `apps/web/e2e/fixtures/words/` and run `RECORD=1 npm run test:e2e -w @cdl/web`.
 - Ask `traits(type)`, not `type === "things"`.
 - CSS: logical properties only (`margin-inline-start`, `inset-inline-end`, `text-align: start`);
   never `[dir="rtl"]`. User text in `<bdi>` or `dir="auto"`.
