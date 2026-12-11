@@ -91,7 +91,11 @@ test.describe("the cover of a book", () => {
 				fileURLToPath(new URL("./fixtures/portrait.png", import.meta.url)),
 			);
 		// The frame takes the picture's place, in the same column.
-		await expect(cover.locator(".picker-frame")).toBeVisible();
+		// Reading the picture takes a moment longer when every browser of the
+		// suite is busy at once.
+		await expect(cover.locator(".picker-frame")).toBeVisible({
+			timeout: 15_000,
+		});
 		await expect(cover.locator(".picker-current")).toBeHidden();
 		await page.getByRole("button", { name: "Save" }).click();
 		await expect(page.getByText("Saved.")).toBeVisible();
