@@ -132,7 +132,7 @@ service bindings.
 | `services/ops/`      | The operator's MCP server, alert relay and weekly digest; shared, optional           |
 | `packages/contracts` | Zod schemas, the OpenAPI document, library types                                     |
 | `packages/tools`     | What an assistant can do: one list of tools, for MCP and the pages (WebMCP)          |
-| `packages/languages` | Every word a page says, one folder per language; English is the fallback             |
+| `packages/languages` | Every word a page or an email says, one folder per language; English is the fallback |
 | `packages/design`    | Design tokens, logo, principles, frontend conventions                                |
 | `scripts/`           | The list of libraries, provision, deploy, checks, local dev, pulling a database down |
 | `docs/`              | Self-hosting, expectations, runbooks, observability                                  |

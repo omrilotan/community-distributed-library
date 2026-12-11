@@ -10,6 +10,10 @@ const english = {
 	web: { greeting: "Hello", bye: "Bye", kinds: { new: "new", worn: "worn" } },
 	things: { greeting: "Hello, thing", kinds: { worn: "well used" } },
 	tags: { genre: "Genre", "genre:poetry": "Poetry" },
+	emails: {
+		hello: (name: string) => ({ subject: `Hello ${name}`, lead: "Come in." }),
+		bye: () => ({ subject: "Goodbye", lead: "Come again." }),
+	},
 	pages: {
 		terms: { title: "Terms", body: "Be kind." },
 		privacy: { title: "Privacy", body: "We keep little." },
@@ -18,6 +22,7 @@ const english = {
 type Web = typeof english.web;
 type Things = Loose<Web>;
 type Pages = typeof english.pages;
+type Emails = typeof english.emails;
 const hebrew = {
 	meta: { name: "עברית", dir: "rtl" as const, script: "hebrew" as const },
 	web: {
@@ -27,6 +32,10 @@ const hebrew = {
 	},
 	things: { greeting: "שלום, חפץ", kinds: { worn: "בשימוש" } },
 	tags: { genre: "ז׳אנר", "genre:poetry": "שירה" },
+	emails: {
+		hello: (name: string) => ({ subject: `שלום ${name}`, lead: "היכנסו." }),
+		bye: () => ({ subject: "להתראות", lead: "בואו שוב." }),
+	},
 	pages: {
 		terms: { title: "תנאים", body: "היו נדיבים." },
 		privacy: { title: "פרטיות", body: "אנחנו שומרים מעט." },
@@ -39,8 +48,9 @@ const list = (partial: {
 	things?: Things;
 	pages?: Partial<Pages>;
 	tags?: Record<string, string>;
+	emails?: Partial<Emails>;
 }) =>
-	defineOver<Web, Things, Pages>()({
+	defineOver<Web, Things, Pages, Emails>()({
 		fallback: english,
 		complete: { he: hebrew },
 		partial: { xx: { meta: made, ...partial } },
@@ -139,6 +149,7 @@ test("lists and sentence-makers are taken whole, never mixed", () => {
 		web: { steps: ["one", "two"], count: (n: number) => `${n} books` },
 		things: {},
 		pages: {},
+		emails: {},
 	};
 	const languages = defineOver<
 		typeof words.web,
@@ -163,6 +174,7 @@ test("a language listed as complete must have every string", () => {
 				web: { greeting: "שלום", kinds: hebrew.web.kinds },
 				things: {},
 				pages: hebrew.pages,
+				emails: hebrew.emails,
 			},
 		},
 		partial: {},
@@ -228,4 +240,35 @@ test("a tag with no label at all is shown by its name, not as nothing", () => {
 	const languages = list({});
 	expect(languages.tag("mood:quiet", {}, ["xx"])).toBe("mood:quiet");
 	expect(languages.tag("mood:quiet", { en: "  " }, [])).toBe("mood:quiet");
+});
+
+test("a message is in the language's own words or in English, whole, and says which", () => {
+	const languages = list({
+		emails: { hello: (name) => ({ subject: `Xx ${name}`, lead: "Xx." }) },
+	});
+	const hello = languages.email("xx", "hello");
+	expect(hello.code).toBe("xx");
+	expect(hello.say("Dana")).toEqual({ subject: "Xx Dana", lead: "Xx." });
+	// Not translated yet: English, and the email says it is English.
+	const bye = languages.email("xx", "bye");
+	expect(bye.code).toBe("en");
+	expect(bye.say()).toEqual({ subject: "Goodbye", lead: "Come again." });
+	expect(languages.email("he", "bye").code).toBe("he");
+	expect(languages.email("he", "bye").say().subject).toBe("להתראות");
+});
+
+test("a message for a language nobody listed is in English", () => {
+	const languages = list({});
+	for (const code of ["zz", "", "constructor", "toString"]) {
+		const hello = languages.email(code, "hello");
+		expect(hello.code).toBe("en");
+		expect(hello.say("Dana").subject).toBe("Hello Dana");
+	}
+});
+
+test("a message of a kind nobody wrote has no words, whatever it is called", () => {
+	const languages = list({});
+	for (const kind of ["constructor", "toString", "__proto__", "farewell"])
+		for (const code of ["en", "he", "xx"])
+			expect(languages.email(code, kind as never).say).toBeUndefined();
 });

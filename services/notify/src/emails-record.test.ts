@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { Message } from "@cdl/contracts";
+import { languages, type Emails } from "@cdl/languages";
 import { codes } from "@cdl/languages/codes";
 import { samples } from "./emails-samples.ts";
 import { render } from "./templates.ts";
@@ -27,4 +28,45 @@ test("every kind of message has samples to record", () => {
 	const kinds = Message.options.map((option) => option.shape.kind.value);
 	const sampled = new Set(Object.values(samples).map((sample) => sample.kind));
 	expect(kinds.filter((kind) => !sampled.has(kind))).toEqual([]);
+});
+
+/** Words for a kind of message the contract no longer has: the type check fails. */
+type Gone = Exclude<keyof Emails, Message["kind"]>;
+const none: [Gone] extends [never] ? true : never = true;
+
+test("every kind of message has its words, and no words are for a kind that is gone", () => {
+	const kinds = Message.options.map((option) => option.shape.kind.value);
+	for (const kind of kinds)
+		expect(typeof languages.email("en", kind).say, kind).toBe("function");
+	expect(none).toBe(true);
+});
+
+test("a message for a language that is not built is English all through", () => {
+	// Every message, not one: each takes its `lang` and direction from the
+	// language its words are in, never from the language that was asked for.
+	for (const [name, sample] of Object.entries(samples))
+		expect(
+			render({ ...sample, locale: "zz" } as unknown as Message),
+			name,
+		).toEqual(render(Message.parse({ ...sample, locale: "en" })));
+	const sent = render({
+		...samples["loan_message"],
+		locale: "zz",
+	} as unknown as Message);
+	expect(sent.subject).toBe("Sam about “The Hobbit”");
+	expect(sent.html).toContain('<html lang="en" dir="ltr">');
+});
+
+test("an email says which language it is in, and which way it reads", () => {
+	for (const code of codes) {
+		const sent = render(
+			Message.parse({ ...samples["contact, data"], locale: code }),
+		);
+		const also = render(
+			Message.parse({ ...samples["push_test"], locale: code }),
+		);
+		const says = `<html lang="${code}" dir="${languages.meta(code).dir}">`;
+		expect(sent.html).toContain(says);
+		expect(also.html).toContain(says);
+	}
 });

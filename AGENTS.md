@@ -40,7 +40,7 @@ More local commands (switching books and things, pulling a database down, giving
 | `services/core/src/checks.ts`        | Expectations: one count that should be 0 each.                                       |
 | `packages/contracts/`                | Zod schemas, the OpenAPI document (`src/openapi.ts`), library types, `log`.          |
 | `packages/tools/`                    | The assistant tools, one list for MCP and WebMCP.                                    |
-| `packages/languages/src/<language>/` | Every word a member reads on a page, one folder per language.                        |
+| `packages/languages/src/<language>/` | Every word a member reads, on a page or in an email, one folder per language.        |
 | `packages/design/`                   | Tokens, principles, [frontend conventions](packages/design/frontend-conventions.md). |
 | `scripts/`                           | Manifest handling (`libraries.mjs`), provision, deploy, checks, dev, probe.          |
 | `docs/runbooks/`                     | One page per alert, and the [Bounds](docs/runbooks/README.md#bounds).                |
@@ -133,6 +133,10 @@ wider:
 - Every user-facing string goes in `packages/languages/src/en/web.ts` **and** `he/web.ts` (the type
   check fails when Hebrew lacks one). If a library of things would say it differently, add the
   override in `things.ts` beside each. Prose for a long page goes in `pages.ts`.
+- The words of an email or a notification go in `emails.ts` in the same folders, one entry per
+  kind of message. `services/notify/src/templates.ts` holds what a message is made of (fields,
+  link, HTML) and no words. A message is sent whole in one language: the reader's, or English.
+  After a deliberate change of wording: `npm t -w @cdl/notify -- emails-record -u`.
 - A language is built when it has a folder, a line in `packages/languages/src/index.ts` and its
   code in `codes.ts` (a test fails when the two differ). Contracts, core and `scripts/` import
   `@cdl/languages/codes` only, never the words. A library's admin ticks which built languages it

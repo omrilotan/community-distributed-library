@@ -1,14 +1,17 @@
+import type { Emails } from "./en/emails.ts";
 import type { Meta } from "./en/meta.ts";
 import type { Pages } from "./en/pages.ts";
 import type { Things } from "./en/things.ts";
 import type { Web } from "./en/web.ts";
 
 /** A language with every word: the shape of a folder under src/. */
-export interface Pack<W, T, G> {
+export interface Pack<W, T, G, E = object> {
 	meta: Meta;
 	web: W;
 	things: T;
 	pages: G;
+	/** The words of each message the library sends, by the message's kind. */
+	emails: E;
 	/**
 	 * The tags every library starts with, by slug, and their groups, by id.
 	 * A language without a name for one leaves it to the tag's own labels.
@@ -29,22 +32,24 @@ export type Loose<W> = {
 };
 
 /** A language still being translated: what it lacks is said in English. */
-export interface PartialPack<W, T, G> {
+export interface PartialPack<W, T, G, E = object> {
 	meta: Meta;
 	web?: Loose<W>;
 	things?: Loose<T>;
 	/** Each long page whole, or not at all. */
 	pages?: Partial<G>;
+	/** Each message whole, or not at all: an email is never in two languages. */
+	emails?: Partial<E>;
 	tags?: Readonly<Record<string, string>>;
 }
 
-export type Language = Pack<Web, Things, Pages>;
-export type PartialLanguage = PartialPack<Web, Things, Pages>;
+export type Language = Pack<Web, Things, Pages, Emails>;
+export type PartialLanguage = PartialPack<Web, Things, Pages, Emails>;
 
 /** The fallback's code. English is always whole, and always there. */
 const FALLBACK = "en";
 
-export interface Languages<W, G, Code extends string> {
+export interface Languages<W, G, Code extends string, E = object> {
 	/** "en" first, then the complete languages, then the partial ones. */
 	codes: readonly Code[];
 	/** A language nobody listed is English. */
@@ -67,6 +72,13 @@ export interface Languages<W, G, Code extends string> {
 		labels: Readonly<Record<string, string>>,
 		wanted: readonly string[],
 	): string;
+	/**
+	 * The words of one message (`kind`), and the language they are in: the
+	 * language asked for when it has that message, else English. `code` is what
+	 * the email then says of itself (its `lang`, its direction), so a message a
+	 * language has not translated yet is English all through, never half.
+	 */
+	email<K extends keyof E>(code: string, kind: K): { code: Code; say: E[K] };
 }
 
 /**
@@ -80,26 +92,30 @@ export interface Languages<W, G, Code extends string> {
  * a thing" says the second in English, rather than speak of books in a
  * library that has none.
  *
- * A long page is never mixed: it is the language's own, or English.
+ * A long page is never mixed: it is the language's own, or English. Nor is
+ * a message: each is the language's own, or English.
  */
 export function defineOver<
 	W extends object,
 	T extends Loose<W>,
 	G extends object,
+	E extends object = object,
 >() {
 	return <
-		const C extends Record<string, Pack<W, T, G>>,
-		const P extends Record<string, PartialPack<W, T, G>>,
+		const C extends Record<string, Pack<W, T, G, E>>,
+		const P extends Record<string, PartialPack<W, T, G, E>>,
 	>(list: {
-		fallback: Pack<W, T, G>;
+		fallback: Pack<W, T, G, E>;
 		complete: C;
 		partial: P;
 	}): Languages<
 		W,
 		G,
-		typeof FALLBACK | (keyof C & string) | (keyof P & string)
+		typeof FALLBACK | (keyof C & string) | (keyof P & string),
+		E
 	> => {
-		const listed = new Map<string, PartialPack<W, T, G>>();
+		type Code = typeof FALLBACK | (keyof C & string) | (keyof P & string);
+		const listed = new Map<string, PartialPack<W, T, G, E>>();
 		for (const [code, pack] of [
 			...Object.entries(list.complete),
 			...Object.entries(list.partial),
@@ -154,6 +170,18 @@ export function defineOver<
 						.find(Boolean) ?? key
 				);
 			},
+			email(code, kind) {
+				const own = listed.get(code)?.emails;
+				// Only a folder's own entries: a kind may be named "constructor".
+				if (own && Object.hasOwn(own, kind) && own[kind])
+					return { code: code as Code, say: own[kind] };
+				return {
+					code: FALLBACK,
+					say: (Object.hasOwn(list.fallback.emails, kind)
+						? list.fallback.emails[kind]
+						: undefined) as E[typeof kind],
+				};
+			},
 			pages(code) {
 				const key = known(code);
 				const kept = paged.get(key);
@@ -182,4 +210,4 @@ function over(base: object, top: object | undefined): object {
 }
 
 /** The list over the app's own words. */
-export const define = defineOver<Web, Things, Pages>();
+export const define = defineOver<Web, Things, Pages, Emails>();
