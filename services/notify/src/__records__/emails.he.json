@@ -136,8 +136,8 @@
 	},
 	"invite_joined": {
 		"subject": "Sam הצטרפו לספרייה בזכותכם",
-		"text": "Sam נענו להזמנה שלכם, ועכשיו הם חלק מהספרייה.\n\nhttps://our-street.example.org/loans/1\n\nכדאי לומר שלום: פנים מוכרות עוזרות להתחיל. ההזמנות שלכם מחכות בעמוד ההגדרות.\n",
-		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam נענו להזמנה שלכם, ועכשיו הם חלק מהספרייה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">כדאי לומר שלום: פנים מוכרות עוזרות להתחיל. ההזמנות שלכם מחכות בעמוד ההגדרות.</p>\n</body></html>"
+		"text": "Sam נענו להזמנה שלכם, ועכשיו הם חלק מהספרייה.\n\nhttps://our-street.example.org/loans/1\n\nכדאי לומר להם שלום בעצמכם, באותה דרך שבה שלחתם את ההזמנה: פנים מוכרות עוזרות להתחיל. ההזמנות שלכם מחכות בעמוד ההגדרות.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam נענו להזמנה שלכם, ועכשיו הם חלק מהספרייה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">כדאי לומר להם שלום בעצמכם, באותה דרך שבה שלחתם את ההזמנה: פנים מוכרות עוזרות להתחיל. ההזמנות שלכם מחכות בעמוד ההגדרות.</p>\n</body></html>"
 	},
 	"librarian_digest": {
 		"subject": "השאלות שצריכות תשומת לב (2)",

@@ -136,8 +136,8 @@
 	},
 	"invite_joined": {
 		"subject": "Sam joined from your invite",
-		"text": "Sam used your invite and is now a member of the library.\n\nhttps://our-street.example.org/loans/1\n\nA hello from someone they know is a good start. Your invites are on your settings page.\n",
-		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam used your invite and is now a member of the library.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">A hello from someone they know is a good start. Your invites are on your settings page.</p>\n</body></html>"
+		"text": "Sam used your invite and is now a member of the library.\n\nhttps://our-street.example.org/loans/1\n\nSay hello to them yourself, the way you sent the invite: a familiar face is a good start. Your invites are on your settings page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam used your invite and is now a member of the library.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Say hello to them yourself, the way you sent the invite: a familiar face is a good start. Your invites are on your settings page.</p>\n</body></html>"
 	},
 	"librarian_digest": {
 		"subject": "Loans that need a moderator (2)",

@@ -45,7 +45,7 @@ export const emails = {
 	invite_joined: ({ memberName }: { memberName: string }): Words => ({
 		subject: `${memberName} joined from your invite`,
 		lead: `${memberName} used your invite and is now a member of the library.`,
-		tail: "A hello from someone they know is a good start. Your invites are on your settings page.",
+		tail: "Say hello to them yourself, the way you sent the invite: a familiar face is a good start. Your invites are on your settings page.",
 	}),
 
 	/** Only ever a notification on a device: it checks that they arrive. */
