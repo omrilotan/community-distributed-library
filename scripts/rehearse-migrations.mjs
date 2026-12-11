@@ -48,6 +48,17 @@ export function countQuery(tables) {
 		.join(" UNION ALL ");
 }
 
+/**
+ * The same count, a few tables to a query: D1 refuses a SELECT joined from
+ * more than a handful of others ("too many terms in compound SELECT").
+ */
+export function countQueries(tables, size = 5) {
+	const queries = [];
+	for (let from = 0; from < tables.length; from += size)
+		queries.push(countQuery(tables.slice(from, from + size)));
+	return queries;
+}
+
 /** Migration files not yet in d1_migrations, in order. */
 export function pending(files, applied) {
 	const done = new Set(applied);
@@ -131,10 +142,9 @@ async function main() {
 		).map((row) => row.name);
 		if (!tables.length) return {};
 		return Object.fromEntries(
-			query(database, state, countQuery(tables)).map((row) => [
-				row.name,
-				row.n,
-			]),
+			countQueries(tables)
+				.flatMap((sql) => query(database, state, sql))
+				.map((row) => [row.name, row.n]),
 		);
 	};
 

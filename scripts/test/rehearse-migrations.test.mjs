@@ -4,6 +4,7 @@ import { describe, test } from "node:test";
 import {
 	brokenKeys,
 	compare,
+	countQueries,
 	countQuery,
 	pending,
 } from "../rehearse-migrations.mjs";
@@ -45,6 +46,24 @@ describe("rehearse-migrations", () => {
 			[`odd "name'`]: 1,
 			empty: 0,
 		});
+	});
+
+	test("countQueries asks about every table, a few at a time", () => {
+		// D1 refuses a SELECT joined from more than a handful of others
+		// ("too many terms in compound SELECT"), and a library has dozens of tables.
+		const db = new DatabaseSync(":memory:");
+		const tables = Array.from({ length: 23 }, (_, index) => `t${index}`);
+		for (const table of tables)
+			db.exec(
+				`CREATE TABLE ${table} (id INTEGER); INSERT INTO ${table} VALUES (1)`,
+			);
+		const queries = countQueries(tables);
+		for (const query of queries)
+			assert.ok(query.split(" UNION ALL ").length <= 5, "five tables at most");
+		const rows = queries.flatMap((query) => db.prepare(query).all());
+		assert.deepEqual(rows.map((row) => row.name).sort(), [...tables].sort());
+		assert.ok(rows.every((row) => row.n === 1));
+		assert.deepEqual(countQueries([]), []);
 	});
 
 	test("brokenKeys counts broken links per table and holds no row", () => {
