@@ -178,7 +178,8 @@ export default async function ManageCopyPage({
 
 				{/* A gift waits with its new owner for a while, then goes back on
 				    the library shelf by itself; until then it is theirs to
-				    decide. Kept to themselves only while nobody waits for it. */}
+				    decide. Kept to themselves only while nobody waits for it. The
+				    choices look alike: the page pushes the owner towards none. */}
 				{copy.pausedUntil && copy.lending === "paused" ? (
 					<section className="callout gift-pause">
 						<p>
@@ -192,15 +193,11 @@ export default async function ManageCopyPage({
 						<div className="actions">
 							{(
 								[
-									["lend", t.lendItNow, ""],
-									...(copy.someoneWaiting
-										? []
-										: [["keep", t.keepToMyself, "secondary"]]),
-									...(copy.pauseExtensions < 2
-										? [["extend", t.pushBack, "link"]]
-										: []),
-								] as [string, string, string][]
-							).map(([value, label, kind]) => (
+									["lend", t.lendItNow],
+									...(copy.someoneWaiting ? [] : [["keep", t.keepToMyself]]),
+									...(copy.pauseExtensions < 2 ? [["extend", t.pushBack]] : []),
+								] as [string, string][]
+							).map(([value, label]) => (
 								<form
 									action={`/api/copies/${copy.id}`}
 									method="post"
@@ -208,7 +205,7 @@ export default async function ManageCopyPage({
 									key={value}
 								>
 									<input type="hidden" name="pause" value={value} />
-									<button type="submit" className={kind}>
+									<button type="submit" className="secondary">
 										{label}
 									</button>
 								</form>

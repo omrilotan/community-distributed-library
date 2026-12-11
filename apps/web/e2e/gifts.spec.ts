@@ -205,6 +205,25 @@ for (const locale of ["en", "he"] as const) {
 			await expect(
 				page.getByRole("button", { name: t.lendItNow }),
 			).toBeVisible();
+			// Lend now, keep it or wait longer: three choices of equal weight,
+			// so the page pushes the new owner towards none of them.
+			const choices = page.locator(".gift-pause .actions button");
+			await expect(choices).toHaveCount(3);
+			expect(
+				new Set(
+					await choices.evaluateAll((buttons) =>
+						buttons.map((button) => {
+							const style = getComputedStyle(button);
+							return [
+								button.className,
+								style.backgroundColor,
+								style.borderTopWidth,
+								style.fontSize,
+							].join("|");
+						}),
+					),
+				).size,
+			).toBe(1);
 			await page.getByRole("button", { name: t.keepToMyself }).click();
 			await expect(page.getByText(t.pauseKept)).toBeVisible();
 			await expect(page.locator(".gift-pause")).toHaveCount(0);
