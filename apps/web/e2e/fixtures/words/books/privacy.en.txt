@@ -1,0 +1,47 @@
+Privacy
+Who is responsible
+The admin of Our Street Library. For anything about your own data — a copy of it, a correction, deletion, or an objection — write to library@example.org.
+What is kept
+Your email address, your display name, and the language you read in.
+A rough area, rounded to about 0 m, which other members see as a distance. Not your address.
+A meeting place, if you write one. It is shown only to the other side of a loan, and only once you have both agreed a time.
+The books you list: title, author, condition, notes and tags, and a cover if you upload one or one is found.
+Your loans: who asked, who agreed, the dates, the handover codes, and the messages on the thread.
+If you turn notifications on, your browser's push subscription — the service address and its encryption keys.
+Sign-in: one-shot sign-in links, your open sessions, and when you were last active.
+If you connect an AI assistant, the token that lets it act for you, until you disconnect it.
+Short-lived counters that stop abuse, holding an IP address or an email address. They are pruned automatically when the window ends, daily.
+A nightly snapshot of the database, kept 0 days and then deleted.
+What it is used for
+Running the library: showing who holds what, carrying loan requests, and sending the messages those need. That is the legitimate interest we rely on, and without it there is no service.
+Push notifications go only to people who asked for them, and can be switched off at any time.
+No advertising, no selling of data, and nothing passed to anybody who wants to sell you something.
+Who else sees it
+Other members of your community: your display name, your rough area, the books you list, and the messages you write on a loan.
+A moderator, if a loan is reported: the report opens that conversation to them, so they can settle what happened. Nothing else opens a thread, and they cannot write in it.
+Cloudflare hosts the site, the database and the covers, and sends the email, on our behalf. So it also sees your email address and what each message says.
+If you turn notifications on, your browser's push service (Google, Apple or Mozilla) carries them. The contents are encrypted as far as your device.
+On pages with a map, the tiles come from OpenStreetMap, so their server sees your IP address and roughly which area you looked at.
+To name your area, our server asks postcodes.io in the UK, Zippopotam.us for US ZIP codes, and OpenStreetMap's Nominatim elsewhere. What goes is what you typed or a point rounded to about 0 m, never you.
+When you look up an ISBN we ask Google Books and Open Library. The number goes, you do not. Our own server fetches the cover image and keeps a copy, so your browser never talks to them.
+If you connect an AI assistant, what it reads from the library also reaches its vendor, under their terms.
+Technical fault reports — network failures and security-policy refusals — go to our own reporting endpoint. They carry page addresses and errors, not the contents of your account.
+How long
+Account details — for as long as the account exists.
+Messages on a loan thread — deleted 0 days after the loan closes.
+Abuse counters — up to a day.
+A note of each notification the library sent you (what kind, about which title, and when; not its words) — 0 days. It is how an AI assistant you connect can tell you what is new.
+Backups — 0 days.
+After an account is deleted, what remains is the loan record itself, without your name, so a book's history stays whole.
+Your rights
+You can ask for a copy of your data, have it corrected, ask for it to be deleted, object to our use of it, or ask for it in a portable form. Write to library@example.org and we will deal with it within a month.
+If our answer does not satisfy you, you can complain to the Information Commissioner’s Office (ico.org.uk), the UK regulator.
+Security
+There are no passwords: you sign in with a one-shot link sent to your email. We never ask for or hold payment details.
+The connection is encrypted, and the cookie that signs you in is scoped to this site alone.
+Age
+Accounts are for people aged 0 or over. We do not knowingly collect anything about children; if something of the sort has reached us, write and it will be deleted.
+Changes
+A material change to this page goes out by email before it takes effect.
+Terms
+Version 0 — September 0.

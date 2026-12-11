@@ -1,0 +1,102 @@
+חיבור עוזר: שרת MCP‏, WebMCP ו־API
+השתמשו בעוזר שכבר יש לכם, Claude, ‏ChatGPT או אחר, גם בספרייה. הוא פועל בשמכם, ורק עם ההרשאות שתאשרו.
+מה אפשר לבקש
+אחרי החיבור, מבקשים במילים שלכם. העוזר עושה את ההקלדה.
+להוסיף את המקדחה והסולם שבתמונה
+מה השאלתי, ומתי זה חוזר אליי?
+למישהו בסביבה יש מכונת שטיפה בלחץ? לבקש אותה בשבילי לשבת
+אני בחופשה עד ה־0: שאף אחד לא יבקש את הפריטים שלי עד אז
+כתובת השרת
+http://localhost:0/mcp
+העתקה
+הגדרה
+Claude (אתר ואפליקציה)
+פתחו הגדרות ← Connectors ← Add custom connector.
+הדביקו את כתובת השרת:
+http://localhost:0/mcp
+העתקה
+במסך האישור שנפתח כאן באתר, בחרו מה מותר לו ואשרו.
+Claude Code
+הריצו:
+claude mcp add --transport http library http://localhost:0/mcp
+העתקה
+בפעם הראשונה: ‎/mcp‏ ← library ← Authenticate. נפתח דפדפן עם מסך האישור.
+ChatGPT
+הפעילו Developer mode, ואז Settings ← Connectors ← Create.
+הדביקו את כתובת השרת ובחרו אימות OAuth:
+http://localhost:0/mcp
+העתקה
+Cursor ועורכים אחרים
+הוסיפו ל־mcp.json:
+{
+"mcpServers": {
+"library": {
+"url": "http://localhost:0/mcp"
+}
+}
+}
+העתקה
+עורך שתומך ב־OAuth יפתח את מסך האישור בעצמו.
+מה עוזר יכול לעשות בשבילכם
+לחפש בקטלוג ולראות מה זמין לידכם
+לרשום חפצים משלכם, כולל תמונות
+לבקש חפץ, לאשר או לדחות בקשות, לשלוח הודעות בהשאלה
+להזכיר בעדינות (פעם ביום)
+למודרטורים: לתקן כל פריט ואת התמונה שלו, ולנהל את הקטגוריות
+למנהלי הספרייה: לבדוק שהספרייה עובדת, לראות אם הגיבויים והתזכורות רצו, לברר למה מישהו לא קיבל הודעה, ולראות את מספרי השבוע
+מה הוא לא יכול
+לסמן מסירה או החזרה, זה נעשה ביד
+לראות כתובות או אימיילים של חברים אחרים
+כל חיבור מופיע בפרופיל שלכם, ושם אפשר לנתק אותו.
+למפתחים
+סקריפטים ושירותים משלכם: REST API, טוקנים אישיים ו-webhooks.
+REST API: מסמך OpenAPI, טוקן אישי, בכותרת Authorization: Bearer (טוקן אישי)
+שרת MCP: http://localhost:0/mcp, התחברות ב־OAuth
+WebMCP: כל דף רושם את הכלים שלו לעוזר בינה מלאכותית שבדפדפן, כשאתם מחוברים
+Webhooks: בקשות POST חתומות כשמשהו קורה
+קוד המקור: GitHub
+ה־API ושרת ה־MCP, באתר הפרויקט
+REST API
+כל מה שהאתר עושה, סקריפט יכול לעשות. אותם נתיבים, אותן הרשאות, JSON פנימה והחוצה.
+http://localhost:0/api/v0 · מסמך OpenAPI
+curl -H "Authorization: Bearer $TOKEN" "http://localhost:0/api/v0/search?q=oz"
+טוקן אישי
+לסקריפטים שלכם. בחרו מה מותר לו; הוא מוצג פעם אחת ופג אחרי שנה.
+שם (למה הטוקן משמש?)
+עיון וחיפוש במדפים
+catalogue:read
+צפייה בפריטים שלך
+shelf:read
+הוספה ועריכה של הפריטים שלך
+shelf:write
+צפייה בהשאלות שלך
+loans:read
+בקשת פריטים ומענה לבקשות
+loans:write
+קריאת שיחות השאלה
+messages:read
+שליחת הודעות בהשאלות
+messages:write
+צפייה בשם ובאזור שלך
+profile:read
+יצירת טוקן
+Webhooks
+קבלו POST חתום כשמשהו קורה: פריט נרשם, השאלה אושרה, מסירה אושרה. נמסר לפחות פעם אחת, מנסה שוב במשך יום, ואז נזנח.
+POST <your url>
+x-cdl-event: loan.accepted
+x-cdl-delivery: <event id>
+x-cdl-signature: t=<unix seconds>,v0=<hex HMAC-SHA0(secret, t + "." + body)>
+{"id":"…","kind":"loan.accepted","data":{"loanId":"…","copyId":"…"},"createdAt":…}
+החמצתם משהו? http://localhost:0/api/v0/events?since=<event id> מחזיר את האירועים מאז מזהה נתון.
+כתובת (https)
+אילו אירועים
+copy.listed
+copy.retired
+copy.state_changed
+loan.requested
+loan.accepted
+handoff.scheduled
+handoff.confirmed
+loan.closed
+השאירו הכול לא מסומן כדי לקבל הכול.
+הרשמה

@@ -1,0 +1,21 @@
+About
+A neighbourhood library with no central shelf. The books stay with the people who own them; the site shows who has what near you and carries a loan from the first ask to the return. No money, no fines, no membership fee.
+Our Street Library belongs to the families on a few streets. You join by invitation from a member, and you only ever see your own community's books.
+How it works
+List a book
+Type a title and author, or an ISBN if the book has one. With an ISBN, the cover and details come from public book databases, with no typing; you can photograph your own cover instead. It shows up for your neighbours straight away, with your rough area and the distance, never your address.
+Borrow a book
+Search or browse, then ask. The owner agrees, you settle a time and place, and you meet. Each side gets a short code that confirms the handover. If a book is already out you can ask to be next, and sometimes it passes straight from the previous reader to you.
+Lend a book
+A request arrives by email. Accept or decline, agree a time, hand it over. Your profile sets how many books you are willing to have out at once; at that limit your books stay in the catalogue but cannot be requested.
+Or just ask
+You can connect the library to an AI assistant such as Claude or ChatGPT, and then say what you want in your own words, with no forms. It searches the catalogue, lists books, asks for them and answers requests on your behalf.
+Connect an assistant
+Your books stay yours
+Every loan is an agreement between two neighbours. The site keeps the record and takes no responsibility for the books themselves. Terms
+Every reader, every book
+There are no ratings here, no reviews and no stars, for books or for people. That is on purpose. A thumbed paperback is as welcome as a first edition, a slow reader as welcome as a quick one, and nobody's taste is up for marks. A library like this runs on trust between neighbours, and every book lent is already a kindness.
+Open source, and everyone's
+This library is part of Community Distributed Library. The project's home is community-distributed-library.com.
+Its software is open source and in the public domain. There is no company behind it, no advertising and no tracking, and nothing here is for sale. Anyone can read the code and check what it does, make it better, or open a library for their own street, and an AI assistant can set it up for them.
+The code on GitHub · Start your own library

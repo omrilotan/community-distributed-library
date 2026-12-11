@@ -1,0 +1,31 @@
+Terms
+What this is
+A neighbourhood library. Members lend each other things they own. The site only keeps the record: who offers what, who asked, who agreed, and who has something right now.
+Who runs it
+The admin of Our Street Library run the library. There is no company behind it and nobody makes money from it. For anything at all — these terms, your data, or asking for something to be taken down — write to library@example.org. You are writing to a person rather than a support desk, so allow a few days.
+Who can join
+Members aged 0 or over, invited by a member. There are no accounts for children: a parent lists and borrows children's things for the family and stays responsible for what happens around that. An account held by someone under 0 will be closed.
+Your things are your own
+Your things stay your responsibility. This site is not a party to a loan, does not guarantee anything comes back, and takes no responsibility whatsoever for the things themselves — for loss, damage, theft, delay, or the state they come back in. Tools and gear can injure people. Lend only what is safe to use, and tell the borrower what they need to know: how to use it, what it needs, and any fault. Use what you borrow with care, only for what it is meant for, and only if you know how. Whether something is safe to lend or to use is for the owner and the borrower to judge; this site does not check, inspect or vouch for anything listed here. Lending is at the owner's own risk. If something happens, settle it between you. Moderators can help; they do not rule and they do not compensate.
+Between neighbours
+Every loan is a direct agreement between two members. The site only records what was agreed.
+Meeting in person
+You arrange the time and place yourselves. Pick somewhere you are comfortable — many people prefer a public spot, and nobody has to give out a home address. The library is not present at a handover, does not check members beyond the invitation that brought them in, and is not responsible for what happens there. Use the judgement you would use with any neighbour.
+No money
+No fees, no deposits, no fines. Asking for payment for a loan breaks these terms.
+What we keep
+Your email, a display name, a rough area (about 0 m) that other members see, the meeting place you write yourself — if that is your address, then that is what is stored — the things you list, and the messages on each loan. A meeting place is shown only to the other side of a loan, and only once you have both agreed a time. Messages are deleted 0 days after a loan closes. You can ask for your account to be deleted at any time; past loans are kept without your name. The full account — what is kept, who it reaches, and for how long — is on the privacy page.
+Cookies
+Cookies, all of them ours: what signs you in, and small preferences such as the language you read in. No tracking, no analytics, no advertising — which is why there is nothing here to accept or refuse. On pages with a map, the map tiles come from OpenStreetMap, so their server sees that you asked for them.
+Photos and content
+Items, photos and notes come from members. We keep our own copy of a photo so that a page here does not point at somebody else's server. If you hold the rights to an image or a piece of text and would rather it were not here, write to library@example.org and it goes.
+Conduct
+Be fair and be kind. Reporting a problem on a loan opens that conversation to the moderators, so they can settle it. Moderators can suspend or close an account — for harassment, for using the library to trade, or for an account that is not a real person from this community. A closed account loses access to the catalogue and to its messages.
+No promises about the service
+The library is provided as it is. We do not promise it will be available, that a notification will arrive in time, or that nothing will ever be lost, and we may change it or close it. Nothing here limits liability for death or personal injury caused by negligence, or for fraud — the law does not allow that to be limited. Beyond that, and as far as the law allows, we are not liable for any loss arising from your use of the library.
+Law
+These terms are governed by the law of England and Wales, and its courts.
+Changes
+These terms may change before the library opens to more communities. A material change goes out by email.
+Privacy
+Version 0 — September 0.

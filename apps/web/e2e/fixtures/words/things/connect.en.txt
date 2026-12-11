@@ -1,0 +1,102 @@
+Connect an assistant: MCP server, WebMCP and API
+Use the assistant you already have, Claude, ChatGPT or another, with the library. It acts as you, and only with the permissions you allow.
+What you can say
+Once it is connected, ask in your own words. It does the typing.
+Add the drill and the ladder in this photo
+What have I lent out, and when is it coming back?
+Does anyone nearby have a pressure washer? Ask to borrow it on Saturday
+I am away until the 0th: hold my things until then
+Server address
+http://localhost:0/mcp
+Copy
+Set it up
+Claude (web and desktop)
+Open Settings → Connectors → Add custom connector.
+Paste the server address:
+http://localhost:0/mcp
+Copy
+A consent screen opens here on the site. Choose what it may do, and allow.
+Claude Code
+Run:
+claude mcp add --transport http library http://localhost:0/mcp
+Copy
+The first time, type /mcp, pick library and choose Authenticate. A browser opens the consent screen.
+ChatGPT
+Turn on Developer mode, then open Settings → Connectors → Create.
+Paste the server address and choose OAuth:
+http://localhost:0/mcp
+Copy
+Cursor and other editors
+Add this to mcp.json:
+{
+"mcpServers": {
+"library": {
+"url": "http://localhost:0/mcp"
+}
+}
+}
+Copy
+Editors that support OAuth open the consent screen on their own.
+What an assistant can do for you
+Search the catalogue and see what is available near you
+List your own things, photos included
+Ask for a thing, answer requests, message on a loan
+Send a gentle reminder (once a day)
+For moderators: correct any item and its photo, and keep the categories
+For the library's admins: check the library is working, see that backups and reminders ran, find out why someone missed a notice, and see the week's numbers
+What it cannot do
+Mark a handoff or a return: that is done by hand
+See other members' addresses or emails
+Every connection is listed on your profile, where you can disconnect it.
+For developers
+Scripts and services of your own: the REST API, personal tokens and webhooks.
+REST API: OpenAPI document, a personal token, sent as Authorization: Bearer (Personal token)
+MCP server: http://localhost:0/mcp, OAuth sign-in
+WebMCP: each page registers its tools for an AI assistant in the browser, while you are signed in
+Webhooks: signed POSTs when something happens
+Source: GitHub
+The API and MCP server, on the project's site
+REST API
+Anything the site does, a script can do. Same routes, same permissions, JSON in and out.
+http://localhost:0/api/v0 · OpenAPI document
+curl -H "Authorization: Bearer $TOKEN" "http://localhost:0/api/v0/search?q=oz"
+Personal token
+For your own scripts. Choose what it may do; it is shown once and expires in a year.
+Name (what is this token for?)
+Browse and search the shelves
+catalogue:read
+See your items
+shelf:read
+Add and edit your items
+shelf:write
+See your loans
+loans:read
+Request items and answer requests
+loans:write
+Read loan conversations
+messages:read
+Send messages on loans
+messages:write
+See your name and area
+profile:read
+Create token
+Webhooks
+Get a signed POST when something happens: an item listed, a loan accepted, a handoff confirmed. Delivered at least once, retried for a day, then dropped.
+POST <your url>
+x-cdl-event: loan.accepted
+x-cdl-delivery: <event id>
+x-cdl-signature: t=<unix seconds>,v0=<hex HMAC-SHA0(secret, t + "." + body)>
+{"id":"…","kind":"loan.accepted","data":{"loanId":"…","copyId":"…"},"createdAt":…}
+Missed some? http://localhost:0/api/v0/events?since=<event id> replays events after a given id.
+URL (https)
+Which events
+copy.listed
+copy.retired
+copy.state_changed
+loan.requested
+loan.accepted
+handoff.scheduled
+handoff.confirmed
+loan.closed
+Leave all unticked to receive everything.
+Subscribe
