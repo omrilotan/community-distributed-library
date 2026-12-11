@@ -1,3 +1,4 @@
+import type { Locale } from "./library.ts";
 import { Hono, type Context } from "hono";
 import {
 	Availability,
@@ -840,14 +841,14 @@ async function loanFor(env: Env, loanId: string, memberId: string) {
 			title: string;
 			b_name: string;
 			b_email: string;
-			b_locale: "en" | "he";
+			b_locale: Locale;
 			o_name: string;
 			o_email: string;
-			o_locale: "en" | "he";
+			o_locale: Locale;
 			relay_from: string | null;
 			r_name: string | null;
 			r_email: string | null;
-			r_locale: "en" | "he" | null;
+			r_locale: Locale | null;
 		}>();
 	if (!row) return null;
 	const lender = {

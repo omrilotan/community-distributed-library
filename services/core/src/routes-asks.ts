@@ -22,7 +22,7 @@ import type { Env } from "./env.ts";
 import { viewerWith, type Viewer } from "./auth.ts";
 import { ulid, now } from "./ids.ts";
 import { denied, json } from "./problem.ts";
-import { theLibrary } from "./library.ts";
+import { theLibrary, type Locale } from "./library.ts";
 import { countPushes, PUSH_REFUSALS, tell } from "./notify.ts";
 import { emit } from "./events.ts";
 import { searchKey } from "./normalise.ts";
@@ -265,7 +265,7 @@ async function announce(env: Env, asker: Viewer, askId: string, what: string) {
 				auth: string;
 				member_id: string;
 				email: string;
-				locale: "en" | "he";
+				locale: Locale;
 			}>(),
 	]);
 	if (!who) return;
@@ -355,7 +355,7 @@ async function thank(env: Env, askId: string, takenOfferId: string | null) {
 		.bind(askId, takenOfferId)
 		.all<{
 			email: string;
-			locale: "en" | "he";
+			locale: Locale;
 			what: string;
 			asker_name: string;
 		}>();
@@ -403,7 +403,7 @@ asks.post("/v1/asks/:id/offers", async (c) => {
 			status: string;
 			expires_at: number;
 			email: string;
-			locale: "en" | "he";
+			locale: Locale;
 			my_name: string;
 			my_place: string | null;
 		}>();
@@ -509,7 +509,7 @@ asks.post("/v1/asks/:id/offers/:offerId/take", async (c) => {
 			note: string | null;
 			days: number;
 			email: string;
-			locale: "en" | "he";
+			locale: Locale;
 			asker_name: string;
 			lender_active: number;
 		}>();

@@ -1,9 +1,9 @@
 -- Local development only: one example library and two members, in north London.
 INSERT OR REPLACE INTO communities
-	(id, slug, name, centre_lat, centre_lng, radius_m, join_policy, loan_days, created_at)
+	(id, slug, name, centre_lat, centre_lng, radius_m, join_policy, loan_days, languages_offered, created_at)
 VALUES
 	('01J0COMMUNITY0000000FINCH', 'our-street', 'Our Street Library',
-	 51.6012, -0.1924, 3000, 'invite', 21, unixepoch());
+	 51.6012, -0.1924, 3000, 'invite', 21, 'en,he', unixepoch());
 
 -- What it says about itself.
 UPDATE communities SET texts = json_object(

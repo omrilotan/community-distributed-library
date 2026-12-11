@@ -20,7 +20,7 @@ follows [restore.md](restore.md).
 | A job missed or failed        | Issue `job.missed <job>`, `job.failed <job>`                          | [job-missed.md](job-missed.md)                     |
 | Backup missing                | Issue `check.failed backup_missing`                                   | [backup-missing.md](backup-missing.md)             |
 | Privacy purge behind          | Issue `check.failed threads_past_purge`                               | [threads-past-purge.md](threads-past-purge.md)     |
-| Data drift                    | Weekly digest (`copy_loan_mismatch`, `loan_no_handoff`)               | [data-drift.md](data-drift.md)                     |
+| Data drift                    | Weekly digest (`copy_loan_mismatch`, `loan_no_handoff`, …)            | [data-drift.md](data-drift.md)                     |
 | A gift did not finish         | Issue `check.failed gift_unfinished`; weekly digest (`gift_not_back`) | [gift-unfinished.md](gift-unfinished.md)           |
 | Delivery degraded             | Weekly digest (`emails_given_up`, `webhooks_failing`, …)              | [delivery-degraded.md](delivery-degraded.md)       |
 | A certificate needs attention | Email from Cloudflare                                                 | [certificate.md](certificate.md)                   |

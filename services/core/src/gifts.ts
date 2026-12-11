@@ -1,3 +1,4 @@
+import type { Locale } from "./library.ts";
 import { log } from "@cdl/contracts";
 import type { Env } from "./env.ts";
 import { emit } from "./events.ts";
@@ -198,7 +199,7 @@ async function tellQueued(env: Env, loanIds: string[], givenTo: string) {
 		.all<{
 			member_id: string;
 			email: string;
-			locale: "en" | "he";
+			locale: Locale;
 			title: string;
 			work_id: string;
 		}>();
@@ -370,7 +371,7 @@ interface ShelfRow {
 	id: string;
 	paused_until: number;
 	email: string;
-	locale: "en" | "he";
+	locale: Locale;
 	title: string;
 	work_id: string;
 	community_id?: string;

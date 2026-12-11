@@ -30,6 +30,35 @@ describe("the checks", () => {
 		);
 	});
 
+	it("languages_not_built counts a library that chose a language this code does not build", async () => {
+		const languages = CHECKS.find(
+			(check) => check.name === "languages_not_built",
+		)!;
+		const set = (offered: string, opensIn: string) =>
+			env.DB.prepare(
+				"UPDATE communities SET languages_offered = ?, language_default = ?",
+			)
+				.bind(offered, opensIn)
+				.run();
+		try {
+			expect(languages.severity).toBe("warn");
+			expect(await languages.count(env, at())).toBe(0);
+			await set("he", "he");
+			expect(await languages.count(env, at())).toBe(0);
+			// One it offers is not built: its members are quietly offered fewer.
+			await set("en,xx", "en");
+			expect(await languages.count(env, at())).toBe(1);
+			// It opens in one that is not built.
+			await set("en", "xx");
+			expect(await languages.count(env, at())).toBe(1);
+			// It opens in one it does not offer.
+			await set("en", "he");
+			expect(await languages.count(env, at())).toBe(1);
+		} finally {
+			await set("en,he", "en");
+		}
+	});
+
 	it("alert when sign-in emails fail, once per check", async () => {
 		const errors = vi.spyOn(console, "error").mockImplementation(() => {});
 		await tally(env, "sign_in_mail_failed");

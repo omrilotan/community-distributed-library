@@ -1,7 +1,40 @@
-import { LibraryTexts, type LibraryType } from "@cdl/contracts";
+import {
+	readLibraryTexts,
+	type LibraryTexts,
+	type LibraryType,
+} from "@cdl/contracts";
+import { settle, speak, type Code } from "@cdl/languages/codes";
 import type { Env } from "./env.ts";
 
-export type Locale = "en" | "he";
+/** A language this code base builds. */
+export type Locale = Code;
+
+/**
+ * What a library offers and opens in, from what it stored: a language no
+ * longer built is left out, and English is offered when none is left.
+ */
+export function offered(
+	languages: string,
+	preferred: string | null,
+): { languages: Locale[]; defaultLocale: Locale } {
+	return settle(languages.split(","), preferred) as {
+		languages: Locale[];
+		defaultLocale: Locale;
+	};
+}
+
+/**
+ * The language to write to someone in: their own while the library offers
+ * it, else the library's. A choice stored long ago can name a language the
+ * library has since dropped.
+ */
+export async function spoken(
+	env: Env,
+	stored: string | null | undefined,
+): Promise<Locale> {
+	const library = await theLibrary(env);
+	return speak(stored, library.languages, library.defaultLocale) as Locale;
+}
 
 /** The library this database belongs to: one library per deployment. */
 export interface Library {
@@ -27,14 +60,14 @@ export interface Library {
  */
 export async function theLibrary(env: Env): Promise<Library> {
 	const { results } = await env.DB.prepare(
-		"SELECT id, slug, name, type, languages, default_locale, compact, week_start, texts, accent FROM communities LIMIT 2",
+		"SELECT id, slug, name, type, languages_offered, language_default, compact, week_start, texts, accent FROM communities LIMIT 2",
 	).all<{
 		id: string;
 		slug: string;
 		name: string;
 		type: LibraryType;
-		languages: string;
-		default_locale: Locale;
+		languages_offered: string;
+		language_default: string;
 		compact: number;
 		week_start: number;
 		texts: string;
@@ -50,8 +83,7 @@ export async function theLibrary(env: Env): Promise<Library> {
 		slug: row.slug,
 		name: row.name,
 		type: row.type,
-		languages: row.languages.split(",") as Locale[],
-		defaultLocale: row.default_locale,
+		...offered(row.languages_offered, row.language_default),
 		compact: row.compact === 1,
 		weekStart: row.week_start,
 		texts: readTexts(row.texts),
@@ -59,11 +91,10 @@ export async function theLibrary(env: Env): Promise<Library> {
 	};
 }
 
-/** Stored words, read leniently: anything that does not fit is left out. */
+/** Stored words, read leniently: what does not fit is left out, a language at a time. */
 export function readTexts(stored: string): LibraryTexts {
 	try {
-		const parsed = LibraryTexts.safeParse(JSON.parse(stored));
-		return parsed.success ? parsed.data : {};
+		return readLibraryTexts(JSON.parse(stored));
 	} catch {
 		return {};
 	}

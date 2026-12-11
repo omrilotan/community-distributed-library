@@ -1,3 +1,4 @@
+import { spoken } from "./library.ts";
 import { tally } from "./tallies.ts";
 import {
 	NEWS_KINDS,
@@ -311,7 +312,10 @@ async function sendNow(
 	message: Message,
 	attempts = 0,
 ) {
-	const delivery = await env.NOTIFY.send(message).catch((error: unknown) => {
+	// In the member's language while the library offers it, else the
+	// library's own: a choice stored long ago can outlive its language.
+	const said = { ...message, locale: await spoken(env, message.locale) };
+	const delivery = await env.NOTIFY.send(said).catch((error: unknown) => {
 		log.error("email.send_failed", {}, error);
 		return { delivered: false, channel: "email" as const, retry: true };
 	});

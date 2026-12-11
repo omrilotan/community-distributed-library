@@ -1,3 +1,4 @@
+import type { Locale } from "./library.ts";
 import { log } from "@cdl/contracts";
 import type { Env } from "./env.ts";
 import { tell } from "./notify.ts";
@@ -60,7 +61,7 @@ export async function tellModerators(
 		  WHERE ms.community_id = ? AND ms.role IN ('moderator', 'admin') AND ms.status = 'active' AND m.id != ?`,
 	)
 		.bind(report.communityId, report.reporterId)
-		.all<{ email: string; locale: "en" | "he" }>();
+		.all<{ email: string; locale: Locale }>();
 	ctx.waitUntil(
 		Promise.all(
 			moderators.results.map((row) =>

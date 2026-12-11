@@ -41,6 +41,7 @@ by email. Bounds and `can_wait` are proposals until the owner approves them (`ap
 | `tokens_abandoned`     | Assistant connections nobody collected are not being revoked.       | 0        | 15 min | weekly digest    | 1 week                     |
 | `covers_external`      | Covers older than two days still live on another site.              | 0        | 15 min | weekly digest    | 1 week                     |
 | `gift_not_back`        | A given item is past its date but not back on the library shelf.    | 0        | 15 min | weekly digest    | 1 week                     |
+| `languages_not_built`  | The library chose a language this release does not build.           | 0        | 15 min | weekly digest    | 1 week                     |
 | `push_gone`            | Browsers threw away push subscriptions in the last day.             | 0        | 15 min | weekly digest    | info only                  |
 
 The first four are the promises the product exists to keep: a member can sign in, a loan request

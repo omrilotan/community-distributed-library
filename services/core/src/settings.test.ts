@@ -12,7 +12,7 @@ afterEach(async () => {
 		env.DB.prepare(
 			`UPDATE communities SET name = 'Our Street', loan_days = 21,
 			        member_invites_open = 5, member_invite_days = 14, texts = '{}',
-			        languages = 'en,he', default_locale = 'en',
+			        languages_offered = 'en,he', language_default = 'en',
 			        centre_lat = 51.6012, centre_lng = -0.1924, centre_label = NULL, radius_m = 3000, accent = NULL,
 			        week_start = 0
 			  WHERE id = ?`,
@@ -227,7 +227,7 @@ describe("the library's languages", () => {
 describe("a member's language", () => {
 	it("is one the library offers", async () => {
 		await env.DB.prepare(
-			"UPDATE communities SET languages = 'he', default_locale = 'he' WHERE id = ?",
+			"UPDATE communities SET languages_offered = 'he', language_default = 'he' WHERE id = ?",
 		)
 			.bind(FINCH)
 			.run();

@@ -1,8 +1,8 @@
 # Data drift
 
 **From:** the weekly digest and the ops tools: `copy_loan_mismatch` (a copy on loan with no active
-loan, or shelved while lent) or `loan_no_handoff` (a loan agreed two weeks ago with no handover
-proposed).
+loan, or shelved while lent), `loan_no_handoff` (a loan agreed two weeks ago with no handover
+proposed) or `languages_not_built` (below).
 
 **Means:** a request answered 200 but changed only half of what it should have. Members may see a
 book as out when it is home, or wait on a loan nobody can hand over.
@@ -20,6 +20,26 @@ npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug
 
 - A moderator can close a loan or mark a copy from **Moderation**; do it only once the cause is
   known, so the evidence stays.
+
+## `languages_not_built`
+
+**Means:** the library's settings name a language this release does not build, or a default it
+does not offer. Nothing fails: pages and emails use the languages that are built, the library's
+default, then English. Members are offered fewer languages than the admin chose.
+
+**First look:** which languages the release builds (`packages/languages/src/codes.ts`), and what
+the library stored:
+
+```sh
+npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+  --command "SELECT languages_offered, language_default FROM communities"
+```
+
+**Usual cause:** a release that dropped a language (a fork that keeps fewer), or a roll back to
+a release from before a language was added.
+
+**Safe now:** nothing to do for members. The admin saving **Moderation › Settings** stores what
+is built and clears it. If the language should be there, the fix is the release, not the data.
 
 ## Fix prompt notes
 

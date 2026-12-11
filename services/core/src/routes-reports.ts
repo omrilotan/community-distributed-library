@@ -1,3 +1,4 @@
+import type { Locale } from "./library.ts";
 import { Hono } from "hono";
 import {
 	CloseReport,
@@ -60,7 +61,7 @@ reports.post("/v1/loans/:id/report", async (c) => {
 			community_id: string;
 			title: string;
 			owner_email: string;
-			owner_locale: "en" | "he";
+			owner_locale: Locale;
 			relay_name: string | null;
 		}>();
 	if (!loan) return json(c, problem(404, "No such loan"));
@@ -254,7 +255,7 @@ reports.post("/v1/reports/:id/replies", async (c) => {
 		  WHERE ms.community_id = ? AND ms.role IN ('moderator', 'admin') AND ms.status = 'active' AND m.id != ?`,
 	)
 		.bind(report.community_id, member.id)
-		.all<{ email: string; locale: "en" | "he" }>();
+		.all<{ email: string; locale: Locale }>();
 	c.executionCtx.waitUntil(
 		Promise.all(
 			moderators.results.map((row) =>
@@ -407,7 +408,7 @@ interface FiledReport {
 	loan_id: string | null;
 	title: string | null;
 	email: string;
-	locale: "en" | "he";
+	locale: Locale;
 }
 
 async function reportFor(env: Env, id: string): Promise<FiledReport | null> {

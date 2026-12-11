@@ -18,6 +18,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { randomBytes, webcrypto } from "node:crypto";
 import { configFor, manifestPath, npx, root } from "./libraries.mjs";
+import { codes } from "../packages/languages/src/codes.ts";
 
 const { values, positionals } = parseArgs({
 	allowPositionals: true,
@@ -376,8 +377,10 @@ else if (
 console.log(`\n━━ ${slug}: the library and its first admin`);
 const memberId = ulid();
 const statements = [
-	`INSERT OR IGNORE INTO communities (id, slug, name, centre_lat, centre_lng, radius_m, join_policy, loan_days, type, created_at)
-	 SELECT ${sql(ulid())}, ${sql(slug)}, ${sql(values.name)}, ${centre[0]}, ${centre[1]}, ${radius}, 'invite', 21, ${sql(values.type)}, unixepoch()
+	// A new library offers every language this code base builds, and opens
+	// in English; its admin narrows that in Settings.
+	`INSERT OR IGNORE INTO communities (id, slug, name, centre_lat, centre_lng, radius_m, join_policy, loan_days, type, languages_offered, created_at)
+	 SELECT ${sql(ulid())}, ${sql(slug)}, ${sql(values.name)}, ${centre[0]}, ${centre[1]}, ${radius}, 'invite', 21, ${sql(values.type)}, ${sql(codes.join(","))}, unixepoch()
 	 WHERE NOT EXISTS (SELECT 1 FROM communities)`,
 	`INSERT OR IGNORE INTO members (id, email, display_name, locale, created_at)
 	 VALUES (${sql(memberId)}, ${sql(admin)}, ${sql(admin.split("@")[0])}, 'en', unixepoch())`,

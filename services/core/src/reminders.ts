@@ -1,3 +1,4 @@
+import type { Locale } from "./library.ts";
 import { log } from "@cdl/contracts";
 import type { Env } from "./env.ts";
 import { NEWS_DAYS, tell } from "./notify.ts";
@@ -24,10 +25,10 @@ interface LoanRow {
 	due_at: number | null;
 	title: string;
 	borrower_email: string;
-	borrower_locale: "en" | "he";
+	borrower_locale: Locale;
 	borrower_name: string;
 	lender_email: string;
-	lender_locale: "en" | "he";
+	lender_locale: Locale;
 	lender_name: string;
 	community_id: string;
 }
@@ -214,7 +215,7 @@ export async function runReminders(
 			  WHERE ms.community_id = ? AND ms.role IN ('moderator', 'admin') AND ms.status = 'active'`,
 		)
 			.bind(communityId)
-			.all<{ email: string; locale: "en" | "he" }>();
+			.all<{ email: string; locale: Locale }>();
 		for (const moderator of moderators.results) {
 			await tell(env, {
 				kind: "librarian_digest",

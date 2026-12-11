@@ -1,3 +1,4 @@
+import type { Locale } from "./library.ts";
 import { Hono, type Context } from "hono";
 import {
 	AlsoLoans,
@@ -71,7 +72,7 @@ loans.post("/v1/loans", async (c) => {
 			title: string;
 			work_id: string;
 			email: string;
-			locale: "en" | "he";
+			locale: Locale;
 			lend_limit: number | null;
 			away_until: number | null;
 			owner_out: number;
@@ -354,7 +355,7 @@ async function decideOne(
 			borrower_id: string;
 			title: string;
 			email: string;
-			locale: "en" | "he";
+			locale: Locale;
 			lender_name: string;
 		}>();
 	if (!loan) return "missing" as const;
@@ -1022,7 +1023,7 @@ interface Party {
 	id: string;
 	name: string;
 	email: string;
-	locale: "en" | "he";
+	locale: Locale;
 	/** Suspended by the moderators: the loan goes on, but nobody writes to them. */
 	suspended: boolean;
 }
@@ -1088,15 +1089,15 @@ async function participants(env: Env, loanId: string, memberId: string) {
 			b_id: string;
 			b_name: string;
 			b_email: string;
-			b_locale: "en" | "he";
+			b_locale: Locale;
 			o_id: string;
 			o_name: string;
 			o_email: string;
-			o_locale: "en" | "he";
+			o_locale: Locale;
 			r_id: string | null;
 			r_name: string | null;
 			r_email: string | null;
-			r_locale: "en" | "he" | null;
+			r_locale: Locale | null;
 			b_suspended: number;
 			o_suspended: number;
 			r_suspended: number;

@@ -1,3 +1,4 @@
+import { isCode } from "@cdl/languages/codes";
 import { log } from "@cdl/contracts";
 import type { Env } from "./env.ts";
 import { tallied } from "./tallies.ts";
@@ -216,6 +217,24 @@ export const CHECKS: Check[] = [
 				"SELECT COUNT(*) AS n FROM copies WHERE paused_until IS NOT NULL AND paused_until < ? AND state != 'retired'",
 				at - 2 * DAY,
 			),
+	},
+	{
+		name: "languages_not_built",
+		runbook: "data-drift.md",
+		severity: "warn",
+		means:
+			"The library chose a language this release does not build, or opens in one it does not offer.",
+		// Pages and emails settle on what is built (packages/languages), so
+		// nothing fails: members are quietly offered less than the admin chose.
+		count: async (env) => {
+			const row = await env.DB.prepare(
+				"SELECT languages_offered, language_default FROM communities LIMIT 1",
+			).first<{ languages_offered: string; language_default: string }>();
+			if (!row) return 0;
+			const chosen = row.languages_offered.split(",");
+			const unbuilt = chosen.filter((code) => !isCode(code)).length;
+			return unbuilt || !chosen.includes(row.language_default) ? 1 : 0;
+		},
 	},
 	{
 		name: "push_gone",

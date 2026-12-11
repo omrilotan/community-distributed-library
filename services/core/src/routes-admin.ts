@@ -41,7 +41,8 @@ import { now, ulid } from "./ids.ts";
 import { containing, searchKey } from "./normalise.ts";
 import { dropStaleHandoffs } from "./stale-handoffs.ts";
 import { onCopyAvailable, releaseHolds } from "./waitlist.ts";
-import { readTexts } from "./library.ts";
+import { codes } from "@cdl/languages/codes";
+import { offered, readTexts, theLibrary } from "./library.ts";
 import { resolvePlace } from "./places.ts";
 import * as ops from "./ops.ts";
 import { CHECKS } from "./checks.ts";
@@ -391,7 +392,7 @@ admin.get("/v1/admin/settings", async (c) => {
 	const who = await libraryAdmin(c);
 	if (!who) return json(c, problem(403, "Admins only"));
 	const row = await c.env.DB.prepare(
-		"SELECT name, loan_days, member_invites_open, member_invite_days, default_locale, languages, compact, week_start, texts, centre_lat, centre_lng, centre_label, radius_m, accent FROM communities WHERE id = ?",
+		"SELECT name, loan_days, member_invites_open, member_invite_days, language_default, languages_offered, compact, week_start, texts, centre_lat, centre_lng, centre_label, radius_m, accent FROM communities WHERE id = ?",
 	)
 		.bind(who.communityId)
 		.first<{
@@ -399,8 +400,8 @@ admin.get("/v1/admin/settings", async (c) => {
 			loan_days: number;
 			member_invites_open: number;
 			member_invite_days: number;
-			default_locale: "en" | "he";
-			languages: string;
+			language_default: string;
+			languages_offered: string;
 			compact: number;
 			week_start: number;
 			texts: string;
@@ -418,8 +419,7 @@ admin.get("/v1/admin/settings", async (c) => {
 		loanDays: row.loan_days,
 		memberInvitesOpen: row.member_invites_open,
 		memberInviteDays: row.member_invite_days,
-		defaultLocale: row.default_locale,
-		languages: row.languages.split(",") as ("en" | "he")[],
+		...offered(row.languages_offered, row.language_default),
 		compact: row.compact === 1,
 		weekStart: row.week_start,
 		texts: readTexts(row.texts),
@@ -457,21 +457,24 @@ admin.patch("/v1/admin/settings", async (c) => {
 	} = parsed.data;
 	// The default has to be one the library offers, whichever of the two changed.
 	const current = await c.env.DB.prepare(
-		"SELECT default_locale, languages, texts, centre_lat, centre_lng FROM communities WHERE id = ?",
+		"SELECT language_default, languages_offered, texts, centre_lat, centre_lng FROM communities WHERE id = ?",
 	)
 		.bind(who.communityId)
 		.first<{
-			default_locale: "en" | "he";
-			languages: string;
+			language_default: string;
+			languages_offered: string;
 			texts: string;
 			centre_lat: number;
 			centre_lng: number;
 		}>();
 	if (!current) return json(c, problem(404, "No such library"));
-	// Stored in one fixed order, as the column's check expects.
-	const offered = languages
-		? (["en", "he"] as const).filter((l) => languages.includes(l)).join(",")
-		: current.languages;
+	// What it offers now, of the languages built: one it stored and this code
+	// no longer builds is not kept. Stored in the order they are built.
+	const now = offered(current.languages_offered, current.language_default);
+	const offering = languages
+		? codes.filter((code) => languages.includes(code))
+		: now.languages;
+	const opensIn = defaultLocale ?? now.defaultLocale;
 	// A new centre: the point given, or the typed name placed near the old one.
 	const point = centre
 		? centre.lat !== undefined && centre.lng !== undefined
@@ -485,14 +488,14 @@ admin.patch("/v1/admin/settings", async (c) => {
 		: null;
 	if (centre && !point)
 		return json(c, problem(422, "Where is that?", "Try a postcode"));
-	if (!offered.split(",").includes(defaultLocale ?? current.default_locale))
+	if (!offering.includes(opensIn))
 		return json(
 			c,
 			problem(422, "The default language must be one the library offers"),
 		);
 	await c.env.DB.prepare(
-		`UPDATE communities SET name = ?, loan_days = ?, member_invites_open = ?, member_invite_days = ?, default_locale = COALESCE(?, default_locale),
-		       languages = ?, compact = COALESCE(?, compact), week_start = COALESCE(?, week_start), texts = COALESCE(?, texts),
+		`UPDATE communities SET name = ?, loan_days = ?, member_invites_open = ?, member_invite_days = ?, language_default = ?,
+		       languages_offered = ?, compact = COALESCE(?, compact), week_start = COALESCE(?, week_start), texts = COALESCE(?, texts),
 		       centre_lat = COALESCE(?, centre_lat), centre_lng = COALESCE(?, centre_lng),
 		       centre_label = COALESCE(?, centre_label), radius_m = COALESCE(?, radius_m),
 		       accent = CASE WHEN ? THEN ? ELSE accent END
@@ -503,8 +506,8 @@ admin.patch("/v1/admin/settings", async (c) => {
 			loanDays,
 			memberInvitesOpen,
 			memberInviteDays,
-			defaultLocale ?? null,
-			offered,
+			opensIn,
+			offering.join(","),
 			compact === undefined ? null : compact ? 1 : 0,
 			weekStart ?? null,
 			// Per language: words for a language left out of the change stay, so
@@ -1003,13 +1006,12 @@ admin.post("/v1/admin/invites/email", async (c) => {
 	if (existing) return json(c, problem(409, "Already a member"));
 
 	const about = await c.env.DB.prepare(
-		`SELECT co.name, co.default_locale, co.member_invite_days, co.type, m.display_name
+		`SELECT co.name, co.member_invite_days, co.type, m.display_name
 		   FROM communities co, members m WHERE co.id = ? AND m.id = ?`,
 	)
 		.bind(who.communityId, who.id)
 		.first<{
 			name: string;
-			default_locale: "en" | "he" | null;
 			member_invite_days: number | null;
 			type: LibraryType;
 			display_name: string;
@@ -1035,7 +1037,7 @@ admin.post("/v1/admin/invites/email", async (c) => {
 		kind: "invitation",
 		libraryType: about.type,
 		to: email,
-		locale: about.default_locale ?? "en",
+		locale: (await theLibrary(c.env)).defaultLocale,
 		url: `${c.env.APP_URL}/auth/callback?token=${encodeURIComponent(token)}`,
 		inviterName: about.display_name,
 		communityName: about.name,

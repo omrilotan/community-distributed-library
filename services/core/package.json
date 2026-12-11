@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@cdl/contracts": "*",
+    "@cdl/languages": "*",
     "hono": "^4.13.19"
   },
   "devDependencies": {

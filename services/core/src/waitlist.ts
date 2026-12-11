@@ -1,3 +1,4 @@
+import type { Locale } from "./library.ts";
 import { log } from "@cdl/contracts";
 import type { Env } from "./env.ts";
 import { tell } from "./notify.ts";
@@ -171,7 +172,7 @@ function queueHead(
 			id: string;
 			member_id: string;
 			email: string;
-			locale: "en" | "he";
+			locale: Locale;
 		}>();
 }
 
@@ -289,7 +290,7 @@ async function tellWishers(
 			copy.owner_id,
 			now() - WISHLIST_QUIET_DAYS * 86400,
 		)
-		.all<{ member_id: string; email: string; locale: "en" | "he" }>();
+		.all<{ member_id: string; email: string; locale: Locale }>();
 	if (!results.length) return;
 	// Stamped only if still quiet, and told only if stamped here: two passes
 	// at once must not tell the same reader twice.

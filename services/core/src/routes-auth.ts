@@ -34,7 +34,7 @@ import { denied, json, tooMany } from "./problem.ts";
 import { seals } from "./seal.ts";
 import { callerIp, take } from "./rate-limit.ts";
 import { areaName, resolvePlace } from "./places.ts";
-import { theLibrary } from "./library.ts";
+import { spoken, theLibrary } from "./library.ts";
 import { communityCentre } from "./routes-places.ts";
 import { unreadByLoan } from "./unread.ts";
 
@@ -140,7 +140,8 @@ auth.post("/v1/auth/magic-link", async (c) => {
 		const delivery = await c.env.NOTIFY.send({
 			kind: "magic_link",
 			to: email,
-			locale,
+			// The language of the page they asked from, while the library offers it.
+			locale: await spoken(c.env, locale),
 			url,
 			expiresInMinutes: MAGIC_LINK_MINUTES,
 			...(code ? { code } : {}),

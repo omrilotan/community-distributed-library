@@ -1,3 +1,4 @@
+import type { Locale } from "./library.ts";
 import { Hono } from "hono";
 import {
 	ContactRequest,
@@ -40,7 +41,7 @@ contact.post("/v1/contact", async (c) => {
 				"SELECT email, display_name, locale FROM members WHERE id = ?",
 			)
 				.bind(who.id)
-				.first<{ email: string; display_name: string; locale: "en" | "he" }>()
+				.first<{ email: string; display_name: string; locale: Locale }>()
 		: null;
 	const email = member?.email ?? parsed.data.email;
 	if (!email) {

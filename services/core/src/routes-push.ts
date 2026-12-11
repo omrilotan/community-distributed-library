@@ -1,3 +1,4 @@
+import type { Locale } from "./library.ts";
 import { Hono } from "hono";
 import { problem } from "@cdl/contracts";
 import type { Env } from "./env.ts";
@@ -99,7 +100,7 @@ push.post("/v1/me/push/test", async (c) => {
 			p256dh: string;
 			auth: string;
 			email: string;
-			locale: "en" | "he";
+			locale: Locale;
 		}>();
 	// The browser thinks it is subscribed; the library does not know it.
 	if (!row) return c.json({ sent: 0, known: false });
