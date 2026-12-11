@@ -44,6 +44,7 @@ describe("the about page as Markdown", () => {
 				about.open.body,
 				`${site}/connect`,
 				`${site}/terms.md`,
+				`${about.open.language[0]}[${about.open.language[1]}](https://github.com/omrilotan/community-distributed-library/blob/main/CONTRIBUTING.md#add-a-language)${about.open.language[2]}`,
 			])
 				expect(text).toContain(said);
 		});

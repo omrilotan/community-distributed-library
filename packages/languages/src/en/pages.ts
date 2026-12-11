@@ -151,6 +151,12 @@ export const pages = {
 			body: "Its software is open source and in the public domain. There is no company behind it, no advertising and no tracking, and nothing here is for sale. Anyone can read the code and check what it does, make it better, or open a library for their own street, and an AI assistant can set it up for them.",
 			code: "The code on GitHub",
 			start: "Start your own library",
+			// Around the link to the steps for adding a language.
+			language: [
+				"Missing your language? Translations are welcome: here is ",
+				"how to add a language",
+				".",
+			],
 		},
 	},
 	/** How to plug an assistant into the library, app by app. */

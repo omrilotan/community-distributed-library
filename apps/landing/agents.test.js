@@ -119,6 +119,37 @@ describe("what the site tells an agent", () => {
 		assert.ok(read("guide.md").includes(`${BLOB}${SKILL}`));
 	});
 
+	describe("the invitation to translate it, improve it or take it", () => {
+		const INVITATION =
+			"Open source and in the public domain: no permission and no credit needed. Translations, ideas and fixes are welcome. Want something this project will not build? Take the code and build it.";
+		// As a page's text reads once its line breaks are gone.
+		const flat = (text) => text.replace(/\s+/g, " ");
+
+		it('is under "Start one for your street"', () => {
+			const section = flat(read("index.html")).match(
+				/<section class="open" id="open">.*?<\/section>/,
+			)[0];
+			assert.ok(section.includes(INVITATION));
+		});
+
+		it("answers one of the front page's questions, once, and so is structured data", () => {
+			const answers = data(read("index.html"), "FAQPage").mainEntity.filter(
+				(question) => flat(question.acceptedAnswer.text).includes(INVITATION),
+			);
+			assert.equal(answers.length, 1);
+			assert.match(answers[0].name, /change it|translate/i);
+		});
+
+		it("is a bullet in llms.txt, and in the front page's Markdown", () => {
+			assert.ok(read("llms.txt").includes(`- ${INVITATION}`));
+			assert.ok(flat(read("index.md")).includes(INVITATION));
+		});
+
+		it("is not in the list of what an agent can use", () => {
+			assert.doesNotMatch(read(".well-known/ard.json"), /Translations/);
+		});
+	});
+
 	describe("whether a library suits a street (/open-a-library)", () => {
 		let questions;
 		before(() => {

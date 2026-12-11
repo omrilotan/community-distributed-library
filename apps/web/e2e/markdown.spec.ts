@@ -41,6 +41,10 @@ test.describe("Markdown for agents", () => {
 				expect(answer.text).toBe(llms);
 			}
 			expect(llms).toContain("/about.md");
+			// The invitation, in the words every other place uses.
+			expect(llms).toContain(
+				"Open source and in the public domain: no permission and no credit needed. Translations, ideas and fixes are welcome. Want something this project will not build? Take the code and build it.",
+			);
 		});
 
 		test("the reading pages are their own text, in English whatever the cookie says", async ({

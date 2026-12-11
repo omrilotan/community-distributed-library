@@ -63,6 +63,7 @@ export function aboutMarkdown({
 		`${open.home[0]}[${new URL(FRONT_DOOR).host}](${FRONT_DOOR})${open.home[1]}`,
 		open.body,
 		`[${open.code}](${REPOSITORY}) · [${open.start}](${FRONT_DOOR}/#open)`,
+		`${open.language[0]}[${open.language[1]}](${REPOSITORY}/blob/main/CONTRIBUTING.md#add-a-language)${open.language[2]}`,
 	]
 		.filter(Boolean)
 		.join("\n\n")

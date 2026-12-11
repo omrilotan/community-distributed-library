@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { pages, strings, type Locale } from "../../lib/i18n.ts";
 import { library, libraryWords } from "../../lib/library.ts";
 import { libraryType } from "../../lib/library-type.ts";
+import { ADD_A_LANGUAGE } from "../../lib/site.ts";
 
 /** The page's own words, in the language it opens in. */
 export async function generateMetadata() {
@@ -90,6 +91,11 @@ export default async function AboutPage() {
 					<a href={REPOSITORY}>{open.code}</a>
 					{" · "}
 					<a href={`${FRONT_DOOR}/#open`}>{open.start}</a>
+				</p>
+				<p>
+					{open.language[0]}
+					<a href={ADD_A_LANGUAGE}>{open.language[1]}</a>
+					{open.language[2]}
 				</p>
 			</section>
 		</main>

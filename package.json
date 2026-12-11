@@ -15,6 +15,7 @@
     "db:migrate": "wrangler d1 migrations apply cdl-core --local --persist-to .wrangler/state -c services/core/wrangler.jsonc && wrangler d1 migrations apply cdl-metadata --local --persist-to .wrangler/state -c services/metadata/wrangler.jsonc && wrangler d1 migrations apply cdl-convo --local --persist-to .wrangler/state -c services/convo/wrangler.jsonc",
     "db:seed": "wrangler d1 execute cdl-core --local --persist-to .wrangler/state -c services/core/wrangler.jsonc --file services/core/scripts/seed.sql",
     "db:seed:things": "wrangler d1 execute cdl-core --local --persist-to .wrangler/state -c services/core/wrangler.jsonc --file services/core/scripts/seed-things.sql",
+    "languages": "node packages/languages/report.ts",
     "library:books": "wrangler d1 execute cdl-core --local --persist-to .wrangler/state -c services/core/wrangler.jsonc --command \"UPDATE communities SET type = 'books'\"",
     "library:things": "wrangler d1 execute cdl-core --local --persist-to .wrangler/state -c services/core/wrangler.jsonc --command \"UPDATE communities SET type = 'things'\"",
     "types": "npm run types --workspaces --if-present",

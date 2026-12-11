@@ -17,4 +17,12 @@ test("the about page names the project's home, says the software is open and lin
 		"href",
 		"https://github.com/omrilotan/community-distributed-library",
 	);
+	// A reader whose language is not here is told how it gets here.
+	await expect(open).toContainText("Missing your language?");
+	await expect(
+		open.getByRole("link", { name: "how to add a language" }),
+	).toHaveAttribute(
+		"href",
+		"https://github.com/omrilotan/community-distributed-library/blob/main/CONTRIBUTING.md#add-a-language",
+	);
 });

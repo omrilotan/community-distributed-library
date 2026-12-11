@@ -19,3 +19,4 @@ Open source, and everyone's
 This library is part of Community Distributed Library. The project's home is community-distributed-library.com.
 Its software is open source and in the public domain. There is no company behind it, no advertising and no tracking, and nothing here is for sale. Anyone can read the code and check what it does, make it better, or open a library for their own street, and an AI assistant can set it up for them.
 The code on GitHub · Start your own library
+Missing your language? Translations are welcome: here is how to add a language.

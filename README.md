@@ -59,7 +59,9 @@ Every library runs the same code, so a fix here reaches every street that runs o
   message text or search terms.
 - **Books or things.** A library lends either books or things (tools, games, camping gear), with
   its own words for each (`packages/contracts/src/library-types.ts`).
-- **Two languages.** English and Hebrew, chosen per library. One layout serves both directions.
+- **Any language.** English and Hebrew today, chosen per library; a language is a folder of
+  words, and [adding one](CONTRIBUTING.md#add-a-language) needs no other change. One layout serves
+  both directions.
 
 <details>
 <summary><strong>Under the hood</strong>: notifications, scheduled work, backups, images, places</summary>
@@ -163,6 +165,20 @@ Every change to what a library does ships with an expectation, a check productio
 rules are in [AGENTS.md](AGENTS.md#expectations), the record in
 [docs/expectations.md](docs/expectations.md).
 
+## Yours to take
+
+Open source and in the public domain: no permission and no credit needed. Translations, ideas and
+fixes are welcome. Want something this project will not build? Take the code and build it.
+
+- **A translation:** [add a language](CONTRIBUTING.md#add-a-language), a few words at a time, or
+  [open an issue](https://github.com/omrilotan/community-distributed-library/issues/new?template=translation.md)
+  with the words. `npm run languages` shows how far each language is.
+- **An idea or a fix:** [open an issue](https://github.com/omrilotan/community-distributed-library/issues/new?template=suggestion.md),
+  or send a pull request ([CONTRIBUTING.md](CONTRIBUTING.md)).
+- **Something else entirely:** fork it. A fork keeps whichever languages and features it wants.
+
 ## License
 
-Released into the public domain under [the Unlicense](LICENSE).
+Released into the public domain under [the Unlicense](LICENSE). It covers this project's own
+work. The fonts it uses (Heebo and Outfit, SIL Open Font License) and the icons (Phosphor, MIT)
+keep their own licences.

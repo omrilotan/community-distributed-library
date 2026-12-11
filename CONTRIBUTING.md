@@ -65,7 +65,7 @@ The code follows a few habits. Please keep to them; CI checks most of them.
 | Habit                     | What it means                                                                                                                                                                                                                                                                                                     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Types hold**            | Run `npm run typecheck`. Unused imports and locals are errors.                                                                                                                                                                                                                                                    |
-| **Both languages**        | Every word a member reads on a page is in `packages/languages/src/<language>/`, in English and Hebrew: `web.ts`, `things.ts` for what a library of things says differently, `pages.ts` for the long pages, `emails.ts` for emails and notifications. The type check fails when Hebrew lacks a string English has. |
+| **Every language**        | Every word a member reads on a page is in `packages/languages/src/<language>/`, in English and Hebrew: `web.ts`, `things.ts` for what a library of things says differently, `pages.ts` for the long pages, `emails.ts` for emails and notifications. The type check fails when Hebrew lacks a string English has. |
 | **Direction-free CSS**    | Logical properties only (`margin-inline-start`, not `margin-left`), so Hebrew and English share one layout. See [frontend conventions](packages/design/frontend-conventions.md).                                                                                                                                  |
 | **Works without scripts** | Filters are links and actions are forms. Scripts only make things quicker; nothing needs one.                                                                                                                                                                                                                     |
 | **Core decides**          | `services/core` is the system of record and its `/v1` API the only way in. The web app and the MCP server call it; the shapes live in `packages/contracts`.                                                                                                                                                       |
@@ -117,6 +117,85 @@ like) are for changes an agent made.
 Run `npm run format` once more, then open a pull request against `main`. Say what it changes and
 why, and add screenshots for anything on screen. CI must be green. Somebody will read it, and may
 ask for changes, usually about words: they are the part members see.
+
+## Add a language
+
+A language is a folder of words. English is the reference. Whatever a language has not translated
+yet is said in English, so a language can start with a handful of words and grow. An assistant
+can follow these steps as well as a person can.
+
+1. **Make the folder** `packages/languages/src/<code>/`, where `<code>` is the language's code
+   (`fr`, `ar`, `pt-BR`), with three files.
+
+   `meta.ts`: the language's name in itself, the way it reads, and its script (`"latin"`,
+   `"hebrew"`, or `"other"`, which is shown in the reader's own fonts).
+
+   ```ts
+   import type { Meta } from "../en/meta.ts";
+
+   export const meta: Meta = { name: "Français", dir: "ltr", script: "latin" };
+   ```
+
+   `web.ts`: the words of the pages. Start with a few; copy each entry from `en/web.ts` and
+   translate it.
+
+   ```ts
+   import type { Loose } from "../define.ts";
+   import type { Web } from "../en/web.ts";
+
+   export const web: Loose<Web> = {
+     about: "À propos",
+     menu: "Menu",
+   };
+   ```
+
+   `index.ts`: what the folder holds.
+
+   ```ts
+   export { meta } from "./meta.ts";
+   export { web } from "./web.ts";
+   ```
+
+2. **List it.** In `packages/languages/src/index.ts`, import the folder
+   (`import * as fr from "./fr/index.ts";`) and add it under `partial` (`partial: { fr }`). In
+   `packages/languages/src/codes.ts`, add its code to `codes`. A test fails when the two differ.
+
+3. **See what is left:** `npm run languages` prints, for every language, how much is translated
+   and each string that is missing.
+
+4. **Translate, in any order.** Each further file is typed the same way and gets its own line in
+   your `index.ts`:
+
+   | File        | What it holds                                          | Type                     |
+   | ----------- | ------------------------------------------------------ | ------------------------ |
+   | `web.ts`    | Every page's words                                     | `Loose<Web>`             |
+   | `things.ts` | What a library of things says differently              | `Loose<Things>`          |
+   | `pages.ts`  | The long pages (about, terms, privacy): each one whole | `Partial<Pages>`         |
+   | `emails.ts` | Emails and notifications: each message whole           | `Partial<Emails>`        |
+   | `tags.ts`   | The names of the tags every library starts with        | `Record<string, string>` |
+
+   A sentence that takes a name or a number is a function: copy it whole and translate the words
+   inside. Keep sentences plain and short, and speak to everyone: where the language marks
+   gender, choose the form that leaves nobody out.
+
+5. **Check it.** `npm run typecheck`, then `npm t`. The first run writes the language's record
+   files (`apps/web/lib/__records__/*.<code>.json` and
+   `services/notify/src/__records__/emails.<code>.json`): commit them with the words. After a
+   later change of wording, record it again: `npm t -w @cdl/web -- strings-record -u`,
+   `npm t -w @cdl/web -- pages-record -u`, `npm t -w @cdl/notify -- emails-record -u`.
+
+6. **Look at it.** `npm run dev`, sign in as `dana@example.com`, tick the language in the admin's
+   settings, and switch to it from the menu. A right-to-left language needs nothing more than
+   `dir: "rtl"`: the layout follows.
+
+7. **When every string is there,** move the language from `partial` to `complete` in `index.ts`
+   and type its files as `Web`, `Things`, `Pages` and `Emails`, as `he/` does. From then on the
+   type check fails when it lacks a string English has.
+
+A library's admin chooses which of the built languages their library offers, so a new language
+reaches nobody until an admin ticks it.
+
+No time for the files? Open an issue with the translations and somebody will put them in.
 
 ## Run your own library
 

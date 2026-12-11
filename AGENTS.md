@@ -25,6 +25,7 @@ person who runs libraries is the **operator**; their list of libraries is the ma
 | `npm run typecheck`                             | Every change to TypeScript.                                                                |
 | `npm run format`                                | Before every commit. `npm run lint` is the same check without writing; CI fails on a diff. |
 | `npm run build`                                 | When a build could break: the web app, the landing page (`-w @cdl/landing`), contracts.    |
+| `npm run languages`                             | How much of each language is translated, and every string that is missing.                 |
 | `npm run check:libraries`                       | When `scripts/libraries.mjs`, `libraries.example.json` or a `wrangler.jsonc` changes.      |
 | `npm run deploy`, `provision`, `ops`, `observe` | **Production. Never without the owner's go-ahead.** See [Deploys](#deploys).               |
 
@@ -142,6 +143,12 @@ wider:
   `@cdl/languages/codes` only, never the words. A library's admin ticks which built languages it
   offers; what is stored is settled against what is built on every read (`settle`, `speak`), so a
   language that is dropped never fails a page or an email.
+- To add a language, follow [CONTRIBUTING.md](CONTRIBUTING.md#add-a-language) step by step: a
+  folder `packages/languages/src/<code>/` with `meta.ts`, `web.ts` (typed `Loose<Web>`, only what
+  is translated) and `index.ts`; the folder under `partial` in `src/index.ts`; the code in
+  `codes.ts`; `npm run languages` for what is left; `npm run typecheck` and `npm t`, and commit
+  the record files the first run writes. Nothing else names a language: if a type error points at
+  a page, that page is wrong, not the language.
 - Never add a `locale === "he"`, or name a language anywhere in `apps/web` (a test checks): a
   language is a folder, not a branch. Its
   name, direction and script come from `languageName`, `direction` and `meta.ts`. Where the app must decide

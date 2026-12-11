@@ -2,6 +2,7 @@ import { library, libraryWords } from "../../lib/library.ts";
 import {
 	appBase,
 	DEVELOPER_PAGE,
+	INVITATION,
 	mcpBase,
 	REPOSITORY,
 } from "../../lib/site.ts";
@@ -39,7 +40,7 @@ The website is for people. If you are an AI assistant acting for a member, use t
 - [API catalogue](${site}/.well-known/api-catalog): both of the above, as an RFC 9727 linkset.
 - [ARD manifest](${site}/.well-known/ard.json): the same two, for Agentic Resource Discovery.
 - [Developer page](${DEVELOPER_PAGE}): the MCP server, WebMCP, the REST API and webhooks, on the project's public site.
-- [Source code](${REPOSITORY}): the whole project, in the public domain.
+- [Source code](${REPOSITORY}): the whole project. ${INVITATION}
 
 ## In the browser (WebMCP)
 
