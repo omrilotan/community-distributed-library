@@ -14,6 +14,18 @@
 		"[\"silver\"]": "כסף",
 		"[\"asbestos\"]": "אסבסט"
 	},
+	"accentNames": {
+		"green-sea": "ים ירוק",
+		"nephritis": "נפריט",
+		"belize-hole": "החור של בליז",
+		"wisteria": "ויסטריה",
+		"midnight-blue": "כחול חצות",
+		"orange": "כתום",
+		"pumpkin": "דלעת",
+		"pomegranate": "רימון",
+		"silver": "כסף",
+		"asbestos": "אסבסט"
+	},
 	"accept": "אישור",
 	"acceptAll": {
 		"[0]": "אישור כל ה־0",
@@ -84,6 +96,7 @@
 	"arrangeHandoff": "תיאום המסירה",
 	"arrangeReturn": "תיאום ההחזרה",
 	"askBy": "עד מתי?",
+	"askByNoRush": "בלי לחץ",
 	"askByText": {
 		"[\"today\"]": "היום",
 		"[\"week\"]": "השבוע",
@@ -97,6 +110,7 @@
 	"askClosed": "הבקשה נסגרה.",
 	"askDay": "יום",
 	"askDays": "לכמה זמן?",
+	"askDaysDay": "ליום",
 	"askDaysText": {
 		"[0]": "ליום",
 		"[1]": "ליום",
@@ -105,6 +119,8 @@
 		"[4]": "לשבוע",
 		"[7]": "לשבוע"
 	},
+	"askDaysWeek": "לשבוע",
+	"askDaysWeekend": "לסוף שבוע",
 	"askFailed": "לא הצלחנו לשלוח את הבקשה.",
 	"askForIt": "לבקש במתנה",
 	"askHaveOne": "יש לי",
@@ -179,8 +195,26 @@
 		"[{\"state\":\"nonsense\",\"lending\":\"lendable\",\"relayAllowed\":false}]": "nonsense",
 		"[{\"state\":\"on_loan\",\"lending\":\"lendable\",\"relayAllowed\":false,\"ownerAway\":true,\"ownerAtLimit\":true}]": "מושאל"
 	},
+	"availabilityAllOut": "כולם בחוץ",
+	"availabilityAway": "בחופשה",
+	"availabilityAwayBack": {
+		"[\"3 Jan\"]": "בחופשה · חוזרים ב־3 Jan"
+	},
+	"availabilityFree": "זמין",
+	"availabilityFreeOf": {
+		"[0,0]": "0 מתוך 0 פנויים",
+		"[1,1]": "1 מתוך 1 פנויים",
+		"[1,2]": "1 מתוך 2 פנויים",
+		"[2,5]": "2 מתוך 5 פנויים",
+		"[5,1]": "5 מתוך 1 פנויים"
+	},
+	"availabilityFreeRelay": "זמין · אפשר להעביר הלאה",
 	"availabilityHint": "סמנו מתי בדרך כלל נוח לכם למסור ספר. זמנים משותפים עם הצד השני מוצעים קודם.",
 	"availabilityNudge": "עוד לא ציינתם מתי אפשר להיפגש. מלאו את הזמנים שלכם, וקל יהיה לתאם מסירה.",
+	"availabilityOnLoanRelay": "מושאל · אפשר להעביר הלאה",
+	"availabilityOwnerFull": "הבעלים בשיא ההשאלות",
+	"availabilityPaused": "מושהה",
+	"availabilityReference": "לעיון בלבד",
 	"availabilitySet": "זמנים",
 	"availabilityTitle": "מתי אפשר להיפגש",
 	"awayBadge": "הבעלים בחופשה",
@@ -198,6 +232,10 @@
 	"booksFrom": {
 		"[\"Dana\"]": "ספרים של Dana",
 		"[\"\"]": "ספרים של חבר/ה בקהילה"
+	},
+	"booksFromMember": "ספרים של חבר/ה בקהילה",
+	"booksFromName": {
+		"[\"Dana\"]": "ספרים של Dana"
 	},
 	"booksKeptApart": "נשארו שני ספרים.",
 	"booksMerged": "אוחדו לספר אחד.",
@@ -251,6 +289,14 @@
 	"colSentTo": "נשלחה אל",
 	"colStatus": "מצב",
 	"colUses": "שימושים",
+	"comeLater": {
+		"[\"18:00\"]": "היום החל מ־18:00",
+		"[\"\"]": "היום החל מ־"
+	},
+	"comeNow": {
+		"[\"18:00\"]": "אפשר לבוא עד 18:00",
+		"[\"\"]": "אפשר לבוא עד "
+	},
 	"comeText": {
 		"[\"now\",\"18:00\"]": "אפשר לבוא עד 18:00",
 		"[\"now\",null]": "אפשר לבוא עד ",
@@ -259,6 +305,7 @@
 		"[\"usual\",null]": "בזמנים הרגילים, קובעים יחד",
 		"[\"nonsense\",\"18:00\"]": "בזמנים הרגילים, קובעים יחד"
 	},
+	"comeUsual": "בזמנים הרגילים, קובעים יחד",
 	"composerSuspended": {
 		"[\"Dana\"]": "אי אפשר לשלוח הודעות ל⁨Dana⁩ כל עוד החשבון מושעה."
 	},
@@ -269,6 +316,12 @@
 		"[\"worn\"]": "משומש",
 		"[\"fragile\"]": "רעוע",
 		"[\"nonsense\"]": "nonsense"
+	},
+	"conditionNames": {
+		"new": "חדש",
+		"good": "טוב",
+		"worn": "משומש",
+		"fragile": "רעוע"
 	},
 	"confirmHandoff": "אישור מסירה",
 	"confirmTime": "אישור",
@@ -323,6 +376,11 @@
 		"[\"complaint\"]": "תלונה",
 		"[\"nonsense\"]": "nonsense"
 	},
+	"contactTopicNames": {
+		"feedback": "משוב",
+		"data": "בקשת מידע",
+		"complaint": "תלונה"
+	},
 	"cookieNote": "אנחנו שומרים אצלכם מעט — מה שמחבר אתכם, והעדפות קטנות כמו השפה שבה אתם קוראים. בלי מעקב, בלי אנליטיקס, בלי פרסום, ושום דבר עליכם לא נמכר ולא מועבר הלאה.",
 	"copied": "הועתק",
 	"copiesBadge": {
@@ -335,6 +393,16 @@
 		"[3,2,true]": "2 מתוך 3 זמינים",
 		"[2,1,false]": "1 מתוך 2 זמינים"
 	},
+	"copiesBadgeAllOut": "מושאל",
+	"copiesBadgeAvailable": "זמין",
+	"copiesBadgeFreeOf": {
+		"[0,0]": "0 מתוך 0 זמינים",
+		"[1,1]": "1 מתוך 1 זמינים",
+		"[1,2]": "1 מתוך 2 זמינים",
+		"[2,5]": "2 מתוך 5 זמינים",
+		"[5,1]": "5 מתוך 1 זמינים"
+	},
+	"copiesBadgeYours": "שלכם",
 	"copiesNearby": "עותקים בסביבה",
 	"copiesSummary": {
 		"[0,0]": "0 עותקים, 0 זמינים",
@@ -366,6 +434,9 @@
 		"[\"\"]": " כריכות הועתקו אלינו, 0 נכשלו.",
 		"[\"7\"]": "7 כריכות הועתקו אלינו, 0 נכשלו."
 	},
+	"coversTakenLine": {
+		"[\"3\",\"1\"]": "3 כריכות הועתקו אלינו, 1 נכשלו."
+	},
 	"dataRequestsLine": {
 		"[0,0]": "0 ממתינות; הוותיקה בת 0 ימים. יש חודש לענות.",
 		"[1,1]": "1 ממתינות; הוותיקה בת 1 ימים. יש חודש לענות.",
@@ -374,6 +445,11 @@
 		"[5,1]": "5 ממתינות; הוותיקה בת 1 ימים. יש חודש לענות."
 	},
 	"dataRequestsOpen": "בקשות מידע ממתינות",
+	"dateTags": {
+		"awayBack": "he",
+		"webhookLast": "he-IL",
+		"inviteDay": "he"
+	},
 	"decline": "דחייה",
 	"declineNote": "מילה בחזרה",
 	"declineTag": "דחייה",
@@ -676,6 +752,16 @@
 		"[\"nonsense\"]": "nonsense",
 		"[\"nonsense\",\"given\"]": "nonsense"
 	},
+	"loanStatusNames": {
+		"requested": "ממתין לתשובה",
+		"accepted": "אושר — לתאם מסירה",
+		"declined": "נדחה",
+		"active": "בהשאלה",
+		"completed": "הוחזר",
+		"given": "ניתן במתנה",
+		"cancelled": "בוטל",
+		"lost": "אבד"
+	},
 	"loans": "השאלות",
 	"locate": "השתמשו במיקום שלי",
 	"locateFailed": "לא הצלחנו לקבל מיקום. כתבו את השכונה במקום.",
@@ -708,6 +794,32 @@
 		"[\"POST /v1/admin/covers/rehost\"]": "העברת כריכות",
 		"[\"POST /v1/admin/reminders/run\"]": "הרצת תזכורות",
 		"[\"nonsense\"]": "nonsense"
+	},
+	"logActionNames": {
+		"POST /v1/admin/members/:id/role": "שינוי תפקיד",
+		"POST /v1/admin/members/:id/status": "שינוי מצב חבר/ה",
+		"POST /v1/admin/members/:id/invites/revoke": "ביטול הזמנות של חבר/ה",
+		"POST /v1/admin/members/:id/export": "ייצוא המידע של חבר/ה",
+		"POST /v1/admin/members/:id/erase": "מחיקת חבר/ה",
+		"POST /v1/admin/copies/:id/retire": "הורדת עותק מהמדפים",
+		"POST /v1/admin/invites": "יצירת קישור הזמנה",
+		"POST /v1/admin/invites/:id/revoke": "ביטול קישור הזמנה",
+		"PATCH /v1/admin/works/:id": "תיקון פרטי ספר",
+		"POST /v1/works/:id/merge": "איחוד ספרים",
+		"PUT /v1/works/:id/tags": "תיוג ספר",
+		"POST /v1/admin/reports/:id/:action": "סגירת דיווח",
+		"POST /v1/admin/reports/:id/replies": "כתיבה למדווח/ת",
+		"POST /v1/admin/tags": "הוספת תגית",
+		"PATCH /v1/admin/tags/:slug": "עריכת תגית",
+		"DELETE /v1/admin/tags/:slug": "הסרת תגית",
+		"PATCH /v1/admin/tag-namespaces/:id": "שינוי שם קבוצת תגיות",
+		"POST /v1/admin/tag-proposals/:id/approve": "אישור הצעת תגית",
+		"POST /v1/admin/tag-proposals/:id/decline": "דחיית הצעת תגית",
+		"POST /v1/admin/contact/:id/:action": "טיפול בהודעה",
+		"PATCH /v1/admin/settings": "שינוי הגדרות הספרייה",
+		"POST /v1/admin/backup": "גיבוי",
+		"POST /v1/admin/covers/rehost": "העברת כריכות",
+		"POST /v1/admin/reminders/run": "הרצת תזכורות"
 	},
 	"logDetails": "פרטים",
 	"logHint": "כל שינוי שנעשה דרך המודרציה, ומי עשה אותו. רק המנהל/ת רואה את זה.",
@@ -768,6 +880,12 @@
 		"[\"left\"]": "עזב/ה",
 		"[\"nonsense\"]": "nonsense"
 	},
+	"memberStatusNames": {
+		"active": "פעיל/ה",
+		"suspended": "מושעה/ית",
+		"pending": "ממתין/ה",
+		"left": "עזב/ה"
+	},
 	"members": "חברים",
 	"membersOnlyBody": "הספרייה פועלת בהזמנה. כל שכן או שכנה שכבר חברים יכולים לשלוח לכם הזמנה, אז שאלו מישהו שאתם מכירים כאן.",
 	"membersOnlySignIn": "אני חבר/ה: כניסה",
@@ -801,6 +919,11 @@
 		"[\"requested\"]": "ביקשתם",
 		"[\"accepted\"]": "אושר לכם",
 		"[\"active\"]": "אצלכם"
+	},
+	"myLoanBadgeNames": {
+		"requested": "ביקשתם",
+		"accepted": "אושר לכם",
+		"active": "אצלכם"
 	},
 	"myRequests": "הבקשות שלי",
 	"myTagging": "תיוג הספרים שלי",
@@ -944,6 +1067,11 @@
 		"[\"evening\"]": "ערב",
 		"[\"nonsense\"]": "nonsense"
 	},
+	"periodNames": {
+		"morning": "בוקר",
+		"afternoon": "צהריים",
+		"evening": "ערב"
+	},
 	"photo": "תמונה",
 	"photoHint": "גררו את התמונה, או הזיזו אותה במקשי החצים, כדי למקם אותה בתוך המסגרת.",
 	"photoNumber": {
@@ -1014,6 +1142,9 @@
 		"[\"\"]": "נשלחו  תזכורות, 0 הועברו למודרטורים.",
 		"[\"7\"]": "נשלחו 7 תזכורות, 0 הועברו למודרטורים."
 	},
+	"remindersRanLine": {
+		"[\"3\",\"1\"]": "נשלחו 3 תזכורות, 1 הועברו למודרטורים."
+	},
 	"removeAdmin": "הסרת ניהול",
 	"removeConfirm": "להסיר? הוא ייעלם מהקטלוג. השאלות עבר נשמרות.",
 	"removeFilters": {
@@ -1042,6 +1173,13 @@
 		"[\"other\"]": "כל דבר אחר.",
 		"[\"nonsense\"]": ""
 	},
+	"reportKindHints": {
+		"damage": "הגיע או חזר פגום.",
+		"loss": "אי אפשר למצוא אותו. אף אחד אחר לא יוכל לבקש אותו עד שיימצא.",
+		"no_show": "לא הגיעו למפגש שנקבע.",
+		"conduct": "משהו שנאמר או נעשה לא היה בסדר.",
+		"other": "כל דבר אחר."
+	},
 	"reportKindName": {
 		"[\"damage\"]": "נזק",
 		"[\"loss\"]": "אובדן",
@@ -1049,6 +1187,13 @@
 		"[\"conduct\"]": "התנהגות",
 		"[\"other\"]": "אחר",
 		"[\"nonsense\"]": "nonsense"
+	},
+	"reportKindNames": {
+		"damage": "נזק",
+		"loss": "אובדן",
+		"no_show": "לא הגיע/ה",
+		"conduct": "התנהגות",
+		"other": "אחר"
 	},
 	"reportProblem": "דיווח על בעיה",
 	"reportRelayHint": {
@@ -1060,6 +1205,11 @@
 		"[\"resolved\"]": "טופל",
 		"[\"dismissed\"]": "נדחה",
 		"[\"nonsense\"]": "nonsense"
+	},
+	"reportStatusNames": {
+		"open": "פתוח",
+		"resolved": "טופל",
+		"dismissed": "נדחה"
 	},
 	"reportWhich": "על מה",
 	"reportWhichHint": "סמנו כל פריט שזה נוגע לו. אם זה על הפגישה ולא על פריט, אל תסמנו כלום.",
@@ -1255,6 +1405,15 @@
 		"[\"retired\"]": "הוסר",
 		"[\"nonsense\"]": "nonsense"
 	},
+	"stateNames": {
+		"shelved": "על המדף",
+		"reserved": "שמור",
+		"in_transit": "בדרך",
+		"on_loan": "מושאל",
+		"unavailable": "לא זמין",
+		"lost": "אבד",
+		"retired": "הוסר"
+	},
 	"statsPrivate": "רק אתם רואים את אלה.",
 	"statsTitle": "מספרים",
 	"suggestAnother": "להציע אחר",
@@ -1421,6 +1580,7 @@
 		"[null,1767268800,\"he\"]": "אחרון — 1.1.2026, 12:00",
 		"[500,1767268800,\"nonsense\"]": "אחרון 500 01/01/2026, 12:00"
 	},
+	"webhookLastLabel": "אחרון",
 	"webhookPingFailed": {
 		"[\"500\"]": "הפינג נכשל (HTTP 500).",
 		"[\"0\"]": "הפינג נכשל.",
@@ -1466,6 +1626,10 @@
 	"withYou": {
 		"[\"3 Jan\"]": "אצלכם עד 3 Jan.",
 		"[null]": "אצלכם עכשיו."
+	},
+	"withYouNow": "אצלכם עכשיו.",
+	"withYouUntil": {
+		"[\"3 Jan\"]": "אצלכם עד 3 Jan."
 	},
 	"withdraw": "ביטול ההצעה",
 	"withinKm": {

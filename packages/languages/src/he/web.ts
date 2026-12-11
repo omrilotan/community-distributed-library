@@ -1,5 +1,7 @@
 import type { Web } from "../en/web.ts";
 
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+
 /** Every word of the web app, in Hebrew. */
 export const web: Web = {
 	appShort: "ספרייה",
@@ -891,4 +893,336 @@ export const web: Web = {
 	decline: "דחייה",
 	cancel: "ביטול",
 	loanActionFailed: "הפעולה לא הצליחה. נסו שוב.",
+	conditionNames: { new: "חדש", good: "טוב", worn: "משומש", fragile: "רעוע" },
+	stateNames: {
+		shelved: "על המדף",
+		reserved: "שמור",
+		in_transit: "בדרך",
+		on_loan: "מושאל",
+		unavailable: "לא זמין",
+		lost: "אבד",
+		retired: "הוסר",
+	},
+	loanStatusNames: {
+		requested: "ממתין לתשובה",
+		accepted: "אושר — לתאם מסירה",
+		declined: "נדחה",
+		active: "בהשאלה",
+		completed: "הוחזר",
+		given: "ניתן במתנה",
+		cancelled: "בוטל",
+		lost: "אבד",
+	},
+	availabilityAway: "בחופשה",
+	availabilityAwayBack: (back: string) => `בחופשה · חוזרים ב־${back}`,
+	availabilityOwnerFull: "הבעלים בשיא ההשאלות",
+	availabilityAllOut: "כולם בחוץ",
+	availabilityFreeOf: (free: number, quantity: number) =>
+		`${free} מתוך ${quantity} פנויים`,
+	availabilityFreeRelay: "זמין · אפשר להעביר הלאה",
+	availabilityFree: "זמין",
+	availabilityReference: "לעיון בלבד",
+	availabilityPaused: "מושהה",
+	availabilityOnLoanRelay: "מושאל · אפשר להעביר הלאה",
+	onLoanFor: (d: number) => `יום ${d + 1}`,
+	dueIn: (d: number) => `להחזרה בעוד ${d} ${plural(d, "יום", "ימים")}`,
+	overdueBy: (d: number) => `באיחור של ${d} ${plural(d, "יום", "ימים")}`,
+	unansweredFor: (d: number) => `ללא מענה ${d} ${plural(d, "יום", "ימים")}`,
+	counterpartSuspended: (name: string) => `החשבון של \u2068${name}\u2069 מושעה`,
+	counterpartSuspendedBody: (name: string) =>
+		`המודרטורים של הספרייה השעו את החשבון של \u2068${name}\u2069, ולכן הודעות ותזכורות כבר לא מגיעות אליו. כדי להסדיר את ההשאלה, להחזיר או לקבל את הספר או כל דבר אחר, כתבו למודרטורים.`,
+	composerSuspended: (name: string) =>
+		`אי אפשר לשלוח הודעות ל\u2068${name}\u2069 כל עוד החשבון מושעה.`,
+	externalSite: (host: string) => `באתר חיצוני: ${host}`,
+	setOf: (n: number) => `סט של ${n}`,
+	partOfSet: (n: number, of: number) => `${n} מתוך ${of}`,
+	meetingDetails: (when: string) => `${when} · פרטים`,
+	acceptAll: (n: number) => `אישור כל ה־${n}`,
+	markAllHanded: (n: number) => `סימון: כל ה־${n} נמסרו`,
+	markAllReturned: (n: number) => `סימון: כל ה־${n} הוחזרו`,
+	moreAll: (name: string) => `כל מה ש\u2068${name}\u2069 משאילים`,
+	moreFrom: (name: string) => `עוד אצל \u2068${name}\u2069`,
+	howManyAsk: (free: number) => `כמה (עד ${free})`,
+	reportRelayHint: (owner: string) =>
+		`הספר הזה עבר אליכם מהקורא/ת הקודם/ת. דיווח על נזק יגיע גם ל${owner}, הבעלים, שלא היו במסירה.`,
+	contactAsYou: (email: string) => `נשיב לכתובת ${email}.`,
+	awayShelf: (date: string) =>
+		`אתם בחופשה עד ${date}. אי אפשר לבקש את הספרים שלכם עד אז.`,
+	remindersRanLine: (sent: string, escalated: string) =>
+		`נשלחו ${sent} תזכורות, ${escalated} הועברו למודרטורים.`,
+	coversTakenLine: (taken: string, failed: string) =>
+		`${taken} כריכות הועתקו אלינו, ${failed} נכשלו.`,
+	connectedOn: (date: string) => `חובר ב־${date}`,
+	lastUsed: (date: string) => `שימוש אחרון ${date}`,
+	periodNames: {
+		morning: "בוקר",
+		afternoon: "צהריים",
+		evening: "ערב",
+	},
+	heldFor: (until: string) => `שמור לחבר/ה מהרשימה עד ${until}`,
+	offerHeld: (until: string) => `עותק שמור לכם עד ${until}.`,
+	waitlistPosition: (n: number) => `מקום ${n} בתור`,
+	relayVia: (name: string) => `מסירה מ־\u2068${name}\u2069`,
+	photoNumber: (n: number) => `תמונה ${n}`,
+	/** The suggested colours' names, as Flat UI gives them in English. */
+	accentNames: {
+		"green-sea": "ים ירוק",
+		nephritis: "נפריט",
+		"belize-hole": "החור של בליז",
+		wisteria: "ויסטריה",
+		"midnight-blue": "כחול חצות",
+		orange: "כתום",
+		pumpkin: "דלעת",
+		pomegranate: "רימון",
+		silver: "כסף",
+		asbestos: "אסבסט",
+	},
+	/** Things to say to an assistant, for the top of the connect page. */
+	connectExamples: [
+		"להוסיף למדף שלי את הספרים שבתמונה",
+		"אילו ספרים שלי מושאלים עכשיו, ומתי הם חוזרים?",
+		"למישהו בסביבה יש את „ההוביט”? לבקש אותו בשבילי",
+		"אני בחופשה עד ה־20: שאף אחד לא יבקש את הספרים שלי עד אז",
+	],
+	/** What a connected assistant can and cannot do, for the connect page. */
+	assistantCan: [
+		"לחפש בקטלוג ולראות מה זמין לידכם",
+		"לרשום ספרים משלכם, כולל צילום כריכה",
+		"לבקש ספר, לאשר או לדחות בקשות, לשלוח הודעות בהשאלה",
+		"להזכיר בעדינות (פעם ביום)",
+		"למודרטורים: לתקן כל ספר ואת הכריכה שלו, ולנהל את אוצר התגיות",
+		"למנהלי הספרייה: לבדוק שהספרייה עובדת, לראות אם הגיבויים והתזכורות רצו, לברר למה מישהו לא קיבל הודעה, ולראות את מספרי השבוע",
+	],
+	assistantCannot: [
+		"לסמן מסירה או החזרה, זה נעשה ביד",
+		"לראות כתובות או אימיילים של חברים אחרים",
+	],
+	memberStatusNames: {
+		active: "פעיל/ה",
+		suspended: "מושעה/ית",
+		pending: "ממתין/ה",
+		left: "עזב/ה",
+	},
+	/** Who has the book from whom, in words: an arrow does not turn in Hebrew. */
+	loanParties: (borrower: string, lender: string) =>
+		`\u2068${borrower}\u2069 שואל/ת מ־\u2068${lender}\u2069`,
+	relayHandover: (holder: string, borrower: string) =>
+		`⁨${holder}⁩ מעביר/ה ישירות ל־⁨${borrower}⁩, ושניהם קובעים ביניהם מתי.`,
+	webhooksReplay: (url: string) =>
+		`החמצתם משהו? ${url} מחזיר את האירועים מאז מזהה נתון.`,
+	webhookPingFailed: (code: string) =>
+		`הפינג נכשל${code && code !== "0" ? ` (HTTP ${code})` : ""}.`,
+	webhookLastLabel: "אחרון",
+	addedCount: (n: number) => `${n} נוספו הפעם`,
+	addedCopy: (title: string) => `«${title}» נוסף למדף שלך.`,
+	waitingCount: (n: number) => `${n} ${plural(n, "שכן/ה מחכה", "שכנים מחכים")}`,
+	askByNoRush: "בלי לחץ",
+	askDaysDay: "ליום",
+	askDaysWeekend: "לסוף שבוע",
+	askDaysWeek: "לשבוע",
+	askOffersCount: (n: number) =>
+		n === 1 ? "לשכן/ה אחד/ת יש" : `ל־${n} שכנים יש`,
+	offerWhen: (name: string) => `מתי ⁨${name}⁩ יכול/ה לבוא?`,
+	offerPrivacy: (name: string) =>
+		`⁨${name}⁩ רואה לאן לבוא רק אחרי שלקח/ה את ההצעה. ההצעה לא מוסיפה דבר למדף שלכם.`,
+	offerSent: (name: string) => `הוצע. נודיע לכם אם ⁨${name}⁩ לוקח/ת.`,
+	offerTo: (name: string) => `הוצע ל⁨${name}⁩`,
+	comeNow: (time: string) => `אפשר לבוא עד ${time}`,
+	comeLater: (time: string) => `היום החל מ־${time}`,
+	comeUsual: "בזמנים הרגילים, קובעים יחד",
+	askedFor: (what: string) => `התבקש: ⁨${what}⁩`,
+	keepTitle: (name: string) => `להשאיר את «${name}» על המדף לפעם הבאה?`,
+	keepSorted: (name: string) => `⁨${name}⁩ כבר לא צריך/ה את זה. תודה שהצעתם.`,
+	keepReturned: (name: string) => `חזר מ⁨${name}⁩.`,
+	teaserCounts: (copies: number, waiting: number) =>
+		`${copies} ${plural(copies, "עותק", "עותקים")} בקהילה · ${waiting} ${plural(waiting, "ממתין/ה", "ממתינים")}`,
+	requestHeld: (name: string, minutes: number) =>
+		`הבקשה תגיע אל ${name} בעוד ${minutes} ${plural(minutes, "דקה", "דקות")}. ביטול לפני כן, והיא לא תגיע בכלל.`,
+	tooManyLinks: (minutes: number) =>
+		`נשלחו כבר כמה קישורי כניסה. בדקו את תיבת הדואר (גם בספאם) ונסו שוב בעוד ${minutes} ${plural(minutes, "דקה", "דקות")}.`,
+	copiesBadgeYours: "שלכם",
+	copiesBadgeAllOut: "מושאל",
+	copiesBadgeAvailable: "זמין",
+	copiesBadgeFreeOf: (available: number, total: number) =>
+		`${available} מתוך ${total} זמינים`,
+	andOthers: (n: number) => `ועוד ${n}`,
+	placeMissingVisitor: (name: string) =>
+		`עוד לא צוין מקום מפגש. שאלו את \u2068${name}\u2069 בהודעות.`,
+	/** How it works, in three lines. */
+	setupStepOf: (n: number, of: number) => `שלב ${n} מתוך ${of}`,
+	withinKm: (km: number) => `עד ${km} ק״מ`,
+	booksTotal: (n: number) => (n === 1 ? "ספר אחד" : `${n} ספרים`),
+	copiesSummary: (total: number, free: number) =>
+		`${total} ${plural(total, "עותק", "עותקים")}, ${free} ${plural(free, "זמין", "זמינים")}`,
+	myLoanBadgeNames: {
+		requested: "ביקשתם",
+		accepted: "אושר לכם",
+		active: "אצלכם",
+	},
+	withYouUntil: (due: string) => `אצלכם עד ${due}.`,
+	withYouNow: "אצלכם עכשיו.",
+	// Sent by an assistant for someone: said on the message, to both sides.
+	sentVia: (client: string) => `נשלח דרך \u2068${client}\u2069`,
+	madeVia: (client: string) => `דרך \u2068${client}\u2069`,
+	actionsFor: (name: string) => `פעולות עבור \u2068${name}\u2069`,
+	mergeKeeping: (title: string) => `איחוד תחת «${title}»`,
+	inviteWaiting: (days: number) =>
+		`ממתינה \u00b7 פגה בעוד ${days} ${plural(days, "יום", "ימים")}`,
+	inviteMessage: (community: string) =>
+		`אני בספרייה השכונתית של ${community} — משאילים ספרים בין שכנים. מצטרפים כאן:`,
+	// A link that cannot let anyone in, said for what it was: one
+	// person's, a group's, or one day's. Every one ends by saying who can
+	// invite them instead (inviteAskMembers, inviteAskModerators).
+	inviteOneUsed:
+		"ההזמנה הזו נועדה לאדם אחד, והיא כבר נוצלה. אי אפשר להעביר הזמנות הלאה.",
+	inviteFull: (places: number) =>
+		`ההזמנה הזו מלאה: כל ${places} המקומות כבר נתפסו.`,
+	inviteOver: "תוקף ההזמנה הזו פג.",
+	inviteWasForDay: (day: string) => `ההזמנה הזו הייתה בתוקף רק ב${day}.`,
+	inviteOpensOn: (day: string) => `ההזמנה הזו תיפתח ב${day}. חזרו אז.`,
+	inviteAskMembers:
+		"כל חבר או חברה בספרייה יכולים להזמין אתכם בכל עת, אז פנו למישהו שאתם מכירים שם.",
+	inviteAskModerators:
+		"מנהלי הספרייה יכולים להזמין אתכם בכל עת, אז פנו לאחד מהם.",
+	// Passing a link on: its code, and for moderators a sign to print.
+	showQr: "הצגת קוד QR",
+	hideQr: "הסתרת קוד QR",
+	inviteQrAlt: "קוד QR לקישור ההזמנה",
+	downloadPng: "הורדה כ-PNG",
+	downloadSvg: "הורדה כ-SVG",
+	signMake: "יצירת שלט הצטרפות להדפסה",
+	signHint:
+		"הדפיסו על דף A4 וקפלו לאורך הקווים המקווקווים למשולש שעומד על השולחן. שתי הרצועות שבקצוות נפגשות מתחתיו: הדביקו אותן זו על זו, וכך הבסיס כפול ויציב.",
+	// Said after the hint where the link will not be there next time.
+	signNow: "הכינו אותו עכשיו: הקישור מוצג רק הפעם.",
+	// A link its maker can see again while it is open.
+	inviteShowLink: "הצגת הקישור",
+	inviteShownAgain:
+		"שלחו כשנוח לכם. עד שישתמשו בו, אפשר להציג אותו שוב מהרשימה שלמטה.",
+	inviteCreatedKept:
+		"קישור ההזמנה שלכם. כל עוד הוא פעיל, אפשר להציג אותו שוב מהרשימה שלמטה.",
+	inviteLinkGone:
+		"אי אפשר להציג את הקישור הזה: הוא נוצר לפני שקישורים נשמרו, או שכבר אינו פתוח. צרו קישור חדש.",
+	signPdf: "הורדה כ-PDF ‏(A4)",
+	signPreview: "תצוגה מקדימה של שלט ההצטרפות",
+	signFailed: "לא הצלחנו ליצור את הקובץ. נסו שוב.",
+	signScan: "סרקו כדי להצטרף",
+	signTodayOnly: (day: string) => `היום בלבד \u00b7 ${day}`,
+	signJoinBy: (day: string) => `אפשר להצטרף עד ${day}`,
+	signFold:
+		"קפלו לאורך הקווים המקווקווים \u00b7 שתי הרצועות שבקצוות הן הבסיס \u00b7 הדביקו אותן זו על זו",
+	signGlue: "הדבקה: הניחו כאן את הרצועה שבקצה השני",
+	signMadeWith: "Community Distributed Library",
+	// A moderator's link: for some days, or for one day, an event's.
+	inviteModeDays: "למספר ימים",
+	inviteModeDate: "ליום אחד (לאירוע)",
+	inviteDate: "התאריך",
+	inviteEventWhy:
+		"מארגנים אירוע? צרו קישור אחד לכל מי שמגיע, שעובד רק באותו יום, והדפיסו אותו כשלט לשולחן. אנשים מצטרפים במקום, ולקישור שנסגר בחצות אין טעם להעביר הלאה.",
+	inviteDayZone: (zone: string) =>
+		`הקישור יעבוד ביום שתבחרו מ-00:00 עד 23:59 לפי שעון ${zone}, אזור הזמן של הספרייה.`,
+	inviteWorksOn: (day: string, zone: string) =>
+		`בתוקף ב${day}, 00:00\u201323:59 לפי שעון ${zone} (אזור הזמן של הספרייה).`,
+	inviteWorksUntil: (when: string) => `בתוקף עד ${when}.`,
+	inviteOnlyOn: (day: string) => `רק ב${day}`,
+	inviteDateInvalid: "בחרו יום מהיום ועד חודש קדימה.",
+	startTitle: (community: string) => `ברוכים הבאים ל${community}`,
+	youReported: (kind: string) => `דיווחת למודרטורים: ${kind}`,
+	reportedBy: (name: string, kind: string) => `דיווח של ${name}: ${kind}`,
+	calendarTitle: (direction: "out" | "back", book: string, other: string) =>
+		direction === "out"
+			? `מסירת «${book}» – ${other}`
+			: `החזרת «${book}» – ${other}`,
+	memberLoanCounts: (borrowed: number, lent: number, open: number) =>
+		`שאלו ${borrowed} · השאילו ${lent} · פתוחות ${open}`,
+	inviteLinkFacts: (by: string, on: string, uses: number, max: number) =>
+		`בקישור של ${by} מ־${on}, שנוצל ${uses} מתוך ${max}`,
+	taggingPosition: (n: number, total: number) => `${n} מתוך ${total}`,
+	taggingNewValue: (group: string) => `+ ${group} חדש/ה`,
+	taggingMissing: (group: string) => `בלי ${group}`,
+	taggingMissingDone: (group: string) => `לא נשאר כלום בלי ${group}.`,
+	unread: (n: number) => (n === 1 ? "חדש" : `${n} חדשים`),
+	contactTopicNames: {
+		feedback: "משוב",
+		data: "בקשת מידע",
+		complaint: "תלונה",
+	},
+	adminMessagesHandled: (on: string) => `טופל ב־${on} ·`,
+	pageOf: (page: number, pages: number) => `עמוד ${page} מתוך ${pages}`,
+	logActionNames: {
+		"POST /v1/admin/members/:id/role": "שינוי תפקיד",
+		"POST /v1/admin/members/:id/status": "שינוי מצב חבר/ה",
+		"POST /v1/admin/members/:id/invites/revoke": "ביטול הזמנות של חבר/ה",
+		"POST /v1/admin/members/:id/export": "ייצוא המידע של חבר/ה",
+		"POST /v1/admin/members/:id/erase": "מחיקת חבר/ה",
+		"POST /v1/admin/copies/:id/retire": "הורדת עותק מהמדפים",
+		"POST /v1/admin/invites": "יצירת קישור הזמנה",
+		"POST /v1/admin/invites/:id/revoke": "ביטול קישור הזמנה",
+		"PATCH /v1/admin/works/:id": "תיקון פרטי ספר",
+		"POST /v1/works/:id/merge": "איחוד ספרים",
+		"PUT /v1/works/:id/tags": "תיוג ספר",
+		"POST /v1/admin/reports/:id/:action": "סגירת דיווח",
+		"POST /v1/admin/reports/:id/replies": "כתיבה למדווח/ת",
+		"POST /v1/admin/tags": "הוספת תגית",
+		"PATCH /v1/admin/tags/:slug": "עריכת תגית",
+		"DELETE /v1/admin/tags/:slug": "הסרת תגית",
+		"PATCH /v1/admin/tag-namespaces/:id": "שינוי שם קבוצת תגיות",
+		"POST /v1/admin/tag-proposals/:id/approve": "אישור הצעת תגית",
+		"POST /v1/admin/tag-proposals/:id/decline": "דחיית הצעת תגית",
+		"POST /v1/admin/contact/:id/:action": "טיפול בהודעה",
+		"PATCH /v1/admin/settings": "שינוי הגדרות הספרייה",
+		"POST /v1/admin/backup": "גיבוי",
+		"POST /v1/admin/covers/rehost": "העברת כריכות",
+		"POST /v1/admin/reminders/run": "הרצת תזכורות",
+	},
+	openInviteLine: (made: string, until: string, uses: number, max: number) =>
+		`נוצר ב־${made}, בתוקף עד ${until}, נוצל ${uses} מתוך ${max}`,
+	eraseConfirm: (name: string) => `כדי לאשר, הקלידו את השם: ${name}`,
+	dataRequestsLine: (open: number, days: number) =>
+		`${open} ממתינות; הוותיקה בת ${days} ימים. יש חודש לענות.`,
+	writeToReporter: (name: string) => `כתיבה אל ${name}`,
+	reportKindNames: {
+		damage: "נזק",
+		loss: "אובדן",
+		no_show: "לא הגיע/ה",
+		conduct: "התנהגות",
+		other: "אחר",
+	},
+	reportKindHints: {
+		damage: "הגיע או חזר פגום.",
+		loss: "אי אפשר למצוא אותו. אף אחד אחר לא יוכל לבקש אותו עד שיימצא.",
+		no_show: "לא הגיעו למפגש שנקבע.",
+		conduct: "משהו שנאמר או נעשה לא היה בסדר.",
+		other: "כל דבר אחר.",
+	},
+	reportStatusNames: {
+		open: "פתוח",
+		resolved: "טופל",
+		dismissed: "נדחה",
+	},
+	reportedAgo: (d: number) => `דווח לפני ${d} ${plural(d, "יום", "ימים")}`,
+	handedOn: (date: string) => `נמסר ב־${date}`,
+	dueOn: (date: string) => `להחזרה עד ${date}`,
+	returnedOn: (date: string) => `הוחזר ב־${date}`,
+	resultsFor: (q: string) => `תוצאות עבור „${q}”`,
+	booksFromName: (name: string) => `ספרים של ${name}`,
+	booksFromMember: "ספרים של חבר/ה בקהילה",
+	otherBooksFrom: (name: string) => `עוד ספרים של ${name}`,
+	pages: (n: number) => `${n} עמודים`,
+	loanLengthDays: (n: number) => `${n} ${plural(n, "יום", "ימים")}`,
+	removeFilters: (n: number) => (n === 1 ? "הסרת הסינון" : "הסרת המסננים"),
+	youOfferedToKeep: (name: string) => `הצעתם ל־⁨${name}⁩ לשמור אותו.`,
+	theyAskToKeep: (name: string) => `⁨${name}⁩ מבקש/ת להשאיר אותו אצלו/ה.`,
+	theyOfferToKeep: (name: string) => `⁨${name}⁩ מציע/ה שיישאר אצלכם.`,
+	giveItTo: (name: string) => `לתת אותו ל־⁨${name}⁩`,
+	giveWaitingBorrower: (n: number) =>
+		`${n === 1 ? "שכן/ה אחד/ת מחכה" : `${n} שכנים מחכים`} לקרוא את הספר הזה. אם הוא יישאר אצלכם, הוא יחזור לספרייה כשתסיימו.`,
+	giveWaitingLender: (n: number, name: string) =>
+		`${n === 1 ? "שכן/ה אחד/ת מחכה" : `${n} שכנים מחכים`} לקרוא את הספר הזה. אם הוא יישאר אצל ⁨${name}⁩, הוא יחזור לספרייה בסיום.`,
+	givenTo: (name: string, date: string) => `ניתן ל־⁨${name}⁩ ב־${date}`,
+	givenToYou: (date: string) => `ניתן לכם ב־${date}`,
+	givenFrom: (name: string, date: string) =>
+		`ניתן על ידי ⁨${name}⁩ דרך הספרייה, ${date}`,
+	backOnShelfOn: (date: string) => `חוזר למדף הספרייה ב־${date}`,
+	dateTags: { awayBack: "he", webhookLast: "he-IL", inviteDay: "he" },
 };

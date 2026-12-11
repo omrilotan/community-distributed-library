@@ -14,6 +14,18 @@
 		"[\"silver\"]": "Silver",
 		"[\"asbestos\"]": "Asbestos"
 	},
+	"accentNames": {
+		"green-sea": "Green Sea",
+		"nephritis": "Nephritis",
+		"belize-hole": "Belize Hole",
+		"wisteria": "Wisteria",
+		"midnight-blue": "Midnight Blue",
+		"orange": "Orange",
+		"pumpkin": "Pumpkin",
+		"pomegranate": "Pomegranate",
+		"silver": "Silver",
+		"asbestos": "Asbestos"
+	},
 	"accept": "Accept",
 	"acceptAll": {
 		"[0]": "Accept all 0",
@@ -84,6 +96,7 @@
 	"arrangeHandoff": "Arrange the handoff",
 	"arrangeReturn": "Arrange the return",
 	"askBy": "By when?",
+	"askByNoRush": "No rush",
 	"askByText": {
 		"[\"today\"]": "Today",
 		"[\"week\"]": "This week",
@@ -97,6 +110,7 @@
 	"askClosed": "Ask closed.",
 	"askDay": "A day",
 	"askDays": "For how long?",
+	"askDaysDay": "For a day",
 	"askDaysText": {
 		"[0]": "For a day",
 		"[1]": "For a day",
@@ -105,6 +119,8 @@
 		"[4]": "For a week",
 		"[7]": "For a week"
 	},
+	"askDaysWeek": "For a week",
+	"askDaysWeekend": "For a weekend",
 	"askFailed": "Could not send the ask.",
 	"askForIt": "Ask for it",
 	"askHaveOne": "I have one",
@@ -179,8 +195,26 @@
 		"[{\"state\":\"nonsense\",\"lending\":\"lendable\",\"relayAllowed\":false}]": "nonsense",
 		"[{\"state\":\"on_loan\",\"lending\":\"lendable\",\"relayAllowed\":false,\"ownerAway\":true,\"ownerAtLimit\":true}]": "on loan"
 	},
+	"availabilityAllOut": "all out",
+	"availabilityAway": "away",
+	"availabilityAwayBack": {
+		"[\"3 Jan\"]": "away · back 3 Jan"
+	},
+	"availabilityFree": "available",
+	"availabilityFreeOf": {
+		"[0,0]": "0 of 0 free",
+		"[1,1]": "1 of 1 free",
+		"[1,2]": "1 of 2 free",
+		"[2,5]": "2 of 5 free",
+		"[5,1]": "5 of 1 free"
+	},
+	"availabilityFreeRelay": "available · may pass on",
 	"availabilityHint": "Tick the times you can usually hand a book over. Slots you share with the other person are offered first.",
 	"availabilityNudge": "You have not said when you can meet yet. Fill in your times and a handoff is easy to arrange.",
+	"availabilityOnLoanRelay": "on loan · may pass on",
+	"availabilityOwnerFull": "owner is fully lent out",
+	"availabilityPaused": "paused",
+	"availabilityReference": "reference only",
 	"availabilitySet": "Times",
 	"availabilityTitle": "When you can meet",
 	"awayBadge": "owner away",
@@ -198,6 +232,10 @@
 	"booksFrom": {
 		"[\"Dana\"]": "Books from Dana",
 		"[\"\"]": "Books from this member"
+	},
+	"booksFromMember": "Books from this member",
+	"booksFromName": {
+		"[\"Dana\"]": "Books from Dana"
 	},
 	"booksKeptApart": "Kept as two books.",
 	"booksMerged": "Filed as one book.",
@@ -251,6 +289,14 @@
 	"colSentTo": "Sent to",
 	"colStatus": "Status",
 	"colUses": "Uses",
+	"comeLater": {
+		"[\"18:00\"]": "Today from 18:00",
+		"[\"\"]": "Today from "
+	},
+	"comeNow": {
+		"[\"18:00\"]": "Come by until 18:00",
+		"[\"\"]": "Come by until "
+	},
 	"comeText": {
 		"[\"now\",\"18:00\"]": "Come by until 18:00",
 		"[\"now\",null]": "Come by until ",
@@ -259,6 +305,7 @@
 		"[\"usual\",null]": "At their usual times; you arrange it together",
 		"[\"nonsense\",\"18:00\"]": "At their usual times; you arrange it together"
 	},
+	"comeUsual": "At their usual times; you arrange it together",
 	"composerSuspended": {
 		"[\"Dana\"]": "Messages cannot reach ⁨Dana⁩ while they are suspended."
 	},
@@ -269,6 +316,12 @@
 		"[\"worn\"]": "worn",
 		"[\"fragile\"]": "fragile",
 		"[\"nonsense\"]": "nonsense"
+	},
+	"conditionNames": {
+		"new": "new",
+		"good": "good",
+		"worn": "worn",
+		"fragile": "fragile"
 	},
 	"confirmHandoff": "Confirm handoff",
 	"confirmTime": "Confirm",
@@ -323,6 +376,11 @@
 		"[\"complaint\"]": "Complaint",
 		"[\"nonsense\"]": "nonsense"
 	},
+	"contactTopicNames": {
+		"feedback": "Feedback",
+		"data": "Data request",
+		"complaint": "Complaint"
+	},
 	"cookieNote": "We keep a little on your device — what signs you in, and small preferences like the language you read in. No tracking, no analytics, no advertising, and nothing about you is sold or handed on.",
 	"copied": "Copied",
 	"copiesBadge": {
@@ -335,6 +393,16 @@
 		"[3,2,true]": "2 of 3 free",
 		"[2,1,false]": "1 of 2 free"
 	},
+	"copiesBadgeAllOut": "all out",
+	"copiesBadgeAvailable": "available",
+	"copiesBadgeFreeOf": {
+		"[0,0]": "0 of 0 free",
+		"[1,1]": "1 of 1 free",
+		"[1,2]": "1 of 2 free",
+		"[2,5]": "2 of 5 free",
+		"[5,1]": "5 of 1 free"
+	},
+	"copiesBadgeYours": "yours",
 	"copiesNearby": "Copies nearby",
 	"copiesSummary": {
 		"[0,0]": "0 copies, 0 free",
@@ -366,6 +434,9 @@
 		"[\"\"]": "Took in  covers, 0 could not be fetched.",
 		"[\"7\"]": "Took in 7 covers, 0 could not be fetched."
 	},
+	"coversTakenLine": {
+		"[\"3\",\"1\"]": "Took in 3 covers, 1 could not be fetched."
+	},
 	"dataRequestsLine": {
 		"[0,0]": "0 waiting; the oldest is 0 days old. There is a month to answer.",
 		"[1,1]": "1 waiting; the oldest is 1 days old. There is a month to answer.",
@@ -374,6 +445,11 @@
 		"[5,1]": "5 waiting; the oldest is 1 days old. There is a month to answer."
 	},
 	"dataRequestsOpen": "Data requests waiting",
+	"dateTags": {
+		"awayBack": "en",
+		"webhookLast": "en-GB",
+		"inviteDay": "en-GB"
+	},
 	"decline": "Decline",
 	"declineNote": "A word back",
 	"declineTag": "Decline",
@@ -676,6 +752,16 @@
 		"[\"nonsense\"]": "nonsense",
 		"[\"nonsense\",\"given\"]": "nonsense"
 	},
+	"loanStatusNames": {
+		"requested": "waiting for an answer",
+		"accepted": "accepted — arrange the handoff",
+		"declined": "declined",
+		"active": "on loan",
+		"completed": "returned",
+		"given": "given",
+		"cancelled": "cancelled",
+		"lost": "lost"
+	},
 	"loans": "Loans",
 	"locate": "Use my location",
 	"locateFailed": "Could not get a location. Type your neighbourhood instead.",
@@ -708,6 +794,32 @@
 		"[\"POST /v1/admin/covers/rehost\"]": "Took in outside covers",
 		"[\"POST /v1/admin/reminders/run\"]": "Ran the reminders",
 		"[\"nonsense\"]": "nonsense"
+	},
+	"logActionNames": {
+		"POST /v1/admin/members/:id/role": "Changed a role",
+		"POST /v1/admin/members/:id/status": "Changed a member's status",
+		"POST /v1/admin/members/:id/invites/revoke": "Revoked a member's invites",
+		"POST /v1/admin/members/:id/export": "Exported a member's data",
+		"POST /v1/admin/members/:id/erase": "Deleted a member",
+		"POST /v1/admin/copies/:id/retire": "Took a copy off the shelves",
+		"POST /v1/admin/invites": "Made an invite link",
+		"POST /v1/admin/invites/:id/revoke": "Revoked an invite link",
+		"PATCH /v1/admin/works/:id": "Corrected a book",
+		"POST /v1/works/:id/merge": "Merged a book into another",
+		"PUT /v1/works/:id/tags": "Tagged a book",
+		"POST /v1/admin/reports/:id/:action": "Closed a report",
+		"POST /v1/admin/reports/:id/replies": "Wrote to a reporter",
+		"POST /v1/admin/tags": "Added a tag",
+		"PATCH /v1/admin/tags/:slug": "Edited a tag",
+		"DELETE /v1/admin/tags/:slug": "Removed a tag",
+		"PATCH /v1/admin/tag-namespaces/:id": "Renamed a tag group",
+		"POST /v1/admin/tag-proposals/:id/approve": "Approved a tag suggestion",
+		"POST /v1/admin/tag-proposals/:id/decline": "Declined a tag suggestion",
+		"POST /v1/admin/contact/:id/:action": "Handled a message",
+		"PATCH /v1/admin/settings": "Changed the library's settings",
+		"POST /v1/admin/backup": "Took a backup",
+		"POST /v1/admin/covers/rehost": "Took in outside covers",
+		"POST /v1/admin/reminders/run": "Ran the reminders"
 	},
 	"logDetails": "Details",
 	"logHint": "Every change made through moderation, and by whom. Only the admin sees this.",
@@ -768,6 +880,12 @@
 		"[\"left\"]": "Left",
 		"[\"nonsense\"]": "nonsense"
 	},
+	"memberStatusNames": {
+		"active": "Active",
+		"suspended": "Suspended",
+		"pending": "Pending",
+		"left": "Left"
+	},
 	"members": "Members",
 	"membersOnlyBody": "This library is by invitation. Any neighbour who is already a member can send you an invite, so ask someone you know here.",
 	"membersOnlySignIn": "I'm a member: sign in",
@@ -801,6 +919,11 @@
 		"[\"requested\"]": "you asked",
 		"[\"accepted\"]": "agreed",
 		"[\"active\"]": "with you"
+	},
+	"myLoanBadgeNames": {
+		"requested": "you asked",
+		"accepted": "agreed",
+		"active": "with you"
 	},
 	"myRequests": "My requests",
 	"myTagging": "Tag my books",
@@ -944,6 +1067,11 @@
 		"[\"evening\"]": "evening",
 		"[\"nonsense\"]": "nonsense"
 	},
+	"periodNames": {
+		"morning": "morning",
+		"afternoon": "afternoon",
+		"evening": "evening"
+	},
 	"photo": "Photo",
 	"photoHint": "Drag the photo, or move it with the arrow keys, to place it inside the frame.",
 	"photoNumber": {
@@ -1014,6 +1142,9 @@
 		"[\"\"]": "Sent  reminders, escalated 0.",
 		"[\"7\"]": "Sent 7 reminders, escalated 0."
 	},
+	"remindersRanLine": {
+		"[\"3\",\"1\"]": "Sent 3 reminders, escalated 1."
+	},
 	"removeAdmin": "Remove admin",
 	"removeConfirm": "Remove it? It disappears from the catalogue. Past loans are kept.",
 	"removeFilters": {
@@ -1042,6 +1173,13 @@
 		"[\"other\"]": "Anything else.",
 		"[\"nonsense\"]": ""
 	},
+	"reportKindHints": {
+		"damage": "It arrived or came back damaged.",
+		"loss": "It can't be found. No one else can ask for it until it turns up.",
+		"no_show": "They didn't come to the time you agreed.",
+		"conduct": "Something they said or did wasn't OK.",
+		"other": "Anything else."
+	},
 	"reportKindName": {
 		"[\"damage\"]": "Damaged",
 		"[\"loss\"]": "Lost",
@@ -1049,6 +1187,13 @@
 		"[\"conduct\"]": "Conduct",
 		"[\"other\"]": "Other",
 		"[\"nonsense\"]": "nonsense"
+	},
+	"reportKindNames": {
+		"damage": "Damaged",
+		"loss": "Lost",
+		"no_show": "No-show",
+		"conduct": "Conduct",
+		"other": "Other"
 	},
 	"reportProblem": "Report a problem",
 	"reportRelayHint": {
@@ -1060,6 +1205,11 @@
 		"[\"resolved\"]": "Resolved",
 		"[\"dismissed\"]": "Dismissed",
 		"[\"nonsense\"]": "nonsense"
+	},
+	"reportStatusNames": {
+		"open": "Open",
+		"resolved": "Resolved",
+		"dismissed": "Dismissed"
 	},
 	"reportWhich": "Which ones",
 	"reportWhichHint": "Tick each one it is about. Leave them all clear if it is about the meeting, not an item.",
@@ -1255,6 +1405,15 @@
 		"[\"retired\"]": "retired",
 		"[\"nonsense\"]": "nonsense"
 	},
+	"stateNames": {
+		"shelved": "on the shelf",
+		"reserved": "reserved",
+		"in_transit": "in transit",
+		"on_loan": "on loan",
+		"unavailable": "unavailable",
+		"lost": "lost",
+		"retired": "retired"
+	},
 	"statsPrivate": "Only you see these.",
 	"statsTitle": "Figures",
 	"suggestAnother": "Suggest another",
@@ -1421,6 +1580,7 @@
 		"[null,1767268800,\"he\"]": "last — 1.1.2026, 12:00",
 		"[500,1767268800,\"nonsense\"]": "last 500 01/01/2026, 12:00"
 	},
+	"webhookLastLabel": "last",
 	"webhookPingFailed": {
 		"[\"500\"]": "Ping failed (HTTP 500).",
 		"[\"0\"]": "Ping failed.",
@@ -1466,6 +1626,10 @@
 	"withYou": {
 		"[\"3 Jan\"]": "With you, due back 3 Jan.",
 		"[null]": "With you now."
+	},
+	"withYouNow": "With you now.",
+	"withYouUntil": {
+		"[\"3 Jan\"]": "With you, due back 3 Jan."
 	},
 	"withdraw": "Withdraw",
 	"withinKm": {

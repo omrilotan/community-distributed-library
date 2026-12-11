@@ -1,3 +1,4 @@
+import type { Loose } from "../define.ts";
 import type { Web } from "./web.ts";
 
 /**
@@ -5,9 +6,7 @@ import type { Web } from "./web.ts";
  * tools, gear and whatever else neighbours lend rather than books. A key
  * missing here keeps its book wording.
  */
-export const things = {} satisfies Partial<Web>;
+export const things = {} satisfies Loose<Web>;
 
 /** The keys a complete language says of things too. */
-export type Things = {
-	[K in keyof typeof things]: K extends keyof Web ? Web[K] : never;
-};
+export type Things = typeof things;

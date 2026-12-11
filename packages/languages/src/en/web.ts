@@ -1,3 +1,5 @@
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+
 /**
  * Every word of the web app, in English. This file is the list: its keys are
  * what every other language translates, and what a language leaves out is said
@@ -935,6 +937,360 @@ export const web = {
 	decline: "Decline",
 	cancel: "Cancel",
 	loanActionFailed: "That did not work. Try again.",
+	conditionNames: {
+		new: "new",
+		good: "good",
+		worn: "worn",
+		fragile: "fragile",
+	},
+	stateNames: {
+		shelved: "on the shelf",
+		reserved: "reserved",
+		in_transit: "in transit",
+		on_loan: "on loan",
+		unavailable: "unavailable",
+		lost: "lost",
+		retired: "retired",
+	},
+	loanStatusNames: {
+		requested: "waiting for an answer",
+		accepted: "accepted — arrange the handoff",
+		declined: "declined",
+		active: "on loan",
+		completed: "returned",
+		given: "given",
+		cancelled: "cancelled",
+		lost: "lost",
+	},
+	availabilityAway: "away",
+	availabilityAwayBack: (back: string) => `away · back ${back}`,
+	availabilityOwnerFull: "owner is fully lent out",
+	availabilityAllOut: "all out",
+	availabilityFreeOf: (free: number, quantity: number) =>
+		`${free} of ${quantity} free`,
+	availabilityFreeRelay: "available · may pass on",
+	availabilityFree: "available",
+	availabilityReference: "reference only",
+	availabilityPaused: "paused",
+	availabilityOnLoanRelay: "on loan · may pass on",
+	onLoanFor: (d: number) => `day ${d + 1}`,
+	dueIn: (d: number) => `due in ${d} ${plural(d, "day", "days")}`,
+	overdueBy: (d: number) => `overdue by ${d} ${plural(d, "day", "days")}`,
+	unansweredFor: (d: number) =>
+		`unanswered for ${d} ${plural(d, "day", "days")}`,
+	counterpartSuspended: (name: string) => `\u2068${name}\u2069 is suspended`,
+	counterpartSuspendedBody: (name: string) =>
+		`The library's moderators suspended \u2068${name}\u2069, so messages and nudges no longer reach them. To sort out this loan, whether it is getting the book back or anything else, write to the moderators.`,
+	composerSuspended: (name: string) =>
+		`Messages cannot reach \u2068${name}\u2069 while they are suspended.`,
+	externalSite: (host: string) => `on an outside website: ${host}`,
+	setOf: (n: number) => `A set of ${n}`,
+	partOfSet: (n: number, of: number) => `${n} of ${of}`,
+	meetingDetails: (when: string) => `${when} · details`,
+	acceptAll: (n: number) => `Accept all ${n}`,
+	markAllHanded: (n: number) => `Mark all ${n} as handed over`,
+	markAllReturned: (n: number) => `Mark all ${n} as returned`,
+	moreAll: (name: string) => `Everything \u2068${name}\u2069 lends`,
+	moreFrom: (name: string) => `\u2068${name}\u2069 also lends`,
+	howManyAsk: (free: number) => `How many (up to ${free})`,
+	reportRelayHint: (owner: string) =>
+		`This book was passed to you by the previous reader. A damage report also reaches ${owner}, who owns it and was not at the handover.`,
+	contactAsYou: (email: string) => `We will answer at ${email}.`,
+	awayShelf: (date: string) =>
+		`You are away until ${date}. Nobody can ask for your books until then.`,
+	remindersRanLine: (sent: string, escalated: string) =>
+		`Sent ${sent} reminders, escalated ${escalated}.`,
+	coversTakenLine: (taken: string, failed: string) =>
+		`Took in ${taken} covers, ${failed} could not be fetched.`,
+	connectedOn: (date: string) => `Connected ${date}`,
+	lastUsed: (date: string) => `last used ${date}`,
+	periodNames: {
+		morning: "morning",
+		afternoon: "afternoon",
+		evening: "evening",
+	},
+	heldFor: (until: string) => `Held for someone on the waitlist until ${until}`,
+	offerHeld: (until: string) => `A copy is held for you until ${until}.`,
+	waitlistPosition: (n: number) => `position ${n} in the queue`,
+	relayVia: (name: string) => `handed on by \u2068${name}\u2069`,
+	photoNumber: (n: number) => `Photo ${n}`,
+	/** The suggested colours' names, as Flat UI gives them in English. */
+	accentNames: {
+		"green-sea": "Green Sea",
+		nephritis: "Nephritis",
+		"belize-hole": "Belize Hole",
+		wisteria: "Wisteria",
+		"midnight-blue": "Midnight Blue",
+		orange: "Orange",
+		pumpkin: "Pumpkin",
+		pomegranate: "Pomegranate",
+		silver: "Silver",
+		asbestos: "Asbestos",
+	},
+	/** Things to say to an assistant, for the top of the connect page. */
+	connectExamples: [
+		"Add the books in this photo to my shelf",
+		"Which of my books are out, and when are they due back?",
+		"Does anyone nearby have The Hobbit? Ask for it for me",
+		"I am away until the 20th: hold my books until then",
+	],
+	/** What a connected assistant can and cannot do, for the connect page. */
+	assistantCan: [
+		"Search the catalogue and see what is available near you",
+		"List your own books, cover photo included",
+		"Request a book, answer requests, message on a loan",
+		"Send a gentle reminder (once a day)",
+		"For moderators: correct any book and its cover, and keep the tag vocabulary",
+		"For the library's admins: check the library is working, see that backups and reminders ran, find out why someone missed a notice, and see the week's numbers",
+	],
+	assistantCannot: [
+		"Mark a handoff or a return: that is done by hand",
+		"See other members' addresses or emails",
+	],
+	memberStatusNames: {
+		active: "Active",
+		suspended: "Suspended",
+		pending: "Pending",
+		left: "Left",
+	},
+	/** Who has the book from whom, in words: an arrow does not turn in Hebrew. */
+	loanParties: (borrower: string, lender: string) =>
+		`\u2068${borrower}\u2069 borrowing from \u2068${lender}\u2069`,
+	relayHandover: (holder: string, borrower: string) =>
+		`⁨${holder}⁩ hands it straight to ⁨${borrower}⁩; the two of them arrange when.`,
+	webhooksReplay: (url: string) =>
+		`Missed some? ${url} replays events after a given id.`,
+	webhookPingFailed: (code: string) =>
+		`Ping failed${code && code !== "0" ? ` (HTTP ${code})` : ""}.`,
+	webhookLastLabel: "last",
+	addedCount: (n: number) => `${n} added this session`,
+	addedCopy: (title: string) => `“${title}” is on your shelf.`,
+	waitingCount: (n: number) =>
+		`${n} ${plural(n, "neighbour is", "neighbours are")} waiting`,
+	askByNoRush: "No rush",
+	askDaysDay: "For a day",
+	askDaysWeekend: "For a weekend",
+	askDaysWeek: "For a week",
+	askOffersCount: (n: number) =>
+		`${n} ${plural(n, "neighbour has", "neighbours have")} one`,
+	offerWhen: (name: string) => `When can ⁨${name}⁩ come by?`,
+	offerPrivacy: (name: string) =>
+		`⁨${name}⁩ sees where to come only after taking your offer. Offering puts nothing on your shelf.`,
+	offerSent: (name: string) => `Offered. You will hear if ⁨${name}⁩ takes it.`,
+	offerTo: (name: string) => `Offered to ⁨${name}⁩`,
+	comeNow: (time: string) => `Come by until ${time}`,
+	comeLater: (time: string) => `Today from ${time}`,
+	comeUsual: "At their usual times; you arrange it together",
+	askedFor: (what: string) => `Asked for: ⁨${what}⁩`,
+	keepTitle: (name: string) =>
+		`Keep your “${name}” on your shelf for next time?`,
+	keepSorted: (name: string) =>
+		`⁨${name}⁩ no longer needs one. Thank you for offering.`,
+	keepReturned: (name: string) => `It is back from ⁨${name}⁩.`,
+	teaserCounts: (copies: number, waiting: number) =>
+		`${copies} ${plural(copies, "copy", "copies")} in the community · ${waiting} waiting`,
+	requestHeld: (name: string, minutes: number) =>
+		`${name} hears about it in ${minutes} ${plural(minutes, "minute", "minutes")}. Cancel before then and they never will.`,
+	tooManyLinks: (minutes: number) =>
+		`Several sign-in links have gone out already. Check your inbox, including spam, and try again in ${minutes} ${plural(minutes, "minute", "minutes")}.`,
+	copiesBadgeYours: "yours",
+	copiesBadgeAllOut: "all out",
+	copiesBadgeAvailable: "available",
+	copiesBadgeFreeOf: (available: number, total: number) =>
+		`${available} of ${total} free`,
+	andOthers: (n: number) => `and ${n} more`,
+	placeMissingVisitor: (name: string) =>
+		`\u2068${name}\u2069 has not said where to meet yet. Ask in the messages.`,
+	/** How it works, in three lines. */
+	setupStepOf: (n: number, of: number) => `Step ${n} of ${of}`,
+	withinKm: (km: number) => `Up to ${km} km`,
+	booksTotal: (n: number) => `${n} ${plural(n, "book", "books")}`,
+	copiesSummary: (total: number, free: number) =>
+		`${total} ${plural(total, "copy", "copies")}, ${free} free`,
+	myLoanBadgeNames: {
+		requested: "you asked",
+		accepted: "agreed",
+		active: "with you",
+	},
+	withYouUntil: (due: string) => `With you, due back ${due}.`,
+	withYouNow: "With you now.",
+	// Sent by an assistant for someone: said on the message, to both sides.
+	sentVia: (client: string) => `sent via \u2068${client}\u2069`,
+	madeVia: (client: string) => `via \u2068${client}\u2069`,
+	actionsFor: (name: string) => `Actions for \u2068${name}\u2069`,
+	mergeKeeping: (title: string) => `Merge, keep “${title}”`,
+	inviteWaiting: (days: number) =>
+		`waiting \u00b7 expires in ${days} ${plural(days, "day", "days")}`,
+	inviteMessage: (community: string) =>
+		`I am in the ${community} neighbourhood library — neighbours lending each other books. Join here:`,
+	// A link that cannot let anyone in, said for what it was: one
+	// person's, a group's, or one day's. Every one ends by saying who can
+	// invite them instead (inviteAskMembers, inviteAskModerators).
+	inviteOneUsed:
+		"This invite was for one person, and it has been used. Invites can’t be passed on.",
+	inviteFull: (places: number) =>
+		`This invite is full: all ${places} places have been taken.`,
+	inviteOver: "This invite has expired.",
+	inviteWasForDay: (day: string) => `This invite was for ${day} only.`,
+	inviteOpensOn: (day: string) =>
+		`This invite opens on ${day}. Come back then.`,
+	inviteAskMembers:
+		"Any member of the library can invite you at any time, so ask someone you know there.",
+	inviteAskModerators:
+		"The library’s moderators can invite you at any time, so ask one of them.",
+	// Passing a link on: its code, and for moderators a sign to print.
+	showQr: "Show QR code",
+	hideQr: "Hide QR code",
+	inviteQrAlt: "QR code for the invite link",
+	downloadPng: "Download PNG",
+	downloadSvg: "Download SVG",
+	signMake: "Make a join sign to print",
+	signHint:
+		"Print it on A4 and fold along the dashed lines into a triangle that stands on a table. The two end strips meet underneath: glue one on the other, for a base twice as thick and steady.",
+	// Said after the hint where the link will not be there next time.
+	signNow: "Make it now: the link is shown only this once.",
+	// A link its maker can see again while it is open.
+	inviteShowLink: "Show link",
+	inviteShownAgain:
+		"Send it when you are ready. Until it is used, you can show it again from the list below.",
+	inviteCreatedKept:
+		"Your invite link. While it is live, you can show it again from the list below.",
+	inviteLinkGone:
+		"That link cannot be shown: it was made before links were kept, or it is no longer open. Make a new one.",
+	signPdf: "Download PDF (A4)",
+	signPreview: "Preview of the join sign",
+	signFailed: "Could not make that file. Try again.",
+	signScan: "Scan to join",
+	signTodayOnly: (day: string) => `Today only \u00b7 ${day}`,
+	signJoinBy: (day: string) => `Join by ${day}`,
+	signFold:
+		"Fold along the dashed lines \u00b7 the two end strips are the base \u00b7 glue one on the other",
+	signGlue: "Glue: lay the strip from the other end on this one",
+	signMadeWith: "Community Distributed Library",
+	// A moderator's link: for some days, or for one day, an event's.
+	inviteModeDays: "For a number of days",
+	inviteModeDate: "For one day (an event)",
+	inviteDate: "Date",
+	inviteEventWhy:
+		"Running an event? Make one link for everyone there that works on that day only, and print it as a sign for the table. People join on the spot, and a link that closes at midnight isn\u2019t worth passing on.",
+	inviteDayZone: (zone: string) =>
+		`It works on the day you pick, from 00:00 to 23:59 ${zone} time: the library\u2019s time zone.`,
+	inviteWorksOn: (day: string, zone: string) =>
+		`Works on ${day}, 00:00\u201323:59 ${zone} time (the library\u2019s time zone).`,
+	inviteWorksUntil: (when: string) => `Works until ${when}.`,
+	inviteOnlyOn: (day: string) => `${day} only`,
+	inviteDateInvalid: "Pick a day from today up to a month ahead.",
+	startTitle: (community: string) => `Welcome to ${community}`,
+	youReported: (kind: string) => `You reported this to the moderators: ${kind}`,
+	reportedBy: (name: string, kind: string) => `${name} reported: ${kind}`,
+	calendarTitle: (direction: "out" | "back", book: string, other: string) =>
+		direction === "out"
+			? `Handing over “${book}” – ${other}`
+			: `Returning “${book}” – ${other}`,
+	memberLoanCounts: (borrowed: number, lent: number, open: number) =>
+		`${borrowed} borrowed · ${lent} lent · ${open} open`,
+	inviteLinkFacts: (by: string, on: string, uses: number, max: number) =>
+		`on a link ${by} made on ${on}, used ${uses} of ${max}`,
+	taggingPosition: (n: number, total: number) => `${n} of ${total}`,
+	taggingNewValue: (group: string) => `+ new ${group.toLowerCase()}`,
+	taggingMissing: (group: string) => `No ${group.toLowerCase()}`,
+	taggingMissingDone: (group: string) =>
+		`Nothing left without ${group.toLowerCase()}.`,
+	unread: (n: number) => `${n} new`,
+	contactTopicNames: {
+		feedback: "Feedback",
+		data: "Data request",
+		complaint: "Complaint",
+	},
+	adminMessagesHandled: (on: string) => `Handled on ${on} ·`,
+	pageOf: (page: number, pages: number) => `Page ${page} of ${pages}`,
+	logActionNames: {
+		"POST /v1/admin/members/:id/role": "Changed a role",
+		"POST /v1/admin/members/:id/status": "Changed a member's status",
+		"POST /v1/admin/members/:id/invites/revoke": "Revoked a member's invites",
+		"POST /v1/admin/members/:id/export": "Exported a member's data",
+		"POST /v1/admin/members/:id/erase": "Deleted a member",
+		"POST /v1/admin/copies/:id/retire": "Took a copy off the shelves",
+		"POST /v1/admin/invites": "Made an invite link",
+		"POST /v1/admin/invites/:id/revoke": "Revoked an invite link",
+		"PATCH /v1/admin/works/:id": "Corrected a book",
+		"POST /v1/works/:id/merge": "Merged a book into another",
+		"PUT /v1/works/:id/tags": "Tagged a book",
+		"POST /v1/admin/reports/:id/:action": "Closed a report",
+		"POST /v1/admin/reports/:id/replies": "Wrote to a reporter",
+		"POST /v1/admin/tags": "Added a tag",
+		"PATCH /v1/admin/tags/:slug": "Edited a tag",
+		"DELETE /v1/admin/tags/:slug": "Removed a tag",
+		"PATCH /v1/admin/tag-namespaces/:id": "Renamed a tag group",
+		"POST /v1/admin/tag-proposals/:id/approve": "Approved a tag suggestion",
+		"POST /v1/admin/tag-proposals/:id/decline": "Declined a tag suggestion",
+		"POST /v1/admin/contact/:id/:action": "Handled a message",
+		"PATCH /v1/admin/settings": "Changed the library's settings",
+		"POST /v1/admin/backup": "Took a backup",
+		"POST /v1/admin/covers/rehost": "Took in outside covers",
+		"POST /v1/admin/reminders/run": "Ran the reminders",
+	},
+	openInviteLine: (made: string, until: string, uses: number, max: number) =>
+		`Made ${made}, open until ${until}, used ${uses} of ${max}`,
+	eraseConfirm: (name: string) => `To confirm, type their name: ${name}`,
+	dataRequestsLine: (open: number, days: number) =>
+		`${open} waiting; the oldest is ${days} days old. There is a month to answer.`,
+	writeToReporter: (name: string) => `Write to ${name}`,
+	reportKindNames: {
+		damage: "Damaged",
+		loss: "Lost",
+		no_show: "No-show",
+		conduct: "Conduct",
+		other: "Other",
+	},
+	reportKindHints: {
+		damage: "It arrived or came back damaged.",
+		loss: "It can't be found. No one else can ask for it until it turns up.",
+		no_show: "They didn't come to the time you agreed.",
+		conduct: "Something they said or did wasn't OK.",
+		other: "Anything else.",
+	},
+	reportStatusNames: {
+		open: "Open",
+		resolved: "Resolved",
+		dismissed: "Dismissed",
+	},
+	reportedAgo: (d: number) => `reported ${d} ${plural(d, "day", "days")} ago`,
+	handedOn: (date: string) => `Handed over on ${date}`,
+	dueOn: (date: string) => `due ${date}`,
+	returnedOn: (date: string) => `Returned on ${date}`,
+	resultsFor: (q: string) => `Results for “${q}”`,
+	booksFromName: (name: string) => `Books from ${name}`,
+	booksFromMember: "Books from this member",
+	otherBooksFrom: (name: string) => `More books from ${name}`,
+	pages: (n: number) => `${n} pages`,
+	loanLengthDays: (n: number) => `${n} ${plural(n, "day", "days")}`,
+	removeFilters: (n: number) => (n === 1 ? "Remove filter" : "Remove filters"),
+	youOfferedToKeep: (name: string) => `You offered to let ⁨${name}⁩ keep it.`,
+	theyAskToKeep: (name: string) => `⁨${name}⁩ asks to keep it.`,
+	theyOfferToKeep: (name: string) => `⁨${name}⁩ offers to let you keep it.`,
+	giveItTo: (name: string) => `Give it to ⁨${name}⁩`,
+	giveWaitingBorrower: (n: number) =>
+		`${n === 1 ? "A neighbour is" : `${n} neighbours are`} waiting to read this. If you keep it, it goes back into the library when you have finished.`,
+	giveWaitingLender: (n: number, name: string) =>
+		`${n === 1 ? "A neighbour is" : `${n} neighbours are`} waiting to read this. If ⁨${name}⁩ keeps it, it goes back into the library when they have finished.`,
+	givenTo: (name: string, date: string) => `Given to ⁨${name}⁩ on ${date}`,
+	givenToYou: (date: string) => `Given to you on ${date}`,
+	givenFrom: (name: string, date: string) =>
+		`Given by ⁨${name}⁩ through the library, ${date}`,
+	backOnShelfOn: (date: string) => `Back on the library shelf on ${date}`,
+	/** How this language writes a date where the app formats one itself (BCP 47). */
+	dateTags: { awayBack: "en", webhookLast: "en-GB", inviteDay: "en-GB" },
 };
 
-export type Web = typeof web;
+/**
+ * The shape every language fills. A sentence-maker promises a string, not the
+ * English sentences themselves.
+ */
+export type Web = {
+	[K in keyof typeof web]: (typeof web)[K] extends (
+		...args: infer Args
+	) => string
+		? (...args: Args) => string
+		: (typeof web)[K];
+};

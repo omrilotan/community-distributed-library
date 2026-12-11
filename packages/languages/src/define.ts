@@ -9,11 +9,23 @@ export interface Pack<W, T> {
 	things: T;
 }
 
+/**
+ * Words with any of them left out. A table of names (conditions, statuses)
+ * may leave out any name; a string, a list or a sentence-maker is there whole
+ * or not at all.
+ */
+export type Loose<W> = {
+	[K in keyof W]?: W[K] extends
+		string | readonly unknown[] | ((...args: never[]) => unknown)
+		? W[K]
+		: Partial<W[K]>;
+};
+
 /** A language still being translated: what it lacks is said in English. */
 export interface PartialPack<W, T> {
 	meta: Meta;
-	web?: Partial<W>;
-	things?: Partial<T>;
+	web?: Loose<W>;
+	things?: Loose<T>;
 }
 
 export type Language = Pack<Web, Things>;
@@ -37,11 +49,12 @@ export interface Languages<W, Code extends string> {
  * every string; a partial one falls back to English one string at a time.
  *
  * In a library of things the order is: English, the language, English said
- * of things, the language said of things. So a language that has translated
+ * of things, the language said of things; a table of names is laid one name
+ * at a time. So a language that has translated
  * "Add a book" and not yet "Add a thing" says the second in English, rather
  * than speak of books in a library that has none.
  */
-export function defineOver<W extends object, T extends Partial<W>>() {
+export function defineOver<W extends object, T extends Loose<W>>() {
 	return <
 		const C extends Record<string, Pack<W, T>>,
 		const P extends Record<string, PartialPack<W, T>>,
@@ -74,18 +87,30 @@ export function defineOver<W extends object, T extends Partial<W>>() {
 				const known = merged.get(key);
 				if (known) return known;
 				const pack = listed.get(code);
-				const words = {
-					...list.fallback.web,
-					...pack?.web,
-					...(type === "things"
-						? { ...list.fallback.things, ...pack?.things }
-						: {}),
-				} as W;
+				const words = [
+					pack?.web,
+					...(type === "things" ? [list.fallback.things, pack?.things] : []),
+				].reduce<object>(over, list.fallback.web) as W;
 				merged.set(key, words);
 				return words;
 			},
 		};
 	};
+}
+
+const isTable = (value: unknown): value is Record<string, unknown> =>
+	typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** Lays `top` over `base`: a table of names one name at a time, the rest whole. */
+function over(base: object, top: object | undefined): object {
+	if (!top) return base;
+	const out: Record<string, unknown> = { ...base };
+	for (const [key, value] of Object.entries(top)) {
+		const under = out[key];
+		out[key] =
+			isTable(value) && isTable(under) ? { ...under, ...value } : value;
+	}
+	return out;
 }
 
 /** The list over the app's own words. */
