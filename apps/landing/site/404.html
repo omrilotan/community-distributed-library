@@ -3,23 +3,148 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Not here</title>
+		<title>Nothing on this shelf · Community Distributed Library</title>
 		<meta name="robots" content="noindex" />
+		<meta name="color-scheme" content="light dark" />
+		<meta
+			name="theme-color"
+			content="#f5f7f6"
+			media="(prefers-color-scheme: light)"
+		/>
+		<meta
+			name="theme-color"
+			content="#131817"
+			media="(prefers-color-scheme: dark)"
+		/>
+		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link
+			rel="preload"
+			href="/fonts/outfit-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
 		<link rel="stylesheet" href="/styles.css" />
 	</head>
 	<body>
+		<header class="top">
+			<a class="mark" href="/">
+				<svg viewBox="0 0 1110 936" aria-hidden="true">
+					<path
+						d="M289.6 102.4c135.3 135.2 182.8 323.8 140.6 490.9 167.1-42.2 355.7 5.4 490.9 140.6L820.9 834.1C676.5 689.7 450.1 681.4 314 815.5L208 709.6c134.1-136.2 125.8-362.5-18.6-507Z"
+					/>
+				</svg>
+				<span>Community Distributed Library</span>
+			</a>
+			<nav aria-label="Sections">
+				<a href="/#how">How it works</a>
+				<a href="/#open">Start one</a>
+			</nav>
+		</header>
+
 		<main>
 			<section class="hero">
 				<div class="hero-copy">
-					<h1>Nothing on this shelf.</h1>
-					<p>The page you asked for is not here.</p>
+					<h1>Nothing on this shelf but the cat.</h1>
+					<p>
+						The page you asked for is not here. The address may be mistyped, or
+						the page may have moved.
+					</p>
 					<p class="actions">
-						<a class="button" href="/">Back to the front</a>
+						<a class="button" href="/">Go to the front page</a>
+						<a class="button quiet" href="/open-a-library"
+							>Run your own library</a
+						>
 					</p>
 				</div>
+				<picture>
+					<source srcset="/images/bookshelf-drawn.webp" type="image/webp" />
+					<img
+						class="hero-photo"
+						src="/images/bookshelf-drawn.jpg"
+						width="1000"
+						height="750"
+						alt="An illustration of a shelf of paperbacks under a window, one sticking out with a bookmark, a trailing plant at one end and a cat asleep on the sill"
+					/>
+				</picture>
+			</section>
+
+			<section class="elsewhere" aria-labelledby="places">
+				<h2 id="places">What is on the shelves</h2>
+				<ul class="steps places">
+					<li>
+						<svg data-icon="books" class="icon"></svg>
+						<div>
+							<h3><a href="/">What a library is</a></h3>
+							<p>
+								Neighbours lend the books, tools and games they already own.
+								Everything stays in its owner's home.
+							</p>
+						</div>
+					</li>
+					<li>
+						<svg data-icon="house-line" class="icon"></svg>
+						<div>
+							<h3><a href="/open-a-library">Run your own library</a></h3>
+							<p>
+								About twenty minutes, US$5 a month, no programming. A one-minute
+								video shows how.
+							</p>
+						</div>
+					</li>
+					<li>
+						<svg data-icon="plugs-connected" class="icon"></svg>
+						<div>
+							<h3><a href="/assistants">Connect your assistant</a></h3>
+							<p>
+								Add a library to Claude, ChatGPT or any assistant that speaks
+								MCP, and ask for what you need in your own words.
+							</p>
+						</div>
+					</li>
+					<li>
+						<svg data-icon="list-checks" class="icon"></svg>
+						<div>
+							<h3><a href="/guide">The full guide</a></h3>
+							<p>
+								Every step of opening a library on your own domain, and of
+								keeping it running.
+							</p>
+						</div>
+					</li>
+					<li>
+						<svg data-icon="code" class="icon"></svg>
+						<div>
+							<h3><a href="/developers">For developers</a></h3>
+							<p>
+								Each library's MCP server, REST API and webhooks, and where the
+								source is.
+							</p>
+						</div>
+					</li>
+					<li>
+						<svg data-icon="map-pin" class="icon"></svg>
+						<div>
+							<h3>Looking for your own library?</h3>
+							<p>
+								A library lives at its own address, not on this site. Ask the
+								neighbour who invited you, or open the link in an email from
+								your library.
+							</p>
+						</div>
+					</li>
+				</ul>
 			</section>
 		</main>
+
+		<footer>
+			<span>Community Distributed Library</span>
+			<a href="/developers">Developers</a>
+			<a href="https://github.com/omrilotan/community-distributed-library"
+				>Open source, public domain</a
+			>
+		</footer>
 	</body>
 </html>
