@@ -52,4 +52,36 @@ describe("the site's pictures", () => {
 			}
 		});
 	}
+
+	// The front page's two invitations leave half a wide screen empty beside
+	// their words: a drawing fills it there, and stays away on a phone, where
+	// the page is long enough.
+	for (const [section, drawing] of [
+		["assistants", "own-ai-drawn"],
+		["open", "start-one-drawn"],
+	]) {
+		it(`the front page's ${section} section has a drawing beside its words on a wide screen`, () => {
+			const html = readFileSync(`${here}dist/index.html`, "utf8");
+			const [part] =
+				html.match(
+					new RegExp(
+						`<section class="[^"]*" id="${section}">[\\s\\S]*?</section>`,
+					),
+				) ?? [];
+			assert.ok(part, "no such section");
+			const [beside] =
+				part.match(/<div class="beside">[\s\S]*?<\/picture>/) ?? [];
+			assert.ok(beside, "no picture beside the words");
+			assert.match(beside, /class="open-intro"/);
+			assert.match(beside, new RegExp(`/images/${drawing}\\.webp`));
+			assert.match(beside, new RegExp(`src="/images/${drawing}\\.jpg"`));
+			assert.match(beside, /loading="lazy"/);
+			const css = readFileSync(`${here}dist/styles.css`, "utf8");
+			assert.match(css, /\.beside picture\s*\{[^}]*display:\s*none/);
+			assert.match(
+				css,
+				/@media \(min-width: 64rem\)\s*\{[\s\S]*?\.beside picture\s*\{[^}]*display:\s*block/,
+			);
+		});
+	}
 });

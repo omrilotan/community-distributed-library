@@ -850,6 +850,36 @@ main > section.run {
 	margin-block-end: 2.5rem;
 }
 
+/* The words of an invitation, and on a wide screen a drawing in the half
+   they leave empty. A phone's page is long enough without it. */
+.beside picture {
+	display: none;
+}
+
+@media (min-width: 64rem) {
+	.beside {
+		display: grid;
+		grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+		gap: 3rem;
+		align-items: center;
+		margin-block-end: 2.5rem;
+	}
+
+	.beside .open-intro {
+		margin-block-end: 0;
+	}
+
+	.beside picture {
+		display: block;
+	}
+
+	.beside img {
+		inline-size: 100%;
+		block-size: auto;
+		border-radius: var(--radius);
+	}
+}
+
 .open-intro .actions {
 	display: flex;
 	flex-wrap: wrap;
