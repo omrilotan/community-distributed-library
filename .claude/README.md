@@ -51,8 +51,21 @@ to your Cloudflare account, one step at a time. The other skills work in that fo
 
 ## Your data
 
-The plugin collects nothing and sends nothing to its author. Commands run on your computer and
-reach two places: GitHub, to download the code, and Cloudflare, on your own account.
+Nothing goes to the plugin's author, who runs no service that the plugin talks to.
+
+**Personal data.** The skills take the email addresses you give them (the first admin of a new
+library, someone you give a role to) and write them to your own library's database and to the
+list of libraries on your computer. Members' details stay in that database; the skills show
+counts, never rows.
+
+**Where commands reach.** They run on your computer and reach four services:
+
+| Service                                                 | What goes there                                          |
+| ------------------------------------------------------- | -------------------------------------------------------- |
+| GitHub (`github.com`)                                   | Nothing of yours: the library's code is downloaded       |
+| npm registry (`registry.npmjs.org`)                     | Nothing of yours: the code's dependencies are downloaded |
+| Cloudflare, your own account                            | The library's code, its settings and its data            |
+| OpenStreetMap Nominatim (`nominatim.openstreetmap.org`) | The neighbourhood's name, once, to find it on the map    |
 
 ## More
 
