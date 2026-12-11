@@ -47,7 +47,7 @@ const glyph = (name) => {
 };
 
 // Each page again as Markdown, for an agent that asks for it (worker.js):
-// what the page says, without the navigation, the icons or the styling.
+// what the page says, once, without the navigation, the icons or the styling.
 // Links made absolute, so they still lead somewhere once copied out.
 const markdown = (html) => {
 	const meta = (pattern) => pattern.exec(html)?.[1].replace(/\s+/g, " ").trim();
@@ -62,6 +62,12 @@ const markdown = (html) => {
 			.join("<hr />")
 			.replace(/<svg[\s\S]*?<\/svg>/g, "")
 			.replace(/<source[^>]*>/g, "")
+			// What the page says twice for two sizes of screen is said once.
+			.replace(/<details[^>]*data-markdown="skip"[\s\S]*?<\/details>/g, "")
+			// A step's number is a badge on the page: apart from the name in a
+			// list, and left out of a heading that already says "Step 1:".
+			.replace(/<span class="step-number" aria-hidden="true">\d+<\/span>/g, "")
+			.replace(/<span class="step-number">(\d+)<\/span>/g, "$1. ")
 			.replace(/(href|src)="\/(?!\/)/g, `$1="${origin}/`);
 	const front = [
 		"---",
