@@ -79,6 +79,7 @@ export function PhotosPicker({
 		})),
 	);
 	const fileRef = useRef<HTMLInputElement>(null);
+	const chooserRef = useRef<HTMLInputElement>(null);
 	const renders = useRef(new Map<number, Render>());
 	const next = useRef(0);
 	const added = slots.filter((slot) => slot.kind === "new");
@@ -133,6 +134,17 @@ export function PhotosPicker({
 		);
 		setSlots((current) => [...current, ...fresh]);
 	}
+
+	// The chooser is on the page before this code is: photos chosen in that
+	// moment told nobody. Take them now.
+	useEffect(() => {
+		const chooser = chooserRef.current;
+		if (!chooser?.files?.length) return;
+		void add(chooser.files);
+		chooser.value = "";
+		// Once, when the page's scripts arrive.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	/** Take a photo the thing has out of the row, or put it back. */
 	function drop(key: string, dropped: boolean) {
@@ -294,6 +306,7 @@ export function PhotosPicker({
 					<li>
 						<label className="photos-add picker-square">
 							<input
+								ref={chooserRef}
 								type="file"
 								accept="image/*"
 								multiple

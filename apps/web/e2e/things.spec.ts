@@ -185,6 +185,31 @@ test.describe("a library of things", () => {
 		}
 	});
 
+	// The chooser is on the page before the code that listens to it.
+	test("keeps photos chosen before the page's scripts arrive", async ({
+		page,
+	}) => {
+		// The first script is held back; the rest load behind it.
+		let held = false;
+		await page.route(/\.m?js(\?|$)/, async (route) => {
+			if (!held) {
+				held = true;
+				await new Promise((resolve) => setTimeout(resolve, 2000));
+			}
+			await route.continue();
+		});
+		await page.goto("/shelf/add", { waitUntil: "commit" });
+		await page
+			.locator(".photos-picker input[type=file][accept]")
+			.setInputFiles([
+				fileURLToPath(new URL("./fixtures/portrait.png", import.meta.url)),
+				fileURLToPath(new URL("./fixtures/landscape.png", import.meta.url)),
+			]);
+		await expect(page.locator(".photos-slots canvas")).toHaveCount(2, {
+			timeout: 15_000,
+		});
+	});
+
 	test("takes up to four square photos, padding one that is not square", async ({
 		page,
 	}) => {
