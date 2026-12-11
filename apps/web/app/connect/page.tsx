@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { getMe } from "../../lib/profile.ts";
 import { env } from "cloudflare:workers";
-import { strings, type Locale } from "../../lib/i18n.ts";
+import { pages, strings, type Locale } from "../../lib/i18n.ts";
 import { PageHead } from "../ui.tsx";
 import { CopyButton } from "../copy-button.tsx";
 import { core } from "../../lib/core.ts";
@@ -21,15 +21,6 @@ import { DEVELOPER_PAGE, REPOSITORY } from "../../lib/site.ts";
 
 export const generateMetadata = titled((t) => t.connectTitle);
 
-/** One step of setting up an assistant: what to do, and what to copy if anything. */
-interface Step {
-	text: string;
-	/** A command or a file to copy, shown as a block. */
-	code?: string;
-	/** The server address, offered again where it is pasted. */
-	address?: boolean;
-}
-
 /** How to plug an AI assistant into the library. Public: nothing here is secret. */
 export default async function ConnectPage({
 	searchParams,
@@ -44,7 +35,6 @@ export default async function ConnectPage({
 			? "http://localhost:8788"
 			: ((env as unknown as { MCP_URL?: string }).MCP_URL ?? "");
 	const mcpUrl = `${base}/mcp`;
-	const he = locale === "he";
 	const appBase =
 		process.env.NODE_ENV !== "production"
 			? "http://localhost:3000"
@@ -63,85 +53,7 @@ export default async function ConnectPage({
 		null,
 		2,
 	);
-	const apps: { name: string; steps: Step[] }[] = he
-		? [
-				{
-					name: "Claude (אתר ואפליקציה)",
-					steps: [
-						{ text: "פתחו הגדרות ← Connectors ← Add custom connector." },
-						{ text: "הדביקו את כתובת השרת:", address: true },
-						{ text: "במסך האישור שנפתח כאן באתר, בחרו מה מותר לו ואשרו." },
-					],
-				},
-				{
-					name: "Claude Code",
-					steps: [
-						{ text: "הריצו:", code: command },
-						{
-							text: "בפעם הראשונה: ‎/mcp‏ ← library ← Authenticate. נפתח דפדפן עם מסך האישור.",
-						},
-					],
-				},
-				{
-					name: "ChatGPT",
-					steps: [
-						{
-							text: "הפעילו Developer mode, ואז Settings ← Connectors ← Create.",
-						},
-						{ text: "הדביקו את כתובת השרת ובחרו אימות OAuth:", address: true },
-					],
-				},
-				{
-					name: "Cursor ועורכים אחרים",
-					steps: [
-						{ text: "הוסיפו ל־mcp.json:", code: editorConfig },
-						{ text: "עורך שתומך ב־OAuth יפתח את מסך האישור בעצמו." },
-					],
-				},
-			]
-		: [
-				{
-					name: "Claude (web and desktop)",
-					steps: [
-						{ text: "Open Settings → Connectors → Add custom connector." },
-						{ text: "Paste the server address:", address: true },
-						{
-							text: "A consent screen opens here on the site. Choose what it may do, and allow.",
-						},
-					],
-				},
-				{
-					name: "Claude Code",
-					steps: [
-						{ text: "Run:", code: command },
-						{
-							text: "The first time, type /mcp, pick library and choose Authenticate. A browser opens the consent screen.",
-						},
-					],
-				},
-				{
-					name: "ChatGPT",
-					steps: [
-						{
-							text: "Turn on Developer mode, then open Settings → Connectors → Create.",
-						},
-						{
-							text: "Paste the server address and choose OAuth:",
-							address: true,
-						},
-					],
-				},
-				{
-					name: "Cursor and other editors",
-					steps: [
-						{ text: "Add this to mcp.json:", code: editorConfig },
-						{
-							text: "Editors that support OAuth open the consent screen on their own.",
-						},
-					],
-				},
-			];
-
+	const apps = pages(locale).connect.apps({ command, editorConfig });
 	const copyLabels = { copy: t.copy, copied: t.copied };
 
 	return (

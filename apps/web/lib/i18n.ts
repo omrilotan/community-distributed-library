@@ -1,5 +1,5 @@
 import type { SuggestedAccent } from "@cdl/contracts";
-import { languages, type Web } from "@cdl/languages";
+import { languages, type Pages, type Web } from "@cdl/languages";
 import { libraryType } from "./library-type.ts";
 import { dateFormat } from "./dates.ts";
 export const locales = ["en", "he"] as const;
@@ -158,6 +158,15 @@ export type Strings = Web & ReturnType<typeof helpers>;
 export function strings(locale: Locale): Strings {
 	const words = languages.web(locale, libraryType());
 	return { ...words, ...helpers(locale, words) };
+}
+
+/**
+ * The long pages' prose (about, connect, terms, privacy), the error page's
+ * words and the admin's name: each page in the reader's language, or in
+ * English where that language has not written it.
+ */
+export function pages(locale: Locale): Pages {
+	return languages.pages(locale);
 }
 
 /** Distances and numbers go through Intl, never string concatenation. */

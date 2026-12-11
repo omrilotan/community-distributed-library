@@ -8,7 +8,13 @@ import "@fontsource-variable/heebo";
 import heeboLatin from "@fontsource-variable/heebo/files/heebo-latin-wght-normal.woff2?url";
 import heeboHebrew from "@fontsource-variable/heebo/files/heebo-hebrew-wght-normal.woff2?url";
 import "./globals.css";
-import { direction, locales, strings, type Locale } from "../lib/i18n.ts";
+import {
+	direction,
+	locales,
+	pages,
+	strings,
+	type Locale,
+} from "../lib/i18n.ts";
 import { library, libraryWords } from "../lib/library.ts";
 import { accentCss, brandColours, iconHref } from "../lib/accent.ts";
 import { libraryType } from "../lib/library-type.ts";
@@ -71,6 +77,7 @@ export default async function RootLayout({
 		? (requested as Locale)
 		: "en";
 	const t = strings(locale);
+	const failed = pages(locale).error;
 	const words = await libraryWords(locale);
 	// A library in one language has nothing to switch to.
 	const info = await library();
@@ -102,6 +109,12 @@ export default async function RootLayout({
 			dir={direction(locale)}
 			// What the library lends: a thing's pictures are square, a book's tall.
 			data-library={libraryType()}
+			// The error page is drawn in the browser, where no words are shipped:
+			// its four are left here, in the reader's language (app/error.tsx).
+			data-error-title={failed.title}
+			data-error-hint={failed.hint}
+			data-error-again={failed.again}
+			data-error-home={failed.home}
 		>
 			<head>
 				{/* The covers come off their own host: open the way there while the

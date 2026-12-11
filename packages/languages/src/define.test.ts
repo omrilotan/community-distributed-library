@@ -9,9 +9,14 @@ const english = {
 	meta: { name: "English", dir: "ltr" as const },
 	web: { greeting: "Hello", bye: "Bye", kinds: { new: "new", worn: "worn" } },
 	things: { greeting: "Hello, thing", kinds: { worn: "well used" } },
+	pages: {
+		terms: { title: "Terms", body: "Be kind." },
+		privacy: { title: "Privacy", body: "We keep little." },
+	},
 };
 type Web = typeof english.web;
 type Things = Loose<Web>;
+type Pages = typeof english.pages;
 const hebrew = {
 	meta: { name: "עברית", dir: "rtl" as const },
 	web: {
@@ -20,11 +25,19 @@ const hebrew = {
 		kinds: { new: "חדש", worn: "משומש" },
 	},
 	things: { greeting: "שלום, חפץ", kinds: { worn: "בשימוש" } },
+	pages: {
+		terms: { title: "תנאים", body: "היו נדיבים." },
+		privacy: { title: "פרטיות", body: "אנחנו שומרים מעט." },
+	},
 };
 const made = { name: "Made up", dir: "ltr" as const };
 
-const list = (partial: { web?: Loose<Web>; things?: Things }) =>
-	defineOver<Web, Things>()({
+const list = (partial: {
+	web?: Loose<Web>;
+	things?: Things;
+	pages?: Partial<Pages>;
+}) =>
+	defineOver<Web, Things, Pages>()({
 		fallback: english,
 		complete: { he: hebrew },
 		partial: { xx: { meta: made, ...partial } },
@@ -81,6 +94,15 @@ test("a complete language says its own words, of books and of things", () => {
 	});
 });
 
+test("a long page is a language's own or English, whole, never a mix", () => {
+	const terms = { title: "Xx terms", body: "Xx." };
+	const languages = list({ pages: { terms } });
+	expect(languages.pages("xx").terms).toBe(terms);
+	expect(languages.pages("xx").privacy).toBe(english.pages.privacy);
+	expect(languages.pages("he")).toEqual(hebrew.pages);
+	expect(languages.pages("zz")).toEqual(english.pages);
+});
+
 test("a language nobody listed is English", () => {
 	const languages = list({});
 	expect(languages.web("zz", "books")).toEqual(english.web);
@@ -105,8 +127,13 @@ test("lists and sentence-makers are taken whole, never mixed", () => {
 		meta: english.meta,
 		web: { steps: ["one", "two"], count: (n: number) => `${n} books` },
 		things: {},
+		pages: {},
 	};
-	const languages = defineOver<typeof words.web, Loose<typeof words.web>>()({
+	const languages = defineOver<
+		typeof words.web,
+		Loose<typeof words.web>,
+		object
+	>()({
 		fallback: words,
 		complete: {},
 		partial: { xx: { meta: made, web: { steps: ["uno"] } } },
@@ -116,7 +143,7 @@ test("lists and sentence-makers are taken whole, never mixed", () => {
 });
 
 test("a language listed as complete must have every string", () => {
-	defineOver<Web, Things>()({
+	defineOver<Web, Things, Pages>()({
 		fallback: english,
 		complete: {
 			he: {
@@ -124,6 +151,7 @@ test("a language listed as complete must have every string", () => {
 				// @ts-expect-error a complete language lacks `bye`
 				web: { greeting: "שלום", kinds: hebrew.web.kinds },
 				things: {},
+				pages: hebrew.pages,
 			},
 		},
 		partial: {},
@@ -132,7 +160,7 @@ test("a language listed as complete must have every string", () => {
 
 test("English cannot be listed a second time", () => {
 	expect(() =>
-		defineOver<Web, Things>()({
+		defineOver<Web, Things, Pages>()({
 			fallback: english,
 			complete: { en: hebrew },
 			partial: {},

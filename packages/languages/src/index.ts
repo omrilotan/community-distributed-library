@@ -21,4 +21,5 @@ export type Code = (typeof languages.codes)[number];
 export type { Meta } from "./en/meta.ts";
 export type { Web } from "./en/web.ts";
 export type { Things } from "./en/things.ts";
+export type { Facts, Pages, Passage, Step } from "./en/pages.ts";
 export type { Language, PartialLanguage } from "./define.ts";

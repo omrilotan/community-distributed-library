@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import type { Locale } from "./i18n.ts";
+import { pages, type Locale } from "./i18n.ts";
 import { libraryWords } from "./library.ts";
 
 /**
@@ -11,7 +11,7 @@ import { libraryWords } from "./library.ts";
  */
 export async function operator(locale: Locale): Promise<string> {
 	const { name } = await libraryWords(locale);
-	return locale === "he" ? `מנהל/ת ${name}` : `The admin of ${name}`;
+	return pages(locale).operator(name);
 }
 
 /** The address that reaches a person, and that the library writes from. */
