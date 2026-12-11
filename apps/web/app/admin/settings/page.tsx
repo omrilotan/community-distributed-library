@@ -242,7 +242,11 @@ export default async function SettingsPage({
 				/>
 
 				{/* Every language this code base builds, each by its own name. */}
-				<fieldset id="languages" aria-describedby="languages-hint">
+				<fieldset
+					id="languages"
+					className="settings-languages"
+					aria-describedby="languages-hint"
+				>
 					<legend>{t.settingsLanguages}</legend>
 					{locales.map((code) => (
 						<label className="check" key={code}>
