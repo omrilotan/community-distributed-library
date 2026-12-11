@@ -200,5 +200,8 @@ developers. Use them when the request matches:
 
 When you change a skill, keep `claude plugin validate .` and
 `claude plugin validate .claude --profile directory` passing. Nothing but the skills, the manifest,
-the icon, a README and the licence goes in `.claude/`: the plugin directory takes that folder whole,
-and refuses a file over 5 MiB.
+the icon, a README, the privacy page and the licence goes in `.claude/`: the plugin directory takes
+that folder whole, and refuses a file over 5 MiB. A skill never fetches code (`git clone`,
+`git pull`, `npm i`, a download): it gives the person the line to run, and runs only what their
+copy of the code already holds. Whatever a skill runs or reaches is named in `.claude/README.md`
+and `.claude/PRIVACY.md`.

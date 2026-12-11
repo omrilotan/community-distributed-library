@@ -1,15 +1,16 @@
 # Run your own library
 
-> **Using Claude Code?** Nothing to download yourself. Add the plugin, in Claude Code:
+> **Using Claude Code?** Add the plugin, in Claude Code:
 >
 > ```text
 > /plugin marketplace add omrilotan/community-distributed-library
 > /plugin install community-library@community-distributed-library
 > ```
 >
-> Then ask Claude to open a library. It fetches the code, walks you through every step below, checks
-> your key without showing it, and opens the library for you. Later, the same plugin updates your
-> libraries, tells you how they are doing, handles alerts and brings data back after a mistake.
+> Then ask Claude to open a library. It gives you one line that downloads the code, walks you
+> through every step below, checks your key without showing it, and opens the library for you.
+> Later, the same plugin updates your libraries, tells you how they are doing, handles alerts and
+> brings data back after a mistake.
 >
 > **Using another coding agent?** Give it
 > [the steps Claude follows](../.claude/skills/open-a-library/SKILL.md): plain Markdown, for any

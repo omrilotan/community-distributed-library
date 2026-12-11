@@ -21,8 +21,8 @@ twenty minutes. No programming. In [Claude Code](https://claude.com/claude-code)
 /plugin install community-library@community-distributed-library
 ```
 
-Then ask Claude to open a library. It fetches the code and does the rest with you, one step at a
-time. Later, the same plugin updates your libraries, tells you how they are doing, handles alerts
+Then ask Claude to open a library. It gives you one line that downloads the code, and does the rest
+with you, one step at a time. Later, the same plugin updates your libraries, tells you how they are doing, handles alerts
 and brings data back after a mistake. To do it by hand, follow
 **[docs/self-hosting.md](docs/self-hosting.md)**.
 

@@ -46,7 +46,7 @@ answer, and whether a job is late; it prints one line per problem. `check:librar
 read the counts from each library (with their yes, since it uses the Cloudflare token):
 
 ```sh
-set -a; . ./.env; set +a; for slug in $(node -p 'require("./libraries.json").libraries.map((l) => l.slug).join(" ")'); do echo "$slug"; npx wrangler d1 execute "$slug-core" --remote -c "$(node scripts/config.mjs "$slug" core)" --command "SELECT name, value, failing_since FROM check_results WHERE failing_since IS NOT NULL; SELECT job, last_ok_at FROM job_status WHERE job = 'backup'"; done
+set -a; . ./.env; set +a; for slug in $(node -p 'require("./libraries.json").libraries.map((l) => l.slug).join(" ")'); do echo "$slug"; npx --no-install wrangler d1 execute "$slug-core" --remote -c "$(node scripts/config.mjs "$slug" core)" --command "SELECT name, value, failing_since FROM check_results WHERE failing_since IS NOT NULL; SELECT job, last_ok_at FROM job_status WHERE job = 'backup'"; done
 ```
 
 Times are Unix seconds; turn them into dates.

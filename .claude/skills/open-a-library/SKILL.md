@@ -29,29 +29,36 @@ and the person signs in.
 
 ## 0. Get the code
 
+The person downloads the code themselves. This skill never fetches code: it works with the copy
+in their folder.
+
 1. If this folder has `scripts/libraries.mjs`, it is the code: work here.
-2. Else, if a folder `community-distributed-library` here has it, work there (`cd` into it first).
-3. Else, say in one line that you are downloading the library's code from GitHub into a new folder,
-   `community-distributed-library`, here. If `git --version` works:
+2. Else, if a folder `community-distributed-library` or `community-distributed-library-main` here
+   has it, work there (`cd` into it first).
+3. Else ask them to download it. Say, in one line, that the library's code is public on GitHub and
+   that one line puts it in a new folder here with what it needs to run. Give them the line to
+   type into this prompt. In Claude Code a line that starts with `!` runs here; in another tool
+   they run it, without the `!`, in a terminal in this folder:
 
-   ```sh
-   git clone --depth 1 https://github.com/omrilotan/community-distributed-library
+   ```text
+   ! git clone --depth 1 https://github.com/omrilotan/community-distributed-library && npm i --prefix community-distributed-library
    ```
 
-   Without git:
+   Without git (`git --version` fails): they download
+   <https://github.com/omrilotan/community-distributed-library/archive/refs/heads/main.zip> in
+   their browser, unzip it into this folder, and type
+   `! npm i --prefix community-distributed-library-main`.
 
-   ```sh
-   mkdir community-distributed-library && curl -fL https://github.com/omrilotan/community-distributed-library/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C community-distributed-library
-   ```
-
-   Then `cd community-distributed-library` and check `scripts/libraries.mjs` is there.
+   Wait until they say it is done. Then `cd` into the folder and check `scripts/libraries.mjs` is
+   there.
 
 Every command below runs from that folder.
 
 ## 1. Check the computer
 
-Run `node --version` and compare it with `.nvmrc`. If it differs, help them install that version
-(through `nvm` if they have it). Then run `npm i`.
+Run `node --version` and compare it with `.nvmrc`. If it differs, tell them which version to
+install and how (through `nvm` if they have it), and wait. If the version changed, or the folder
+has no `node_modules`, ask them to type `! npm i`.
 
 ## 2. Find out what they have
 
@@ -168,12 +175,13 @@ Then tell them:
 The ops MCP lets Claude answer questions about all their libraries ("is anything wrong?", "did
 every backup run this week?"); the `library-status`, `handle-alert` and `update-libraries` skills
 use it. If you already have its tools (`fleet_status` and the like), or `claude mcp list` shows
-`cdl-ops`, skip this. Otherwise, with their yes, add it
-for every folder they open Claude Code in. The key goes from its file straight into the command, and
-is never shown:
+`cdl-ops`, skip this. Otherwise say what it does: it connects their Claude Code, in every folder
+they open it in, to their own libraries' status tools. Changing what Claude is connected to is
+theirs to do, so give them the line to type into this prompt (the `!` runs it here). The key goes
+from its file straight into the command, and is never shown:
 
-```sh
-claude mcp add --scope user --transport http cdl-ops "https://$(node -p 'require("./libraries.json").shared.ops.host')/mcp" --header "Authorization: Bearer $(cat .keys/ops.key)"
+```text
+! claude mcp add --scope user --transport http cdl-ops "https://$(node -p 'require("./libraries.json").shared.ops.host')/mcp" --header "Authorization: Bearer $(cat .keys/ops.key)"
 ```
 
 If `.keys/ops.key` is missing, the ops Worker is not set up yet: run

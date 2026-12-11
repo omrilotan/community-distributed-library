@@ -22,8 +22,9 @@ technical work yourself.
 
 - If this folder has `scripts/libraries.mjs`, work here.
 - Else, if a folder `community-distributed-library` here has it, work there (`cd` into it first).
-- Else ask where they keep it. With no copy at all, fetch the code as the `open-a-library` skill
-  does (its step 0), then ask them to put back their saved `libraries.json`, `.keys/` and `.env`.
+- Else ask where they keep it. With no copy at all, ask them to download the code as the
+  `open-a-library` skill says (its step 0), then to put back their saved `libraries.json`,
+  `.keys/` and `.env`.
 
 ## 1. Their libraries
 
@@ -32,19 +33,23 @@ or ask them to restore their backup of the file.
 
 ## 2. Get the new code
 
-It must not touch `libraries.json`, `.keys/` or `.env`; both ways below leave them alone.
+The person fetches the new code themselves: this skill never downloads code. Give them the line to
+type into this prompt (in Claude Code a line that starts with `!` runs here) and wait until they
+say it is done. Both ways below leave `libraries.json`, `.keys/` and `.env` alone.
 
 - **A git clone** (there is a `.git` folder): run `git status --short`. If they changed files
-  themselves, ask before pulling over them. Then `git pull`.
-- **A downloaded copy** (no `.git`): see what would change, tell them in one line (how many files),
-  then do it:
+  themselves, say so before they pull over them. Then they type:
 
-  ```sh
-  node scripts/update-code.mjs --dry-run
-  node scripts/update-code.mjs
+  ```text
+  ! git pull && npm i
   ```
 
-Then `npm i`.
+- **A downloaded copy** (no `.git`): they type the line below. It says how many files changed;
+  with `--dry-run` after `update-code.mjs` it only says, and changes nothing.
+
+  ```text
+  ! node scripts/update-code.mjs && npm i
+  ```
 
 ## 3. Check the setup
 
@@ -53,7 +58,7 @@ set -a; . ./.env; set +a; npm run check:setup
 ```
 
 Email now goes through Cloudflare Email Sending. If the check says **Email Sending is off** for a
-domain, run the command it gives (`npx wrangler email sending enable <domain>`) with the keys loaded.
+domain, run the command it gives (`npx --no-install wrangler email sending enable <domain>`) with the keys loaded.
 If it says the token **cannot reach Email Sending**, ask them to add **Email Sending: Edit** to the
 token in Cloudflare (**My Profile** > **API Tokens**, edit), then check again. Once it passes,
 `RESEND_API_KEY` in `.env` is no longer used; they can remove it.
@@ -73,7 +78,7 @@ before the release.
   Ask each database for its bookmark, the name of this moment:
 
   ```sh
-  set -a; . ./.env; set +a; for slug in $(node -p 'require("./libraries.json").libraries.map((l) => l.slug).join(" ")'); do printf '%s  ' "$slug"; npx wrangler d1 time-travel info "$slug-core" -c "$(node scripts/config.mjs "$slug" core)" --json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).bookmark' || break; done
+  set -a; . ./.env; set +a; for slug in $(node -p 'require("./libraries.json").libraries.map((l) => l.slug).join(" ")'); do printf '%s  ' "$slug"; npx --no-install wrangler d1 time-travel info "$slug-core" -c "$(node scripts/config.mjs "$slug" core)" --json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).bookmark' || break; done
   ```
 
   It prints one line per library: its name and a bookmark. Keep those lines until the release is
