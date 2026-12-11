@@ -189,11 +189,13 @@ one-tap "they didn't come" files a report for missed handoffs.
 - **Rulings made while building, for the owner to overturn:** a 401 carries no
   `WWW-Authenticate` (the page takes a cookie, and naming a scheme would promise a token that
   does not work there); the card leaves out how many copies there are and how many wait;
-  negotiated answers are `no-store`; `robots.txt` is unchanged, so an assistant fetching for a
-  person is still told to stay away from `/terms`, `/privacy` and a shared book.
-- **Open decisions:** whether the web Worker's logs rate should be 1 (`sampling` in the
-  manifest), so that every Markdown answer and every failure is kept; whether `robots.txt`
-  should let the named assistants read the three Markdown texts and a shared book's card.
+  negotiated answers are `no-store`. The owner let all three stand (2026-12-11).
+- **Decided by the owner (2026-12-11):** the web Worker's logs rate stays at 0.25, with what
+  that does to the alert, above; `robots.txt` lets the assistants that fetch for a person
+  (`ChatGPT-User`, `Claude-User` and the like) read the front door, `/terms`, `/privacy`, a shared
+  book's page and each one's Markdown, as it already let them read `/about`: what a visitor who
+  is not signed in may read, such an assistant may read. Search and training crawlers
+  stay shut out of everything.
 - **Release:** not yet released.
 - **First run:** not yet. On the local library: each kind of address answered as above.
 
