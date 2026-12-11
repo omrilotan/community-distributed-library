@@ -1082,6 +1082,23 @@ footer a {
 	}
 }
 
+/* Two ways, side by side (open-a-library.html): the one with the commands
+   gets the wider share, so each command sits on one line. Until there is
+   room for that, one under the other. */
+@media (min-width: 48rem) {
+	.features.pair {
+		grid-template-columns: 1fr;
+		max-inline-size: 44rem;
+	}
+}
+
+@media (min-width: 72rem) {
+	.features.pair {
+		grid-template-columns: 3fr 2fr;
+		max-inline-size: none;
+	}
+}
+
 /* The guide (/guide): docs/self-hosting.md inside the site's page, built by
    build.mjs. A picture beside the title, the contents beside the text on a
    wide screen and behind one button on a phone, steps numbered in circles. */
