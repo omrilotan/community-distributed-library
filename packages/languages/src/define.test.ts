@@ -120,6 +120,14 @@ test("the codes list English first, then the complete ones, then the partial", (
 test("the same words are handed out each time, not merged again", () => {
 	const languages = list({});
 	expect(languages.web("he", "things")).toBe(languages.web("he", "things"));
+	expect(languages.pages("he")).toBe(languages.pages("he"));
+});
+
+test("a language nobody listed is given English's own words, and nothing is kept for it", () => {
+	const languages = list({});
+	expect(languages.web("zz", "things")).toBe(languages.web("en", "things"));
+	expect(languages.web("yy", "books")).toBe(languages.web("en", "books"));
+	expect(languages.pages("zz")).toBe(languages.pages("en"));
 });
 
 test("lists and sentence-makers are taken whole, never mixed", () => {

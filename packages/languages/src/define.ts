@@ -89,6 +89,9 @@ export function defineOver<
 			}
 			listed.set(code, pack);
 		}
+		// Whatever a caller passes, only the listed languages are kept: a code
+		// nobody listed is English, and takes no room of its own.
+		const known = (code: string) => (listed.has(code) ? code : FALLBACK);
 		const merged = new Map<string, W>();
 		const paged = new Map<string, G>();
 		return {
@@ -97,9 +100,9 @@ export function defineOver<
 			)[],
 			meta: (code) => listed.get(code)?.meta ?? list.fallback.meta,
 			web(code, type) {
-				const key = `${code}:${type}`;
-				const known = merged.get(key);
-				if (known) return known;
+				const key = `${known(code)}:${type}`;
+				const kept = merged.get(key);
+				if (kept) return kept;
 				const pack = listed.get(code);
 				const words = [
 					pack?.web,
@@ -109,10 +112,11 @@ export function defineOver<
 				return words;
 			},
 			pages(code) {
-				const known = paged.get(code);
-				if (known) return known;
+				const key = known(code);
+				const kept = paged.get(key);
+				if (kept) return kept;
 				const pages = { ...list.fallback.pages, ...listed.get(code)?.pages };
-				paged.set(code, pages);
+				paged.set(key, pages);
 				return pages;
 			},
 		};
