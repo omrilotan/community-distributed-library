@@ -233,9 +233,9 @@
 		"[\"Dana\"]": "פריטים של Dana",
 		"[\"\"]": "פריטים של חבר/ה בקהילה"
 	},
-	"booksFromMember": "ספרים של חבר/ה בקהילה",
+	"booksFromMember": "פריטים של חבר/ה בקהילה",
 	"booksFromName": {
-		"[\"Dana\"]": "ספרים של Dana"
+		"[\"Dana\"]": "פריטים של Dana"
 	},
 	"booksKeptApart": "נשארו שני ספרים.",
 	"booksMerged": "אוחדו לספר אחד.",
@@ -1406,7 +1406,7 @@
 		"[\"nonsense\"]": "nonsense"
 	},
 	"stateNames": {
-		"shelved": "על המדף",
+		"shelved": "אצל הבעלים",
 		"reserved": "שמור",
 		"in_transit": "בדרך",
 		"on_loan": "מושאל",

@@ -1,7 +1,6 @@
 import type { SuggestedAccent } from "@cdl/contracts";
 import { languages, type Web } from "@cdl/languages";
 import { libraryType } from "./library-type.ts";
-import { thingHelpers, thingStates, thingWords } from "./i18n-things.ts";
 import { dateFormat } from "./dates.ts";
 export const locales = ["en", "he"] as const;
 export type Locale = (typeof locales)[number];
@@ -153,20 +152,12 @@ export type Strings = Web & ReturnType<typeof helpers>;
 
 /**
  * Every word on screen, in the reader's language and the library's type: a
- * library of things lays its words (i18n-things.ts) over the book words.
+ * library of things lays what it says differently over the book words
+ * (things.ts in the language's folder).
  */
 export function strings(locale: Locale): Strings {
-	const words = languages.web(locale, "books");
-	const base = { ...words, ...helpers(locale, words) };
-	if (libraryType() !== "things") return base;
-	const stateName = (s: string) =>
-		(thingStates[locale] as Record<string, string>)[s] ?? base.stateName(s);
-	return {
-		...base,
-		...thingWords[locale],
-		...thingHelpers(locale),
-		stateName,
-	} as Strings;
+	const words = languages.web(locale, libraryType());
+	return { ...words, ...helpers(locale, words) };
 }
 
 /** Distances and numbers go through Intl, never string concatenation. */

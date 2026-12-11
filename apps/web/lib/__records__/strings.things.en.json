@@ -233,9 +233,9 @@
 		"[\"Dana\"]": "Things from Dana",
 		"[\"\"]": "Things from this member"
 	},
-	"booksFromMember": "Books from this member",
+	"booksFromMember": "Things from this member",
 	"booksFromName": {
-		"[\"Dana\"]": "Books from Dana"
+		"[\"Dana\"]": "Things from Dana"
 	},
 	"booksKeptApart": "Kept as two books.",
 	"booksMerged": "Filed as one book.",
@@ -1406,7 +1406,7 @@
 		"[\"nonsense\"]": "nonsense"
 	},
 	"stateNames": {
-		"shelved": "on the shelf",
+		"shelved": "at its owner's",
 		"reserved": "reserved",
 		"in_transit": "in transit",
 		"on_loan": "on loan",
