@@ -8,4 +8,5 @@ apps/web/playwright-report
 apps/web/e2e/.auth
 apps/landing/dist
 apps/web/lib/__records__
+services/notify/src/__records__
 apps/web/e2e/fixtures/words

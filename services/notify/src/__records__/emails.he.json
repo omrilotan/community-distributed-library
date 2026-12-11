@@ -1,0 +1,547 @@
+{
+	"ask, new, no date": {
+		"subject": "Dana מחפש/ת «Saw» (בלי לחץ)",
+		"text": "Dana שאל/ה את השכנים: «Saw». מתי: בלי לחץ. יש לכם? אפשר להציע את שלכם.\n\nhttps://our-street.example.org/loans/1\n\nההצעה לא מוסיפה דבר למדף שלכם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana שאל/ה את השכנים: «Saw». מתי: בלי לחץ. יש לכם? אפשר להציע את שלכם.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההצעה לא מוסיפה דבר למדף שלכם.</p>\n</body></html>"
+	},
+	"ask, new, today": {
+		"subject": "Dana מחפש/ת «Saw» (היום)",
+		"text": "Dana שאל/ה את השכנים: «Saw». מתי: היום. יש לכם? אפשר להציע את שלכם.\n\nhttps://our-street.example.org/loans/1\n\nההצעה לא מוסיפה דבר למדף שלכם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana שאל/ה את השכנים: «Saw». מתי: היום. יש לכם? אפשר להציע את שלכם.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההצעה לא מוסיפה דבר למדף שלכם.</p>\n</body></html>"
+	},
+	"ask, new, week": {
+		"subject": "Dana מחפש/ת «Saw» (השבוע)",
+		"text": "Dana שאל/ה את השכנים: «Saw». מתי: השבוע. יש לכם? אפשר להציע את שלכם.\n\nhttps://our-street.example.org/loans/1\n\nההצעה לא מוסיפה דבר למדף שלכם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana שאל/ה את השכנים: «Saw». מתי: השבוע. יש לכם? אפשר להציע את שלכם.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההצעה לא מוסיפה דבר למדף שלכם.</p>\n</body></html>"
+	},
+	"ask, new, whenever": {
+		"subject": "Dana מחפש/ת «Saw» (בלי לחץ)",
+		"text": "Dana שאל/ה את השכנים: «Saw». מתי: בלי לחץ. יש לכם? אפשר להציע את שלכם.\n\nhttps://our-street.example.org/loans/1\n\nההצעה לא מוסיפה דבר למדף שלכם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana שאל/ה את השכנים: «Saw». מתי: בלי לחץ. יש לכם? אפשר להציע את שלכם.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההצעה לא מוסיפה דבר למדף שלכם.</p>\n</body></html>"
+	},
+	"ask, offer": {
+		"subject": "לDana יש «Hand saw» בשבילכם",
+		"text": "ביקשתם «Saw», וDana מציע/ה את «Hand saw». קחו את ההצעה ותראו לאן לבוא.\n\nhttps://our-street.example.org/loans/1\n\nאם כמה שכנים הציעו, בוחרים אחת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>ביקשתם «Saw», וDana מציע/ה את «Hand saw». קחו את ההצעה ותראו לאן לבוא.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אם כמה שכנים הציעו, בוחרים אחת.</p>\n</body></html>"
+	},
+	"ask, offer, unnamed": {
+		"subject": "לDana יש «Saw» בשבילכם",
+		"text": "ביקשתם «Saw», וDana מציע/ה את «Saw». קחו את ההצעה ותראו לאן לבוא.\n\nhttps://our-street.example.org/loans/1\n\nאם כמה שכנים הציעו, בוחרים אחת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>ביקשתם «Saw», וDana מציע/ה את «Saw». קחו את ההצעה ותראו לאן לבוא.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אם כמה שכנים הציעו, בוחרים אחת.</p>\n</body></html>"
+	},
+	"ask, sorted": {
+		"subject": "«Saw»: הסתדר, תודה",
+		"text": "Dana כבר לא צריך/ה «Saw». תודה שהצעתם.\n\nhttps://our-street.example.org/loans/1\n\nרוצים להשאיר את שלכם על המדף לפעם הבאה? בוחרים בעמוד ההשאלות.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana כבר לא צריך/ה «Saw». תודה שהצעתם.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">רוצים להשאיר את שלכם על המדף לפעם הבאה? בוחרים בעמוד ההשאלות.</p>\n</body></html>"
+	},
+	"ask, taken": {
+		"subject": "Dana לקח/ה את ההצעה שלכם",
+		"text": "Dana רוצה לשאול את «Hand saw». בעמוד ההשאלה: מתי באים, והקוד למסירה.\n\nhttps://our-street.example.org/loans/1\n\nהפריט לא מופיע במדפים אלא אם תבחרו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana רוצה לשאול את «Hand saw». בעמוד ההשאלה: מתי באים, והקוד למסירה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפריט לא מופיע במדפים אלא אם תבחרו.</p>\n</body></html>"
+	},
+	"contact, complaint": {
+		"subject": "תלונה מ־Guest <guest@example.org>",
+		"text": "A few words.\n\n— Guest <guest@example.org>\n\nהשיבו ישירות לכתובת הזו. בקשת מידע לפי חוק הגנת המידע — חודש לענות.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p style=\"white-space:pre-wrap\">A few words.</p>\n<p>— Guest &lt;guest@example.org&gt;</p>\n<p style=\"color:#555\">השיבו ישירות לכתובת הזו. בקשת מידע לפי חוק הגנת המידע — חודש לענות.</p>\n</body></html>"
+	},
+	"contact, data": {
+		"subject": "בקשת מידע מ־Guest <guest@example.org>",
+		"text": "A few words.\n\n— Guest <guest@example.org>\n\nהשיבו ישירות לכתובת הזו. בקשת מידע לפי חוק הגנת המידע — חודש לענות.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p style=\"white-space:pre-wrap\">A few words.</p>\n<p>— Guest &lt;guest@example.org&gt;</p>\n<p style=\"color:#555\">השיבו ישירות לכתובת הזו. בקשת מידע לפי חוק הגנת המידע — חודש לענות.</p>\n</body></html>"
+	},
+	"contact, feedback": {
+		"subject": "משוב מ־Guest <guest@example.org>",
+		"text": "A few words.\n\n— Guest <guest@example.org>\n\nהשיבו ישירות לכתובת הזו. בקשת מידע לפי חוק הגנת המידע — חודש לענות.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p style=\"white-space:pre-wrap\">A few words.</p>\n<p>— Guest &lt;guest@example.org&gt;</p>\n<p style=\"color:#555\">השיבו ישירות לכתובת הזו. בקשת מידע לפי חוק הגנת המידע — חודש לענות.</p>\n</body></html>"
+	},
+	"contact, no name": {
+		"subject": "בקשת מידע מ־guest@example.org",
+		"text": "What do you hold about me?\n<b>Thanks</b>\n\n— guest@example.org\n\nהשיבו ישירות לכתובת הזו. בקשת מידע לפי חוק הגנת המידע — חודש לענות.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p style=\"white-space:pre-wrap\">What do you hold about me?\n&lt;b&gt;Thanks&lt;/b&gt;</p>\n<p>— guest@example.org</p>\n<p style=\"color:#555\">השיבו ישירות לכתובת הזו. בקשת מידע לפי חוק הגנת המידע — חודש לענות.</p>\n</body></html>"
+	},
+	"copy_damage, bare": {
+		"subject": "Sam מדווח/ת שהספר «The Hobbit» הגיע פגום.",
+		"text": "Sam מדווח/ת שהספר «The Hobbit» הגיע פגום.\n\nhttps://our-street.example.org/loans/1\n\nהמודרטורים קיבלו את אותו הדיווח. ההחלטה מה לעשות היא שלכם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מדווח/ת שהספר «The Hobbit» הגיע פגום.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">המודרטורים קיבלו את אותו הדיווח. ההחלטה מה לעשות היא שלכם.</p>\n</body></html>"
+	},
+	"copy_damage, passed on, with words": {
+		"subject": "Sam מדווח/ת שהספר «The Hobbit» הגיע פגום (הגיע מNoa).",
+		"text": "Sam מדווח/ת שהספר «The Hobbit» הגיע פגום (הגיע מNoa).\n\nhttps://our-street.example.org/loans/1\n\n“A page is loose.”\n\nהמודרטורים קיבלו את אותו הדיווח. ההחלטה מה לעשות היא שלכם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מדווח/ת שהספר «The Hobbit» הגיע פגום (הגיע מNoa).</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">“A page is loose.”\n\nהמודרטורים קיבלו את אותו הדיווח. ההחלטה מה לעשות היא שלכם.</p>\n</body></html>"
+	},
+	"handoff, agreed, neither": {
+		"subject": "נקבע: «The Hobbit», 2026-12-14 בבוקר",
+		"text": "Sam אישר/ה. «The Hobbit» ב־2026-12-14 בבוקר.\n\n\n\nhttps://our-street.example.org/loans/1\n\nהפרטים גם בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam אישר/ה. «The Hobbit» ב־2026-12-14 בבוקר.<br><br></p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפרטים גם בעמוד ההשאלה.</p>\n</body></html>"
+	},
+	"handoff, agreed, place and code": {
+		"subject": "נקבע: «The Hobbit», 2026-12-14 בערב",
+		"text": "Sam אישר/ה. «The Hobbit» ב־2026-12-14 בערב.\n\nאיפה: The bench by the gate\nקוד המסירה: 4821 — הראו אותו לשואל/ת בפגישה\n\nhttps://our-street.example.org/loans/1\n\nהפרטים גם בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam אישר/ה. «The Hobbit» ב־2026-12-14 בערב.<br><br>איפה: The bench by the gate<br>קוד המסירה: 4821 — הראו אותו לשואל/ת בפגישה</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפרטים גם בעמוד ההשאלה.</p>\n</body></html>"
+	},
+	"handoff, proposed, afternoon": {
+		"subject": "הצעת מועד ל־«The Hobbit»",
+		"text": "Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 אחר הצהריים.\n\nhttps://our-street.example.org/loans/1\n\nאשרו בעמוד ההשאלה, או הציעו מועד אחר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 אחר הצהריים.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו בעמוד ההשאלה, או הציעו מועד אחר.</p>\n</body></html>"
+	},
+	"handoff, proposed, evening": {
+		"subject": "הצעת מועד ל־«The Hobbit»",
+		"text": "Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 בערב.\n\nhttps://our-street.example.org/loans/1\n\nאשרו בעמוד ההשאלה, או הציעו מועד אחר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 בערב.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו בעמוד ההשאלה, או הציעו מועד אחר.</p>\n</body></html>"
+	},
+	"handoff, proposed, morning": {
+		"subject": "הצעת מועד ל־«The Hobbit»",
+		"text": "Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 בבוקר.\n\nhttps://our-street.example.org/loans/1\n\nאשרו בעמוד ההשאלה, או הציעו מועד אחר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 בבוקר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו בעמוד ההשאלה, או הציעו מועד אחר.</p>\n</body></html>"
+	},
+	"invitation, books": {
+		"subject": "הזמנה לOur Street Library מDana",
+		"text": "ספרייה שכונתית שבה שכנים משאילים זה לזה ספרים. לחצו על הקישור כדי להצטרף:\n\nhttps://our-street.example.org/loans/1\n\nהקישור תקף ל־14 ימים ולשימוש אחד, והוא גם מכניס אתכם. אם ההודעה הגיעה לספאם, סמנו אותה כ\"לא ספאם\" והוסיפו אותנו לאנשי הקשר. אם לא ציפיתם לה, אפשר להתעלם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>ספרייה שכונתית שבה שכנים משאילים זה לזה ספרים. לחצו על הקישור כדי להצטרף:</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הקישור תקף ל־14 ימים ולשימוש אחד, והוא גם מכניס אתכם. אם ההודעה הגיעה לספאם, סמנו אותה כ&quot;לא ספאם&quot; והוסיפו אותנו לאנשי הקשר. אם לא ציפיתם לה, אפשר להתעלם.</p>\n</body></html>"
+	},
+	"invitation, no type": {
+		"subject": "הזמנה לOur Street Library מDana",
+		"text": "ספרייה שכונתית שבה שכנים משאילים זה לזה ספרים. לחצו על הקישור כדי להצטרף:\n\nhttps://our-street.example.org/loans/1\n\nהקישור תקף ל־14 ימים ולשימוש אחד, והוא גם מכניס אתכם. אם ההודעה הגיעה לספאם, סמנו אותה כ\"לא ספאם\" והוסיפו אותנו לאנשי הקשר. אם לא ציפיתם לה, אפשר להתעלם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>ספרייה שכונתית שבה שכנים משאילים זה לזה ספרים. לחצו על הקישור כדי להצטרף:</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הקישור תקף ל־14 ימים ולשימוש אחד, והוא גם מכניס אתכם. אם ההודעה הגיעה לספאם, סמנו אותה כ&quot;לא ספאם&quot; והוסיפו אותנו לאנשי הקשר. אם לא ציפיתם לה, אפשר להתעלם.</p>\n</body></html>"
+	},
+	"invitation, things": {
+		"subject": "הזמנה לOur Street Library מDana",
+		"text": "ספרייה שכונתית שבה שכנים משאילים זה לזה דברים: כלים, ציוד ומה שעוד יש להם. לחצו על הקישור כדי להצטרף:\n\nhttps://our-street.example.org/loans/1\n\nהקישור תקף ל־14 ימים ולשימוש אחד, והוא גם מכניס אתכם. אם ההודעה הגיעה לספאם, סמנו אותה כ\"לא ספאם\" והוסיפו אותנו לאנשי הקשר. אם לא ציפיתם לה, אפשר להתעלם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>ספרייה שכונתית שבה שכנים משאילים זה לזה דברים: כלים, ציוד ומה שעוד יש להם. לחצו על הקישור כדי להצטרף:</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הקישור תקף ל־14 ימים ולשימוש אחד, והוא גם מכניס אתכם. אם ההודעה הגיעה לספאם, סמנו אותה כ&quot;לא ספאם&quot; והוסיפו אותנו לאנשי הקשר. אם לא ציפיתם לה, אפשר להתעלם.</p>\n</body></html>"
+	},
+	"invite_joined": {
+		"subject": "Sam הצטרפו לספרייה בזכותכם",
+		"text": "Sam נענו להזמנה שלכם, ועכשיו הם חלק מהספרייה.\n\nhttps://our-street.example.org/loans/1\n\nכדאי לומר שלום: פנים מוכרות עוזרות להתחיל. ההזמנות שלכם מחכות בעמוד ההגדרות.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam נענו להזמנה שלכם, ועכשיו הם חלק מהספרייה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">כדאי לומר שלום: פנים מוכרות עוזרות להתחיל. ההזמנות שלכם מחכות בעמוד ההגדרות.</p>\n</body></html>"
+	},
+	"librarian_digest": {
+		"subject": "השאלות שצריכות תשומת לב (2)",
+		"text": "ההשאלות האלה עברו את קו ה־14 יום:\n\n«The Hobbit» — Sam שאל/ה מ־Dana, באיחור של 15 ימים\n«Emma» — Noa שאל/ה מ־Sam, באיחור של 21 ימים\n\nhttps://our-street.example.org/loans/1\n\nאין קנסות ואין חסימות — רק שיחה. הרשימה בעמוד הניהול.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>ההשאלות האלה עברו את קו ה־14 יום:<br><br>«The Hobbit» — Sam שאל/ה מ־Dana, באיחור של 15 ימים<br>«Emma» — Noa שאל/ה מ־Sam, באיחור של 21 ימים</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אין קנסות ואין חסימות — רק שיחה. הרשימה בעמוד הניהול.</p>\n</body></html>"
+	},
+	"loan_decision, accepted": {
+		"subject": "«The Hobbit» — Dana אישר/ה",
+		"text": "Dana אישר/ה את בקשתכם לשאול את «The Hobbit». הספר שמור לכם.\n\nhttps://our-street.example.org/loans/1\n\nהשלב הבא: לתאם מסירה בעמוד ההשאלות.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana אישר/ה את בקשתכם לשאול את «The Hobbit». הספר שמור לכם.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">השלב הבא: לתאם מסירה בעמוד ההשאלות.</p>\n</body></html>"
+	},
+	"loan_decision, declined": {
+		"subject": "«The Hobbit» — לא הפעם",
+		"text": "Dana לא יכול/ה להשאיל את «The Hobbit» כרגע.\n\nhttps://our-street.example.org/loans/1\n\nאולי יש עותק אחר בסביבה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana לא יכול/ה להשאיל את «The Hobbit» כרגע.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אולי יש עותק אחר בסביבה.</p>\n</body></html>"
+	},
+	"loan_give, books, agreed, by the borrower": {
+		"subject": "«The Hobbit» שלכם",
+		"text": "Sam הסכים/ה: «The Hobbit» שלכם, אין צורך להחזיר.\n\nhttps://our-street.example.org/loans/1\n\nהספר יישאר אצלכם 30 יום ואז יחזור למדף הספרייה. אם צריך עוד זמן, אפשר לדחות את המועד, או לשמור אותו לעצמכם, בעמוד שלו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam הסכים/ה: «The Hobbit» שלכם, אין צורך להחזיר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הספר יישאר אצלכם 30 יום ואז יחזור למדף הספרייה. אם צריך עוד זמן, אפשר לדחות את המועד, או לשמור אותו לעצמכם, בעמוד שלו.</p>\n</body></html>"
+	},
+	"loan_give, books, agreed, by the borrower, others wait": {
+		"subject": "«The Hobbit» שלכם",
+		"text": "Sam הסכים/ה: «The Hobbit» שלכם, אין צורך להחזיר.\n\nhttps://our-street.example.org/loans/1\n\nהספר יישאר אצלכם 30 יום ואז יחזור למדף הספרייה, כי שכנים מחכים לו. אם צריך עוד זמן, אפשר לדחות את המועד בעמוד שלו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam הסכים/ה: «The Hobbit» שלכם, אין צורך להחזיר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הספר יישאר אצלכם 30 יום ואז יחזור למדף הספרייה, כי שכנים מחכים לו. אם צריך עוד זמן, אפשר לדחות את המועד בעמוד שלו.</p>\n</body></html>"
+	},
+	"loan_give, books, agreed, by the lender": {
+		"subject": "Sam ישמור/תשמור את «The Hobbit»",
+		"text": "Sam קיבל/ה את ההצעה: «The Hobbit» נשאר אצלו/ה ולא יוחזר.\n\nhttps://our-street.example.org/loans/1\n\nבעמוד ההשאלה אפשר לראות מה קרה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam קיבל/ה את ההצעה: «The Hobbit» נשאר אצלו/ה ולא יוחזר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">בעמוד ההשאלה אפשר לראות מה קרה.</p>\n</body></html>"
+	},
+	"loan_give, books, agreed, by the lender, others wait": {
+		"subject": "Sam ישמור/תשמור את «The Hobbit»",
+		"text": "Sam קיבל/ה את ההצעה: «The Hobbit» נשאר אצלו/ה ולא יוחזר.\n\nhttps://our-street.example.org/loans/1\n\nבעמוד ההשאלה אפשר לראות מה קרה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam קיבל/ה את ההצעה: «The Hobbit» נשאר אצלו/ה ולא יוחזר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">בעמוד ההשאלה אפשר לראות מה קרה.</p>\n</body></html>"
+	},
+	"loan_give, books, declined, by the borrower": {
+		"subject": "Sam מבקש/ת את «The Hobbit» בחזרה",
+		"text": "Sam מעדיף/ה לקבל את «The Hobbit» בחזרה.\n\nhttps://our-street.example.org/loans/1\n\nההשאלה נמשכת כרגיל. אפשר לשאול שוב בהמשך.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מעדיף/ה לקבל את «The Hobbit» בחזרה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההשאלה נמשכת כרגיל. אפשר לשאול שוב בהמשך.</p>\n</body></html>"
+	},
+	"loan_give, books, declined, by the borrower, others wait": {
+		"subject": "Sam מבקש/ת את «The Hobbit» בחזרה",
+		"text": "Sam מעדיף/ה לקבל את «The Hobbit» בחזרה.\n\nhttps://our-street.example.org/loans/1\n\nההשאלה נמשכת כרגיל. אפשר לשאול שוב בהמשך.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מעדיף/ה לקבל את «The Hobbit» בחזרה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההשאלה נמשכת כרגיל. אפשר לשאול שוב בהמשך.</p>\n</body></html>"
+	},
+	"loan_give, books, declined, by the lender": {
+		"subject": "Sam יחזיר/תחזיר את «The Hobbit»",
+		"text": "Sam מעדיף/ה להחזיר את «The Hobbit».\n\nhttps://our-street.example.org/loans/1\n\nההשאלה נמשכת כרגיל. אפשר להציע שוב בהמשך.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מעדיף/ה להחזיר את «The Hobbit».</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההשאלה נמשכת כרגיל. אפשר להציע שוב בהמשך.</p>\n</body></html>"
+	},
+	"loan_give, books, declined, by the lender, others wait": {
+		"subject": "Sam יחזיר/תחזיר את «The Hobbit»",
+		"text": "Sam מעדיף/ה להחזיר את «The Hobbit».\n\nhttps://our-street.example.org/loans/1\n\nההשאלה נמשכת כרגיל. אפשר להציע שוב בהמשך.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מעדיף/ה להחזיר את «The Hobbit».</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההשאלה נמשכת כרגיל. אפשר להציע שוב בהמשך.</p>\n</body></html>"
+	},
+	"loan_give, books, proposed, by the borrower": {
+		"subject": "Sam רוצה לשמור את «The Hobbit»",
+		"text": "Sam שואל/ת אם אפשר לשמור את «The Hobbit» במקום להחזיר.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nעונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam שואל/ת אם אפשר לשמור את «The Hobbit» במקום להחזיר.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.</p>\n</body></html>"
+	},
+	"loan_give, books, proposed, by the borrower, others wait": {
+		"subject": "Sam רוצה לשמור את «The Hobbit»",
+		"text": "Sam שואל/ת אם אפשר לשמור את «The Hobbit» במקום להחזיר.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nעונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam שואל/ת אם אפשר לשמור את «The Hobbit» במקום להחזיר.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.</p>\n</body></html>"
+	},
+	"loan_give, books, proposed, by the lender": {
+		"subject": "Sam מציע/ה לכם לשמור את «The Hobbit»",
+		"text": "Sam מציע/ה שתשמרו את «The Hobbit» ולא תחזירו.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nעונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה שתשמרו את «The Hobbit» ולא תחזירו.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.</p>\n</body></html>"
+	},
+	"loan_give, books, proposed, by the lender, others wait": {
+		"subject": "Sam מציע/ה לכם לשמור את «The Hobbit»",
+		"text": "Sam מציע/ה שתשמרו את «The Hobbit» ולא תחזירו.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nעונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה שתשמרו את «The Hobbit» ולא תחזירו.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.</p>\n</body></html>"
+	},
+	"loan_give, books, proposed, no note": {
+		"subject": "Sam רוצה לשמור את «The Hobbit»",
+		"text": "Sam שואל/ת אם אפשר לשמור את «The Hobbit» במקום להחזיר.\n\nhttps://our-street.example.org/loans/1\n\nעונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam שואל/ת אם אפשר לשמור את «The Hobbit» במקום להחזיר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.</p>\n</body></html>"
+	},
+	"loan_give, books, queued, by the borrower": {
+		"subject": "«The Hobbit» ניתן במתנה, אתם ברשימת ההמתנה",
+		"text": "«The Hobbit», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הספר.\n\nhttps://our-street.example.org/loans/1\n\nהמקום נשמר לפי המועד שבו ביקשתם. כשהספר יחזור למדף הספרייה תקבלו הצעה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«The Hobbit», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הספר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">המקום נשמר לפי המועד שבו ביקשתם. כשהספר יחזור למדף הספרייה תקבלו הצעה.</p>\n</body></html>"
+	},
+	"loan_give, books, queued, by the borrower, others wait": {
+		"subject": "«The Hobbit» ניתן במתנה, אתם ברשימת ההמתנה",
+		"text": "«The Hobbit», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הספר.\n\nhttps://our-street.example.org/loans/1\n\nהמקום נשמר לפי המועד שבו ביקשתם. כשהספר יחזור למדף הספרייה תקבלו הצעה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«The Hobbit», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הספר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">המקום נשמר לפי המועד שבו ביקשתם. כשהספר יחזור למדף הספרייה תקבלו הצעה.</p>\n</body></html>"
+	},
+	"loan_give, books, queued, by the lender": {
+		"subject": "«The Hobbit» ניתן במתנה, אתם ברשימת ההמתנה",
+		"text": "«The Hobbit», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הספר.\n\nhttps://our-street.example.org/loans/1\n\nהמקום נשמר לפי המועד שבו ביקשתם. כשהספר יחזור למדף הספרייה תקבלו הצעה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«The Hobbit», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הספר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">המקום נשמר לפי המועד שבו ביקשתם. כשהספר יחזור למדף הספרייה תקבלו הצעה.</p>\n</body></html>"
+	},
+	"loan_give, books, queued, by the lender, others wait": {
+		"subject": "«The Hobbit» ניתן במתנה, אתם ברשימת ההמתנה",
+		"text": "«The Hobbit», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הספר.\n\nhttps://our-street.example.org/loans/1\n\nהמקום נשמר לפי המועד שבו ביקשתם. כשהספר יחזור למדף הספרייה תקבלו הצעה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«The Hobbit», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הספר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">המקום נשמר לפי המועד שבו ביקשתם. כשהספר יחזור למדף הספרייה תקבלו הצעה.</p>\n</body></html>"
+	},
+	"loan_give, things, agreed, by the borrower": {
+		"subject": "«Ladder» שלכם",
+		"text": "Sam הסכים/ה: «Ladder» שלכם, אין צורך להחזיר.\n\nhttps://our-street.example.org/loans/1\n\nהפריט יישאר אצלכם 30 יום ואז יחזור למדף הספרייה. אם צריך עוד זמן, אפשר לדחות את המועד, או לשמור אותו לעצמכם, בעמוד שלו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam הסכים/ה: «Ladder» שלכם, אין צורך להחזיר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפריט יישאר אצלכם 30 יום ואז יחזור למדף הספרייה. אם צריך עוד זמן, אפשר לדחות את המועד, או לשמור אותו לעצמכם, בעמוד שלו.</p>\n</body></html>"
+	},
+	"loan_give, things, agreed, by the borrower, others wait": {
+		"subject": "«Ladder» שלכם",
+		"text": "Sam הסכים/ה: «Ladder» שלכם, אין צורך להחזיר.\n\nhttps://our-street.example.org/loans/1\n\nהפריט יישאר אצלכם 30 יום ואז יחזור למדף הספרייה, כי שכנים מחכים לו. אם צריך עוד זמן, אפשר לדחות את המועד בעמוד שלו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam הסכים/ה: «Ladder» שלכם, אין צורך להחזיר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפריט יישאר אצלכם 30 יום ואז יחזור למדף הספרייה, כי שכנים מחכים לו. אם צריך עוד זמן, אפשר לדחות את המועד בעמוד שלו.</p>\n</body></html>"
+	},
+	"loan_give, things, agreed, by the lender": {
+		"subject": "Sam ישמור/תשמור את «Ladder»",
+		"text": "Sam קיבל/ה את ההצעה: «Ladder» נשאר אצלו/ה ולא יוחזר.\n\nhttps://our-street.example.org/loans/1\n\nבעמוד ההשאלה אפשר לראות מה קרה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam קיבל/ה את ההצעה: «Ladder» נשאר אצלו/ה ולא יוחזר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">בעמוד ההשאלה אפשר לראות מה קרה.</p>\n</body></html>"
+	},
+	"loan_give, things, agreed, by the lender, others wait": {
+		"subject": "Sam ישמור/תשמור את «Ladder»",
+		"text": "Sam קיבל/ה את ההצעה: «Ladder» נשאר אצלו/ה ולא יוחזר.\n\nhttps://our-street.example.org/loans/1\n\nבעמוד ההשאלה אפשר לראות מה קרה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam קיבל/ה את ההצעה: «Ladder» נשאר אצלו/ה ולא יוחזר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">בעמוד ההשאלה אפשר לראות מה קרה.</p>\n</body></html>"
+	},
+	"loan_give, things, declined, by the borrower": {
+		"subject": "Sam מבקש/ת את «Ladder» בחזרה",
+		"text": "Sam מעדיף/ה לקבל את «Ladder» בחזרה.\n\nhttps://our-street.example.org/loans/1\n\nההשאלה נמשכת כרגיל. אפשר לשאול שוב בהמשך.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מעדיף/ה לקבל את «Ladder» בחזרה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההשאלה נמשכת כרגיל. אפשר לשאול שוב בהמשך.</p>\n</body></html>"
+	},
+	"loan_give, things, declined, by the borrower, others wait": {
+		"subject": "Sam מבקש/ת את «Ladder» בחזרה",
+		"text": "Sam מעדיף/ה לקבל את «Ladder» בחזרה.\n\nhttps://our-street.example.org/loans/1\n\nההשאלה נמשכת כרגיל. אפשר לשאול שוב בהמשך.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מעדיף/ה לקבל את «Ladder» בחזרה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההשאלה נמשכת כרגיל. אפשר לשאול שוב בהמשך.</p>\n</body></html>"
+	},
+	"loan_give, things, declined, by the lender": {
+		"subject": "Sam יחזיר/תחזיר את «Ladder»",
+		"text": "Sam מעדיף/ה להחזיר את «Ladder».\n\nhttps://our-street.example.org/loans/1\n\nההשאלה נמשכת כרגיל. אפשר להציע שוב בהמשך.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מעדיף/ה להחזיר את «Ladder».</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההשאלה נמשכת כרגיל. אפשר להציע שוב בהמשך.</p>\n</body></html>"
+	},
+	"loan_give, things, declined, by the lender, others wait": {
+		"subject": "Sam יחזיר/תחזיר את «Ladder»",
+		"text": "Sam מעדיף/ה להחזיר את «Ladder».\n\nhttps://our-street.example.org/loans/1\n\nההשאלה נמשכת כרגיל. אפשר להציע שוב בהמשך.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מעדיף/ה להחזיר את «Ladder».</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">ההשאלה נמשכת כרגיל. אפשר להציע שוב בהמשך.</p>\n</body></html>"
+	},
+	"loan_give, things, proposed, by the borrower": {
+		"subject": "Sam רוצה לשמור את «Ladder»",
+		"text": "Sam שואל/ת אם אפשר לשמור את «Ladder» במקום להחזיר.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nעונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam שואל/ת אם אפשר לשמור את «Ladder» במקום להחזיר.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.</p>\n</body></html>"
+	},
+	"loan_give, things, proposed, by the borrower, others wait": {
+		"subject": "Sam רוצה לשמור את «Ladder»",
+		"text": "Sam שואל/ת אם אפשר לשמור את «Ladder» במקום להחזיר.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nעונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam שואל/ת אם אפשר לשמור את «Ladder» במקום להחזיר.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.</p>\n</body></html>"
+	},
+	"loan_give, things, proposed, by the lender": {
+		"subject": "Sam מציע/ה לכם לשמור את «Ladder»",
+		"text": "Sam מציע/ה שתשמרו את «Ladder» ולא תחזירו.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nעונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה שתשמרו את «Ladder» ולא תחזירו.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.</p>\n</body></html>"
+	},
+	"loan_give, things, proposed, by the lender, others wait": {
+		"subject": "Sam מציע/ה לכם לשמור את «Ladder»",
+		"text": "Sam מציע/ה שתשמרו את «Ladder» ולא תחזירו.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nעונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה שתשמרו את «Ladder» ולא תחזירו.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.</p>\n</body></html>"
+	},
+	"loan_give, things, proposed, no note": {
+		"subject": "Sam רוצה לשמור את «Ladder»",
+		"text": "Sam שואל/ת אם אפשר לשמור את «Ladder» במקום להחזיר.\n\nhttps://our-street.example.org/loans/1\n\nעונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam שואל/ת אם אפשר לשמור את «Ladder» במקום להחזיר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">עונים בעמוד ההשאלה. תשובה שלילית לא משנה דבר: ההשאלה נמשכת.</p>\n</body></html>"
+	},
+	"loan_give, things, queued, by the borrower": {
+		"subject": "«Ladder» ניתן במתנה, אתם ברשימת ההמתנה",
+		"text": "«Ladder», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הפריט.\n\nhttps://our-street.example.org/loans/1\n\nהמקום נשמר לפי המועד שבו ביקשתם. כשהפריט יחזור למדף הספרייה תקבלו הצעה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«Ladder», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הפריט.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">המקום נשמר לפי המועד שבו ביקשתם. כשהפריט יחזור למדף הספרייה תקבלו הצעה.</p>\n</body></html>"
+	},
+	"loan_give, things, queued, by the borrower, others wait": {
+		"subject": "«Ladder» ניתן במתנה, אתם ברשימת ההמתנה",
+		"text": "«Ladder», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הפריט.\n\nhttps://our-street.example.org/loans/1\n\nהמקום נשמר לפי המועד שבו ביקשתם. כשהפריט יחזור למדף הספרייה תקבלו הצעה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«Ladder», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הפריט.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">המקום נשמר לפי המועד שבו ביקשתם. כשהפריט יחזור למדף הספרייה תקבלו הצעה.</p>\n</body></html>"
+	},
+	"loan_give, things, queued, by the lender": {
+		"subject": "«Ladder» ניתן במתנה, אתם ברשימת ההמתנה",
+		"text": "«Ladder», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הפריט.\n\nhttps://our-street.example.org/loans/1\n\nהמקום נשמר לפי המועד שבו ביקשתם. כשהפריט יחזור למדף הספרייה תקבלו הצעה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«Ladder», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הפריט.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">המקום נשמר לפי המועד שבו ביקשתם. כשהפריט יחזור למדף הספרייה תקבלו הצעה.</p>\n</body></html>"
+	},
+	"loan_give, things, queued, by the lender, others wait": {
+		"subject": "«Ladder» ניתן במתנה, אתם ברשימת ההמתנה",
+		"text": "«Ladder», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הפריט.\n\nhttps://our-street.example.org/loans/1\n\nהמקום נשמר לפי המועד שבו ביקשתם. כשהפריט יחזור למדף הספרייה תקבלו הצעה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«Ladder», שביקשתם, ניתן במתנה לשכן/ה שהיה אצלו/ה, ולכן הבקשה נסגרה. אתם עכשיו ברשימת ההמתנה של הפריט.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">המקום נשמר לפי המועד שבו ביקשתם. כשהפריט יחזור למדף הספרייה תקבלו הצעה.</p>\n</body></html>"
+	},
+	"loan_message": {
+		"subject": "Sam על «The Hobbit»",
+		"text": "Sam כתב/ה על «The Hobbit»:\n\n“Is Tuesday fine?\nI am <free> after 5 & before 8.”\n\nhttps://our-street.example.org/loans/1\n\nאפשר להשיב בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam כתב/ה על «The Hobbit»:<br><br>“Is Tuesday fine?<br>I am &lt;free&gt; after 5 &amp; before 8.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אפשר להשיב בעמוד ההשאלה.</p>\n</body></html>"
+	},
+	"loan_nudge, answer": {
+		"subject": "תזכורת על «The Hobbit»",
+		"text": "Sam עדיין מחכה לתשובה על «The Hobbit».\n\nhttps://our-street.example.org/loans/1\n\nאפשר להשיב בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam עדיין מחכה לתשובה על «The Hobbit».</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אפשר להשיב בעמוד ההשאלה.</p>\n</body></html>"
+	},
+	"loan_nudge, due": {
+		"subject": "תזכורת על «The Hobbit»",
+		"text": "Sam מזכיר/ה: «The Hobbit» להחזרה בעוד 3 ימים.\n\nhttps://our-street.example.org/loans/1\n\nאפשר להשיב בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מזכיר/ה: «The Hobbit» להחזרה בעוד 3 ימים.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אפשר להשיב בעמוד ההשאלה.</p>\n</body></html>"
+	},
+	"loan_nudge, handoff": {
+		"subject": "תזכורת על «The Hobbit»",
+		"text": "Sam מזכיר/ה: «The Hobbit» מאושר — נשאר לתאם מסירה.\n\nhttps://our-street.example.org/loans/1\n\nאפשר להשיב בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מזכיר/ה: «The Hobbit» מאושר — נשאר לתאם מסירה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אפשר להשיב בעמוד ההשאלה.</p>\n</body></html>"
+	},
+	"loan_nudge, overdue": {
+		"subject": "תזכורת על «The Hobbit»",
+		"text": "Sam מזכיר/ה: «The Hobbit» באיחור של 3 ימים.\n\nhttps://our-street.example.org/loans/1\n\nאפשר להשיב בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מזכיר/ה: «The Hobbit» באיחור של 3 ימים.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אפשר להשיב בעמוד ההשאלה.</p>\n</body></html>"
+	},
+	"loan_reminder, due_soon": {
+		"subject": "להחזרה בקרוב: «The Hobbit»",
+		"text": "«The Hobbit» של Sam להחזרה בעוד 3 ימים.\n\nhttps://our-street.example.org/loans/1\n\nתזכורת אוטומטית מהספרייה. אפשר להשיב בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«The Hobbit» של Sam להחזרה בעוד 3 ימים.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">תזכורת אוטומטית מהספרייה. אפשר להשיב בעמוד ההשאלה.</p>\n</body></html>"
+	},
+	"loan_reminder, overdue": {
+		"subject": "באיחור: «The Hobbit»",
+		"text": "«The Hobbit» של Sam באיחור של 3 ימים.\n\nhttps://our-street.example.org/loans/1\n\nתזכורת אוטומטית מהספרייה. אפשר להשיב בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«The Hobbit» של Sam באיחור של 3 ימים.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">תזכורת אוטומטית מהספרייה. אפשר להשיב בעמוד ההשאלה.</p>\n</body></html>"
+	},
+	"loan_reminder, unanswered": {
+		"subject": "בקשה ממתינה: «The Hobbit»",
+		"text": "Sam ביקש/ה לשאול את «The Hobbit» לפני 3 ימים ועדיין מחכה לתשובה.\n\nhttps://our-street.example.org/loans/1\n\nתזכורת אוטומטית מהספרייה. אפשר להשיב בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam ביקש/ה לשאול את «The Hobbit» לפני 3 ימים ועדיין מחכה לתשובה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">תזכורת אוטומטית מהספרייה. אפשר להשיב בעמוד ההשאלה.</p>\n</body></html>"
+	},
+	"loan_request, books": {
+		"subject": "Sam רוצה לשאול את «The Hobbit»",
+		"text": "Sam מבקש/ת לשאול את «The Hobbit».\n\nhttps://our-street.example.org/loans/1\n\nאשרו או דחו בעמוד ההשאלות. אין חובה להסביר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מבקש/ת לשאול את «The Hobbit».</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו או דחו בעמוד ההשאלות. אין חובה להסביר.</p>\n</body></html>"
+	},
+	"loan_request, books, note": {
+		"subject": "Sam רוצה לשאול את «The Hobbit»",
+		"text": "Sam מבקש/ת לשאול את «The Hobbit».\n\n“For the weekend, please.”\n\nhttps://our-street.example.org/loans/1\n\nאשרו או דחו בעמוד ההשאלות. אין חובה להסביר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מבקש/ת לשאול את «The Hobbit».<br><br>“For the weekend, please.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו או דחו בעמוד ההשאלות. אין חובה להסביר.</p>\n</body></html>"
+	},
+	"loan_request, books, relay": {
+		"subject": "Sam רוצה לשאול את «The Hobbit»",
+		"text": "Sam מבקש/ת לשאול את «The Hobbit».\n\nהספר כרגע אצל קורא/ת אחר/ת; אם תאשרו, הוא יעבור ישירות הלאה במקום לחזור אליכם קודם.\n\nhttps://our-street.example.org/loans/1\n\nאשרו או דחו בעמוד ההשאלות. אין חובה להסביר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מבקש/ת לשאול את «The Hobbit».<br><br>הספר כרגע אצל קורא/ת אחר/ת; אם תאשרו, הוא יעבור ישירות הלאה במקום לחזור אליכם קודם.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו או דחו בעמוד ההשאלות. אין חובה להסביר.</p>\n</body></html>"
+	},
+	"loan_request, books, relay, note": {
+		"subject": "Sam רוצה לשאול את «The Hobbit»",
+		"text": "Sam מבקש/ת לשאול את «The Hobbit».\n\n“For the weekend, please.”\n\nהספר כרגע אצל קורא/ת אחר/ת; אם תאשרו, הוא יעבור ישירות הלאה במקום לחזור אליכם קודם.\n\nhttps://our-street.example.org/loans/1\n\nאשרו או דחו בעמוד ההשאלות. אין חובה להסביר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מבקש/ת לשאול את «The Hobbit».<br><br>“For the weekend, please.”<br><br>הספר כרגע אצל קורא/ת אחר/ת; אם תאשרו, הוא יעבור ישירות הלאה במקום לחזור אליכם קודם.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו או דחו בעמוד ההשאלות. אין חובה להסביר.</p>\n</body></html>"
+	},
+	"loan_request, things": {
+		"subject": "Sam רוצה לשאול את «Ladder»",
+		"text": "Sam מבקש/ת לשאול את «Ladder».\n\nhttps://our-street.example.org/loans/1\n\nאשרו או דחו בעמוד ההשאלות. אין חובה להסביר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מבקש/ת לשאול את «Ladder».</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו או דחו בעמוד ההשאלות. אין חובה להסביר.</p>\n</body></html>"
+	},
+	"loan_request, things, note": {
+		"subject": "Sam רוצה לשאול את «Ladder»",
+		"text": "Sam מבקש/ת לשאול את «Ladder».\n\n“For the weekend, please.”\n\nhttps://our-street.example.org/loans/1\n\nאשרו או דחו בעמוד ההשאלות. אין חובה להסביר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מבקש/ת לשאול את «Ladder».<br><br>“For the weekend, please.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו או דחו בעמוד ההשאלות. אין חובה להסביר.</p>\n</body></html>"
+	},
+	"loan_request, things, relay": {
+		"subject": "Sam רוצה לשאול את «Ladder»",
+		"text": "Sam מבקש/ת לשאול את «Ladder».\n\nהפריט כרגע אצל שואל/ת אחר/ת; אם תאשרו, הוא יעבור ישירות הלאה במקום לחזור אליכם קודם.\n\nhttps://our-street.example.org/loans/1\n\nאשרו או דחו בעמוד ההשאלות. אין חובה להסביר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מבקש/ת לשאול את «Ladder».<br><br>הפריט כרגע אצל שואל/ת אחר/ת; אם תאשרו, הוא יעבור ישירות הלאה במקום לחזור אליכם קודם.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו או דחו בעמוד ההשאלות. אין חובה להסביר.</p>\n</body></html>"
+	},
+	"loan_request, things, relay, note": {
+		"subject": "Sam רוצה לשאול את «Ladder»",
+		"text": "Sam מבקש/ת לשאול את «Ladder».\n\n“For the weekend, please.”\n\nהפריט כרגע אצל שואל/ת אחר/ת; אם תאשרו, הוא יעבור ישירות הלאה במקום לחזור אליכם קודם.\n\nhttps://our-street.example.org/loans/1\n\nאשרו או דחו בעמוד ההשאלות. אין חובה להסביר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מבקש/ת לשאול את «Ladder».<br><br>“For the weekend, please.”<br><br>הפריט כרגע אצל שואל/ת אחר/ת; אם תאשרו, הוא יעבור ישירות הלאה במקום לחזור אליכם קודם.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו או דחו בעמוד ההשאלות. אין חובה להסביר.</p>\n</body></html>"
+	},
+	"magic_link, no code": {
+		"subject": "קישור הכניסה שלך לספריית הקהילה",
+		"text": "לחצו כדי להיכנס:\n\nhttps://our-street.example.org/loans/1\n\nתקף ל־15 דקות ולשימוש אחד. הגיע לספאם? סמנו \"לא ספאם\". לא ביקשתם? אפשר להתעלם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>לחצו כדי להיכנס:</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">תקף ל־15 דקות ולשימוש אחד. הגיע לספאם? סמנו &quot;לא ספאם&quot;. לא ביקשתם? אפשר להתעלם.</p>\n</body></html>"
+	},
+	"magic_link, with a code": {
+		"subject": "קישור הכניסה שלך לספריית הקהילה",
+		"text": "לחצו כדי להיכנס:\n\nhttps://our-street.example.org/loans/1\n\nנפתח באפליקציה אחרת? הקלידו את הקוד הזה במקום שבו ביקשתם. אל תמסרו אותו לאיש:\n\n1234 5678\n\nתקף ל־15 דקות ולשימוש אחד. הגיע לספאם? סמנו \"לא ספאם\". לא ביקשתם? אפשר להתעלם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>לחצו כדי להיכנס:</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p>נפתח באפליקציה אחרת? הקלידו את הקוד הזה במקום שבו ביקשתם. אל תמסרו אותו לאיש:</p>\n<p dir=\"ltr\" style=\"font-size:1.75em;font-weight:700;letter-spacing:0.1em\">1234 5678</p>\n<p style=\"color:#555\">תקף ל־15 דקות ולשימוש אחד. הגיע לספאם? סמנו &quot;לא ספאם&quot;. לא ביקשתם? אפשר להתעלם.</p>\n</body></html>"
+	},
+	"push_test": {
+		"subject": "ההתראות עובדות",
+		"text": "כך ייראו התראות מהספרייה במכשיר הזה.\n\nhttps://our-street.example.org/loans/1\n\n\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>כך ייראו התראות מהספרייה במכשיר הזה.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\"></p>\n</body></html>"
+	},
+	"report, a kind nobody named": {
+		"subject": "דיווח חדש (noise) מ־Sam",
+		"text": "Sam דיווח/ה על noise.\n\n\n\nhttps://our-street.example.org/loans/1\n\nזה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam דיווח/ה על noise.<br><br></p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">זה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.</p>\n</body></html>"
+	},
+	"report, conduct": {
+		"subject": "דיווח חדש (התנהגות) מ־Sam",
+		"text": "Sam דיווח/ה על התנהגות.\n\nספר: «The Hobbit»\n\nhttps://our-street.example.org/loans/1\n\nזה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam דיווח/ה על התנהגות.<br><br>ספר: «The Hobbit»</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">זה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.</p>\n</body></html>"
+	},
+	"report, everything": {
+		"subject": "דיווח חדש (נזק) מ־Sam",
+		"text": "Sam דיווח/ה על נזק.\n\nספר: «The Hobbit»\nלגבי: Dana\n“The cover is torn.”\n\nhttps://our-street.example.org/loans/1\n\nזה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam דיווח/ה על נזק.<br><br>ספר: «The Hobbit»<br>לגבי: Dana<br>“The cover is torn.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">זה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.</p>\n</body></html>"
+	},
+	"report, loss": {
+		"subject": "דיווח חדש (אובדן) מ־Sam",
+		"text": "Sam דיווח/ה על אובדן.\n\nספר: «The Hobbit»\n\nhttps://our-street.example.org/loans/1\n\nזה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam דיווח/ה על אובדן.<br><br>ספר: «The Hobbit»</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">זה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.</p>\n</body></html>"
+	},
+	"report, no_show": {
+		"subject": "דיווח חדש (אי-הגעה) מ־Sam",
+		"text": "Sam דיווח/ה על אי-הגעה.\n\nספר: «The Hobbit»\n\nhttps://our-street.example.org/loans/1\n\nזה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam דיווח/ה על אי-הגעה.<br><br>ספר: «The Hobbit»</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">זה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.</p>\n</body></html>"
+	},
+	"report, other": {
+		"subject": "דיווח חדש (אחר) מ־Sam",
+		"text": "Sam דיווח/ה על אחר.\n\nספר: «The Hobbit»\n\nhttps://our-street.example.org/loans/1\n\nזה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam דיווח/ה על אחר.<br><br>ספר: «The Hobbit»</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">זה דורש אדם, לא מערכת. הרשימה בעמוד הניהול.</p>\n</body></html>"
+	},
+	"report_update, dismissed, to moderators, bare": {
+		"subject": "הדיווח שלכם נסגר",
+		"text": "הדיווח שלכם נסגר\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>הדיווח שלכם נסגר</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, dismissed, to moderators, full": {
+		"subject": "הדיווח שלכם נסגר («The Hobbit»)",
+		"text": "הדיווח שלכם נסגר («The Hobbit»)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>הדיווח שלכם נסגר («The Hobbit»)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, dismissed, to the reporter, bare": {
+		"subject": "הדיווח שלכם נסגר",
+		"text": "הדיווח שלכם נסגר\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>הדיווח שלכם נסגר</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, dismissed, to the reporter, full": {
+		"subject": "הדיווח שלכם נסגר («The Hobbit»)",
+		"text": "הדיווח שלכם נסגר («The Hobbit»)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>הדיווח שלכם נסגר («The Hobbit»)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, reply, to moderators, bare": {
+		"subject": "תשובה חדשה בדיווח",
+		"text": "תשובה חדשה בדיווח\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>תשובה חדשה בדיווח</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, reply, to moderators, full": {
+		"subject": "תשובה חדשה בדיווח («The Hobbit»)",
+		"text": "תשובה חדשה בדיווח («The Hobbit»)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>תשובה חדשה בדיווח («The Hobbit»)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, reply, to the reporter, bare": {
+		"subject": "המודרטורים כתבו לכם על הדיווח",
+		"text": "המודרטורים כתבו לכם על הדיווח\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>המודרטורים כתבו לכם על הדיווח</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, reply, to the reporter, full": {
+		"subject": "המודרטורים כתבו לכם על הדיווח («The Hobbit»)",
+		"text": "המודרטורים כתבו לכם על הדיווח («The Hobbit»)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>המודרטורים כתבו לכם על הדיווח («The Hobbit»)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, resolved, to moderators, bare": {
+		"subject": "הדיווח שלכם טופל",
+		"text": "הדיווח שלכם טופל\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>הדיווח שלכם טופל</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, resolved, to moderators, full": {
+		"subject": "הדיווח שלכם טופל («The Hobbit»)",
+		"text": "הדיווח שלכם טופל («The Hobbit»)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>הדיווח שלכם טופל («The Hobbit»)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, resolved, to the reporter, bare": {
+		"subject": "הדיווח שלכם טופל",
+		"text": "הדיווח שלכם טופל\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>הדיווח שלכם טופל</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"report_update, resolved, to the reporter, full": {
+		"subject": "הדיווח שלכם טופל («The Hobbit»)",
+		"text": "הדיווח שלכם טופל («The Hobbit»)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nהתשובות גלויות רק לכם ולמודרטורים.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>הדיווח שלכם טופל («The Hobbit»)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">התשובות גלויות רק לכם ולמודרטורים.</p>\n</body></html>"
+	},
+	"shelf_return, books, back": {
+		"subject": "«The Hobbit» חזר למדף הספרייה",
+		"text": "«The Hobbit» חזר למדף הספרייה, ושכנים יכולים לשאול את הספר שוב.\n\nhttps://our-street.example.org/loans/1\n\nאפשר לשנות זאת בכל עת בעמוד שלו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«The Hobbit» חזר למדף הספרייה, ושכנים יכולים לשאול את הספר שוב.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אפשר לשנות זאת בכל עת בעמוד שלו.</p>\n</body></html>"
+	},
+	"shelf_return, books, back, others wait": {
+		"subject": "«The Hobbit» חזר למדף הספרייה",
+		"text": "«The Hobbit» חזר למדף הספרייה, ושכנים יכולים לשאול את הספר שוב.\n\nhttps://our-street.example.org/loans/1\n\nאפשר לשנות זאת בכל עת בעמוד שלו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«The Hobbit» חזר למדף הספרייה, ושכנים יכולים לשאול את הספר שוב.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אפשר לשנות זאת בכל עת בעמוד שלו.</p>\n</body></html>"
+	},
+	"shelf_return, books, soon": {
+		"subject": "«The Hobbit» חוזר למדף הספרייה ב־1 בינואר",
+		"text": "«The Hobbit», שקיבלתם, יחזור למדף הספרייה ב־1 בינואר וכל השכנים יוכלו לשאול את הספר.\n\nhttps://our-street.example.org/loans/1\n\nאם צריך עוד זמן, אפשר לדחות את המועד בעמוד של הספר, או לשמור אותו לעצמכם שם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«The Hobbit», שקיבלתם, יחזור למדף הספרייה ב־1 בינואר וכל השכנים יוכלו לשאול את הספר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אם צריך עוד זמן, אפשר לדחות את המועד בעמוד של הספר, או לשמור אותו לעצמכם שם.</p>\n</body></html>"
+	},
+	"shelf_return, books, soon, others wait": {
+		"subject": "«The Hobbit» חוזר למדף הספרייה ב־1 בינואר",
+		"text": "«The Hobbit», שקיבלתם, יחזור למדף הספרייה ב־1 בינואר וכל השכנים יוכלו לשאול את הספר.\n\nhttps://our-street.example.org/loans/1\n\nשכנים מחכים לספר. אם צריך עוד זמן, אפשר לדחות את המועד בעמוד שלו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«The Hobbit», שקיבלתם, יחזור למדף הספרייה ב־1 בינואר וכל השכנים יוכלו לשאול את הספר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">שכנים מחכים לספר. אם צריך עוד זמן, אפשר לדחות את המועד בעמוד שלו.</p>\n</body></html>"
+	},
+	"shelf_return, things, back": {
+		"subject": "«Ladder» חזר למדף הספרייה",
+		"text": "«Ladder» חזר למדף הספרייה, ושכנים יכולים לשאול את הפריט שוב.\n\nhttps://our-street.example.org/loans/1\n\nאפשר לשנות זאת בכל עת בעמוד שלו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«Ladder» חזר למדף הספרייה, ושכנים יכולים לשאול את הפריט שוב.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אפשר לשנות זאת בכל עת בעמוד שלו.</p>\n</body></html>"
+	},
+	"shelf_return, things, back, others wait": {
+		"subject": "«Ladder» חזר למדף הספרייה",
+		"text": "«Ladder» חזר למדף הספרייה, ושכנים יכולים לשאול את הפריט שוב.\n\nhttps://our-street.example.org/loans/1\n\nאפשר לשנות זאת בכל עת בעמוד שלו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«Ladder» חזר למדף הספרייה, ושכנים יכולים לשאול את הפריט שוב.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אפשר לשנות זאת בכל עת בעמוד שלו.</p>\n</body></html>"
+	},
+	"shelf_return, things, soon": {
+		"subject": "«Ladder» חוזר למדף הספרייה ב־1 בינואר",
+		"text": "«Ladder», שקיבלתם, יחזור למדף הספרייה ב־1 בינואר וכל השכנים יוכלו לשאול את הפריט.\n\nhttps://our-street.example.org/loans/1\n\nאם צריך עוד זמן, אפשר לדחות את המועד בעמוד של הפריט, או לשמור אותו לעצמכם שם.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«Ladder», שקיבלתם, יחזור למדף הספרייה ב־1 בינואר וכל השכנים יוכלו לשאול את הפריט.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אם צריך עוד זמן, אפשר לדחות את המועד בעמוד של הפריט, או לשמור אותו לעצמכם שם.</p>\n</body></html>"
+	},
+	"shelf_return, things, soon, others wait": {
+		"subject": "«Ladder» חוזר למדף הספרייה ב־1 בינואר",
+		"text": "«Ladder», שקיבלתם, יחזור למדף הספרייה ב־1 בינואר וכל השכנים יוכלו לשאול את הפריט.\n\nhttps://our-street.example.org/loans/1\n\nשכנים מחכים לפריט. אם צריך עוד זמן, אפשר לדחות את המועד בעמוד שלו.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«Ladder», שקיבלתם, יחזור למדף הספרייה ב־1 בינואר וכל השכנים יוכלו לשאול את הפריט.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">שכנים מחכים לפריט. אם צריך עוד זמן, אפשר לדחות את המועד בעמוד שלו.</p>\n</body></html>"
+	},
+	"waitlist_offer, books": {
+		"subject": "«The Hobbit» פנוי — שמור לכם",
+		"text": "עותק של «The Hobbit» (של Dana) פנוי עכשיו. הוא שמור לכם ל־48 שעות; אחר כך יעבור לבא/ה בתור.\n\nhttps://our-street.example.org/loans/1\n\nבקשו אותו מעמוד הספר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>עותק של «The Hobbit» (של Dana) פנוי עכשיו. הוא שמור לכם ל־48 שעות; אחר כך יעבור לבא/ה בתור.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">בקשו אותו מעמוד הספר.</p>\n</body></html>"
+	},
+	"waitlist_offer, things": {
+		"subject": "«Ladder» פנוי — שמור לכם",
+		"text": "«Ladder» (של Dana) פנוי עכשיו. הוא שמור לכם ל־48 שעות; אחר כך יעבור לבא/ה בתור.\n\nhttps://our-street.example.org/loans/1\n\nבקשו אותו מעמוד הפריט.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>«Ladder» (של Dana) פנוי עכשיו. הוא שמור לכם ל־48 שעות; אחר כך יעבור לבא/ה בתור.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">בקשו אותו מעמוד הפריט.</p>\n</body></html>"
+	},
+	"wishlist_available, books": {
+		"subject": "«The Hobbit» פנוי להשאלה",
+		"text": "ספר מהרשימה שלכם: עותק של «The Hobbit» (של Dana) פנוי עכשיו.\n\nhttps://our-street.example.org/loans/1\n\nבקשו אותו מעמוד הספר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>ספר מהרשימה שלכם: עותק של «The Hobbit» (של Dana) פנוי עכשיו.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">בקשו אותו מעמוד הספר.</p>\n</body></html>"
+	},
+	"wishlist_available, things": {
+		"subject": "«Ladder» פנוי להשאלה",
+		"text": "מהרשימה שלכם: «Ladder» (של Dana) פנוי עכשיו.\n\nhttps://our-street.example.org/loans/1\n\nבקשו אותו מעמוד הפריט.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>מהרשימה שלכם: «Ladder» (של Dana) פנוי עכשיו.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">בקשו אותו מעמוד הפריט.</p>\n</body></html>"
+	}
+}

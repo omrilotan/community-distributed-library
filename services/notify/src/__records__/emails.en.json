@@ -1,0 +1,547 @@
+{
+	"ask, new, no date": {
+		"subject": "Dana is looking for “Saw” (no rush)",
+		"text": "Dana asked the neighbours for “Saw”. Needed: no rush. If you have one, you can offer yours.\n\nhttps://our-street.example.org/loans/1\n\nOffering puts nothing on your shelf.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana asked the neighbours for “Saw”. Needed: no rush. If you have one, you can offer yours.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Offering puts nothing on your shelf.</p>\n</body></html>"
+	},
+	"ask, new, today": {
+		"subject": "Dana is looking for “Saw” (today)",
+		"text": "Dana asked the neighbours for “Saw”. Needed: today. If you have one, you can offer yours.\n\nhttps://our-street.example.org/loans/1\n\nOffering puts nothing on your shelf.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana asked the neighbours for “Saw”. Needed: today. If you have one, you can offer yours.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Offering puts nothing on your shelf.</p>\n</body></html>"
+	},
+	"ask, new, week": {
+		"subject": "Dana is looking for “Saw” (this week)",
+		"text": "Dana asked the neighbours for “Saw”. Needed: this week. If you have one, you can offer yours.\n\nhttps://our-street.example.org/loans/1\n\nOffering puts nothing on your shelf.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana asked the neighbours for “Saw”. Needed: this week. If you have one, you can offer yours.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Offering puts nothing on your shelf.</p>\n</body></html>"
+	},
+	"ask, new, whenever": {
+		"subject": "Dana is looking for “Saw” (no rush)",
+		"text": "Dana asked the neighbours for “Saw”. Needed: no rush. If you have one, you can offer yours.\n\nhttps://our-street.example.org/loans/1\n\nOffering puts nothing on your shelf.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana asked the neighbours for “Saw”. Needed: no rush. If you have one, you can offer yours.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Offering puts nothing on your shelf.</p>\n</body></html>"
+	},
+	"ask, offer": {
+		"subject": "Dana has “Hand saw” for you",
+		"text": "You asked for “Saw”, and Dana offers “Hand saw”. Take the offer and you will see where to come.\n\nhttps://our-street.example.org/loans/1\n\nIf several neighbours offered, you choose one.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>You asked for “Saw”, and Dana offers “Hand saw”. Take the offer and you will see where to come.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">If several neighbours offered, you choose one.</p>\n</body></html>"
+	},
+	"ask, offer, unnamed": {
+		"subject": "Dana has “Saw” for you",
+		"text": "You asked for “Saw”, and Dana offers “Saw”. Take the offer and you will see where to come.\n\nhttps://our-street.example.org/loans/1\n\nIf several neighbours offered, you choose one.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>You asked for “Saw”, and Dana offers “Saw”. Take the offer and you will see where to come.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">If several neighbours offered, you choose one.</p>\n</body></html>"
+	},
+	"ask, sorted": {
+		"subject": "“Saw”: sorted, thank you",
+		"text": "Dana no longer needs “Saw”. Thank you for offering.\n\nhttps://our-street.example.org/loans/1\n\nWant to keep yours on your shelf for next time? Choose on your loans page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana no longer needs “Saw”. Thank you for offering.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Want to keep yours on your shelf for next time? Choose on your loans page.</p>\n</body></html>"
+	},
+	"ask, taken": {
+		"subject": "Dana took your offer",
+		"text": "Dana would like to borrow your “Hand saw”. The loan page shows when they are coming and the code for handing it over.\n\nhttps://our-street.example.org/loans/1\n\nIt is not on the shelves unless you choose so.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana would like to borrow your “Hand saw”. The loan page shows when they are coming and the code for handing it over.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">It is not on the shelves unless you choose so.</p>\n</body></html>"
+	},
+	"contact, complaint": {
+		"subject": "Library complaint from Guest <guest@example.org>",
+		"text": "A few words.\n\n— Guest <guest@example.org>\n\nReply straight to that address. A data request under UK data protection law has one month to be answered.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p style=\"white-space:pre-wrap\">A few words.</p>\n<p>— Guest &lt;guest@example.org&gt;</p>\n<p style=\"color:#555\">Reply straight to that address. A data request under UK data protection law has one month to be answered.</p>\n</body></html>"
+	},
+	"contact, data": {
+		"subject": "Library data request from Guest <guest@example.org>",
+		"text": "A few words.\n\n— Guest <guest@example.org>\n\nReply straight to that address. A data request under UK data protection law has one month to be answered.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p style=\"white-space:pre-wrap\">A few words.</p>\n<p>— Guest &lt;guest@example.org&gt;</p>\n<p style=\"color:#555\">Reply straight to that address. A data request under UK data protection law has one month to be answered.</p>\n</body></html>"
+	},
+	"contact, feedback": {
+		"subject": "Library feedback from Guest <guest@example.org>",
+		"text": "A few words.\n\n— Guest <guest@example.org>\n\nReply straight to that address. A data request under UK data protection law has one month to be answered.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p style=\"white-space:pre-wrap\">A few words.</p>\n<p>— Guest &lt;guest@example.org&gt;</p>\n<p style=\"color:#555\">Reply straight to that address. A data request under UK data protection law has one month to be answered.</p>\n</body></html>"
+	},
+	"contact, no name": {
+		"subject": "Library data request from guest@example.org",
+		"text": "What do you hold about me?\n<b>Thanks</b>\n\n— guest@example.org\n\nReply straight to that address. A data request under UK data protection law has one month to be answered.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p style=\"white-space:pre-wrap\">What do you hold about me?\n&lt;b&gt;Thanks&lt;/b&gt;</p>\n<p>— guest@example.org</p>\n<p style=\"color:#555\">Reply straight to that address. A data request under UK data protection law has one month to be answered.</p>\n</body></html>"
+	},
+	"copy_damage, bare": {
+		"subject": "Sam says “The Hobbit” arrived damaged.",
+		"text": "Sam says “The Hobbit” arrived damaged.\n\nhttps://our-street.example.org/loans/1\n\nThe moderators have the same report. What to do about it is yours to decide.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam says “The Hobbit” arrived damaged.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The moderators have the same report. What to do about it is yours to decide.</p>\n</body></html>"
+	},
+	"copy_damage, passed on, with words": {
+		"subject": "Sam says “The Hobbit” arrived damaged (passed on by Noa).",
+		"text": "Sam says “The Hobbit” arrived damaged (passed on by Noa).\n\nhttps://our-street.example.org/loans/1\n\n“A page is loose.”\n\nThe moderators have the same report. What to do about it is yours to decide.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam says “The Hobbit” arrived damaged (passed on by Noa).</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">“A page is loose.”\n\nThe moderators have the same report. What to do about it is yours to decide.</p>\n</body></html>"
+	},
+	"handoff, agreed, neither": {
+		"subject": "Agreed: “The Hobbit”, 2026-12-14 in the morning",
+		"text": "Sam confirmed. “The Hobbit” 2026-12-14 in the morning.\n\n\n\nhttps://our-street.example.org/loans/1\n\nThe details are on the loan page too.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam confirmed. “The Hobbit” 2026-12-14 in the morning.<br><br></p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The details are on the loan page too.</p>\n</body></html>"
+	},
+	"handoff, agreed, place and code": {
+		"subject": "Agreed: “The Hobbit”, 2026-12-14 in the evening",
+		"text": "Sam confirmed. “The Hobbit” 2026-12-14 in the evening.\n\nWhere: The bench by the gate\nHandoff code: 4821 — read it out to the borrower when you meet\n\nhttps://our-street.example.org/loans/1\n\nThe details are on the loan page too.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam confirmed. “The Hobbit” 2026-12-14 in the evening.<br><br>Where: The bench by the gate<br>Handoff code: 4821 — read it out to the borrower when you meet</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The details are on the loan page too.</p>\n</body></html>"
+	},
+	"handoff, proposed, afternoon": {
+		"subject": "A time for “The Hobbit”",
+		"text": "Sam proposes handing over “The Hobbit” 2026-12-14 in the afternoon.\n\nhttps://our-street.example.org/loans/1\n\nConfirm on the loan page, or propose another time.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam proposes handing over “The Hobbit” 2026-12-14 in the afternoon.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Confirm on the loan page, or propose another time.</p>\n</body></html>"
+	},
+	"handoff, proposed, evening": {
+		"subject": "A time for “The Hobbit”",
+		"text": "Sam proposes handing over “The Hobbit” 2026-12-14 in the evening.\n\nhttps://our-street.example.org/loans/1\n\nConfirm on the loan page, or propose another time.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam proposes handing over “The Hobbit” 2026-12-14 in the evening.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Confirm on the loan page, or propose another time.</p>\n</body></html>"
+	},
+	"handoff, proposed, morning": {
+		"subject": "A time for “The Hobbit”",
+		"text": "Sam proposes handing over “The Hobbit” 2026-12-14 in the morning.\n\nhttps://our-street.example.org/loans/1\n\nConfirm on the loan page, or propose another time.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam proposes handing over “The Hobbit” 2026-12-14 in the morning.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Confirm on the loan page, or propose another time.</p>\n</body></html>"
+	},
+	"invitation, books": {
+		"subject": "Dana invited you to the Our Street Library",
+		"text": "A neighbourhood library where people lend each other books. Click the link to join:\n\nhttps://our-street.example.org/loans/1\n\nThe link works for 14 days and only once, and signs you in. If this landed in your junk folder, mark it \"not junk\" and add us to your contacts. If you were not expecting it, ignore it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>A neighbourhood library where people lend each other books. Click the link to join:</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The link works for 14 days and only once, and signs you in. If this landed in your junk folder, mark it &quot;not junk&quot; and add us to your contacts. If you were not expecting it, ignore it.</p>\n</body></html>"
+	},
+	"invitation, no type": {
+		"subject": "Dana invited you to the Our Street Library",
+		"text": "A neighbourhood library where people lend each other books. Click the link to join:\n\nhttps://our-street.example.org/loans/1\n\nThe link works for 14 days and only once, and signs you in. If this landed in your junk folder, mark it \"not junk\" and add us to your contacts. If you were not expecting it, ignore it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>A neighbourhood library where people lend each other books. Click the link to join:</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The link works for 14 days and only once, and signs you in. If this landed in your junk folder, mark it &quot;not junk&quot; and add us to your contacts. If you were not expecting it, ignore it.</p>\n</body></html>"
+	},
+	"invitation, things": {
+		"subject": "Dana invited you to the Our Street Library",
+		"text": "A neighbourhood library where people lend each other things: tools, gear and whatever else they have. Click the link to join:\n\nhttps://our-street.example.org/loans/1\n\nThe link works for 14 days and only once, and signs you in. If this landed in your junk folder, mark it \"not junk\" and add us to your contacts. If you were not expecting it, ignore it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>A neighbourhood library where people lend each other things: tools, gear and whatever else they have. Click the link to join:</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The link works for 14 days and only once, and signs you in. If this landed in your junk folder, mark it &quot;not junk&quot; and add us to your contacts. If you were not expecting it, ignore it.</p>\n</body></html>"
+	},
+	"invite_joined": {
+		"subject": "Sam joined from your invite",
+		"text": "Sam used your invite and is now a member of the library.\n\nhttps://our-street.example.org/loans/1\n\nA hello from someone they know is a good start. Your invites are on your settings page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam used your invite and is now a member of the library.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">A hello from someone they know is a good start. Your invites are on your settings page.</p>\n</body></html>"
+	},
+	"librarian_digest": {
+		"subject": "Loans that need a moderator (2)",
+		"text": "These loans crossed the 14-day line:\n\n“The Hobbit” — Sam borrowed from Dana, 15 days overdue\n“Emma” — Noa borrowed from Sam, 21 days overdue\n\nhttps://our-street.example.org/loans/1\n\nNo fines, no blocking — a conversation. The list is on the moderator page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>These loans crossed the 14-day line:<br><br>“The Hobbit” — Sam borrowed from Dana, 15 days overdue<br>“Emma” — Noa borrowed from Sam, 21 days overdue</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">No fines, no blocking — a conversation. The list is on the moderator page.</p>\n</body></html>"
+	},
+	"loan_decision, accepted": {
+		"subject": "“The Hobbit” — Dana said yes",
+		"text": "Dana accepted your request for “The Hobbit”. It is reserved for you.\n\nhttps://our-street.example.org/loans/1\n\nNext: arrange the handoff on your loans page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana accepted your request for “The Hobbit”. It is reserved for you.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Next: arrange the handoff on your loans page.</p>\n</body></html>"
+	},
+	"loan_decision, declined": {
+		"subject": "“The Hobbit” — not this time",
+		"text": "Dana cannot lend “The Hobbit” right now.\n\nhttps://our-street.example.org/loans/1\n\nThere may be another copy nearby.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Dana cannot lend “The Hobbit” right now.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">There may be another copy nearby.</p>\n</body></html>"
+	},
+	"loan_give, books, agreed, by the borrower": {
+		"subject": "“The Hobbit” is yours",
+		"text": "Sam said yes: “The Hobbit” is yours, and there is nothing to return.\n\nhttps://our-street.example.org/loans/1\n\nIt stays with you for 30 days, then goes back on the library shelf. You can push the date back on its page, or keep it to yourself there.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam said yes: “The Hobbit” is yours, and there is nothing to return.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">It stays with you for 30 days, then goes back on the library shelf. You can push the date back on its page, or keep it to yourself there.</p>\n</body></html>"
+	},
+	"loan_give, books, agreed, by the borrower, others wait": {
+		"subject": "“The Hobbit” is yours",
+		"text": "Sam said yes: “The Hobbit” is yours, and there is nothing to return.\n\nhttps://our-street.example.org/loans/1\n\nIt stays with you for 30 days, then goes back on the library shelf, as neighbours are waiting for it. If you need longer, you can push the date back on its page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam said yes: “The Hobbit” is yours, and there is nothing to return.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">It stays with you for 30 days, then goes back on the library shelf, as neighbours are waiting for it. If you need longer, you can push the date back on its page.</p>\n</body></html>"
+	},
+	"loan_give, books, agreed, by the lender": {
+		"subject": "Sam will keep “The Hobbit”",
+		"text": "Sam accepted: “The Hobbit” stays with them and will not come back to you.\n\nhttps://our-street.example.org/loans/1\n\nThe loan page shows what happened.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam accepted: “The Hobbit” stays with them and will not come back to you.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan page shows what happened.</p>\n</body></html>"
+	},
+	"loan_give, books, agreed, by the lender, others wait": {
+		"subject": "Sam will keep “The Hobbit”",
+		"text": "Sam accepted: “The Hobbit” stays with them and will not come back to you.\n\nhttps://our-street.example.org/loans/1\n\nThe loan page shows what happened.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam accepted: “The Hobbit” stays with them and will not come back to you.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan page shows what happened.</p>\n</body></html>"
+	},
+	"loan_give, books, declined, by the borrower": {
+		"subject": "Sam would like “The Hobbit” back",
+		"text": "Sam would rather have “The Hobbit” back.\n\nhttps://our-street.example.org/loans/1\n\nThe loan carries on as before. You can ask again later.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam would rather have “The Hobbit” back.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan carries on as before. You can ask again later.</p>\n</body></html>"
+	},
+	"loan_give, books, declined, by the borrower, others wait": {
+		"subject": "Sam would like “The Hobbit” back",
+		"text": "Sam would rather have “The Hobbit” back.\n\nhttps://our-street.example.org/loans/1\n\nThe loan carries on as before. You can ask again later.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam would rather have “The Hobbit” back.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan carries on as before. You can ask again later.</p>\n</body></html>"
+	},
+	"loan_give, books, declined, by the lender": {
+		"subject": "Sam will return “The Hobbit”",
+		"text": "Sam would rather return “The Hobbit”.\n\nhttps://our-street.example.org/loans/1\n\nThe loan carries on as before. You can offer again later.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam would rather return “The Hobbit”.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan carries on as before. You can offer again later.</p>\n</body></html>"
+	},
+	"loan_give, books, declined, by the lender, others wait": {
+		"subject": "Sam will return “The Hobbit”",
+		"text": "Sam would rather return “The Hobbit”.\n\nhttps://our-street.example.org/loans/1\n\nThe loan carries on as before. You can offer again later.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam would rather return “The Hobbit”.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan carries on as before. You can offer again later.</p>\n</body></html>"
+	},
+	"loan_give, books, proposed, by the borrower": {
+		"subject": "Sam would like to keep “The Hobbit”",
+		"text": "Sam asks whether they can keep “The Hobbit” instead of returning it.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nAnswer on the loan page. Saying no changes nothing: the loan carries on.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam asks whether they can keep “The Hobbit” instead of returning it.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Answer on the loan page. Saying no changes nothing: the loan carries on.</p>\n</body></html>"
+	},
+	"loan_give, books, proposed, by the borrower, others wait": {
+		"subject": "Sam would like to keep “The Hobbit”",
+		"text": "Sam asks whether they can keep “The Hobbit” instead of returning it.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nAnswer on the loan page. Saying no changes nothing: the loan carries on.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam asks whether they can keep “The Hobbit” instead of returning it.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Answer on the loan page. Saying no changes nothing: the loan carries on.</p>\n</body></html>"
+	},
+	"loan_give, books, proposed, by the lender": {
+		"subject": "Sam offers you “The Hobbit” to keep",
+		"text": "Sam offers to let you keep “The Hobbit”, with no need to return it.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nAnswer on the loan page. Saying no changes nothing: the loan carries on.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam offers to let you keep “The Hobbit”, with no need to return it.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Answer on the loan page. Saying no changes nothing: the loan carries on.</p>\n</body></html>"
+	},
+	"loan_give, books, proposed, by the lender, others wait": {
+		"subject": "Sam offers you “The Hobbit” to keep",
+		"text": "Sam offers to let you keep “The Hobbit”, with no need to return it.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nAnswer on the loan page. Saying no changes nothing: the loan carries on.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam offers to let you keep “The Hobbit”, with no need to return it.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Answer on the loan page. Saying no changes nothing: the loan carries on.</p>\n</body></html>"
+	},
+	"loan_give, books, proposed, no note": {
+		"subject": "Sam would like to keep “The Hobbit”",
+		"text": "Sam asks whether they can keep “The Hobbit” instead of returning it.\n\nhttps://our-street.example.org/loans/1\n\nAnswer on the loan page. Saying no changes nothing: the loan carries on.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam asks whether they can keep “The Hobbit” instead of returning it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Answer on the loan page. Saying no changes nothing: the loan carries on.</p>\n</body></html>"
+	},
+	"loan_give, books, queued, by the borrower": {
+		"subject": "“The Hobbit” was given away, you are on the waiting list",
+		"text": "“The Hobbit”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.\n\nhttps://our-street.example.org/loans/1\n\nYou keep your place from when you asked. When it is back on the library shelf, you will be offered it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“The Hobbit”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You keep your place from when you asked. When it is back on the library shelf, you will be offered it.</p>\n</body></html>"
+	},
+	"loan_give, books, queued, by the borrower, others wait": {
+		"subject": "“The Hobbit” was given away, you are on the waiting list",
+		"text": "“The Hobbit”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.\n\nhttps://our-street.example.org/loans/1\n\nYou keep your place from when you asked. When it is back on the library shelf, you will be offered it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“The Hobbit”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You keep your place from when you asked. When it is back on the library shelf, you will be offered it.</p>\n</body></html>"
+	},
+	"loan_give, books, queued, by the lender": {
+		"subject": "“The Hobbit” was given away, you are on the waiting list",
+		"text": "“The Hobbit”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.\n\nhttps://our-street.example.org/loans/1\n\nYou keep your place from when you asked. When it is back on the library shelf, you will be offered it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“The Hobbit”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You keep your place from when you asked. When it is back on the library shelf, you will be offered it.</p>\n</body></html>"
+	},
+	"loan_give, books, queued, by the lender, others wait": {
+		"subject": "“The Hobbit” was given away, you are on the waiting list",
+		"text": "“The Hobbit”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.\n\nhttps://our-street.example.org/loans/1\n\nYou keep your place from when you asked. When it is back on the library shelf, you will be offered it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“The Hobbit”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You keep your place from when you asked. When it is back on the library shelf, you will be offered it.</p>\n</body></html>"
+	},
+	"loan_give, things, agreed, by the borrower": {
+		"subject": "“Ladder” is yours",
+		"text": "Sam said yes: “Ladder” is yours, and there is nothing to return.\n\nhttps://our-street.example.org/loans/1\n\nIt stays with you for 30 days, then goes back on the library shelf. You can push the date back on its page, or keep it to yourself there.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam said yes: “Ladder” is yours, and there is nothing to return.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">It stays with you for 30 days, then goes back on the library shelf. You can push the date back on its page, or keep it to yourself there.</p>\n</body></html>"
+	},
+	"loan_give, things, agreed, by the borrower, others wait": {
+		"subject": "“Ladder” is yours",
+		"text": "Sam said yes: “Ladder” is yours, and there is nothing to return.\n\nhttps://our-street.example.org/loans/1\n\nIt stays with you for 30 days, then goes back on the library shelf, as neighbours are waiting for it. If you need longer, you can push the date back on its page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam said yes: “Ladder” is yours, and there is nothing to return.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">It stays with you for 30 days, then goes back on the library shelf, as neighbours are waiting for it. If you need longer, you can push the date back on its page.</p>\n</body></html>"
+	},
+	"loan_give, things, agreed, by the lender": {
+		"subject": "Sam will keep “Ladder”",
+		"text": "Sam accepted: “Ladder” stays with them and will not come back to you.\n\nhttps://our-street.example.org/loans/1\n\nThe loan page shows what happened.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam accepted: “Ladder” stays with them and will not come back to you.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan page shows what happened.</p>\n</body></html>"
+	},
+	"loan_give, things, agreed, by the lender, others wait": {
+		"subject": "Sam will keep “Ladder”",
+		"text": "Sam accepted: “Ladder” stays with them and will not come back to you.\n\nhttps://our-street.example.org/loans/1\n\nThe loan page shows what happened.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam accepted: “Ladder” stays with them and will not come back to you.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan page shows what happened.</p>\n</body></html>"
+	},
+	"loan_give, things, declined, by the borrower": {
+		"subject": "Sam would like “Ladder” back",
+		"text": "Sam would rather have “Ladder” back.\n\nhttps://our-street.example.org/loans/1\n\nThe loan carries on as before. You can ask again later.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam would rather have “Ladder” back.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan carries on as before. You can ask again later.</p>\n</body></html>"
+	},
+	"loan_give, things, declined, by the borrower, others wait": {
+		"subject": "Sam would like “Ladder” back",
+		"text": "Sam would rather have “Ladder” back.\n\nhttps://our-street.example.org/loans/1\n\nThe loan carries on as before. You can ask again later.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam would rather have “Ladder” back.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan carries on as before. You can ask again later.</p>\n</body></html>"
+	},
+	"loan_give, things, declined, by the lender": {
+		"subject": "Sam will return “Ladder”",
+		"text": "Sam would rather return “Ladder”.\n\nhttps://our-street.example.org/loans/1\n\nThe loan carries on as before. You can offer again later.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam would rather return “Ladder”.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan carries on as before. You can offer again later.</p>\n</body></html>"
+	},
+	"loan_give, things, declined, by the lender, others wait": {
+		"subject": "Sam will return “Ladder”",
+		"text": "Sam would rather return “Ladder”.\n\nhttps://our-street.example.org/loans/1\n\nThe loan carries on as before. You can offer again later.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam would rather return “Ladder”.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The loan carries on as before. You can offer again later.</p>\n</body></html>"
+	},
+	"loan_give, things, proposed, by the borrower": {
+		"subject": "Sam would like to keep “Ladder”",
+		"text": "Sam asks whether they can keep “Ladder” instead of returning it.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nAnswer on the loan page. Saying no changes nothing: the loan carries on.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam asks whether they can keep “Ladder” instead of returning it.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Answer on the loan page. Saying no changes nothing: the loan carries on.</p>\n</body></html>"
+	},
+	"loan_give, things, proposed, by the borrower, others wait": {
+		"subject": "Sam would like to keep “Ladder”",
+		"text": "Sam asks whether they can keep “Ladder” instead of returning it.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nAnswer on the loan page. Saying no changes nothing: the loan carries on.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam asks whether they can keep “Ladder” instead of returning it.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Answer on the loan page. Saying no changes nothing: the loan carries on.</p>\n</body></html>"
+	},
+	"loan_give, things, proposed, by the lender": {
+		"subject": "Sam offers you “Ladder” to keep",
+		"text": "Sam offers to let you keep “Ladder”, with no need to return it.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nAnswer on the loan page. Saying no changes nothing: the loan carries on.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam offers to let you keep “Ladder”, with no need to return it.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Answer on the loan page. Saying no changes nothing: the loan carries on.</p>\n</body></html>"
+	},
+	"loan_give, things, proposed, by the lender, others wait": {
+		"subject": "Sam offers you “Ladder” to keep",
+		"text": "Sam offers to let you keep “Ladder”, with no need to return it.\n\n“It suits you better.”\n\nhttps://our-street.example.org/loans/1\n\nAnswer on the loan page. Saying no changes nothing: the loan carries on.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam offers to let you keep “Ladder”, with no need to return it.<br><br>“It suits you better.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Answer on the loan page. Saying no changes nothing: the loan carries on.</p>\n</body></html>"
+	},
+	"loan_give, things, proposed, no note": {
+		"subject": "Sam would like to keep “Ladder”",
+		"text": "Sam asks whether they can keep “Ladder” instead of returning it.\n\nhttps://our-street.example.org/loans/1\n\nAnswer on the loan page. Saying no changes nothing: the loan carries on.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam asks whether they can keep “Ladder” instead of returning it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Answer on the loan page. Saying no changes nothing: the loan carries on.</p>\n</body></html>"
+	},
+	"loan_give, things, queued, by the borrower": {
+		"subject": "“Ladder” was given away, you are on the waiting list",
+		"text": "“Ladder”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.\n\nhttps://our-street.example.org/loans/1\n\nYou keep your place from when you asked. When it is back on the library shelf, you will be offered it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“Ladder”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You keep your place from when you asked. When it is back on the library shelf, you will be offered it.</p>\n</body></html>"
+	},
+	"loan_give, things, queued, by the borrower, others wait": {
+		"subject": "“Ladder” was given away, you are on the waiting list",
+		"text": "“Ladder”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.\n\nhttps://our-street.example.org/loans/1\n\nYou keep your place from when you asked. When it is back on the library shelf, you will be offered it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“Ladder”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You keep your place from when you asked. When it is back on the library shelf, you will be offered it.</p>\n</body></html>"
+	},
+	"loan_give, things, queued, by the lender": {
+		"subject": "“Ladder” was given away, you are on the waiting list",
+		"text": "“Ladder”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.\n\nhttps://our-street.example.org/loans/1\n\nYou keep your place from when you asked. When it is back on the library shelf, you will be offered it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“Ladder”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You keep your place from when you asked. When it is back on the library shelf, you will be offered it.</p>\n</body></html>"
+	},
+	"loan_give, things, queued, by the lender, others wait": {
+		"subject": "“Ladder” was given away, you are on the waiting list",
+		"text": "“Ladder”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.\n\nhttps://our-street.example.org/loans/1\n\nYou keep your place from when you asked. When it is back on the library shelf, you will be offered it.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“Ladder”, which you asked for, was given to the neighbour who had it, so your request is closed. You are now on the waiting list for it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You keep your place from when you asked. When it is back on the library shelf, you will be offered it.</p>\n</body></html>"
+	},
+	"loan_message": {
+		"subject": "Sam about “The Hobbit”",
+		"text": "Sam wrote about “The Hobbit”:\n\n“Is Tuesday fine?\nI am <free> after 5 & before 8.”\n\nhttps://our-street.example.org/loans/1\n\nReply on the loan page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam wrote about “The Hobbit”:<br><br>“Is Tuesday fine?<br>I am &lt;free&gt; after 5 &amp; before 8.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Reply on the loan page.</p>\n</body></html>"
+	},
+	"loan_nudge, answer": {
+		"subject": "A reminder about “The Hobbit”",
+		"text": "Sam is still waiting for an answer about “The Hobbit”.\n\nhttps://our-street.example.org/loans/1\n\nReply on the loan page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam is still waiting for an answer about “The Hobbit”.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Reply on the loan page.</p>\n</body></html>"
+	},
+	"loan_nudge, due": {
+		"subject": "A reminder about “The Hobbit”",
+		"text": "Sam reminds you: “The Hobbit” is due back in 3 days.\n\nhttps://our-street.example.org/loans/1\n\nReply on the loan page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam reminds you: “The Hobbit” is due back in 3 days.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Reply on the loan page.</p>\n</body></html>"
+	},
+	"loan_nudge, handoff": {
+		"subject": "A reminder about “The Hobbit”",
+		"text": "Sam reminds you: “The Hobbit” is accepted — the handoff is still to arrange.\n\nhttps://our-street.example.org/loans/1\n\nReply on the loan page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam reminds you: “The Hobbit” is accepted — the handoff is still to arrange.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Reply on the loan page.</p>\n</body></html>"
+	},
+	"loan_nudge, overdue": {
+		"subject": "A reminder about “The Hobbit”",
+		"text": "Sam reminds you: “The Hobbit” is 3 days overdue.\n\nhttps://our-street.example.org/loans/1\n\nReply on the loan page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam reminds you: “The Hobbit” is 3 days overdue.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Reply on the loan page.</p>\n</body></html>"
+	},
+	"loan_reminder, due_soon": {
+		"subject": "Due soon: “The Hobbit”",
+		"text": "“The Hobbit” from Sam is due back in 3 days.\n\nhttps://our-street.example.org/loans/1\n\nAn automatic reminder from the library. Reply on the loan page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“The Hobbit” from Sam is due back in 3 days.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">An automatic reminder from the library. Reply on the loan page.</p>\n</body></html>"
+	},
+	"loan_reminder, overdue": {
+		"subject": "Overdue: “The Hobbit”",
+		"text": "“The Hobbit” from Sam is 3 days overdue.\n\nhttps://our-street.example.org/loans/1\n\nAn automatic reminder from the library. Reply on the loan page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“The Hobbit” from Sam is 3 days overdue.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">An automatic reminder from the library. Reply on the loan page.</p>\n</body></html>"
+	},
+	"loan_reminder, unanswered": {
+		"subject": "A request is waiting: “The Hobbit”",
+		"text": "Sam asked to borrow “The Hobbit” 3 days ago and is still waiting for an answer.\n\nhttps://our-street.example.org/loans/1\n\nAn automatic reminder from the library. Reply on the loan page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam asked to borrow “The Hobbit” 3 days ago and is still waiting for an answer.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">An automatic reminder from the library. Reply on the loan page.</p>\n</body></html>"
+	},
+	"loan_request, books": {
+		"subject": "Sam would like to borrow “The Hobbit”",
+		"text": "Sam is asking to borrow “The Hobbit”.\n\nhttps://our-street.example.org/loans/1\n\nAccept or decline on your loans page. No explanation needed.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam is asking to borrow “The Hobbit”.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Accept or decline on your loans page. No explanation needed.</p>\n</body></html>"
+	},
+	"loan_request, books, note": {
+		"subject": "Sam would like to borrow “The Hobbit”",
+		"text": "Sam is asking to borrow “The Hobbit”.\n\n“For the weekend, please.”\n\nhttps://our-street.example.org/loans/1\n\nAccept or decline on your loans page. No explanation needed.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam is asking to borrow “The Hobbit”.<br><br>“For the weekend, please.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Accept or decline on your loans page. No explanation needed.</p>\n</body></html>"
+	},
+	"loan_request, books, relay": {
+		"subject": "Sam would like to borrow “The Hobbit”",
+		"text": "Sam is asking to borrow “The Hobbit”.\n\nThe book is currently with another reader; if you accept, it passes straight on instead of coming back to you first.\n\nhttps://our-street.example.org/loans/1\n\nAccept or decline on your loans page. No explanation needed.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam is asking to borrow “The Hobbit”.<br><br>The book is currently with another reader; if you accept, it passes straight on instead of coming back to you first.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Accept or decline on your loans page. No explanation needed.</p>\n</body></html>"
+	},
+	"loan_request, books, relay, note": {
+		"subject": "Sam would like to borrow “The Hobbit”",
+		"text": "Sam is asking to borrow “The Hobbit”.\n\n“For the weekend, please.”\n\nThe book is currently with another reader; if you accept, it passes straight on instead of coming back to you first.\n\nhttps://our-street.example.org/loans/1\n\nAccept or decline on your loans page. No explanation needed.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam is asking to borrow “The Hobbit”.<br><br>“For the weekend, please.”<br><br>The book is currently with another reader; if you accept, it passes straight on instead of coming back to you first.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Accept or decline on your loans page. No explanation needed.</p>\n</body></html>"
+	},
+	"loan_request, things": {
+		"subject": "Sam would like to borrow “Ladder”",
+		"text": "Sam is asking to borrow “Ladder”.\n\nhttps://our-street.example.org/loans/1\n\nAccept or decline on your loans page. No explanation needed.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam is asking to borrow “Ladder”.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Accept or decline on your loans page. No explanation needed.</p>\n</body></html>"
+	},
+	"loan_request, things, note": {
+		"subject": "Sam would like to borrow “Ladder”",
+		"text": "Sam is asking to borrow “Ladder”.\n\n“For the weekend, please.”\n\nhttps://our-street.example.org/loans/1\n\nAccept or decline on your loans page. No explanation needed.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam is asking to borrow “Ladder”.<br><br>“For the weekend, please.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Accept or decline on your loans page. No explanation needed.</p>\n</body></html>"
+	},
+	"loan_request, things, relay": {
+		"subject": "Sam would like to borrow “Ladder”",
+		"text": "Sam is asking to borrow “Ladder”.\n\nIt is currently with another borrower; if you accept, it passes straight on instead of coming back to you first.\n\nhttps://our-street.example.org/loans/1\n\nAccept or decline on your loans page. No explanation needed.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam is asking to borrow “Ladder”.<br><br>It is currently with another borrower; if you accept, it passes straight on instead of coming back to you first.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Accept or decline on your loans page. No explanation needed.</p>\n</body></html>"
+	},
+	"loan_request, things, relay, note": {
+		"subject": "Sam would like to borrow “Ladder”",
+		"text": "Sam is asking to borrow “Ladder”.\n\n“For the weekend, please.”\n\nIt is currently with another borrower; if you accept, it passes straight on instead of coming back to you first.\n\nhttps://our-street.example.org/loans/1\n\nAccept or decline on your loans page. No explanation needed.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam is asking to borrow “Ladder”.<br><br>“For the weekend, please.”<br><br>It is currently with another borrower; if you accept, it passes straight on instead of coming back to you first.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Accept or decline on your loans page. No explanation needed.</p>\n</body></html>"
+	},
+	"magic_link, no code": {
+		"subject": "Your sign-in link for the Community Library",
+		"text": "Tap to sign in:\n\nhttps://our-street.example.org/loans/1\n\nWorks for 15 minutes, once. In junk? Mark it \"not junk\". Did not ask? Ignore this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Tap to sign in:</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Works for 15 minutes, once. In junk? Mark it &quot;not junk&quot;. Did not ask? Ignore this.</p>\n</body></html>"
+	},
+	"magic_link, with a code": {
+		"subject": "Your sign-in link for the Community Library",
+		"text": "Tap to sign in:\n\nhttps://our-street.example.org/loans/1\n\nOpened in another app? Type this code where you asked. Never share it:\n\n1234 5678\n\nWorks for 15 minutes, once. In junk? Mark it \"not junk\". Did not ask? Ignore this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Tap to sign in:</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p>Opened in another app? Type this code where you asked. Never share it:</p>\n<p dir=\"ltr\" style=\"font-size:1.75em;font-weight:700;letter-spacing:0.1em\">1234 5678</p>\n<p style=\"color:#555\">Works for 15 minutes, once. In junk? Mark it &quot;not junk&quot;. Did not ask? Ignore this.</p>\n</body></html>"
+	},
+	"push_test": {
+		"subject": "Notifications work",
+		"text": "This is how the library's notifications look on this device.\n\nhttps://our-street.example.org/loans/1\n\n\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>This is how the library's notifications look on this device.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\"></p>\n</body></html>"
+	},
+	"report, a kind nobody named": {
+		"subject": "New report (noise) from Sam",
+		"text": "Sam filed a noise report.\n\n\n\nhttps://our-street.example.org/loans/1\n\nThis needs a person, not a system. The list is on the moderator page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam filed a noise report.<br><br></p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">This needs a person, not a system. The list is on the moderator page.</p>\n</body></html>"
+	},
+	"report, conduct": {
+		"subject": "New report (conduct) from Sam",
+		"text": "Sam filed a conduct report.\n\nBook: “The Hobbit”\n\nhttps://our-street.example.org/loans/1\n\nThis needs a person, not a system. The list is on the moderator page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam filed a conduct report.<br><br>Book: “The Hobbit”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">This needs a person, not a system. The list is on the moderator page.</p>\n</body></html>"
+	},
+	"report, everything": {
+		"subject": "New report (damage) from Sam",
+		"text": "Sam filed a damage report.\n\nBook: “The Hobbit”\nAbout: Dana\n“The cover is torn.”\n\nhttps://our-street.example.org/loans/1\n\nThis needs a person, not a system. The list is on the moderator page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam filed a damage report.<br><br>Book: “The Hobbit”<br>About: Dana<br>“The cover is torn.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">This needs a person, not a system. The list is on the moderator page.</p>\n</body></html>"
+	},
+	"report, loss": {
+		"subject": "New report (loss) from Sam",
+		"text": "Sam filed a loss report.\n\nBook: “The Hobbit”\n\nhttps://our-street.example.org/loans/1\n\nThis needs a person, not a system. The list is on the moderator page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam filed a loss report.<br><br>Book: “The Hobbit”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">This needs a person, not a system. The list is on the moderator page.</p>\n</body></html>"
+	},
+	"report, no_show": {
+		"subject": "New report (no-show) from Sam",
+		"text": "Sam filed a no-show report.\n\nBook: “The Hobbit”\n\nhttps://our-street.example.org/loans/1\n\nThis needs a person, not a system. The list is on the moderator page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam filed a no-show report.<br><br>Book: “The Hobbit”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">This needs a person, not a system. The list is on the moderator page.</p>\n</body></html>"
+	},
+	"report, other": {
+		"subject": "New report (other) from Sam",
+		"text": "Sam filed a other report.\n\nBook: “The Hobbit”\n\nhttps://our-street.example.org/loans/1\n\nThis needs a person, not a system. The list is on the moderator page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam filed a other report.<br><br>Book: “The Hobbit”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">This needs a person, not a system. The list is on the moderator page.</p>\n</body></html>"
+	},
+	"report_update, dismissed, to moderators, bare": {
+		"subject": "Your report was closed",
+		"text": "Your report was closed\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Your report was closed</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, dismissed, to moderators, full": {
+		"subject": "Your report was closed (“The Hobbit”)",
+		"text": "Your report was closed (“The Hobbit”)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Your report was closed (“The Hobbit”)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, dismissed, to the reporter, bare": {
+		"subject": "Your report was closed",
+		"text": "Your report was closed\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Your report was closed</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, dismissed, to the reporter, full": {
+		"subject": "Your report was closed (“The Hobbit”)",
+		"text": "Your report was closed (“The Hobbit”)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Your report was closed (“The Hobbit”)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, reply, to moderators, bare": {
+		"subject": "A new reply on a report",
+		"text": "A new reply on a report\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>A new reply on a report</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, reply, to moderators, full": {
+		"subject": "A new reply on a report (“The Hobbit”)",
+		"text": "A new reply on a report (“The Hobbit”)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>A new reply on a report (“The Hobbit”)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, reply, to the reporter, bare": {
+		"subject": "The moderators wrote about your report",
+		"text": "The moderators wrote about your report\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>The moderators wrote about your report</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, reply, to the reporter, full": {
+		"subject": "The moderators wrote about your report (“The Hobbit”)",
+		"text": "The moderators wrote about your report (“The Hobbit”)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>The moderators wrote about your report (“The Hobbit”)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, resolved, to moderators, bare": {
+		"subject": "Your report has been dealt with",
+		"text": "Your report has been dealt with\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Your report has been dealt with</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, resolved, to moderators, full": {
+		"subject": "Your report has been dealt with (“The Hobbit”)",
+		"text": "Your report has been dealt with (“The Hobbit”)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Your report has been dealt with (“The Hobbit”)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, resolved, to the reporter, bare": {
+		"subject": "Your report has been dealt with",
+		"text": "Your report has been dealt with\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Your report has been dealt with</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"report_update, resolved, to the reporter, full": {
+		"subject": "Your report has been dealt with (“The Hobbit”)",
+		"text": "Your report has been dealt with (“The Hobbit”)\n\n“We spoke to both of you.”\n\nhttps://our-street.example.org/loans/1\n\nOnly you and the moderators see this.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Your report has been dealt with (“The Hobbit”)<br><br>“We spoke to both of you.”</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Only you and the moderators see this.</p>\n</body></html>"
+	},
+	"shelf_return, books, back": {
+		"subject": "“The Hobbit” is back on the library shelf",
+		"text": "“The Hobbit” is back on the library shelf, and neighbours can borrow it again.\n\nhttps://our-street.example.org/loans/1\n\nYou can change that at any time on its page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“The Hobbit” is back on the library shelf, and neighbours can borrow it again.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You can change that at any time on its page.</p>\n</body></html>"
+	},
+	"shelf_return, books, back, others wait": {
+		"subject": "“The Hobbit” is back on the library shelf",
+		"text": "“The Hobbit” is back on the library shelf, and neighbours can borrow it again.\n\nhttps://our-street.example.org/loans/1\n\nYou can change that at any time on its page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“The Hobbit” is back on the library shelf, and neighbours can borrow it again.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You can change that at any time on its page.</p>\n</body></html>"
+	},
+	"shelf_return, books, soon": {
+		"subject": "“The Hobbit” goes back on the library shelf on 1 January",
+		"text": "“The Hobbit”, which you were given, goes back on the library shelf on 1 January, and neighbours will be able to borrow it.\n\nhttps://our-street.example.org/loans/1\n\nIf you need longer, you can push the date back on its page, or keep it to yourself there.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“The Hobbit”, which you were given, goes back on the library shelf on 1 January, and neighbours will be able to borrow it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">If you need longer, you can push the date back on its page, or keep it to yourself there.</p>\n</body></html>"
+	},
+	"shelf_return, books, soon, others wait": {
+		"subject": "“The Hobbit” goes back on the library shelf on 1 January",
+		"text": "“The Hobbit”, which you were given, goes back on the library shelf on 1 January, and neighbours will be able to borrow it.\n\nhttps://our-street.example.org/loans/1\n\nNeighbours are waiting for it. If you need longer, you can push the date back on its page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“The Hobbit”, which you were given, goes back on the library shelf on 1 January, and neighbours will be able to borrow it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Neighbours are waiting for it. If you need longer, you can push the date back on its page.</p>\n</body></html>"
+	},
+	"shelf_return, things, back": {
+		"subject": "“Ladder” is back on the library shelf",
+		"text": "“Ladder” is back on the library shelf, and neighbours can borrow it again.\n\nhttps://our-street.example.org/loans/1\n\nYou can change that at any time on its page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“Ladder” is back on the library shelf, and neighbours can borrow it again.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You can change that at any time on its page.</p>\n</body></html>"
+	},
+	"shelf_return, things, back, others wait": {
+		"subject": "“Ladder” is back on the library shelf",
+		"text": "“Ladder” is back on the library shelf, and neighbours can borrow it again.\n\nhttps://our-street.example.org/loans/1\n\nYou can change that at any time on its page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“Ladder” is back on the library shelf, and neighbours can borrow it again.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">You can change that at any time on its page.</p>\n</body></html>"
+	},
+	"shelf_return, things, soon": {
+		"subject": "“Ladder” goes back on the library shelf on 1 January",
+		"text": "“Ladder”, which you were given, goes back on the library shelf on 1 January, and neighbours will be able to borrow it.\n\nhttps://our-street.example.org/loans/1\n\nIf you need longer, you can push the date back on its page, or keep it to yourself there.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“Ladder”, which you were given, goes back on the library shelf on 1 January, and neighbours will be able to borrow it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">If you need longer, you can push the date back on its page, or keep it to yourself there.</p>\n</body></html>"
+	},
+	"shelf_return, things, soon, others wait": {
+		"subject": "“Ladder” goes back on the library shelf on 1 January",
+		"text": "“Ladder”, which you were given, goes back on the library shelf on 1 January, and neighbours will be able to borrow it.\n\nhttps://our-street.example.org/loans/1\n\nNeighbours are waiting for it. If you need longer, you can push the date back on its page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“Ladder”, which you were given, goes back on the library shelf on 1 January, and neighbours will be able to borrow it.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Neighbours are waiting for it. If you need longer, you can push the date back on its page.</p>\n</body></html>"
+	},
+	"waitlist_offer, books": {
+		"subject": "“The Hobbit” is free — held for you",
+		"text": "A copy of “The Hobbit” (Dana's) is free now. It is held for you for 48 hours; after that it goes to the next in line.\n\nhttps://our-street.example.org/loans/1\n\nRequest it from the book page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>A copy of “The Hobbit” (Dana's) is free now. It is held for you for 48 hours; after that it goes to the next in line.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Request it from the book page.</p>\n</body></html>"
+	},
+	"waitlist_offer, things": {
+		"subject": "“Ladder” is free — held for you",
+		"text": "“Ladder” (Dana's) is free now. It is held for you for 48 hours; after that it goes to the next in line.\n\nhttps://our-street.example.org/loans/1\n\nRequest it from its page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>“Ladder” (Dana's) is free now. It is held for you for 48 hours; after that it goes to the next in line.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Request it from its page.</p>\n</body></html>"
+	},
+	"wishlist_available, books": {
+		"subject": "“The Hobbit” is free to borrow",
+		"text": "A book on your list: a copy of “The Hobbit” (Dana's) is free now.\n\nhttps://our-street.example.org/loans/1\n\nAsk for it from the book page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>A book on your list: a copy of “The Hobbit” (Dana's) is free now.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Ask for it from the book page.</p>\n</body></html>"
+	},
+	"wishlist_available, things": {
+		"subject": "“Ladder” is free to borrow",
+		"text": "From your list: “Ladder” (Dana's) is free now.\n\nhttps://our-street.example.org/loans/1\n\nAsk for it from its page.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>From your list: “Ladder” (Dana's) is free now.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Ask for it from its page.</p>\n</body></html>"
+	}
+}
