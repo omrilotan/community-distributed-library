@@ -476,12 +476,15 @@ export default async function StorefrontPage({
 							? t.wishlistEmpty
 							: q || selected.length || wished
 								? t.noResults
-								: t.nothingYet
+								: owner
+									? // One member's shelf is empty, not the library.
+										t.nothingFromMember
+									: t.nothingYet
 					}
 					hint={
 						wished && !q && !selected.length
 							? t.wishlistEmptyHint
-							: q || selected.length || wished
+							: q || selected.length || wished || owner
 								? undefined
 								: t.nothingYetHint
 					}
@@ -491,7 +494,9 @@ export default async function StorefrontPage({
 									href: unfiltered,
 									label: t.removeFilters(narrowing),
 								}
-							: undefined
+							: owner
+								? { href: "/", label: t.allBooks }
+								: undefined
 					}
 				/>
 			) : null}

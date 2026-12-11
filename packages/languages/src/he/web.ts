@@ -1207,6 +1207,7 @@ export const web: Web = {
 	resultsFor: (q: string) => `תוצאות עבור „${q}”`,
 	booksFromName: (name: string) => `ספרים של ${name}`,
 	booksFromMember: "ספרים של חבר/ה בקהילה",
+	nothingFromMember: "אין כרגע מה לשאול מהמדף הזה.",
 	otherBooksFrom: (name: string) => `עוד ספרים של ${name}`,
 	pages: (n: number) => `${n} עמודים`,
 	loanLengthDays: (n: number) => `${n} ${plural(n, "יום", "ימים")}`,

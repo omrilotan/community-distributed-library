@@ -41,4 +41,21 @@ test.describe("another member's shelf", () => {
 		await expect(page).toHaveURL(/\/$/);
 		await expect(page.locator("#listing .tile")).toHaveCount(all);
 	});
+
+	// The library has books; this shelf has none to lend. Adding one of your
+	// own would not change that, so the page must not ask for it.
+	test("with nothing to lend says so, and does not ask for a book", async ({
+		page,
+	}) => {
+		await page.goto("/?owner=01J0NOSUCHMEMBER0000000000");
+		const empty = page.locator(".empty");
+		await expect(empty).toContainText(
+			"Nothing to borrow from this shelf right now.",
+		);
+		await expect(empty).not.toContainText("Add a book");
+		await expect(empty).not.toContainText("Be the first");
+		await empty.getByRole("link", { name: "All books" }).click();
+		await expect(page).toHaveURL(/\/$/);
+		await expect(page.locator("#listing .tile").first()).toBeVisible();
+	});
 });

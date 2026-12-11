@@ -1262,6 +1262,8 @@ export const web = {
 	resultsFor: (q: string) => `Results for “${q}”`,
 	booksFromName: (name: string) => `Books from ${name}`,
 	booksFromMember: "Books from this member",
+	// One member's shelf with nothing to lend; the library itself may be full.
+	nothingFromMember: "Nothing to borrow from this shelf right now.",
 	otherBooksFrom: (name: string) => `More books from ${name}`,
 	pages: (n: number) => `${n} pages`,
 	loanLengthDays: (n: number) => `${n} ${plural(n, "day", "days")}`,
