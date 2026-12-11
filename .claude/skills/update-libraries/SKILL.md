@@ -68,6 +68,9 @@ Each library already saves a snapshot every night, and Cloudflare keeps 30 days 
   `libraries.json`. Each should come back with a key such as `d1/<today>T<time>.sql`.
 - **Without it:** save a copy of each library's database on this computer, outside the code folder.
   It holds members' details: never open or print it, and tell them to keep the folder private.
+  While a copy is being made (a few seconds each) that library cannot answer its members, so a
+  page opened in that moment shows an error and an alert email may follow: tell them so first,
+  and pick a quiet hour.
 
   ```sh
   mkdir -p ~/cdl-backups && chmod 700 ~/cdl-backups
@@ -93,7 +96,8 @@ before releasing.
 set -a; . ./.env; set +a; npm run rehearse
 ```
 
-For each library it copies the databases to this computer, applies the waiting changes to the copy,
+For each library with changes waiting it copies that database to this computer (reading it, so
+members' pages keep working meanwhile), applies the waiting changes to the copy,
 and compares the row count of every table, then removes the copies. Production is only read. It
 says **no changes waiting**, or lists each table as `ok`, `new` or `DIFF`.
 

@@ -5,12 +5,15 @@
 //   node scripts/rehearse-migrations.mjs            # every library in the manifest
 //   node scripts/rehearse-migrations.mjs <slug> ... # only these
 //
-// For each library: pull its core and convo databases into a new temporary
-// folder (scripts/db-pull.mjs, with CDL_STATE_DIR), count the rows of every
-// table, apply the pending migrations to the copy, count again and run
-// PRAGMA foreign_key_check. Prints ok or DIFF for each table and exits
-// non-zero on any difference. It prints counts and table names only, never
-// a row, and removes only the folders it made. Production is only read.
+// For each library: ask each database (core, convo) which changes it has. One
+// with none waiting is left alone. One with changes waiting is copied into a
+// new temporary folder (scripts/db-pull.mjs, with CDL_STATE_DIR), which reads
+// its tables and never exports it, so members' pages keep working meanwhile.
+// Then: count the rows of every table, apply the pending migrations to the
+// copy, count again and run PRAGMA foreign_key_check. Prints ok or DIFF for
+// each table and exits non-zero on any difference. It prints counts and table
+// names only, never a row, and removes only the folders it made. Production
+// is only read.
 //
 // Needs CLOUDFLARE_API_TOKEN in the environment (for the pull).
 import { spawnSync } from "node:child_process";
@@ -89,7 +92,8 @@ export function brokenKeys(rows) {
 }
 
 async function main() {
-	const { library, manifest, npx, root } = await import("./libraries.mjs");
+	const { configFor, library, manifest, npx, root } =
+		await import("./libraries.mjs");
 	const data = manifest();
 	const slugs = process.argv.slice(2);
 	const libraries = slugs.length
@@ -148,17 +152,56 @@ async function main() {
 		);
 	};
 
+	/** The changes a library's own database has had: one small read of it. */
+	const appliedThere = (lib, database) => {
+		const run = spawnSync(
+			npx[0],
+			[
+				...npx.slice(1),
+				"wrangler",
+				"d1",
+				"execute",
+				`${lib.slug}-${database.key}`,
+				"--remote",
+				"--json",
+				"-c",
+				configFor(data, lib.slug, database.key),
+				"--command",
+				"SELECT name FROM d1_migrations",
+			],
+			{ cwd: root, encoding: "utf8" },
+		);
+		if (run.status !== 0)
+			throw new Error(
+				`could not ask ${lib.slug}'s ${database.key} database which changes it has`,
+			);
+		return JSON.parse(run.stdout)
+			.flatMap((part) => part.results ?? [])
+			.map((row) => row.name);
+	};
+
 	let failed = false;
 	try {
 		for (const lib of libraries) {
 			console.log(`\n${lib.slug}`);
+			// Nothing waiting, nothing copied: most runs read two short lists and stop.
+			const due = DATABASES.filter((database) => {
+				const waiting = pending(
+					readdirSync(join(root, database.migrations)),
+					appliedThere(lib, database),
+				);
+				if (!waiting.length)
+					console.log(`  ${database.key}: no changes waiting`);
+				return waiting.length > 0;
+			});
+			if (!due.length) continue;
 			const state = mkdtempSync(join(tmpdir(), "cdl-rehearse-"));
 			made.push(state);
 			const pull = spawnSync(
 				process.execPath,
 				[
 					"scripts/db-pull.mjs",
-					...DATABASES.map((database) => database.key),
+					...due.map((database) => database.key),
 					"--library",
 					lib.slug,
 				],
@@ -174,7 +217,7 @@ async function main() {
 				clean();
 				continue;
 			}
-			for (const database of DATABASES) {
+			for (const database of due) {
 				const applied = query(
 					database,
 					state,

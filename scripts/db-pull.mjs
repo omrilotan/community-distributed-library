@@ -4,14 +4,17 @@
 //   npm run db:pull -- core                # one of: core, metadata, convo
 //   npm run db:pull -- --library staging   # another library in the manifest
 //
-// Full dumps (schema + data + migration history) replace the local databases,
-// then credentials are scrubbed: sessions, sign-in links, API tokens and
-// consent codes never leave production. Covers keep pointing at the public
+// A copy of each (schema, rows and migration history) replaces the local
+// database. It is read table by table (scripts/copy-database.mjs), never
+// exported: an export stops the library's own queries until it is done.
+// Sessions, sign-in links, API tokens and consent codes are not read at all:
+// they never leave production. Covers keep pointing at the public
 // bucket, so nothing else needs copying. Stop `npm run dev` first.
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { copy, CREDENTIALS, reader } from "./copy-database.mjs";
 import {
 	configFor,
 	library,
@@ -99,21 +102,40 @@ try {
 		];
 		const dump = join(work, `${name}.sql`);
 
-		console.log(`[${key}] exporting ${remote} from production…`);
-		wrangler([
-			"d1",
-			"export",
-			remote,
-			"--remote",
-			"--output",
+		console.log(`[${key}] reading ${remote} from production…`);
+		const at = remoteConfig();
+		// Every table first, then the rows, with foreign keys deferred to the
+		// end of the batch: a row can point at a table that comes later.
+		writeFileSync(
 			dump,
-			"-c",
-			remoteConfig(),
-		]);
-		// The dump goes table by table (create, then rows). A row can reference a table the
-		// dump has not created yet, and D1 checks that on insert. So: every CREATE first,
-		// then the rows, with foreign keys deferred to the end of the batch.
-		writeFileSync(dump, reorder(readFileSync(dump, "utf8")));
+			await copy({
+				run: reader((command) =>
+					execFileSync(
+						npx[0],
+						[
+							...npx.slice(1),
+							"wrangler",
+							"d1",
+							"execute",
+							remote,
+							"--remote",
+							"--json",
+							"-c",
+							at,
+							"--command",
+							command,
+						],
+						{
+							cwd: root,
+							encoding: "utf8",
+							stdio: ["ignore", "pipe", "inherit"],
+							maxBuffer: 1024 * 1024 * 1024,
+						},
+					),
+				),
+				...CREDENTIALS[key],
+			}),
+		);
 
 		console.log(`[${key}] replacing local ${name}…`);
 		dropAllTables(local);
@@ -128,19 +150,6 @@ try {
 console.log(
 	"Local databases now mirror production. Sign in locally with your own email (DEV_AUTH prints the link).",
 );
-
-function reorder(sql) {
-	const statements = sql
-		.split(/;\s*\n/)
-		.map((statement) => statement.trim())
-		.filter((statement) => statement && !/^PRAGMA/i.test(statement));
-	const creates = statements.filter((statement) => /^CREATE /i.test(statement));
-	const rest = statements.filter((statement) => !/^CREATE /i.test(statement));
-	return (
-		["PRAGMA defer_foreign_keys = true", ...creates, ...rest].join(";\n") +
-		";\n"
-	);
-}
 
 /** Empty the local database in place (the file may be open elsewhere; dropping tables is safe). */
 function dropAllTables(local) {
