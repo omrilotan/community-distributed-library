@@ -1,4 +1,5 @@
 import { core } from "../../../lib/core.ts";
+import { settled } from "../../../lib/form-reply.ts";
 
 /** "Ask the neighbours": the form becomes POST /v1/asks, then the loans page, where its offers will show. */
 export async function POST(request: Request): Promise<Response> {
@@ -14,14 +15,13 @@ export async function POST(request: Request): Promise<Response> {
 			days: Number(form.get("days") ?? 1),
 		}),
 	});
-	const location =
-		status === 401
-			? "/login"
-			: status === 201
-				? "/loans?asked=1#asks"
-				: `/?${new URLSearchParams({
-						...(what ? { q: what } : {}),
-						error: status === 409 ? "asks" : "ask",
-					}).toString()}`;
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(
+		status,
+		201,
+		"/loans?asked=1#asks",
+		`/?${new URLSearchParams({
+			...(what ? { q: what } : {}),
+			error: status === 409 ? "asks" : "ask",
+		}).toString()}`,
+	);
 }

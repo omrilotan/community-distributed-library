@@ -5,6 +5,7 @@ import {
 	signInBrowser,
 	signedIn,
 } from "../../../../lib/sign-in.ts";
+import { seeOther } from "../../../../lib/form-reply.ts";
 
 /**
  * The email's code, typed on the page that asked for the link. Core holds
@@ -29,8 +30,5 @@ export async function POST(request: Request): Promise<Response> {
 
 /** Back to the page with the code's field, saying what went wrong. */
 function again(error: string): Response {
-	return new Response(null, {
-		status: 303,
-		headers: { location: `/login?sent=1&error=${error}` },
-	});
+	return seeOther(`/login?sent=1&error=${error}`);
 }

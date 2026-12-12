@@ -1,6 +1,7 @@
 import { coreRaw } from "../../../../../../lib/core.ts";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE } from "../../../../../../lib/session.ts";
+import { seeOther } from "../../../../../../lib/form-reply.ts";
 
 /**
  * A member's data as a file, for a data request. Asked as the signed-in
@@ -12,8 +13,7 @@ export async function POST(
 ): Promise<Response> {
 	const { id } = await context.params;
 	const token = (await cookies()).get(SESSION_COOKIE)?.value;
-	if (!token)
-		return new Response(null, { status: 303, headers: { location: "/login" } });
+	if (!token) return seeOther("/login");
 	const response = await coreRaw(
 		`/v1/admin/members/${encodeURIComponent(id)}/export`,
 		{
@@ -22,12 +22,7 @@ export async function POST(
 		},
 	);
 	if (!response.ok) {
-		return new Response(null, {
-			status: 303,
-			headers: {
-				location: `/admin/members/${encodeURIComponent(id)}?error=1`,
-			},
-		});
+		return seeOther(`/admin/members/${encodeURIComponent(id)}?error=1`);
 	}
 	return new Response(response.body, {
 		headers: {

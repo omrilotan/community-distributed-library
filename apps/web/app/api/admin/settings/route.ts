@@ -1,6 +1,7 @@
 import { core } from "../../../../lib/core.ts";
 import { chosenLanguages, locales } from "../../../../lib/i18n.ts";
 import { forgetLibrary } from "../../../../lib/library.ts";
+import { seeOther, settled } from "../../../../lib/form-reply.ts";
 
 /** Save the library's settings. Core checks the admin and every value. */
 export async function POST(request: Request): Promise<Response> {
@@ -26,12 +27,7 @@ export async function POST(request: Request): Promise<Response> {
 		defaultLocale,
 	);
 	if (chosen.error)
-		return new Response(null, {
-			status: 303,
-			headers: {
-				location: `/admin/settings?error=${chosen.error}#languages`,
-			},
-		});
+		return seeOther(`/admin/settings?error=${chosen.error}#languages`);
 	const { status } = await core("/v1/admin/settings", {
 		method: "PATCH",
 		body: JSON.stringify({
@@ -59,13 +55,12 @@ export async function POST(request: Request): Promise<Response> {
 	});
 	// The language visitors get is read from a minute's memory; start over.
 	if (status === 204) forgetLibrary();
-	const location =
-		status === 401
-			? "/login"
-			: status === 204
-				? "/admin/settings?saved=1"
-				: "/admin/settings?error=1";
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(
+		status,
+		204,
+		"/admin/settings?saved=1",
+		"/admin/settings?error=1",
+	);
 }
 
 function centre(form: FormData): { centre?: object } {

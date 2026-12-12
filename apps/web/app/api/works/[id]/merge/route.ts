@@ -1,5 +1,6 @@
 import { core } from "../../../../../lib/core.ts";
 import { safePath } from "../../../../../lib/safe-path.ts";
+import { settled } from "../../../../../lib/form-reply.ts";
 
 /** Fold this book into another. `into` is the record that survives. */
 export async function POST(
@@ -14,11 +15,11 @@ export async function POST(
 		method: "POST",
 		body: JSON.stringify({ into }),
 	});
-	const location =
-		status === 401
-			? "/login"
-			: status === 200
-				? `${back}${back.includes("?") ? "&" : "?"}merged=1`
-				: `${back}${back.includes("?") ? "&" : "?"}error=merge`;
-	return new Response(null, { status: 303, headers: { location } });
+	const and = back.includes("?") ? "&" : "?";
+	return settled(
+		status,
+		200,
+		`${back}${and}merged=1`,
+		`${back}${and}error=merge`,
+	);
 }

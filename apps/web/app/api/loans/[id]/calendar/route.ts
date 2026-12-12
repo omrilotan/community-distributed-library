@@ -4,6 +4,7 @@ import { core } from "../../../../../lib/core.ts";
 import { icsFile } from "../../../../../lib/calendar.ts";
 import { handoffEvent } from "../../../../../lib/handoff-event.ts";
 import { strings, type Locale } from "../../../../../lib/i18n.ts";
+import { seeOther } from "../../../../../lib/form-reply.ts";
 
 /**
  * The loan's handoff as an .ics file, for Apple Calendar, Outlook and any
@@ -23,7 +24,7 @@ export async function GET(
 		),
 	]);
 	if (mine.status === 401) {
-		return new Response(null, { status: 303, headers: { location: "/login" } });
+		return seeOther("/login");
 	}
 	const loans =
 		mine.status === 200

@@ -1,5 +1,6 @@
 import type { Availability } from "@cdl/contracts";
 import { core } from "../../../../lib/core.ts";
+import { seeOther } from "../../../../lib/form-reply.ts";
 
 /**
  * One screen of a new member's setup. Each saves only its own part:
@@ -18,10 +19,10 @@ export async function POST(request: Request): Promise<Response> {
 			}),
 		});
 		return status === 204
-			? go("/start/setup?step=2")
+			? seeOther("/start/setup?step=2")
 			: status === 401
-				? go("/login")
-				: go("/start/setup?step=1&error=1");
+				? seeOther("/login")
+				: seeOther("/start/setup?step=1&error=1");
 	}
 
 	if (step === "area") {
@@ -34,7 +35,7 @@ export async function POST(request: Request): Promise<Response> {
 			form.get("lat") && Number.isFinite(lat) && Number.isFinite(lng)
 				? { lat, lng }
 				: {};
-		if (!label) return go("/start/setup?step=1&error=area");
+		if (!label) return seeOther("/start/setup?step=1&error=area");
 		const { status } = await core("/v1/me", {
 			method: "PATCH",
 			body: JSON.stringify({
@@ -43,18 +44,18 @@ export async function POST(request: Request): Promise<Response> {
 			}),
 		});
 		return status === 204
-			? go("/start/setup?step=2")
+			? seeOther("/start/setup?step=2")
 			: status === 401
-				? go("/login")
-				: go("/start/setup?step=1&error=1");
+				? seeOther("/login")
+				: seeOther("/start/setup?step=1&error=1");
 	}
 
 	if (step === "place" || step === "times") {
 		const now = await core<Availability>("/v1/me/availability");
-		if (now.status === 401) return go("/login");
+		if (now.status === 401) return seeOther("/login");
 		// Without the part already saved, saving this one would wipe it.
 		if (now.status !== 200)
-			return go(`/start/setup?step=${step === "place" ? 2 : 3}&error=1`);
+			return seeOther(`/start/setup?step=${step === "place" ? 2 : 3}&error=1`);
 		const current = now.body;
 		const next: Availability =
 			step === "place"
@@ -79,14 +80,10 @@ export async function POST(request: Request): Promise<Response> {
 			body: JSON.stringify(next),
 		});
 		if (status !== 204)
-			return go(`/start/setup?step=${step === "place" ? 2 : 3}&error=1`);
+			return seeOther(`/start/setup?step=${step === "place" ? 2 : 3}&error=1`);
 		// Set up: straight to the shelves, to find something to borrow.
-		return go(step === "place" ? "/start/setup?step=3" : "/");
+		return seeOther(step === "place" ? "/start/setup?step=3" : "/");
 	}
 
-	return go("/start/setup");
-}
-
-function go(location: string): Response {
-	return new Response(null, { status: 303, headers: { location } });
+	return seeOther("/start/setup");
 }

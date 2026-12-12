@@ -1,6 +1,7 @@
 import type { Invite } from "@cdl/contracts";
 import { core } from "../../../../../../lib/core.ts";
 import { shownOnceCookie } from "../../../../../../lib/shown-once-cookie.ts";
+import { seeOther } from "../../../../../../lib/form-reply.ts";
 
 /**
  * The link of an invite I made, again. It comes back the way a new one
@@ -16,23 +17,14 @@ export async function POST(
 		`/v1/me/invites/${encodeURIComponent(id)}/link`,
 		{ method: "POST" },
 	);
-	if (status === 401)
-		return new Response(null, { status: 303, headers: { location: "/login" } });
-	if (status !== 200)
-		return new Response(null, {
-			status: 303,
-			headers: { location: "/settings?invite=gone#invite" },
-		});
-	return new Response(null, {
-		status: 303,
-		headers: {
-			location: "/settings#invite",
-			"set-cookie": shownOnceCookie({
-				kind: "invite",
-				url: body.url,
-				expiresAt: body.expiresAt,
-				showable: true,
-			}),
-		},
+	if (status === 401) return seeOther("/login");
+	if (status !== 200) return seeOther("/settings?invite=gone#invite");
+	return seeOther("/settings#invite", {
+		"set-cookie": shownOnceCookie({
+			kind: "invite",
+			url: body.url,
+			expiresAt: body.expiresAt,
+			showable: true,
+		}),
 	});
 }

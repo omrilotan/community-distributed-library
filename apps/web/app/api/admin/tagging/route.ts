@@ -8,6 +8,7 @@ import { cookies } from "next/headers";
 import { core } from "../../../../lib/core.ts";
 import { isLocale } from "../../../../lib/i18n.ts";
 import { library } from "../../../../lib/library.ts";
+import { seeOther } from "../../../../lib/form-reply.ts";
 
 /**
  * Save one book's tags and move on. New values typed into a group become tags
@@ -47,25 +48,21 @@ export async function POST(request: Request): Promise<Response> {
 		if (made.status === 201 && made.body.tag) tags.add(made.body.tag);
 		// Already a tag here: use it.
 		else if (made.status === 409) tags.add(`${namespace}:${value}`);
-		else if (made.status === 401) return redirect("/login");
-		else return redirect(back(only, at, "error=1"));
+		else if (made.status === 401) return seeOther("/login");
+		else return seeOther(back(only, at, "error=1"));
 	}
 
 	const saved = await core(`/v1/works/${encodeURIComponent(workId)}/tags`, {
 		method: "PUT",
 		body: JSON.stringify({ tags: [...tags] }),
 	});
-	if (saved.status === 401) return redirect("/login");
-	if (saved.status !== 204) return redirect(back(only, at, "error=1"));
+	if (saved.status === 401) return seeOther("/login");
+	if (saved.status !== 204) return seeOther(back(only, at, "error=1"));
 	// Tagged, the book leaves its queue, so the next one takes its place; in
 	// the full list the next one is one further on.
-	return redirect(back(only, leavesQueue(only, [...tags]) ? at : at + 1));
+	return seeOther(back(only, leavesQueue(only, [...tags]) ? at : at + 1));
 }
 
 function back(only: TaggingOnly, at: number, extra?: string): string {
 	return `/admin/tagging?only=${encodeURIComponent(only)}&at=${at}${extra ? `&${extra}` : ""}`;
-}
-
-function redirect(location: string): Response {
-	return new Response(null, { status: 303, headers: { location } });
 }

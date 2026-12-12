@@ -1,5 +1,6 @@
 import { VIEW_COOKIE } from "../../lib/view-as.ts";
 import { safePath } from "../../lib/safe-path.ts";
+import { seeOther } from "../../lib/form-reply.ts";
 
 /**
  * Switch between the moderator's view and a member's. A GET, because it is a
@@ -16,14 +17,10 @@ export async function GET(request: Request): Promise<Response> {
 	// Stepping down on a moderator page would land on a page that refuses.
 	const location = asMember && here.startsWith("/admin") ? "/" : here;
 
-	return new Response(null, {
-		status: 303,
-		headers: {
-			location,
-			"set-cookie": asMember
-				? `${VIEW_COOKIE}=member; Path=/; Max-Age=86400; HttpOnly; Secure; SameSite=Lax`
-				: `${VIEW_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
-		},
+	return seeOther(location, {
+		"set-cookie": asMember
+			? `${VIEW_COOKIE}=member; Path=/; Max-Age=86400; HttpOnly; Secure; SameSite=Lax`
+			: `${VIEW_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
 	});
 }
 

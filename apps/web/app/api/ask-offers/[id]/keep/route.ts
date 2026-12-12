@@ -1,4 +1,5 @@
 import { core } from "../../../../../lib/core.ts";
+import { settled } from "../../../../../lib/form-reply.ts";
 
 /** "Keep it on your shelf?": yes lists it and opens it for a photo; no ends there. */
 export async function POST(
@@ -12,13 +13,10 @@ export async function POST(
 		`/v1/ask-offers/${encodeURIComponent(id)}/keep`,
 		{ method: "POST", body: JSON.stringify({ keep }) },
 	);
-	const location =
-		status === 401
-			? "/login"
-			: status === 200
-				? keep
-					? "/loans?kept=1"
-					: "/loans"
-				: "/loans?error=keep";
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(
+		status,
+		200,
+		keep ? "/loans?kept=1" : "/loans",
+		"/loans?error=keep",
+	);
 }

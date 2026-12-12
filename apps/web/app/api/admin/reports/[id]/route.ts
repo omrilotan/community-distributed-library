@@ -1,4 +1,5 @@
 import { core } from "../../../../../lib/core.ts";
+import { settled } from "../../../../../lib/form-reply.ts";
 
 /** Resolve or dismiss, with an optional note. */
 export async function POST(
@@ -18,7 +19,5 @@ export async function POST(
 			body: JSON.stringify(resolution ? { resolution } : {}),
 		},
 	);
-	const location =
-		status === 401 ? "/login" : status === 204 ? "/admin" : "/admin?error=1";
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(status, 204, "/admin", "/admin?error=1");
 }

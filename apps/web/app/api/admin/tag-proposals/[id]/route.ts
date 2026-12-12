@@ -1,5 +1,6 @@
 import { labelsFrom } from "../../../../../lib/tag-form.ts";
 import { core } from "../../../../../lib/core.ts";
+import { seeOther } from "../../../../../lib/form-reply.ts";
 
 /** Approve (settling the slug and the labels) or decline a member's suggestion. */
 export async function POST(
@@ -17,7 +18,7 @@ export async function POST(
 			method: "POST",
 			body: JSON.stringify(note ? { note } : {}),
 		});
-		return redirect(
+		return seeOther(
 			status === 401
 				? "/login"
 				: status === 204
@@ -37,15 +38,11 @@ export async function POST(
 			...(Object.keys(namespaceLabels).length ? { namespaceLabels } : {}),
 		}),
 	});
-	return redirect(
+	return seeOther(
 		status === 401
 			? "/login"
 			: status === 201
 				? `/admin/tags?approved=${encodeURIComponent(body.tag)}`
 				: "/admin/tags?error=1",
 	);
-}
-
-function redirect(location: string): Response {
-	return new Response(null, { status: 303, headers: { location } });
 }

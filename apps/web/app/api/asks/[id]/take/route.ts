@@ -1,4 +1,5 @@
 import { core } from "../../../../../lib/core.ts";
+import { settled } from "../../../../../lib/form-reply.ts";
 
 /** "Take this one": the offer becomes a loan, and the asker lands on it. */
 export async function POST(
@@ -12,11 +13,10 @@ export async function POST(
 		`/v1/asks/${encodeURIComponent(id)}/offers/${encodeURIComponent(offerId)}/take`,
 		{ method: "POST", body: "{}" },
 	);
-	const location =
-		status === 401
-			? "/login"
-			: status === 201
-				? `/loans/${encodeURIComponent(body.loanId)}`
-				: "/loans?error=offer#asks";
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(
+		status,
+		201,
+		`/loans/${encodeURIComponent(body.loanId)}`,
+		"/loans?error=offer#asks",
+	);
 }

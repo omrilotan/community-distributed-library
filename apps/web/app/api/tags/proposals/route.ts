@@ -1,5 +1,6 @@
 import { core } from "../../../../lib/core.ts";
 import { safePath } from "../../../../lib/safe-path.ts";
+import { settled } from "../../../../lib/form-reply.ts";
 
 /** A member's suggestion. It goes to the moderators, not to the catalogue. */
 export async function POST(request: Request): Promise<Response> {
@@ -18,11 +19,5 @@ export async function POST(request: Request): Promise<Response> {
 			...(workId ? { workId } : {}),
 		}),
 	});
-	const location =
-		status === 401
-			? "/login"
-			: status === 201
-				? `${back}?suggested=1`
-				: `${back}?error=suggest`;
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(status, 201, `${back}?suggested=1`, `${back}?error=suggest`);
 }

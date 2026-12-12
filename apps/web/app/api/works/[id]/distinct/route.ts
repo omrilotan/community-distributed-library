@@ -1,5 +1,6 @@
 import { core } from "../../../../../lib/core.ts";
 import { safePath } from "../../../../../lib/safe-path.ts";
+import { seeOther } from "../../../../../lib/form-reply.ts";
 
 /** "They are different books." Remembered, so nobody is asked again. */
 export async function POST(
@@ -20,5 +21,5 @@ export async function POST(
 		status === 401
 			? "/login"
 			: `${back}${back.includes("?") ? "&" : "?"}${status === 204 ? "kept=1" : "error=merge"}`;
-	return new Response(null, { status: 303, headers: { location } });
+	return seeOther(location);
 }

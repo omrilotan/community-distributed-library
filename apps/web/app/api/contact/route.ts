@@ -1,4 +1,5 @@
 import { core } from "../../../lib/core.ts";
+import { seeOther } from "../../../lib/form-reply.ts";
 
 /** The contact form, through the same endpoint any client would call. */
 export async function POST(request: Request): Promise<Response> {
@@ -18,5 +19,5 @@ export async function POST(request: Request): Promise<Response> {
 			: status === 429
 				? `${back}&error=rate`
 				: `${back}&error=1`;
-	return new Response(null, { status: 303, headers: { location } });
+	return seeOther(location);
 }

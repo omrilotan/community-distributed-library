@@ -1,5 +1,6 @@
 import type { WantedResponse } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
+import { settled } from "../../../lib/form-reply.ts";
 
 /** "Ask for it": the form becomes POST /v1/wanted, then the book's own page. */
 export async function POST(request: Request): Promise<Response> {
@@ -18,11 +19,10 @@ export async function POST(request: Request): Promise<Response> {
 			authors,
 		}),
 	});
-	const location =
-		status === 401
-			? "/login"
-			: status === 201
-				? `/works/${encodeURIComponent(body.workId)}?waitlisted=1`
-				: `/?q=${encodeURIComponent(title)}&error=wanted`;
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(
+		status,
+		201,
+		`/works/${encodeURIComponent(body.workId)}?waitlisted=1`,
+		`/?q=${encodeURIComponent(title)}&error=wanted`,
+	);
 }

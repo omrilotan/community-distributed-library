@@ -1,6 +1,7 @@
 import type { Invite } from "@cdl/contracts";
 import { core } from "../../../../../../lib/core.ts";
 import { shownOnceCookie } from "../../../../../../lib/shown-once-cookie.ts";
+import { seeOther } from "../../../../../../lib/form-reply.ts";
 
 /**
  * The link of an invite this moderator made, again, with what its sign
@@ -16,25 +17,16 @@ export async function POST(
 		`/v1/me/invites/${encodeURIComponent(id)}/link`,
 		{ method: "POST" },
 	);
-	if (status === 401)
-		return new Response(null, { status: 303, headers: { location: "/login" } });
-	if (status !== 200)
-		return new Response(null, {
-			status: 303,
-			headers: { location: "/admin/invites?error=gone" },
-		});
-	return new Response(null, {
-		status: 303,
-		headers: {
-			location: "/admin/invites",
-			"set-cookie": shownOnceCookie({
-				kind: "batch-invite",
-				url: body.url,
-				expiresAt: body.expiresAt,
-				startsAt: body.startsAt ?? null,
-				maxUses: body.maxUses,
-				showable: true,
-			}),
-		},
+	if (status === 401) return seeOther("/login");
+	if (status !== 200) return seeOther("/admin/invites?error=gone");
+	return seeOther("/admin/invites", {
+		"set-cookie": shownOnceCookie({
+			kind: "batch-invite",
+			url: body.url,
+			expiresAt: body.expiresAt,
+			startsAt: body.startsAt ?? null,
+			maxUses: body.maxUses,
+			showable: true,
+		}),
 	});
 }

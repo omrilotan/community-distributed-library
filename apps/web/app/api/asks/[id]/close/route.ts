@@ -1,4 +1,5 @@
 import { core } from "../../../../../lib/core.ts";
+import { settled } from "../../../../../lib/form-reply.ts";
 
 /** The asker has it, or no longer needs it. */
 export async function POST(
@@ -10,11 +11,5 @@ export async function POST(
 		method: "POST",
 		body: "{}",
 	});
-	const location =
-		status === 401
-			? "/login"
-			: status === 204
-				? "/loans?closed=1"
-				: "/loans?error=1";
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(status, 204, "/loans?closed=1", "/loans?error=1");
 }

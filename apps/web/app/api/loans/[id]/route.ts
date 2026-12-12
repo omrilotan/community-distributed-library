@@ -1,5 +1,6 @@
 import { core } from "../../../../lib/core.ts";
 import { safePath } from "../../../../lib/safe-path.ts";
+import { seeOther } from "../../../../lib/form-reply.ts";
 
 const ACTIONS = new Set([
 	"accept",
@@ -74,7 +75,7 @@ export async function POST(
 					: status === 200 || status === 204
 						? target
 						: `${target}?error=1`;
-		return new Response(null, { status: 303, headers: { location } });
+		return seeOther(location);
 	}
 
 	// The other loans with the same person, moved in the same tap. Core
@@ -110,5 +111,5 @@ export async function POST(
 						: "error=1";
 	const location =
 		flag === null ? "/login" : flag ? `${target}?${flag}` : target;
-	return new Response(null, { status: 303, headers: { location } });
+	return seeOther(location);
 }

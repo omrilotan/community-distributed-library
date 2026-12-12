@@ -1,4 +1,5 @@
 import { core } from "../../../../../lib/core.ts";
+import { settled } from "../../../../../lib/form-reply.ts";
 
 /** Withdraw an invite that has not been used. */
 export async function POST(
@@ -10,11 +11,5 @@ export async function POST(
 		`/v1/me/invites/${encodeURIComponent(id)}/revoke`,
 		{ method: "POST" },
 	);
-	const location =
-		status === 401
-			? "/login"
-			: status === 204
-				? "/settings?withdrawn=1"
-				: "/settings?error=1";
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(status, 204, "/settings?withdrawn=1", "/settings?error=1");
 }

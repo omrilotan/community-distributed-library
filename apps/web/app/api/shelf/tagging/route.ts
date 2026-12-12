@@ -1,5 +1,6 @@
 import { leavesQueue, taggingOnly, type TaggingOnly } from "@cdl/contracts";
 import { core } from "../../../../lib/core.ts";
+import { seeOther } from "../../../../lib/form-reply.ts";
 
 /**
  * Save one of the member's books' tags and move on. A value typed into a
@@ -22,8 +23,8 @@ export async function POST(request: Request): Promise<Response> {
 			method: "POST",
 			body: JSON.stringify({ namespace: key.slice(4), label, workId }),
 		});
-		if (proposed.status === 401) return redirect("/login");
-		if (proposed.status >= 300) return redirect(back(only, at, "error=1"));
+		if (proposed.status === 401) return seeOther("/login");
+		if (proposed.status >= 300) return seeOther(back(only, at, "error=1"));
 		suggested = true;
 	}
 
@@ -31,10 +32,10 @@ export async function POST(request: Request): Promise<Response> {
 		method: "PUT",
 		body: JSON.stringify({ tags }),
 	});
-	if (saved.status === 401) return redirect("/login");
-	if (saved.status !== 204) return redirect(back(only, at, "error=1"));
+	if (saved.status === 401) return seeOther("/login");
+	if (saved.status !== 204) return seeOther(back(only, at, "error=1"));
 	// Tagged, the book leaves its queue and the next takes its place.
-	return redirect(
+	return seeOther(
 		back(
 			only,
 			leavesQueue(only, tags) ? at : at + 1,
@@ -45,8 +46,4 @@ export async function POST(request: Request): Promise<Response> {
 
 function back(only: TaggingOnly, at: number, extra?: string): string {
 	return `/shelf/tagging?only=${encodeURIComponent(only)}&at=${at}${extra ? `&${extra}` : ""}`;
-}
-
-function redirect(location: string): Response {
-	return new Response(null, { status: 303, headers: { location } });
 }

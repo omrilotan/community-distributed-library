@@ -2,6 +2,7 @@ import type { Invite } from "@cdl/contracts";
 import { dayBounds } from "../../../../lib/calendar.ts";
 import { core } from "../../../../lib/core.ts";
 import { shownOnceCookie } from "../../../../lib/shown-once-cookie.ts";
+import { seeOther } from "../../../../lib/form-reply.ts";
 
 /**
  * A moderator's link: for some days from now, or for one day, an event's,
@@ -15,7 +16,7 @@ export async function POST(request: Request): Promise<Response> {
 	let window: { startsAt: number; expiresAt: number } | null = null;
 	if (form.get("mode") === "date") {
 		if (!/^\d{4}-\d{2}-\d{2}$/.test(day))
-			return redirect("/admin/invites?error=date");
+			return seeOther("/admin/invites?error=date");
 		const { start, end } = dayBounds(day);
 		window = {
 			startsAt: Math.floor(start.getTime() / 1000),
@@ -30,28 +31,20 @@ export async function POST(request: Request): Promise<Response> {
 				: { maxUses, days: Number(form.get("days") ?? 7) },
 		),
 	});
-	if (status === 401) return redirect("/login");
+	if (status === 401) return seeOther("/login");
 	if (status !== 201)
-		return redirect(`/admin/invites?error=${window ? "date" : "1"}`);
+		return seeOther(`/admin/invites?error=${window ? "date" : "1"}`);
 	// The URL never travels in an address: the next page view gets it
 	// (lib/shown-once.ts). The database holds its hash, and a sealed copy
 	// where the library keeps links for their maker to see again.
-	return new Response(null, {
-		status: 303,
-		headers: {
-			location: "/admin/invites",
-			"set-cookie": shownOnceCookie({
-				kind: "batch-invite",
-				url: body.url,
-				expiresAt: body.expiresAt,
-				startsAt: body.startsAt ?? null,
-				maxUses: body.maxUses,
-				showable: body.showable,
-			}),
-		},
+	return seeOther("/admin/invites", {
+		"set-cookie": shownOnceCookie({
+			kind: "batch-invite",
+			url: body.url,
+			expiresAt: body.expiresAt,
+			startsAt: body.startsAt ?? null,
+			maxUses: body.maxUses,
+			showable: body.showable,
+		}),
 	});
-}
-
-function redirect(location: string): Response {
-	return new Response(null, { status: 303, headers: { location } });
 }

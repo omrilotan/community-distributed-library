@@ -2,6 +2,7 @@ import type { CoverUploadResponse } from "@cdl/contracts";
 import { core } from "../../../../lib/core.ts";
 import { uploadPhotos } from "../../../../lib/photos.ts";
 import { lendingFields } from "../../../../lib/lending-choice.ts";
+import { seeOther } from "../../../../lib/form-reply.ts";
 
 /**
  * Save edits. A new cover goes through /v1/covers first, like a new listing.
@@ -19,7 +20,7 @@ export async function POST(
 	const pause = form.get("pause");
 	if (pause !== null) {
 		if (pause !== "lend" && pause !== "keep" && pause !== "extend")
-			return redirect(`${back}?error=1`);
+			return seeOther(`${back}?error=1`);
 		const copy = `/v1/copies/${encodeURIComponent(id)}`;
 		const { status, body } =
 			pause === "extend"
@@ -33,15 +34,15 @@ export async function POST(
 							lending: pause === "lend" ? "lendable" : "reference",
 						}),
 					});
-		if (status === 401) return redirect("/login");
+		if (status === 401) return seeOther("/login");
 		if (status === 204)
-			return redirect(`${back}?saved=${encodeURIComponent(pause)}`);
+			return seeOther(`${back}?saved=${encodeURIComponent(pause)}`);
 		// Core will not let it be kept while a neighbour waits for it.
 		if (status === 409)
-			return redirect(
+			return seeOther(
 				`${back}?error=${pause === "extend" ? "extend" : body?.title === "Someone is waiting" ? "waiting" : "locked"}`,
 			);
-		return redirect(`${back}?error=1`);
+		return seeOther(`${back}?error=1`);
 	}
 
 	let coverUrl: string | undefined;
@@ -53,7 +54,7 @@ export async function POST(
 			method: "POST",
 			body: upload,
 		});
-		if (stored.status !== 201) return redirect(`${back}?error=cover`);
+		if (stored.status !== 201) return seeOther(`${back}?error=cover`);
 		coverUrl = stored.body.coverUrl;
 	}
 
@@ -74,7 +75,7 @@ export async function POST(
 	// A thing's photos, in the order the owner set: a kept one by its
 	// address (only if still ticked), a new one by its place among the files.
 	const added = thing ? await uploadPhotos(form.getAll("photos"), 4) : [];
-	if (!added) return redirect(`${back}?error=cover`);
+	if (!added) return seeOther(`${back}?error=cover`);
 	const kept = form.getAll("keep").map(String);
 	const order = String(form.get("order") ?? "")
 		.split(" ")
@@ -121,7 +122,7 @@ export async function POST(
 		},
 	);
 
-	if (status === 401) return redirect("/login");
+	if (status === 401) return seeOther("/login");
 	if (status === 204) {
 		// Tags belong to the book; the form carries them alongside the copy.
 		const workId = String(form.get("workId") ?? "");
@@ -131,15 +132,11 @@ export async function POST(
 				body: JSON.stringify({ tags: form.getAll("tags").map(String) }),
 			});
 		}
-		return redirect(`${back}?saved=1`);
+		return seeOther(`${back}?saved=1`);
 	}
 	if (status === 409)
-		return redirect(
+		return seeOther(
 			`${back}?error=${body?.title === "Someone is waiting" ? "waiting" : title || authors.length ? "shared" : "locked"}`,
 		);
-	return redirect(`${back}?error=1`);
-}
-
-function redirect(location: string): Response {
-	return new Response(null, { status: 303, headers: { location } });
+	return seeOther(`${back}?error=1`);
 }

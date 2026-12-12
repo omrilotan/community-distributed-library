@@ -1,5 +1,6 @@
 import { core } from "../../../../lib/core.ts";
 import { labelsFrom } from "../../../../lib/tag-form.ts";
+import { seeOther } from "../../../../lib/form-reply.ts";
 
 /**
  * A moderator adding a tag. The group is either one that exists, or — when
@@ -21,7 +22,7 @@ export async function POST(request: Request): Promise<Response> {
 				: { namespaceLabels: labelsFrom(form, "namespaceLabel") }),
 		}),
 	});
-	return redirect(
+	return seeOther(
 		status === 401
 			? "/login"
 			: status === 201
@@ -30,8 +31,4 @@ export async function POST(request: Request): Promise<Response> {
 					? "/admin/tags?error=exists"
 					: "/admin/tags?error=1",
 	);
-}
-
-function redirect(location: string): Response {
-	return new Response(null, { status: 303, headers: { location } });
 }

@@ -2,6 +2,7 @@ import type { CopyDetail, CoverUploadResponse } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
 import { uploadPhotos } from "../../../lib/photos.ts";
 import { lendingFields } from "../../../lib/lending-choice.ts";
+import { seeOther } from "../../../lib/form-reply.ts";
 
 /**
  * Translates the HTML form into the same `POST /v1/copies` call any other
@@ -27,10 +28,7 @@ export async function POST(request: Request): Promise<Response> {
 			body: upload,
 		});
 		if (stored.status !== 201) {
-			return new Response(null, {
-				status: 303,
-				headers: { location: "/shelf/add?error=cover" },
-			});
+			return seeOther("/shelf/add?error=cover");
 		}
 		coverUrl = stored.body.coverUrl;
 	}
@@ -47,11 +45,7 @@ export async function POST(request: Request): Promise<Response> {
 		form.get("kind") === "thing"
 			? await uploadPhotos(form.getAll("photos"), 4)
 			: [];
-	if (!photoUrls)
-		return new Response(null, {
-			status: 303,
-			headers: { location: "/shelf/add?error=cover" },
-		});
+	if (!photoUrls) return seeOther("/shelf/add?error=cover");
 	const thing =
 		form.get("kind") === "thing"
 			? {
@@ -90,13 +84,8 @@ export async function POST(request: Request): Promise<Response> {
 		},
 	);
 
-	if (status === 401)
-		return new Response(null, { status: 303, headers: { location: "/login" } });
-	if (status !== 201)
-		return new Response(null, {
-			status: 303,
-			headers: { location: "/shelf/add?error=1" },
-		});
+	if (status === 401) return seeOther("/login");
+	if (status !== 201) return seeOther("/shelf/add?error=1");
 	if (giveAway) {
 		const gift = await core(`/v1/copies/${encodeURIComponent(body.id)}`, {
 			method: "PATCH",
@@ -104,10 +93,7 @@ export async function POST(request: Request): Promise<Response> {
 		});
 		// Listed, but not yet as a gift: its own page says so and can fix it.
 		if (gift.status !== 204)
-			return new Response(null, {
-				status: 303,
-				headers: { location: `/shelf/${encodeURIComponent(body.id)}?error=1` },
-			});
+			return seeOther(`/shelf/${encodeURIComponent(body.id)}?error=1`);
 	}
 	// Tags live on the book, so they are set after the copy resolves its work.
 	const tags = form.getAll("tags").map(String);
@@ -134,13 +120,9 @@ export async function POST(request: Request): Promise<Response> {
 		similar?.status === 200 ? similar.body.candidates[0]?.id : undefined;
 	// A thing goes straight to My things, where it now is. A book goes back to
 	// the form: listing a shelf of books is many saves in a row.
-	if (thing)
-		return new Response(null, {
-			status: 303,
-			headers: { location: `/shelf?added=${encodeURIComponent(added)}` },
-		});
+	if (thing) return seeOther(`/shelf?added=${encodeURIComponent(added)}`);
 	const location = `/shelf/add?added=${encodeURIComponent(added)}&n=${count}${
 		candidate ? `&mine=${body.workId}&dupe=${candidate}` : ""
 	}`;
-	return new Response(null, { status: 303, headers: { location } });
+	return seeOther(location);
 }

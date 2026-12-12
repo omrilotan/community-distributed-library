@@ -1,4 +1,5 @@
 import { core } from "../../../../../lib/core.ts";
+import { seeOther, settled } from "../../../../../lib/form-reply.ts";
 
 export async function POST(
 	request: Request,
@@ -21,10 +22,7 @@ export async function POST(
 		),
 	];
 	if (form.has("pick") && !chosen.length && ["damage", "loss"].includes(kind))
-		return new Response(null, {
-			status: 303,
-			headers: { location: `${back}?report=${kind}&error=which#report` },
-		});
+		return seeOther(`${back}?report=${kind}&error=which#report`);
 	let status = 201;
 	for (const about of chosen.length ? chosen : [id]) {
 		({ status } = await core(`/v1/loans/${encodeURIComponent(about)}/report`, {
@@ -33,11 +31,5 @@ export async function POST(
 		}));
 		if (status !== 201) break;
 	}
-	const location =
-		status === 401
-			? "/login"
-			: status === 201
-				? `${back}?reported=1`
-				: `${back}?error=1`;
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(status, 201, `${back}?reported=1`, `${back}?error=1`);
 }

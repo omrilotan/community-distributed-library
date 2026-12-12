@@ -1,4 +1,5 @@
 import { core } from "../../../../../lib/core.ts";
+import { settled } from "../../../../../lib/form-reply.ts";
 
 /** "I have one": the offer form becomes POST /v1/asks/:id/offers. */
 export async function POST(
@@ -29,11 +30,10 @@ export async function POST(
 		},
 	);
 	const back = `/asks/${encodeURIComponent(id)}`;
-	const location =
-		status === 401
-			? "/login"
-			: status === 201
-				? `${back}?offered=1`
-				: `${back}?error=${body?.title === "Say where" ? "place" : "offer"}`;
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(
+		status,
+		201,
+		`${back}?offered=1`,
+		`${back}?error=${body?.title === "Say where" ? "place" : "offer"}`,
+	);
 }

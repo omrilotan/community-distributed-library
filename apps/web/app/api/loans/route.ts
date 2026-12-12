@@ -1,5 +1,6 @@
 import { core } from "../../../lib/core.ts";
 import { safePath } from "../../../lib/safe-path.ts";
+import { settled } from "../../../lib/form-reply.ts";
 
 /** Why core said no, by its problem's title, as the book page words it. */
 const REFUSED: Record<string, string> = {
@@ -29,13 +30,12 @@ export async function POST(request: Request): Promise<Response> {
 	const back = fromLoan.startsWith("/loans/")
 		? fromLoan
 		: `/works/${encodeURIComponent(workId)}`;
-	const location =
-		status === 401
-			? "/login"
-			: status === 201
-				? `${back}?requested=1`
-				: status === 409
-					? `${back}?error=${REFUSED[body?.title ?? ""] ?? "unavailable"}`
-					: `${back}?error=1`;
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(
+		status,
+		201,
+		`${back}?requested=1`,
+		status === 409
+			? `${back}?error=${REFUSED[body?.title ?? ""] ?? "unavailable"}`
+			: `${back}?error=1`,
+	);
 }

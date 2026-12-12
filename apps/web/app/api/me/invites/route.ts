@@ -4,6 +4,7 @@ import {
 	fromAForm,
 	shownOnceCookie,
 } from "../../../../lib/shown-once-cookie.ts";
+import { seeOther } from "../../../../lib/form-reply.ts";
 
 /**
  * One invite, for one neighbour. The link comes back once: as JSON to the
@@ -16,25 +17,17 @@ export async function POST(request: Request): Promise<Response> {
 		body: "{}",
 	});
 	if (!fromAForm(request)) return Response.json(body, { status });
-	if (status === 401)
-		return new Response(null, { status: 303, headers: { location: "/login" } });
+	if (status === 401) return seeOther("/login");
 	if (status !== 201)
-		return new Response(null, {
-			status: 303,
-			headers: {
-				location: `/settings?invite=${status === 409 ? "many" : "failed"}#invite`,
-			},
-		});
-	return new Response(null, {
-		status: 303,
-		headers: {
-			location: "/settings#invite",
-			"set-cookie": shownOnceCookie({
-				kind: "invite",
-				url: body.url,
-				expiresAt: body.expiresAt,
-				showable: body.showable,
-			}),
-		},
+		return seeOther(
+			`/settings?invite=${status === 409 ? "many" : "failed"}#invite`,
+		);
+	return seeOther("/settings#invite", {
+		"set-cookie": shownOnceCookie({
+			kind: "invite",
+			url: body.url,
+			expiresAt: body.expiresAt,
+			showable: body.showable,
+		}),
 	});
 }

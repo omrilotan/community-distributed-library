@@ -1,6 +1,7 @@
 import type { CoverUploadResponse } from "@cdl/contracts";
 import { core } from "../../../../../lib/core.ts";
 import { safePath } from "../../../../../lib/safe-path.ts";
+import { seeOther } from "../../../../../lib/form-reply.ts";
 
 /** A moderator correcting a book: its title, its authors, or its edition. */
 export async function POST(
@@ -26,10 +27,7 @@ export async function POST(
 			body: upload,
 		});
 		if (stored.status !== 201) {
-			return new Response(null, {
-				status: 303,
-				headers: { location: `${back}?error=cover` },
-			});
+			return seeOther(`${back}?error=cover`);
 		}
 		coverUrl = stored.body.coverUrl;
 	}
@@ -49,5 +47,5 @@ export async function POST(
 		status === 401
 			? "/login"
 			: `${back}?${status === 200 ? "edited=1" : "error=edit"}`;
-	return new Response(null, { status: 303, headers: { location } });
+	return seeOther(location);
 }

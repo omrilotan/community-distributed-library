@@ -1,5 +1,6 @@
 import { core } from "../../../../../lib/core.ts";
 import { safePath } from "../../../../../lib/safe-path.ts";
+import { settled } from "../../../../../lib/form-reply.ts";
 
 /** The reporter writes to the moderators about their report. */
 export async function POST(
@@ -16,7 +17,5 @@ export async function POST(
 			body: JSON.stringify({ body: String(form.get("body") ?? "") }),
 		},
 	);
-	const location =
-		status === 401 ? "/login" : status === 204 ? back : `${back}?error=1`;
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(status, 204, back, `${back}?error=1`);
 }

@@ -1,5 +1,6 @@
 import { core } from "../../../lib/core.ts";
 import { isLocale } from "../../../lib/i18n.ts";
+import { seeOther } from "../../../lib/form-reply.ts";
 
 /**
  * The profile's one Save: name, area, how you lend and the language, and,
@@ -31,10 +32,7 @@ export async function POST(request: Request): Promise<Response> {
 	// A library where everyone lives close by asks for no area at all.
 	const noArea = String(form.get("noArea") ?? "") === "1";
 	if (!label && !noArea) {
-		return new Response(null, {
-			status: 303,
-			headers: { location: "/settings?error=area" },
-		});
+		return seeOther("/settings?error=area");
 	}
 
 	const { status } = await core("/v1/me", {
@@ -83,12 +81,8 @@ export async function POST(request: Request): Promise<Response> {
 					? "/shelf/add?first=1"
 					: "/settings?saved=1"
 				: "/settings?error=1";
-	return new Response(null, {
-		status: 303,
-		headers: {
-			location,
-			// Read back by the proxy, which keeps it only while the library offers it.
-			"set-cookie": `locale=${isLocale(locale) ? locale : "en"}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`,
-		},
+	return seeOther(location, {
+		// Read back by the proxy, which keeps it only while the library offers it.
+		"set-cookie": `locale=${isLocale(locale) ? locale : "en"}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`,
 	});
 }

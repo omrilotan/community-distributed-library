@@ -1,4 +1,5 @@
 import { core } from "../../../../../lib/core.ts";
+import { settled } from "../../../../../lib/form-reply.ts";
 
 /** Take an offer back while nobody has taken it. */
 export async function POST(
@@ -10,11 +11,5 @@ export async function POST(
 		`/v1/ask-offers/${encodeURIComponent(id)}/withdraw`,
 		{ method: "POST", body: "{}" },
 	);
-	const location =
-		status === 401
-			? "/login"
-			: status === 204
-				? "/loans?withdrawn=1"
-				: "/loans?error=1";
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(status, 204, "/loans?withdrawn=1", "/loans?error=1");
 }

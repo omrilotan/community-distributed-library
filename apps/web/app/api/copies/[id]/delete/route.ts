@@ -1,4 +1,5 @@
 import { core } from "../../../../../lib/core.ts";
+import { settled } from "../../../../../lib/form-reply.ts";
 
 export async function POST(
 	_request: Request,
@@ -8,13 +9,12 @@ export async function POST(
 	const { status } = await core(`/v1/copies/${encodeURIComponent(id)}`, {
 		method: "DELETE",
 	});
-	const location =
-		status === 401
-			? "/login"
-			: status === 204
-				? "/shelf?removed=1"
-				: status === 409
-					? `/shelf/${encodeURIComponent(id)}?error=locked`
-					: `/shelf/${encodeURIComponent(id)}?error=1`;
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(
+		status,
+		204,
+		"/shelf?removed=1",
+		status === 409
+			? `/shelf/${encodeURIComponent(id)}?error=locked`
+			: `/shelf/${encodeURIComponent(id)}?error=1`,
+	);
 }

@@ -1,6 +1,7 @@
 import { locales, type Locale } from "../../../lib/i18n.ts";
 import { library } from "../../../lib/library.ts";
 import { safePath } from "../../../lib/safe-path.ts";
+import { seeOther } from "../../../lib/form-reply.ts";
 
 /**
  * Switch language and stay put. Reading in the other language should not cost
@@ -18,12 +19,8 @@ export async function GET(
 			? (locale as Locale)
 			: defaultLocale;
 
-	return new Response(null, {
-		status: 303,
-		headers: {
-			location: whereTheyWere(request),
-			"set-cookie": `locale=${chosen}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`,
-		},
+	return seeOther(whereTheyWere(request), {
+		"set-cookie": `locale=${chosen}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`,
 	});
 }
 

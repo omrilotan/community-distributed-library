@@ -1,5 +1,6 @@
 import { core } from "../../../../lib/core.ts";
 import { safePath } from "../../../../lib/safe-path.ts";
+import { settled } from "../../../../lib/form-reply.ts";
 
 /** Leave the queue. `back` says where to return to. */
 export async function POST(
@@ -12,7 +13,5 @@ export async function POST(
 	const { status } = await core(`/v1/waitlist/${encodeURIComponent(id)}`, {
 		method: "DELETE",
 	});
-	const location =
-		status === 401 ? "/login" : status === 204 ? back : `${back}?error=1`;
-	return new Response(null, { status: 303, headers: { location } });
+	return settled(status, 204, back, `${back}?error=1`);
 }

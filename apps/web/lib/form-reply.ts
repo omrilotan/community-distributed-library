@@ -16,5 +16,31 @@ export function formReply(
 			{ status: ok ? 200 : 400, headers: { "cache-control": "no-store" } },
 		);
 	}
-	return new Response(null, { status: 303, headers: { location } });
+	return seeOther(location);
+}
+
+/**
+ * What a form handler answers once it is done: go and read this page. 303,
+ * so the browser fetches it with GET whatever the form's method was.
+ */
+export function seeOther(location: string, headers?: HeadersInit): Response {
+	const all = new Headers(headers);
+	all.set("location", location);
+	return new Response(null, { status: 303, headers: all });
+}
+
+/**
+ * Where a form goes once core has answered: to sign in again when the
+ * session is gone (401), to `done` when core answered `expected`, and to
+ * `failed` for anything else.
+ */
+export function settled(
+	status: number,
+	expected: number,
+	done: string,
+	failed: string,
+): Response {
+	return seeOther(
+		status === 401 ? "/login" : status === expected ? done : failed,
+	);
 }

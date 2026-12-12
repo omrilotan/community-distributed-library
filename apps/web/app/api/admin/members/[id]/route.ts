@@ -1,5 +1,6 @@
 import { core } from "../../../../../lib/core.ts";
 import { safePath } from "../../../../../lib/safe-path.ts";
+import { seeOther } from "../../../../../lib/form-reply.ts";
 
 /**
  * One form, three levers: a `role`, a `status`, or `invites=revoke`,
@@ -30,5 +31,5 @@ export async function POST(
 			: ok
 				? back
 				: `${back}${back.includes("?") ? "&" : "?"}error=1`;
-	return new Response(null, { status: 303, headers: { location } });
+	return seeOther(location);
 }

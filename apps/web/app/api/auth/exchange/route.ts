@@ -1,6 +1,7 @@
 import type { Session } from "@cdl/contracts";
 import { core } from "../../../../lib/core.ts";
 import { signInBack, signedIn } from "../../../../lib/sign-in.ts";
+import { seeOther } from "../../../../lib/form-reply.ts";
 
 /**
  * The sign-in page's button posts the link's token here, and only here does
@@ -15,10 +16,7 @@ export async function POST(request: Request): Promise<Response> {
 		body: JSON.stringify({ token }),
 	});
 	if (status !== 200) {
-		return new Response(null, {
-			status: 303,
-			headers: { location: "/login?error=1" },
-		});
+		return seeOther("/login?error=1");
 	}
 	return signedIn(body, await signInBack());
 }

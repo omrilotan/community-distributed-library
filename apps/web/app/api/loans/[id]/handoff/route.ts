@@ -1,4 +1,5 @@
 import { core } from "../../../../../lib/core.ts";
+import { seeOther } from "../../../../../lib/form-reply.ts";
 
 /**
  * One route, five levers: propose (day+period), confirm, cancel, complete
@@ -44,5 +45,5 @@ export async function POST(
 				: result.status === 403 && action === "complete"
 					? `${back}?error=code`
 					: `${back}?error=1`;
-	return new Response(null, { status: 303, headers: { location } });
+	return seeOther(location);
 }
