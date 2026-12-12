@@ -39,7 +39,7 @@ export const story = [
 		screen: "shelves",
 		who: "sam",
 		heading: "What the neighbours read",
-		text: "Some odd things, it turns out. Twelve books, each with whose shelf it is on, how far away that is, and whether it is free.",
+		text: "Some odd things, it turns out. Each book says whose shelf it is on, how far away that is, and whether it is free.",
 		alt: "The library's front page on Sam's phone: a search box and a grid of book covers, each marked available, with its owner's name and distance",
 	},
 	{

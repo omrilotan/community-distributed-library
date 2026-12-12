@@ -31,6 +31,10 @@ const here = join(root, "apps/landing/tour");
 const pictures = join(root, "apps/landing/site/images/tour");
 /** Twice the width a screen is shown at, for sharp text on a dense display. */
 const WIDTH = 600;
+// The made-up library holds twelve books, and a street's library holds more:
+// the count on the front page is written over with this, and nothing else
+// on any screen is touched.
+const BOOKS_SHOWN = 143;
 
 const MEMBER = {
 	dana: { id: "01J0MEMBER00000000000DANA", email: "dana@example.com" },
@@ -170,6 +174,10 @@ const title = book.title;
 
 // Sam finds a book and asks for it.
 await sam.goto("/");
+await sam.waitForLoadState("networkidle");
+await sam.locator(".listing-total").evaluate((total, shown) => {
+	total.textContent = total.textContent.replace(/\d+/, shown);
+}, BOOKS_SHOWN);
 await shot(sam, "shelves");
 await sam.goto(`/works/${book.workId}`);
 await sam.getByPlaceholder("A note for the owner").fill(NOTE);
@@ -295,7 +303,8 @@ writeFileSync(
 			notices,
 		},
 		null,
-		"\t",
+		// Two spaces, as Prettier keeps JSON: the file passes the lint as written.
+		2,
 	)}\n`,
 );
 await browser.close();

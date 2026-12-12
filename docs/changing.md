@@ -127,7 +127,8 @@ by the email Worker on every build, so a change to either shows there.
 
 The capture runs its own clean library in `.wrangler/tour`, on the ports of the local stack. Every
 member, book and cover in it is invented (`apps/landing/tour/library.sql`, `books.json`, `covers/`).
-A handoff can only be agreed for tomorrow or later, and time cannot pass there, so no screen from
+One number is written over: the count of books on the front page (`BOOKS_SHOWN`), since twelve is
+few for a street. A handoff can only be agreed for tomorrow or later, and time cannot pass there, so no screen from
 the handover on may show a date.
 
 ## A Worker
