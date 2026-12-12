@@ -48,7 +48,8 @@ More local commands (switching books and things, pulling a database down, giving
 | `docs/runbooks/`                     | One page per alert, and the [Bounds](docs/runbooks/README.md#bounds).                |
 | `.claude/skills/`                    | The operator skills, shipped as the `community-library` plugin.                      |
 
-The full map is in [README.md](README.md#layout).
+The full map is in [README.md](README.md#layout). How the parts fit, in pictures, and which pairs
+of files must change together: [docs/architecture.md](docs/architecture.md).
 
 ## Testing
 

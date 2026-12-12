@@ -118,7 +118,8 @@ A member who wants to be told without asking gives their assistant a scheduled t
 ## Layout
 
 npm workspaces. Each service is its own Cloudflare Worker with its own storage; services talk over
-service bindings.
+service bindings. How they fit, in pictures (the Workers, who keeps what, a loan from start to
+finish, how a member is told, alerts, sign-in): **[docs/architecture.md](docs/architecture.md)**.
 
 | Path                 | What it is                                                                           |
 | -------------------- | ------------------------------------------------------------------------------------ |
