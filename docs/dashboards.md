@@ -1,7 +1,7 @@
 # Dashboards
 
 Three views of the libraries and one of the front page, for the operator
-(docs/observability-plan.md, layer 2). They are for looking: when something feels wrong, after a fix
+(docs/observability.md, layer 2). They are for looking: when something feels wrong, after a fix
 ships, or once a week. Alerts do not depend on them.
 
 Cloudflare has no API for Custom Dashboards yet, so they are made by hand, once, in **Analytics &

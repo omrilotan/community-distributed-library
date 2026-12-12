@@ -1,6 +1,6 @@
 /**
  * What the Workers tell the operator: structured log events, and a record of
- * every scheduled job (docs/observability-plan.md, 1.2 and 1.3).
+ * every scheduled job (docs/observability.md, 1.2 and 1.3).
  *
  * Telemetry carries ids and counts only, never names, emails, places or
  * message text.

@@ -9,7 +9,7 @@ import { TOOLS } from "./tools.ts";
 
 /**
  * cdl-ops: the operator's MCP server, for questions about every library
- * (docs/observability-plan.md, layer 4), at ops.<domain>/mcp. Operator only,
+ * (docs/observability.md, layer 4), at ops.<domain>/mcp. Operator only,
  * by one key (.keys/ops.key, the OPS_TOKEN secret), never a member's or
  * moderator's: sent as the bearer token, or typed once on the sign-in page
  * (src/signin.ts) by a client that connects with OAuth. It also keeps the

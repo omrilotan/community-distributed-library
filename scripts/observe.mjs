@@ -17,7 +17,7 @@
 // (`owner.email`), or else `alerts.email` (set with --email), is told about
 // every library as well, for an operator who is not an admin. Addresses are
 // never printed.
-// See docs/observability-plan.md for what each alert is for.
+// See docs/observability.md for what each alert is for.
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";

@@ -60,7 +60,7 @@ export const SHARED = new Set(["cdl-metadata"]);
 // hits keep a share. The manifest can change any of them, for the whole
 // fleet (`sampling`) or for one library (`libraries[].sampling`), as
 // `{ "<worker>": { "logs": 0.5, "traces": 0.1 } }`. See
-// docs/observability-plan.md, section 1.6.
+// docs/observability.md, section 1.6.
 export const SAMPLING = {
 	notify: { logs: 1, traces: 1 },
 	convo: { logs: 1, traces: 0.25 },

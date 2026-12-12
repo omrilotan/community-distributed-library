@@ -3,7 +3,7 @@ import { matchedRoutes } from "hono/route";
 import type { Env } from "./env.ts";
 
 /**
- * The cdl_events dataset (docs/observability-plan.md, 1.5 and 1.6): the
+ * The cdl_events dataset (docs/observability.md, 1.5 and 1.6): the
  * counts the dashboards and the ops tools read. One dataset for every
  * library, told apart by index1. Written only, never read on a request.
  *

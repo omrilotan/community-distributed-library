@@ -5,7 +5,7 @@ import { tallied } from "./tallies.ts";
 import { record } from "./telemetry.ts";
 
 /**
- * Whether the library is quietly wrong (docs/observability-plan.md, 1.4):
+ * Whether the library is quietly wrong (docs/observability.md, 1.4):
  * each check is one count that should be 0. They run every 15 minutes from
  * the every-minute cron, and each result is kept in check_results.
  *

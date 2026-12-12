@@ -9,7 +9,7 @@ import type { Env } from "./env.ts";
 
 /**
  * Core's scheduled jobs and the longest each may go without a good run
- * (docs/observability-plan.md, 1.3). The names are what job_status and the
+ * (docs/observability.md, 1.3). The names are what job_status and the
  * logs call them.
  */
 export const SCHEDULE: JobSchedule = {

@@ -2,7 +2,7 @@ import { CHECK_RUNBOOKS } from "@cdl/contracts";
 import { core, libraries, type Env, type Library } from "./env.ts";
 
 /**
- * The ops MCP's tools (docs/observability-plan.md, layer 4): each answers one
+ * The ops MCP's tools (docs/observability.md, layer 4): each answers one
  * kind of question about the libraries, in their own terms. Reads only,
  * except run_check and take_backup, which are safe, idempotent, and run only
  * once the operator has said yes.

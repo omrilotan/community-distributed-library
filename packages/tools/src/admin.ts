@@ -4,7 +4,7 @@ import { tool, type Tool } from "./tool.ts";
 
 /**
  * What the library's admin can ask about how the library itself is doing:
- * the same counts the operator watches (docs/observability-plan.md), for
+ * the same counts the operator watches (docs/observability.md), for
  * this library only. Offered with the moderator tools (the admin scope);
  * core answers the library's admin alone, and a moderator gets a refusal.
  * Counts, ids and statuses: never another member's words.

@@ -4,7 +4,7 @@ import { isScanner } from "./relay.ts";
 import { DATASET } from "./tools.ts";
 
 /**
- * The Monday email (docs/observability-plan.md, layer 3): for each library,
+ * The Monday email (docs/observability.md, layer 3): for each library,
  * what is failing now, the week's alerts, and the week's numbers, to every
  * admin of every library. A quiet week says so in one line. Counts only.
  */

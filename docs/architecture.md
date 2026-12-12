@@ -215,7 +215,7 @@ flowchart TD
 
 Decided by: `packages/contracts/src/checks.ts` (each check's runbook), `scripts/observe.mjs` (the
 alert policies), `services/ops/src/` (`relay.ts`, `digest.ts`), `.github/workflows/probe.yml`.
-More in [observability-plan.md](observability-plan.md) and [runbooks/](runbooks/README.md).
+More in [observability.md](observability.md) and [runbooks/](runbooks/README.md).
 
 ## Signing in
 

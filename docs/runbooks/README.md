@@ -1,6 +1,6 @@
 # Runbooks
 
-One page for each alert (docs/observability-plan.md, layer 3). Each says what the alert means for
+One page for each alert (docs/observability.md, layer 3). Each says what the alert means for
 members, where to look first, what is safe to do straight away, and gives a prompt for Claude Code
 in this repository to find and fix the cause.
 
