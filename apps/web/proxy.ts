@@ -303,8 +303,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 		});
 	response.headers.set("content-security-policy", csp);
 	if (REPORTS) response.headers.set("reporting-endpoints", REPORTING_ENDPOINTS);
-	// Only the front door and the story of the library are for any index; a
-	// small community's shelves are found by invitation.
+	// No page of a library is for any index (ROBOTS, above).
 	response.headers.set("x-robots-tag", robots);
 	// Not for search engines, but an agent sent by a member should find its
 	// way in: RFC 9727 names where the APIs are described, and ARD the same

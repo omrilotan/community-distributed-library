@@ -38,6 +38,7 @@ You need the Node version in `.nvmrc`. Then:
 
 ```sh
 npm i
+npm run types      # once: the binding types the type check needs
 npm run dev        # applies migrations, then API :8787, MCP :8788, web :3000
 npm run db:seed    # in a second terminal, once: one library and two members
 ```

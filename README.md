@@ -103,7 +103,8 @@ Member tools: `my_profile`, `whats_new`, `search_catalogue`, `browse_shelves`, `
 `invite_neighbour`, `my_invites`, `set_lend_limit`, `set_loan_length`.
 
 Moderators also get `edit_item`, `set_item_cover`, `upload_item_cover`, `remove_item_cover`,
-`add_tag`, `edit_tag`, `remove_tag`, `rename_tag_group`.
+`add_tag`, `edit_tag`, `remove_tag`, `rename_tag_group`. Admins also get `library_health`,
+`job_runs`, `delivery_trace`, `library_numbers`, `run_checks`.
 
 No tool can confirm a handoff or mark an item handed over or returned: a person has to be there.
 

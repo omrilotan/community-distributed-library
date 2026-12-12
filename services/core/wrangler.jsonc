@@ -16,11 +16,12 @@
   },
   // Stack traces of uncaught exceptions name src/ files, not the bundle.
   "upload_source_maps": true,
-  // Daily reminders (reminders.ts); every minute, new loan requests whose
-  // owners are due to hear of them, webhook retries and follow-up emails
-  // (notify.ts, events.ts); a database snapshot overnight (backup.ts).
+  // 08:00 reminders; every minute held notices, webhook retries and follow-up
+  // emails, and every 15 minutes the checks; 03:20 the backup, abandoned
+  // consents, covers and the day's counts. src/index.ts compares these same
+  // strings (a test holds the two together); docs/architecture.md has the table.
   "triggers": { "crons": ["0 8 * * *", "* * * * *", "20 3 * * *"] },
-  // No public URL: only the web Worker reaches core, over the service binding.
+  // No public URL: web, mcp and ops reach core over service bindings.
   "workers_dev": false,
   "preview_urls": false,
   "d1_databases": [
