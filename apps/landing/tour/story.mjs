@@ -139,8 +139,8 @@ export const story = [
 			{
 				screen: "read-code",
 				who: "dana",
-				heading: "Dana reads out a code",
-				text: "Six characters, on the lender's phone only. Dana reads them out like a bingo caller.",
+				heading: "At the gate",
+				text: "Dana reads a short code off the phone, so the library knows the two of them really met.",
 				alt: "The loan on Dana's phone: the agreed time, where to meet, and a six-character handoff code to read out to the borrower",
 			},
 			{
