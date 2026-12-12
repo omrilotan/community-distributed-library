@@ -159,7 +159,7 @@ sequenceDiagram
 
   Note over R,T: A new loan request waits 5 minutes first (held_notices),<br/>so the asker can take it back unheard
   R->>T: message
-  T->>T: reader's language, library type; keep as news
+  T->>T: reader's language, library type, then keep as news
   alt not a member, or no push subscription
     T->>N: send (email now)
   else has push
