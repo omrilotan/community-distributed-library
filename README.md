@@ -21,9 +21,9 @@ twenty minutes. No programming. In [Claude Code](https://claude.com/claude-code)
 /plugin install community-library@community-distributed-library
 ```
 
-Then ask Claude to open a library. It gives you one line that downloads the code, and does the rest
-with you, one step at a time. Later, the same plugin updates your libraries, tells you how they are doing, handles alerts
-and brings data back after a mistake. To do it by hand, follow
+Then ask Claude to open a library. It gives you one line that downloads the code, and does the
+rest with you, one step at a time. Later, the same plugin updates your libraries, tells you how
+they are doing, handles alerts and brings data back after a mistake. To do it by hand, follow
 **[docs/self-hosting.md](docs/self-hosting.md)**.
 
 ### Bring your own AI, or build on a library
@@ -66,13 +66,10 @@ Every library runs the same code, so a fix here reaches every street that runs o
 <details>
 <summary><strong>Under the hood</strong>: notifications, scheduled work, backups, images, places</summary>
 
-- **Notifications.** Push first; the email follows five minutes later only if the member has not
-  opened the app (`services/core/src/notify.ts`). Without push, email at once. A new loan request
-  reaches its owner five minutes after it is made, so the asker can still take it back unheard; a
-  nudge or a message on it waits too.
-- **Scheduled work.** core: reminders and escalation at 08:00 UTC; held requests, webhook and email
-  delivery every minute; checks every 15 minutes; backup and cover rehosting at 03:20. convo: thread
-  purge at 04:15.
+- **Notifications and scheduled work.** Push first, then an email five minutes later only if the
+  member has not opened the app; a new loan request waits five minutes, so the asker can take it
+  back unheard. The order, and when each scheduled job runs, are drawn in
+  [docs/architecture.md](docs/architecture.md#telling-a-member).
 - **Backups.** A SQL snapshot of `<slug>-core` goes to the private `<slug>-backups` bucket nightly,
   kept 30 days; moderators can take one with `POST /v1/admin/backup`. D1 Time Travel covers the same 30
   days.

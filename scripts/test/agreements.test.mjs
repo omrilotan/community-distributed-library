@@ -134,3 +134,37 @@ describe("the operator skills", () => {
 		);
 	});
 });
+
+// README.md names every tool, for people choosing what to connect. Nothing
+// builds that list from packages/tools, so this holds the two together.
+describe("the assistant tools the README lists", () => {
+	const readme = read("README.md").replace(/\s+/g, " ");
+	const listed = (from, to) =>
+		[
+			...readme
+				.slice(readme.indexOf(from), readme.indexOf(to))
+				.matchAll(/`([a-z_]+)`/g),
+		]
+			.map((match) => match[1])
+			.sort();
+	const offered = (file) =>
+		[
+			...new Set(
+				[
+					...read("packages/tools/src", file).matchAll(
+						/\btool\(\s*"([a-z_]+)"/g,
+					),
+				].map((match) => match[1]),
+			),
+		].sort();
+
+	for (const [who, file, from, to] of [
+		["every member", "member.ts", "Member tools:", "Moderators also get"],
+		["a moderator", "moderator.ts", "Moderators also get", "Admins also get"],
+		["an admin", "admin.ts", "Admins also get", "No tool can confirm"],
+	])
+		test(`are the ones ${who} gets`, () => {
+			assert.ok(offered(file).length > 0);
+			assert.deepEqual(listed(from, to), offered(file));
+		});
+});
