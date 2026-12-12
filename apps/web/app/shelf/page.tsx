@@ -1,12 +1,12 @@
-import { cookies } from "next/headers";
 import { core } from "../../lib/core.ts";
-import { strings, type Locale } from "../../lib/i18n.ts";
+import { strings } from "../../lib/i18n.ts";
 import { signedOut } from "../../lib/session.ts";
 import { requireProfile } from "../../lib/profile.ts";
 import { Callout, Empty, PageHead } from "../ui.tsx";
 import { PlainCover } from "../plain-cover.tsx";
 import { dateFormat } from "../../lib/dates.ts";
 import { titled } from "../../lib/page-title.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.shelf);
 
@@ -30,7 +30,7 @@ export default async function ShelfPage({
 }) {
 	const { removed, added } = await searchParams;
 	const me = await requireProfile();
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const { status, body } = await core<ShelfResponse>("/v1/me/shelf");
 	if (status === 401) signedOut(status);

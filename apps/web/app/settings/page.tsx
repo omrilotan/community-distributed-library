@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import { getMe } from "../../lib/profile.ts";
 import { DeviceMobile } from "@phosphor-icons/react/dist/ssr/DeviceMobile";
 import { Robot } from "@phosphor-icons/react/dist/ssr/Robot";
@@ -14,7 +13,7 @@ import { pushLabels } from "../../lib/push-labels.ts";
 import { InviteForm } from "../invite-form.tsx";
 import { Stats } from "../stats.tsx";
 import { core } from "../../lib/core.ts";
-import { languageName, strings, type Locale } from "../../lib/i18n.ts";
+import { languageName, strings } from "../../lib/i18n.ts";
 import { requireSession, signedOut } from "../../lib/session.ts";
 import { AreaPicker, MEMBER_REACH_M } from "../area-picker.tsx";
 import { Callout } from "../ui.tsx";
@@ -23,6 +22,7 @@ import { dateFormat } from "../../lib/dates.ts";
 import { library } from "../../lib/library.ts";
 import { titled } from "../../lib/page-title.ts";
 import { shownOnce } from "../../lib/shown-once.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.profile);
 
@@ -57,7 +57,7 @@ export default async function SettingsPage({
 		withdrawn,
 		invite,
 	} = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const offered = (await library()).languages;
 	const me = await getMe();

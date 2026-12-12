@@ -1,13 +1,13 @@
-import { cookies } from "next/headers";
 import type { ReportThread } from "@cdl/contracts";
 import { core } from "../../../../lib/core.ts";
-import { strings, type Locale } from "../../../../lib/i18n.ts";
+import { strings } from "../../../../lib/i18n.ts";
 import { Callout, Empty, PageHead } from "../../../ui.tsx";
 import { AdminTabs } from "../../tabs.tsx";
 import { moderatorOrNull } from "../../guard.ts";
 import { ReportEntry } from "../../../report-entry.tsx";
 import { dateFormat } from "../../../../lib/dates.ts";
 import { titled } from "../../../../lib/page-title.ts";
+import { readerLocale } from "../../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled(
 	(t) => `${t.reportProblem} · ${t.admin}`,
@@ -24,7 +24,7 @@ export default async function ReportThreadPage({
 }) {
 	const { id } = await params;
 	const me = await moderatorOrNull();
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	if (!me) return <Empty title={t.moderatorsOnly} />;
 

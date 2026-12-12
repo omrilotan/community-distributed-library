@@ -2,8 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-
-const BACKGROUND_HEADER = "x-cdl-form";
+import { BACKGROUND_HEADER } from "../lib/form-reply.ts";
 
 /**
  * Forms marked `data-async` send in the background: the page stays where it

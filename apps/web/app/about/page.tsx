@@ -1,12 +1,12 @@
-import { cookies } from "next/headers";
-import { pages, strings, type Locale } from "../../lib/i18n.ts";
+import { pages, strings } from "../../lib/i18n.ts";
 import { library, libraryWords } from "../../lib/library.ts";
 import { libraryType } from "../../lib/library-type.ts";
 import { ADD_A_LANGUAGE } from "../../lib/site.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 /** The page's own words, in the language it opens in. */
 export async function generateMetadata() {
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const words = await libraryWords(locale);
 	return {
@@ -21,7 +21,7 @@ export async function generateMetadata() {
  * blocks, the assistant, and the one rule that matters.
  */
 export default async function AboutPage() {
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const words = await libraryWords(locale);
 	const about = pages(locale).about;

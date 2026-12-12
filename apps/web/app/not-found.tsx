@@ -1,17 +1,17 @@
-import { cookies } from "next/headers";
 import type { BrowseResponse } from "@cdl/contracts";
 import { core } from "../lib/core.ts";
-import { strings, type Locale } from "../lib/i18n.ts";
+import { strings } from "../lib/i18n.ts";
 import { sessionToken } from "../lib/session.ts";
 import { WorkCard } from "./copy-card.tsx";
 import { PageHead } from "./ui.tsx";
+import { readerLocale } from "../lib/reader-locale.ts";
 
 /**
  * Nothing here. A library is a good place to be lost in, so rather than an
  * apology and a dead end, hand over a book somebody nearby is lending.
  */
 export default async function NotFound() {
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const signedIn = Boolean(await sessionToken());
 

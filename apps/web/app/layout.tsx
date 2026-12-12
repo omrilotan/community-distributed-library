@@ -32,6 +32,7 @@ import { PageTools } from "./page-tools.tsx";
 import { agentHint } from "../lib/agent-hint.ts";
 import { FormGuard } from "./form-guard.tsx";
 import { FoldValues } from "./fold-values.tsx";
+import { ROBOTS, ROBOTS_HEADER } from "../lib/proxy-headers.ts";
 
 /** Every page's defaults; the title is the library's name in the reader's language. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -73,7 +74,7 @@ export default async function RootLayout({
 		.get("content-security-policy")
 		?.match(/'nonce-([^']+)'/)?.[1];
 	// The same as the header, in the page, for anything that reads only HTML.
-	const robots = sent.get("x-cdl-robots") ?? "noindex, nofollow";
+	const robots = sent.get(ROBOTS_HEADER) ?? ROBOTS;
 	const requested = store.get("locale")?.value;
 	const locale: Locale = locales.includes(requested as Locale)
 		? (requested as Locale)

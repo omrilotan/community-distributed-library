@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import type {
 	Availability,
 	LoanView,
@@ -22,6 +21,7 @@ import { groupLoans, type Side } from "../../lib/loan-groups.ts";
 import { LoanItem } from "./loan-item.tsx";
 import { NextStep } from "./next-step.tsx";
 import { AsksOnLoans } from "./asks.tsx";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.loans);
 
@@ -52,7 +52,7 @@ export default async function LoansPage({
 	const { error, nudged, extended, past, asked, closed, withdrawn, kept } =
 		await searchParams;
 	const showPast = past === "1";
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 
 	const [mine, queue, askReply] = await Promise.all([

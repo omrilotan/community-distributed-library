@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import type { TagProposal, Vocabulary } from "@cdl/contracts";
 import type { ReactNode } from "react";
 import { slugify } from "@cdl/contracts";
@@ -8,7 +7,6 @@ import {
 	direction,
 	languageName,
 	strings,
-	type Locale,
 	type Strings,
 } from "../../../lib/i18n.ts";
 import { labelField } from "../../../lib/tag-form.ts";
@@ -19,6 +17,7 @@ import { moderatorOrNull } from "../guard.ts";
 import { AsyncForms } from "../../async-forms.tsx";
 import { dateFormat } from "../../../lib/dates.ts";
 import { titled } from "../../../lib/page-title.ts";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => `${t.tagProposals} · ${t.admin}`);
 
@@ -41,7 +40,7 @@ export default async function AdminTags({
 }) {
 	const me = await moderatorOrNull();
 	const { error, approved, added, saved, removed } = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	// Labels only in the languages the library offers.
 	const info = await library();

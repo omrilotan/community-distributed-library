@@ -1,12 +1,12 @@
-import { cookies } from "next/headers";
 import { taggingOnly, type TaggingStep } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import { strings } from "../../../lib/i18n.ts";
 import { requireProfile } from "../../../lib/profile.ts";
 import { vocabulary } from "../../../lib/vocabulary.ts";
 import { Callout, PageHead } from "../../ui.tsx";
 import { TaggingView } from "../../tagging-view.tsx";
 import { titled } from "../../../lib/page-title.ts";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.myTagging);
 
@@ -27,7 +27,7 @@ export default async function MyTaggingPage({
 }) {
 	await requireProfile();
 	const params = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const only = taggingOnly(params.only);
 	const at = Math.max(0, Number(params.at ?? 0) || 0);

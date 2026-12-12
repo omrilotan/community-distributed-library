@@ -1,10 +1,9 @@
 import { coverTransition } from "../../../lib/cover-transition.ts";
 import { cache } from "react";
-import { cookies } from "next/headers";
 import { traits, type WorkCard, type WorkPage } from "@cdl/contracts";
 import { libraryType } from "../../../lib/library-type.ts";
 import { core } from "../../../lib/core.ts";
-import { formatDistance, strings, type Locale } from "../../../lib/i18n.ts";
+import { formatDistance, strings } from "../../../lib/i18n.ts";
 import { sessionToken, signedOut } from "../../../lib/session.ts";
 import { libraryWords } from "../../../lib/library.ts";
 import { cardHref } from "../../../lib/card-href.ts";
@@ -21,6 +20,7 @@ import { Check } from "@phosphor-icons/react/dist/ssr/Check";
 import { BookmarkSimple } from "@phosphor-icons/react/dist/ssr/BookmarkSimple";
 import { dateFormat } from "../../../lib/dates.ts";
 import { AsyncForms } from "../../async-forms.tsx";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 /** The public card, once per request: the head and the page both want it. */
 const publicCard = cache((id: string) =>
@@ -34,7 +34,7 @@ export async function generateMetadata({
 	params: Promise<{ id: string }>;
 }) {
 	const { id } = await params;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const card = await publicCard(id);
 	const name = (await libraryWords(locale)).name || t.appShort;
@@ -82,7 +82,7 @@ export default async function WorkPageView({
 	const { id } = await params;
 	const { requested, error, waitlisted, tagged, suggested, edited } =
 		await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	// What this library's items can do: read marks, authors.
 	const kind = traits(libraryType());

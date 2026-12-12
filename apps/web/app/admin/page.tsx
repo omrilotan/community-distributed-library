@@ -1,11 +1,11 @@
-import { cookies } from "next/headers";
 import type { AttentionItem, CommunityStats } from "@cdl/contracts";
 import { core } from "../../lib/core.ts";
-import { strings, type Locale, type Strings } from "../../lib/i18n.ts";
+import { strings, type Strings } from "../../lib/i18n.ts";
 import { Callout, Empty, PageHead } from "../ui.tsx";
 import { AdminTabs } from "./tabs.tsx";
 import { moderatorOrNull } from "./guard.ts";
 import { titled } from "../../lib/page-title.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.admin);
 
@@ -21,7 +21,7 @@ export default async function AdminOverview({
 }) {
 	const me = await moderatorOrNull();
 	const { reminders, covers, settled, error } = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	if (!me) return <Empty title={t.moderatorsOnly} />;
 

@@ -1,12 +1,12 @@
-import { cookies } from "next/headers";
 import type { AskDetail } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import { strings } from "../../../lib/i18n.ts";
 import { signedOut } from "../../../lib/session.ts";
 import { requireProfile } from "../../../lib/profile.ts";
 import { titled } from "../../../lib/page-title.ts";
 import { Callout, Empty, PageHead } from "../../ui.tsx";
 import { AskTags, comeLine } from "../ask-parts.tsx";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.offerTitle);
 
@@ -25,7 +25,7 @@ export default async function AskPage({
 	await requireProfile();
 	const { id } = await params;
 	const { error, offered } = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const found = await core<AskDetail>(`/v1/asks/${encodeURIComponent(id)}`);
 	if (found.status === 401) signedOut(found.status);

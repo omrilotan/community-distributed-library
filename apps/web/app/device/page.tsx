@@ -1,11 +1,11 @@
-import { cookies } from "next/headers";
-import { strings, type Locale } from "../../lib/i18n.ts";
+import { strings } from "../../lib/i18n.ts";
 import { requireProfile } from "../../lib/profile.ts";
 import { PageHead } from "../ui.tsx";
 import { DeviceLink } from "./device-link.tsx";
 import { titled } from "../../lib/page-title.ts";
 import { shownOnce } from "../../lib/shown-once.ts";
 import { qrFor } from "../../lib/qr.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.deviceTitle);
 
@@ -17,7 +17,7 @@ export default async function DevicePage({
 }) {
 	await requireProfile();
 	const { error } = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const made = await shownOnce("device-link");
 	return (

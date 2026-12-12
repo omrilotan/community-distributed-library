@@ -1,12 +1,12 @@
-import { cookies } from "next/headers";
 import type { WishlistResponse } from "@cdl/contracts";
 import { core } from "../../lib/core.ts";
-import { strings, type Locale } from "../../lib/i18n.ts";
+import { strings } from "../../lib/i18n.ts";
 import { signedOut } from "../../lib/session.ts";
 import { requireProfile } from "../../lib/profile.ts";
 import { Empty, PageHead } from "../ui.tsx";
 import { WorkCard } from "../copy-card.tsx";
 import { titled } from "../../lib/page-title.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.wishlist);
 
@@ -16,7 +16,7 @@ export const generateMetadata = titled((t) => t.wishlist);
  */
 export default async function WishlistPage() {
 	await requireProfile();
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const { status, body } = await core<WishlistResponse>("/v1/me/wishlist");
 	if (status === 401) signedOut(status);

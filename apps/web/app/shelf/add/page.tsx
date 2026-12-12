@@ -1,5 +1,4 @@
-import { cookies } from "next/headers";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import { strings } from "../../../lib/i18n.ts";
 import { CoverPicker } from "./cover-picker.tsx";
 import { IsbnField } from "./isbn-field.tsx";
 import type { WorkCard } from "@cdl/contracts";
@@ -17,6 +16,7 @@ import {
 	TagFold,
 } from "../copy-form.tsx";
 import { titled } from "../../../lib/page-title.ts";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.addCopy);
 
@@ -52,7 +52,7 @@ export default async function AddCopyPage({
 		first,
 	} = await searchParams;
 	const count = Number(n ?? 0) || 0;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const vocab = await vocabulary();
 	// A library of things adds things: a name, how many, the owner's details.

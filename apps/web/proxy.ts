@@ -6,6 +6,11 @@ import {
 	SHOWN_ONCE_HEADER,
 } from "./lib/shown-once-cookie.ts";
 import { library } from "./lib/library.ts";
+import {
+	BROWSE_CHANGED_HEADER,
+	ROBOTS,
+	ROBOTS_HEADER,
+} from "./lib/proxy-headers.ts";
 
 /**
  * One Content-Security-Policy for every page, with a fresh nonce per request:
@@ -128,17 +133,6 @@ const FILTERS = [
 	"within",
 ] as const;
 const FILTERS_COOKIE = "browse";
-/** Tells the page the filters just changed, so it keeps them on the member. */
-export const BROWSE_CHANGED_HEADER = "x-cdl-browse";
-/** Tells the layout what the robots header said, so the meta tag agrees. */
-export const ROBOTS_HEADER = "x-cdl-robots";
-
-/**
- * No library is for search engines: a neighbourhood's library is found by
- * invitation, and only the project's front door (the bare domain) is public.
- * Every page says so, in a header and in a meta tag.
- */
-const ROBOTS = "noindex, nofollow";
 
 /**
  * `?lang=<code>` in any address, for a language the library offers: a link that opens in that language,
@@ -272,8 +266,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 			withLocale(headers.get("cookie"), info.defaultLocale),
 		);
 	const pathname = new URL(request.url).pathname;
-	const robots = ROBOTS;
-	headers.set(ROBOTS_HEADER, robots);
+	headers.set(ROBOTS_HEADER, ROBOTS);
 	// A change of filters: the page hears, to keep it on the member. Only
 	// the proxy may say so, as with the secret shown once below.
 	headers.delete(BROWSE_CHANGED_HEADER);
@@ -303,8 +296,8 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 		});
 	response.headers.set("content-security-policy", csp);
 	if (REPORTS) response.headers.set("reporting-endpoints", REPORTING_ENDPOINTS);
-	// No page of a library is for any index (ROBOTS, above).
-	response.headers.set("x-robots-tag", robots);
+	// No page of a library is for any index (lib/proxy-headers.ts).
+	response.headers.set("x-robots-tag", ROBOTS);
 	// Not for search engines, but an agent sent by a member should find its
 	// way in: RFC 9727 names where the APIs are described, and ARD the same
 	// things by the name agents of that kind look for.

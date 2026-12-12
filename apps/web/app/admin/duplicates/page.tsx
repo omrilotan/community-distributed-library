@@ -1,10 +1,10 @@
-import { cookies } from "next/headers";
 import { core } from "../../../lib/core.ts";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import { strings } from "../../../lib/i18n.ts";
 import { Callout, Empty, PageHead } from "../../ui.tsx";
 import { AdminTabs } from "../tabs.tsx";
 import { moderatorOrNull } from "../guard.ts";
 import { titled } from "../../../lib/page-title.ts";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled(
 	(t) => `${t.possibleDuplicates} · ${t.admin}`,
@@ -30,7 +30,7 @@ export default async function AdminDuplicates({
 }) {
 	const me = await moderatorOrNull();
 	const { merged, kept, error } = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	if (!me) return <Empty title={t.moderatorsOnly} />;
 

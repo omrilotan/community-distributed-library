@@ -1,15 +1,15 @@
-import { cookies } from "next/headers";
 import { ArrowDown } from "@phosphor-icons/react/dist/ssr/ArrowDown";
 import { ArrowUp } from "@phosphor-icons/react/dist/ssr/ArrowUp";
 import type { AdminMember } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import { strings } from "../../../lib/i18n.ts";
 import { Callout, Empty, PageHead } from "../../ui.tsx";
 import { AdminTabs } from "../tabs.tsx";
 import { moderatorOrNull } from "../guard.ts";
 import { RowMenu } from "../../row-menu.tsx";
 import { dateFormat } from "../../../lib/dates.ts";
 import { titled } from "../../../lib/page-title.ts";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => `${t.members} · ${t.admin}`);
 
@@ -75,7 +75,7 @@ export default async function AdminMembers({
 		order.sort && order.sort in SORTS ? (order.sort as Sort) : "seen";
 	const direction: Direction =
 		order.dir === "asc" || order.dir === "desc" ? order.dir : SORTS[sort];
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	if (!me) return <Empty title={t.moderatorsOnly} />;
 

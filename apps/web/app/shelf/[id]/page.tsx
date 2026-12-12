@@ -1,7 +1,6 @@
-import { cookies } from "next/headers";
 import type { CopyDetail } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import { strings } from "../../../lib/i18n.ts";
 import { signedOut } from "../../../lib/session.ts";
 import { requireProfile } from "../../../lib/profile.ts";
 import { CoverPicker } from "../add/cover-picker.tsx";
@@ -20,6 +19,7 @@ import {
 	NoteCard,
 	TagFold,
 } from "../copy-form.tsx";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.shelf);
 
@@ -34,7 +34,7 @@ export default async function ManageCopyPage({
 	const me = await requireProfile();
 	const { id } = await params;
 	const { saved, error } = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const vocab = await vocabulary();
 	const when = dateFormat(locale, { dateStyle: "medium" });

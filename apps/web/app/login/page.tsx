@@ -1,11 +1,11 @@
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { strings, type Locale } from "../../lib/i18n.ts";
+import { strings } from "../../lib/i18n.ts";
 import { getMe } from "../../lib/profile.ts";
 import { sessionToken } from "../../lib/session.ts";
 import { backAfterSignIn } from "../../lib/safe-path.ts";
 import { signInBack } from "../../lib/sign-in.ts";
 import { titled } from "../../lib/page-title.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.signIn);
 
@@ -30,7 +30,7 @@ export default async function LoginPage({
 		const me = await getMe().catch(() => null);
 		if (me?.status === 200) redirect(after ?? "/");
 	}
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	// Asking again keeps the way back the first ask set (lib/sign-in.ts).
 	const again = sent ? await signInBack() : null;

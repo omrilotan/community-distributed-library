@@ -1,10 +1,10 @@
-import { cookies } from "next/headers";
 import { clientIp, coreRaw } from "../../lib/core.ts";
 import { InviteState } from "@cdl/contracts";
-import { strings, type Locale } from "../../lib/i18n.ts";
+import { strings } from "../../lib/i18n.ts";
 import { whyNot } from "../../lib/invite-words.ts";
 import { Callout } from "../ui.tsx";
 import { titled } from "../../lib/page-title.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.join);
 
@@ -32,7 +32,7 @@ export default async function JoinPage({
 	searchParams: Promise<{ invite?: string }>;
 }) {
 	const { invite } = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const invited = await stateOf(invite);
 	const why = whyNot(invited, t);

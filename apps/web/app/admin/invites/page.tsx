@@ -1,7 +1,6 @@
-import { cookies } from "next/headers";
 import type { InviteSummary } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
-import { direction, strings, type Locale } from "../../../lib/i18n.ts";
+import { direction, strings } from "../../../lib/i18n.ts";
 import { LinkReady } from "../../link-ready.tsx";
 import { library, libraryWords } from "../../../lib/library.ts";
 import { brandColours } from "../../../lib/accent.ts";
@@ -13,6 +12,7 @@ import { moderatorOrNull } from "../guard.ts";
 import { dateFormat } from "../../../lib/dates.ts";
 import { titled } from "../../../lib/page-title.ts";
 import { shownOnce } from "../../../lib/shown-once.ts";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => `${t.invites} · ${t.admin}`);
 
@@ -25,7 +25,7 @@ export default async function AdminInvites({
 	const { error, sent } = await searchParams;
 	// Made a moment ago, shown this once (never from the address).
 	const newInvite = await shownOnce("batch-invite");
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	if (!me) return <Empty title={t.moderatorsOnly} />;
 	const words = await libraryWords(locale);

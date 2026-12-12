@@ -1,17 +1,17 @@
-import { cookies } from "next/headers";
-import { pages, strings, type Locale } from "../../lib/i18n.ts";
+import { pages, strings } from "../../lib/i18n.ts";
 import { PageHead } from "../ui.tsx";
 import { contactAddress } from "../../lib/operator.ts";
 import { libraryWords } from "../../lib/library.ts";
 import { libraryType } from "../../lib/library-type.ts";
 import { legalSections } from "../../lib/legal-things.ts";
 import { titled } from "../../lib/page-title.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.terms);
 
 /** Decision 0009: peer-to-peer, plain language, no liability taken on. */
 export default async function TermsPage() {
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const contact = contactAddress();
 	const { name } = await libraryWords(locale);

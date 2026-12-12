@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import {
 	SUGGESTED_ACCENTS,
 	type AdminMember,
@@ -13,7 +12,6 @@ import {
 	languageName,
 	locales,
 	strings,
-	type Locale,
 } from "../../../lib/i18n.ts";
 import { AreaPicker } from "../../area-picker.tsx";
 import { Callout, Empty, PageHead } from "../../ui.tsx";
@@ -21,6 +19,7 @@ import { AdminTabs } from "../tabs.tsx";
 import { AccentOwn } from "./accent-own.tsx";
 import { adminOrNull } from "../guard.ts";
 import { titled } from "../../../lib/page-title.ts";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => `${t.settingsTab} · ${t.admin}`);
 
@@ -32,7 +31,7 @@ export default async function SettingsPage({
 }) {
 	const me = await adminOrNull();
 	const params = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	if (!me) return <Empty title={t.adminsOnly} />;
 

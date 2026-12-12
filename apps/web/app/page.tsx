@@ -11,7 +11,7 @@ import type {
 } from "@cdl/contracts";
 import { parseTags } from "@cdl/contracts";
 import { core } from "../lib/core.ts";
-import { strings, type Locale } from "../lib/i18n.ts";
+import { strings } from "../lib/i18n.ts";
 import { libraryWords } from "../lib/library.ts";
 import { sessionToken, signedOut } from "../lib/session.ts";
 import { requireProfile } from "../lib/profile.ts";
@@ -35,6 +35,8 @@ import {
 	parseWithin,
 	type Sort,
 } from "./listing-controls.tsx";
+import { readerLocale } from "../lib/reader-locale.ts";
+import { BROWSE_CHANGED_HEADER } from "../lib/proxy-headers.ts";
 
 /** How many books a page of the storefront shows. */
 const PAGE = 24;
@@ -48,7 +50,7 @@ const MOST = 240;
  */
 /** The front door's own words, in the language it opens in. */
 export async function generateMetadata() {
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const words = await libraryWords(locale);
 	return {
 		title: words.name || strings(locale).appShort,
@@ -101,7 +103,7 @@ export default async function StorefrontPage({
 	const filter = selected.length
 		? `&tags=${encodeURIComponent(selected.join(","))}`
 		: "";
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	// What this library's items can do: read marks, asking by name.
 	const kind = traits(libraryType());
@@ -127,7 +129,7 @@ export default async function StorefrontPage({
 	const how = `${sort === "new" ? "" : `&sort=${sort}`}${availableOnly ? "&availableOnly=1" : ""}${showMine ? "&showMine=1" : ""}${showRead ? "&showRead=1" : ""}${wished ? "&wished=1" : ""}${within ? `&within=${within}` : ""}`;
 	// The filters just changed (proxy.ts says so): keep them on the
 	// member, so their next device opens the shelves the same way.
-	const changed = (await headers()).get("x-cdl-browse");
+	const changed = (await headers()).get(BROWSE_CHANGED_HEADER);
 	// Everything the page needs, in one round: the profile check only
 	// matters if it fails, and then the rest was cheap to have asked.
 	const [me, listing, vocab, wanted, asks] = await Promise.all([

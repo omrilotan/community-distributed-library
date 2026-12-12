@@ -1,16 +1,16 @@
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { Availability } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
 import { getMe } from "../../../lib/profile.ts";
 import { library, libraryWords } from "../../../lib/library.ts";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import { strings } from "../../../lib/i18n.ts";
 import { requireSession, signedOut } from "../../../lib/session.ts";
 import { AreaPicker, MEMBER_REACH_M } from "../../area-picker.tsx";
 import { Callout } from "../../ui.tsx";
 import { WeekGrid } from "../../settings/availability.tsx";
 import { SetupProgress } from "../setup-progress.tsx";
 import { titled } from "../../../lib/page-title.ts";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.welcome);
 
@@ -27,7 +27,7 @@ export default async function SetupPage({
 	await requireSession();
 	const { step: asked, error } = await searchParams;
 	const step = Math.min(Math.max(Number(asked) || 1, 1), 3);
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const me = await getMe();
 	if (me.status !== 200) signedOut(me.status);

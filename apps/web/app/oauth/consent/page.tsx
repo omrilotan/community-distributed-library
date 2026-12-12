@@ -1,6 +1,5 @@
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import { strings } from "../../../lib/i18n.ts";
 import { requireProfile } from "../../../lib/profile.ts";
 import { sessionToken } from "../../../lib/session.ts";
 import { Callout, PageHead } from "../../ui.tsx";
@@ -8,6 +7,7 @@ import { env } from "cloudflare:workers";
 import { pendingConsent } from "../../../lib/consent.ts";
 import { moderates } from "../../../lib/view-as.ts";
 import { titled } from "../../../lib/page-title.ts";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.consentTitle);
 
@@ -28,7 +28,7 @@ export default async function ConsentPage({
 		redirect(`/login?back=${encodeURIComponent(here)}`);
 	}
 	const me = await requireProfile();
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const mcpUrl =
 		process.env.NODE_ENV !== "production"

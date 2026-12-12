@@ -1,10 +1,10 @@
-import { cookies } from "next/headers";
 import type { HandoffView, MyLoans } from "@cdl/contracts";
 import { core } from "../../../../../lib/core.ts";
 import { icsFile } from "../../../../../lib/calendar.ts";
 import { handoffEvent } from "../../../../../lib/handoff-event.ts";
-import { strings, type Locale } from "../../../../../lib/i18n.ts";
+import { strings } from "../../../../../lib/i18n.ts";
 import { seeOther } from "../../../../../lib/form-reply.ts";
+import { readerLocale } from "../../../../../lib/reader-locale.ts";
 
 /**
  * The loan's handoff as an .ics file, for Apple Calendar, Outlook and any
@@ -16,7 +16,7 @@ export async function GET(
 	context: { params: Promise<{ id: string }> },
 ): Promise<Response> {
 	const { id } = await context.params;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const [mine, handoffRes] = await Promise.all([
 		core<MyLoans>("/v1/me/loans"),
 		core<{ handoff: HandoffView | null }>(

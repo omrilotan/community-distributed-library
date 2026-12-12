@@ -1,7 +1,6 @@
-import { cookies } from "next/headers";
 import { getMe } from "../../lib/profile.ts";
 import { env } from "cloudflare:workers";
-import { pages, strings, type Locale } from "../../lib/i18n.ts";
+import { pages, strings } from "../../lib/i18n.ts";
 import { PageHead } from "../ui.tsx";
 import { CopyButton } from "../copy-button.tsx";
 import { core } from "../../lib/core.ts";
@@ -13,6 +12,7 @@ import { moderates } from "../../lib/view-as.ts";
 import { titled } from "../../lib/page-title.ts";
 import { shownOnce } from "../../lib/shown-once.ts";
 import { DEVELOPER_PAGE, REPOSITORY } from "../../lib/site.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.connectTitle);
 
@@ -23,7 +23,7 @@ export default async function ConnectPage({
 	searchParams: Promise<{ webhook?: string; code?: string; token?: string }>;
 }) {
 	const { webhook: webhookFlash, code, token } = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const base =
 		process.env.NODE_ENV !== "production"

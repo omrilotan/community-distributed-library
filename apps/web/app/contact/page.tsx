@@ -1,10 +1,10 @@
-import { cookies } from "next/headers";
 import { getMe } from "../../lib/profile.ts";
-import { strings, type Locale } from "../../lib/i18n.ts";
+import { strings } from "../../lib/i18n.ts";
 import { sessionToken } from "../../lib/session.ts";
 import { Callout, PageHead } from "../ui.tsx";
 import { contactAddress } from "../../lib/operator.ts";
 import { titled } from "../../lib/page-title.ts";
+import { readerLocale } from "../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => t.contactTitle);
 
@@ -20,7 +20,7 @@ export default async function ContactPage({
 	searchParams: Promise<{ topic?: string; sent?: string; error?: string }>;
 }) {
 	const { topic, sent, error } = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	const contact = contactAddress();
 

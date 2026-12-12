@@ -1,13 +1,13 @@
 import { Fragment } from "react";
-import { cookies } from "next/headers";
 import type { LogPage } from "@cdl/contracts";
 import { core } from "../../../lib/core.ts";
-import { strings, type Locale } from "../../../lib/i18n.ts";
+import { strings } from "../../../lib/i18n.ts";
 import { Empty, PageHead } from "../../ui.tsx";
 import { AdminTabs } from "../tabs.tsx";
 import { adminOrNull } from "../guard.ts";
 import { dateFormat } from "../../../lib/dates.ts";
 import { titled } from "../../../lib/page-title.ts";
+import { readerLocale } from "../../../lib/reader-locale.ts";
 
 export const generateMetadata = titled((t) => `${t.logTab} · ${t.admin}`);
 
@@ -22,7 +22,7 @@ export default async function LogPageView({
 }) {
 	const me = await adminOrNull();
 	const params = await searchParams;
-	const locale = ((await cookies()).get("locale")?.value ?? "en") as Locale;
+	const locale = await readerLocale();
 	const t = strings(locale);
 	if (!me) return <Empty title={t.adminsOnly} />;
 
