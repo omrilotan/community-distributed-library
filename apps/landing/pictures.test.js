@@ -11,6 +11,7 @@ const PAGES = [
 	"open-a-library",
 	"developers",
 	"guide",
+	"tour",
 	"404",
 ];
 

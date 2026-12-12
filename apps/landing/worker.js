@@ -17,6 +17,7 @@ const TWINS = {
 	"/open-a-library": "/open-a-library.md",
 	"/developers": "/developers.md",
 	"/guide": "/guide.md",
+	"/tour": "/tour.md",
 };
 
 export default {

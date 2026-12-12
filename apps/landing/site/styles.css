@@ -1494,3 +1494,310 @@ main > section.guide-layout {
 	border: 1px solid var(--line);
 	border-radius: var(--radius-sm);
 }
+
+/* The tour (/tour): one loan as a strip, read downwards. On a wide screen
+   Sam's side is at the start of the line and Dana's at the end, with time
+   running down the middle; on a phone it is one column, each beat named. */
+.tour-intro {
+	padding-block: 2rem 0 !important;
+}
+
+.tour-intro h1 {
+	font-size: clamp(2.25rem, 1.4rem + 4vw, 3.75rem);
+	margin-block-end: 1.25rem;
+}
+
+.tour-intro p {
+	font-size: 1.1875rem;
+	color: var(--muted);
+	max-inline-size: 38rem;
+}
+
+.tour-intro p.tour-small {
+	font-size: 0.9375rem;
+	margin-block-start: 0.75rem;
+}
+
+.cast {
+	list-style: none;
+	margin: 2.5rem 0 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 2rem;
+	justify-content: space-between;
+	max-inline-size: 60rem;
+	margin-inline: auto;
+}
+
+.cast li {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: var(--muted);
+}
+
+.cast b {
+	display: block;
+	color: var(--ink);
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+
+.cast img,
+.who img {
+	border-radius: 50%;
+	border: 2px solid var(--ink);
+	background: #f6ead9;
+}
+
+.cast img {
+	inline-size: 4.5rem;
+}
+
+@media (min-width: 52rem) {
+	.cast .dana {
+		flex-direction: row-reverse;
+		text-align: end;
+	}
+}
+
+main > section.tour {
+	padding-block: 2.5rem 1rem;
+}
+
+.strip {
+	list-style: none;
+	margin: 0 auto;
+	padding: 0;
+	max-inline-size: 60rem;
+	display: flex;
+	flex-direction: column;
+	gap: 2.75rem;
+	position: relative;
+}
+
+.beat,
+.half {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	position: relative;
+}
+
+.beat > *,
+.half > * {
+	inline-size: 100%;
+	max-inline-size: 21rem;
+}
+
+.beat.small > .panel {
+	max-inline-size: 15rem;
+}
+
+.beat.wide > .panel {
+	max-inline-size: 44rem;
+}
+
+.beat.pair {
+	gap: 2.75rem;
+}
+
+@media (min-width: 52rem) {
+	/* Time: a dashed line down the middle, behind everything. */
+	.strip::before {
+		content: "";
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 50%;
+		border-inline-start: 2px dashed var(--line-strong);
+	}
+
+	.beat.sam {
+		align-items: flex-start;
+		padding-inline-end: 54%;
+	}
+
+	.beat.dana {
+		align-items: flex-end;
+		padding-inline-start: 54%;
+	}
+
+	.beat.dana .who {
+		flex-direction: row-reverse;
+	}
+
+	.beat.pair {
+		flex-direction: row;
+		align-items: flex-start;
+		justify-content: space-between;
+	}
+
+	.beat.pair .half {
+		flex: 0 1 46%;
+	}
+
+	.beat.pair .sam {
+		order: -1;
+		align-items: flex-start;
+	}
+
+	.beat.pair .dana {
+		align-items: flex-end;
+	}
+
+	/* The half that happens second sits a step lower. */
+	.beat.pair .half:last-child {
+		margin-block-start: 6rem;
+	}
+}
+
+/* Whose phone this is. */
+.who {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: 600;
+}
+
+.who img {
+	inline-size: 2.25rem;
+}
+
+/* A drawn panel: an ink frame, its caption in a box underneath, a little
+   askew, as if pasted in. */
+.panel {
+	margin: 0;
+	border: 2px solid var(--ink);
+	border-radius: 0.25rem;
+	background: var(--surface);
+	overflow: hidden;
+	box-shadow: 0.3rem 0.3rem 0 var(--line-strong);
+}
+
+.panel img {
+	inline-size: 100%;
+}
+
+.panel figcaption {
+	padding: 0.6rem 0.85rem 0.7rem;
+	border-block-start: 2px solid var(--ink);
+	font-size: 1rem;
+	line-height: 1.35;
+	text-wrap: pretty;
+}
+
+.beat:nth-child(4n + 1) > .panel {
+	rotate: -0.6deg;
+}
+
+.beat:nth-child(4n + 3) > .panel {
+	rotate: 0.5deg;
+}
+
+.beat.wide > .panel figcaption {
+	font-size: 1.125rem;
+}
+
+/* A phone: the screen inside a thick outline. */
+.phone {
+	margin: 0;
+}
+
+.phone img {
+	inline-size: 100%;
+	border: 0.4rem solid var(--ink);
+	border-radius: 1.75rem;
+	background: var(--surface);
+	box-shadow: 0 1.5rem 2.5rem -1.5rem
+		color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.phone figcaption {
+	margin-block-start: 1rem;
+}
+
+.phone h3 {
+	font-size: 1.125rem;
+	margin-block-end: 0.35rem;
+}
+
+.phone p,
+.aside {
+	color: var(--muted);
+	font-size: 0.9375rem;
+}
+
+/* A notification, as it lands on a lock screen. */
+.notice {
+	background: var(--surface);
+	border: 1px solid var(--line-strong);
+	border-radius: 1.1rem;
+	padding: 0.8rem 1rem 0.9rem;
+	box-shadow: 0 1rem 2rem -1.25rem
+		color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.notice-app {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--muted);
+	font-size: 0.8125rem;
+	margin-block-end: 0.35rem;
+}
+
+.notice-app .icon {
+	inline-size: 1.1rem;
+	block-size: 1.1rem;
+}
+
+.notice-app span:last-child {
+	margin-inline-start: auto;
+}
+
+.notice-title {
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.notice-body {
+	font-size: 0.9375rem;
+	line-height: 1.35;
+	margin-block-start: 0.15rem;
+}
+
+/* Time passing: a label across the line. */
+.beat.time p {
+	inline-size: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.45rem 1.1rem 0.45rem 0.8rem;
+	border: 2px solid var(--ink);
+	border-radius: 999px;
+	background: var(--bg);
+	font-weight: 600;
+	font-size: 1.0625rem;
+}
+
+.beat.time .icon {
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	color: var(--ink);
+}
+
+.tour-end {
+	text-align: center;
+}
+
+.tour-end p:not(.actions) {
+	color: var(--muted);
+	max-inline-size: 34rem;
+	margin-inline: auto;
+}
+
+.tour-end .actions {
+	justify-content: center;
+}

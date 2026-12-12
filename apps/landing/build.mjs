@@ -16,6 +16,7 @@ import {
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { Marked, Renderer } from "marked";
+import { cast, strip } from "./tour/strip.mjs";
 import { NodeHtmlMarkdown } from "node-html-markdown";
 
 const require = createRequire(import.meta.url);
@@ -62,6 +63,10 @@ const markdown = (html) => {
 			.join("<hr />")
 			.replace(/<svg[\s\S]*?<\/svg>/g, "")
 			.replace(/<source[^>]*>/g, "")
+			// A picture that says nothing (alt="") is decoration, and so is
+			// whatever a page marks as such.
+			.replace(/<img[^>]*\salt=""[^>]*>/g, "")
+			.replace(/<span data-markdown="skip">[^<]*<\/span>/g, "")
 			// What the page says twice for two sizes of screen is said once.
 			.replace(/<details[^>]*data-markdown="skip"[\s\S]*?<\/details>/g, "")
 			// A step's number is a badge on the page: apart from the name in a
@@ -240,6 +245,14 @@ const pages = readdirSync(site)
 	.filter((name) => name.endsWith(".html"))
 	.map((name) => [name, readFileSync(`${site}/${name}`, "utf8")]);
 pages.push(["guide.html", guide()]);
+// /tour: one loan as a strip, laid out from tour/ inside tour.html.
+pages.push([
+	"tour.html",
+	readFileSync(`${here}tour.html`, "utf8")
+		.replace(/^<!--[\s\S]*?-->\n/, "")
+		.replace("{{cast}}", cast())
+		.replace("{{strip}}", strip()),
+]);
 for (const [page, source] of pages) {
 	const html = faq(restyled(source)).replace(
 		/<svg data-icon="([a-z-]+)"([^>]*)><\/svg>/g,
@@ -273,7 +286,9 @@ const sitemap = readFileSync(`${site}/sitemap.xml`, "utf8").replace(
 		const date =
 			path === "guide"
 				? changed("../../docs/self-hosting.md")
-				: changed(`site/${path || "index"}.html`);
+				: path === "tour"
+					? changed("tour")
+					: changed(`site/${path || "index"}.html`);
 		return date ? `${loc}${indent}<lastmod>${date}</lastmod>` : loc;
 	},
 );

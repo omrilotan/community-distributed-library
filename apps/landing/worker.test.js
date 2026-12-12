@@ -118,6 +118,7 @@ describe("a page that has a Markdown twin", () => {
 		["/open-a-library", "/open-a-library.md"],
 		["/developers", "/developers.md"],
 		["/guide", "/guide.md"],
+		["/tour", "/tour.md"],
 	]) {
 		it(`${path}: an agent that prefers Markdown gets the twin`, async () => {
 			const { response, ASSETS } = await visit(path, "text/markdown");

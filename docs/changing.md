@@ -110,6 +110,26 @@ A `critical` check emails the admins and the operator; the others go in the week
 
 The order a member is told in is drawn in [architecture.md](architecture.md#telling-a-member).
 
+## The tour on the website
+
+[/tour](https://community-distributed-library.com/tour) shows one loan on both neighbours' phones.
+Its screens are photographs of the real app in a made-up library, and its notifications are written
+by the email Worker on every build, so a change to either shows there.
+
+| Step | Where                                                                                           | Caught by                          |
+| ---- | ----------------------------------------------------------------------------------------------- | ---------------------------------- |
+| 1    | A page of the loan looks different: `npm run tour` (stop `npm run dev` first), then look        | Nothing: the old screens stay      |
+| 2    | A message's fields change: `npm run tour` again, so `apps/landing/tour/beats.json` holds them   | `apps/landing/tour.test.js`        |
+| 3    | A message's words change: nothing to do, the next build of the website says them                |                                    |
+| 4    | A new beat: `apps/landing/tour/story.mjs`, and the screen or message in `tour/capture.mjs`      | `apps/landing/tour.test.js`        |
+| 5    | A new drawing: `apps/landing/site/images/tour-<scene>-drawn.jpg` and `.webp`, its size in story | `tour.test.js`, `pictures.test.js` |
+| 6    | `npm run build -w @cdl/landing`, and read the page on a phone and on a wide screen              | Nothing                            |
+
+The capture runs its own clean library in `.wrangler/tour`, on the ports of the local stack. Every
+member, book and cover in it is invented (`apps/landing/tour/library.sql`, `books.json`, `covers/`).
+A handoff can only be agreed for tomorrow or later, and time cannot pass there, so no screen from
+the handover on may show a date.
+
 ## A Worker
 
 | Step | Where                                                                                                               | Caught by                          |

@@ -5,7 +5,14 @@ import { before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-const PAGES = ["/", "/open-a-library", "/assistants", "/guide", "/developers"];
+const PAGES = [
+	"/",
+	"/tour",
+	"/open-a-library",
+	"/assistants",
+	"/guide",
+	"/developers",
+];
 
 /**
  * The page for an address that is not there. It is served at any depth

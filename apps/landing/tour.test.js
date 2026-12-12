@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { before, describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import { Message } from "@cdl/contracts";
+import sharp from "sharp";
+import { every as beatsOf } from "./tour/story.mjs";
+
+const every = beatsOf();
+
+const here = fileURLToPath(new URL(".", import.meta.url));
+const ORIGIN = "https://community-distributed-library.com";
+const beats = JSON.parse(readFileSync(`${here}tour/beats.json`, "utf8"));
+const { render } = await import("../../services/notify/src/templates.ts");
+const named = (kind) =>
+	every.filter((beat) => beat[kind]).map((beat) => beat[kind]);
+const escaped = (text) =>
+	text.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+
+/**
+ * /tour is put together from three things that have to agree: the story
+ * (tour/story.mjs), what the capture took from a real library (tour/beats.json
+ * and site/images/tour/, written by `npm run tour`), and the drawings. When
+ * one of these tests fails after a change to the app or to a message, run
+ * `npm run tour` and read the page again.
+ */
+describe("the tour", () => {
+	let html;
+	let markdown;
+	before(() => {
+		execFileSync(process.execPath, ["build.mjs"], {
+			cwd: here,
+			stdio: "ignore",
+		});
+		html = readFileSync(`${here}dist/tour.html`, "utf8");
+		markdown = readFileSync(`${here}dist/tour.md`, "utf8");
+	});
+
+	it("shows every screen the capture took, and no screen it did not", () => {
+		const shown = named("screen").sort();
+		assert.deepEqual(shown, Object.keys(beats.screens).sort());
+		assert.deepEqual(
+			readdirSync(`${here}site/images/tour`).sort(),
+			shown.flatMap((name) => [`${name}.jpg`, `${name}.webp`]).sort(),
+		);
+	});
+
+	it("says every message the library sent, and no other", () => {
+		assert.deepEqual(named("notice").sort(), Object.keys(beats.notices).sort());
+	});
+
+	it("keeps only messages a library can still send", () => {
+		for (const [name, { message }] of Object.entries(beats.notices))
+			assert.ok(Message.safeParse(message).success, `${name} is no message`);
+	});
+
+	it("says in each notification what the email Worker says today", () => {
+		for (const [name, { message }] of Object.entries(beats.notices)) {
+			const { subject, text } = render(message);
+			assert.ok(html.includes(escaped(subject)), `${name}: its title`);
+			assert.ok(
+				html.includes(escaped(text.split("\n").find((line) => line.trim()))),
+				`${name}: its first line`,
+			);
+		}
+	});
+
+	it("has each drawing in both formats, at the size the story gives", async () => {
+		for (const { scene, size } of every.filter((beat) => beat.scene)) {
+			const file = `${here}site/images/tour-${scene}-drawn`;
+			assert.ok(existsSync(`${file}.webp`), `${scene} has no webp`);
+			const { width, height } = await sharp(`${file}.jpg`).metadata();
+			assert.deepEqual([width, height], size, scene);
+		}
+	});
+
+	it("names the day the two agreed on as a weekday, never as a date", () => {
+		const day = new Date(`${beats.handoff.day}T12:00:00Z`).toLocaleDateString(
+			"en-GB",
+			{ weekday: "long", timeZone: "UTC" },
+		);
+		assert.ok(html.includes(`${day} ${beats.handoff.period}`));
+		assert.ok(html.includes(`${beats.daysLater} days later`));
+	});
+
+	it("has a Markdown twin, a sitemap entry and a place in llms.txt", () => {
+		assert.match(markdown, new RegExp(`url: ${ORIGIN}/tour`));
+		assert.match(
+			readFileSync(`${here}dist/sitemap.xml`, "utf8"),
+			new RegExp(`<loc>${ORIGIN}/tour</loc>`),
+		);
+		assert.match(
+			readFileSync(`${here}dist/llms.txt`, "utf8"),
+			new RegExp(`\\(${ORIGIN}/tour\\)`),
+		);
+	});
+
+	it("tells its story in Markdown without the portraits", () => {
+		assert.doesNotMatch(markdown, /!\[\]\(/);
+		assert.match(markdown, /Our Street Library\s*\n/);
+		assert.match(markdown, /### Dana says yes/);
+	});
+
+	it("is where the front page sends a visitor who wants to see a loan", () => {
+		const front = readFileSync(`${here}dist/index.html`, "utf8");
+		const [look] =
+			front.match(/<section class="look" id="look">[\s\S]*?<\/section>/) ?? [];
+		assert.match(look, /<a[^>]*href="\/tour"/);
+	});
+
+	it("has a picture to share that exists", () => {
+		const [, image] =
+			html.match(/property="og:image"\s+content="([^"]+)"/) ?? [];
+		assert.ok(existsSync(`${here}dist${new URL(image).pathname}`));
+	});
+});

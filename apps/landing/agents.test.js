@@ -12,7 +12,14 @@ const RAW =
 const BLOB =
 	"https://github.com/omrilotan/community-distributed-library/blob/main/";
 const SKILL = ".claude/skills/open-a-library/SKILL.md";
-const PAGES = ["index", "assistants", "open-a-library", "developers", "guide"];
+const PAGES = [
+	"index",
+	"assistants",
+	"open-a-library",
+	"developers",
+	"guide",
+	"tour",
+];
 
 const read = (file) => readFileSync(`${here}dist/${file}`, "utf8");
 const data = (html, type) =>

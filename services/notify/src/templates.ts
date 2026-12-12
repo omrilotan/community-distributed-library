@@ -12,6 +12,10 @@ export interface Rendered {
  * each message are the language's own (`emails.ts` in its folder under
  * packages/languages/src); this file is what a message is made of: which
  * fields it is given, the link, a sign-in code, the HTML around them.
+ *
+ * The website's tour builds its notifications with `render` too
+ * (apps/landing/tour/strip.mjs), in plain Node: keep this file to syntax
+ * that Node can run with its types stripped.
  */
 export function render(message: Message): Rendered {
 	const rendered = compose(message);
