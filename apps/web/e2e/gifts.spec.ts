@@ -124,6 +124,16 @@ const giveFor = (page: Page, loanId: string) =>
 		has: page.locator(`form[action="/api/loans/${loanId}"]`),
 	});
 
+/**
+ * A loan's page, ready to be tapped. The page scrolls to its latest message
+ * once its script is live (app/loans/[id]/page.tsx, ScrollToEnd), so a tap
+ * sent before that lands where the button no longer is.
+ */
+async function openLoan(page: Page, loanId: string) {
+	await page.goto(`/loans/${loanId}`);
+	await expect(page.locator("html")).toHaveAttribute("data-form-guard", "on");
+}
+
 test.beforeAll(async () => {
 	// A third neighbour, to be the one waiting.
 	await sql(
@@ -155,7 +165,7 @@ for (const locale of ["en", "he"] as const) {
 				BORROWER.id,
 				`Keep Me ${locale} ${Date.now()}`,
 			);
-			await page.goto(`/loans/${loan.loanId}`);
+			await openLoan(page, loan.loanId);
 			// Other loans with Dana may share the page: this one's levers.
 			const levers = giveFor(page, loan.loanId);
 			await levers.locator('input[name="note"]').fill("I would read it again");
@@ -174,7 +184,7 @@ for (const locale of ["en", "he"] as const) {
 				{ yes: true },
 			);
 			const newCopyId = yes.body.newCopyId as string;
-			await page.goto(`/loans/${loan.loanId}`);
+			await openLoan(page, loan.loanId);
 			await expect(
 				page.getByText(
 					t.givenToYou(day.format(await closedAt(request, loan.loanId))),
@@ -242,7 +252,7 @@ for (const locale of ["en", "he"] as const) {
 				note: "It is a favourite",
 			});
 
-			await page.goto(`/loans/${loan.loanId}`);
+			await openLoan(page, loan.loanId);
 			const levers = giveFor(page, loan.loanId);
 			await expect(levers.getByText(t.theyAskToKeep("Dana"))).toBeVisible();
 			await expect(levers.getByText("It is a favourite")).toBeVisible();
@@ -272,7 +282,7 @@ for (const locale of ["en", "he"] as const) {
 				`Offered ${locale} ${Date.now()}`,
 			);
 			await asMember(request, OWNER.id, `/v1/loans/${loan.loanId}/give`, {});
-			await page.goto(`/loans/${loan.loanId}`);
+			await openLoan(page, loan.loanId);
 			const levers = giveFor(page, loan.loanId);
 			await expect(levers.getByText(t.theyOfferToKeep("Dana"))).toBeVisible();
 			await levers.getByRole("button", { name: t.giveYesThanks }).click();
@@ -354,7 +364,7 @@ for (const locale of ["en", "he"] as const) {
 				 VALUES ('${handoff}', '${loan.body.id}', 'out', '2026-01-05', 'morning', '${OWNER.id}', 'agreed', 'ABC123', unixepoch(), unixepoch())`,
 			);
 
-			await page.goto(`/loans/${loan.body.id}`);
+			await openLoan(page, loan.body.id);
 			await page.getByRole("button", { name: t.theyDidntCome }).click();
 			await expect(page.getByText(t.missedFiled)).toBeVisible();
 			await expect(
