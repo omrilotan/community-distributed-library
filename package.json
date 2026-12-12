@@ -25,8 +25,6 @@
     "format": "prettier --write .",
     "lint": "prettier --check .",
     "deploy": "node scripts/deploy.mjs",
-    "deploy:all": "node scripts/deploy.mjs all",
-    "deploy:shared": "node scripts/deploy.mjs shared",
     "provision": "node scripts/provision.mjs",
     "observe": "node scripts/observe.mjs",
     "ops": "node scripts/ops.mjs",
@@ -35,8 +33,7 @@
     "probe": "node scripts/probe.mjs",
     "dev:mcp": "wrangler dev -c services/mcp/wrangler.jsonc --port 8788 --inspector-port 9230 --persist-to .wrangler/state --var APP_URL:http://localhost:3000 --var SELF_URL:http://localhost:8788",
     "db:pull": "node scripts/db-pull.mjs",
-    "rehearse": "node scripts/rehearse-migrations.mjs",
-    "update:code": "node scripts/update-code.mjs"
+    "rehearse": "node scripts/rehearse-migrations.mjs"
   },
   "devDependencies": {
     "prettier": "^3.10.1",
