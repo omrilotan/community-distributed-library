@@ -26,14 +26,14 @@ export const story = [
 		wide: true,
 		size: [1200, 800],
 		alt: "A street of terraced brick houses at dusk, a wheelie bin at every kerb, one upstairs window lit and a fox trotting along the pavement",
-		text: "It is the night before bin day. Sam moved in a month ago and has so far met the fox.",
+		text: "It is the night before bin day. Sam moved in a month ago and has so far met the fox and, for about a minute, one neighbour.",
 	},
 	{
 		scene: "sam-finds",
 		who: "sam",
 		size: [800, 800],
 		alt: "Sam curled up on a sofa under a blanket, grinning at a phone, a mug of tea on the armrest and a nearly empty bookshelf behind",
-		text: "The house is still in boxes, and Sam's books are in one of them, no telling which. Someone put a note through the door about a library on the street. Sam has a look.",
+		text: "The house is still in boxes, and Sam's books are in one of them, no telling which. The neighbour did say something about a library on the street. Sam has a look.",
 	},
 	{
 		screen: "shelves",
@@ -132,7 +132,7 @@ export const story = [
 		wide: true,
 		size: [1200, 800],
 		alt: "At a front garden gate, Dana hands a book to Sam over a low brick wall, each with a phone in the other hand, both smiling",
-		text: "Dana is at the gate already, book in hand. It is the first conversation Sam has had on this street, and it is about bins.",
+		text: "Dana is at the gate already, book in hand. It is the longest conversation Sam has had on this street, and it is about bins.",
 	},
 	{
 		pair: [
