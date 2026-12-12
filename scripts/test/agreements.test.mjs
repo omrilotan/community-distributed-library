@@ -168,3 +168,28 @@ describe("the assistant tools the README lists", () => {
 			assert.deepEqual(listed(from, to), offered(file));
 		});
 });
+
+describe("the scheduled jobs", () => {
+	const source = read("services/core/src/jobs.ts");
+	const schedule = source.slice(
+		source.indexOf("export const SCHEDULE"),
+		source.indexOf("};", source.indexOf("export const SCHEDULE")),
+	);
+	const jobs = [...schedule.matchAll(/^\t"?([a-z-]+)"?: /gm)].map(
+		(match) => match[1],
+	);
+
+	test("are found in core", () => assert.ok(jobs.length >= 9));
+
+	test("are each in the timetable of docs/architecture.md", () => {
+		const page = read("docs/architecture.md");
+		const table = page.slice(
+			page.indexOf("## Scheduled work"),
+			page.indexOf("## When something is wrong"),
+		);
+		assert.deepEqual(
+			jobs.filter((job) => !table.includes(`\`${job}\``)),
+			[],
+		);
+	});
+});
