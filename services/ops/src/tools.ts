@@ -1,3 +1,4 @@
+import { CHECK_RUNBOOKS } from "@cdl/contracts";
 import { core, libraries, type Env, type Library } from "./env.ts";
 
 /**
@@ -70,17 +71,16 @@ async function sql<T = Record<string, unknown>>(
 const days = (value: unknown, fallback: number, most: number) =>
 	Math.min(Math.max(Number(value) || fallback, 1), most);
 
-/** Which runbook an alert or a failing check is for (docs/runbooks/). */
+/**
+ * Which runbook an alert or a failing check is for. A check's page is the
+ * one core names for it (CHECK_RUNBOOKS in @cdl/contracts); the rules below
+ * are for what is not a check: a job, a certificate.
+ */
 export function runbookFor(text: string): string {
+	for (const [name, page] of Object.entries(CHECK_RUNBOOKS))
+		if (text.includes(name)) return page;
 	const rules: [RegExp, string][] = [
-		[/sign_in_mail/, "sign-in-mail-failing"],
-		[/emails_stuck/, "emails-stuck"],
-		[/held_notices/, "held-notices-stuck"],
-		[/backup_missing/, "backup-missing"],
-		[/threads_past_purge/, "threads-past-purge"],
-		[/copy_loan_mismatch|loan_no_handoff/, "data-drift"],
-		[/emails_given_up|webhooks_failing|push_gone/, "delivery-degraded"],
-		[/job\.(missed|failed)|tokens_abandoned|covers_external/, "job-missed"],
+		[/job\.(missed|failed)/, "job-missed"],
 		[/certificate|ssl/i, "certificate"],
 	];
 	const page = rules.find(([pattern]) => pattern.test(text))?.[1];

@@ -1,3 +1,4 @@
+import { CHECK_RUNBOOKS } from "@cdl/contracts";
 import { env } from "cloudflare:test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { COPY_A, DANA, SAM } from "../test/api.ts";
@@ -18,6 +19,12 @@ describe("the checks", () => {
 	afterEach(async () => {
 		vi.restoreAllMocks();
 		await env.BACKUPS!.delete(today());
+	});
+
+	it("each have a runbook, and no runbook is listed for a check that is gone", () => {
+		expect(CHECKS.map((check) => check.name).sort()).toEqual(
+			Object.keys(CHECK_RUNBOOKS).sort(),
+		);
 	});
 
 	it("all pass on a library that is as it should be", async () => {

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { digest } from "./digest.ts";
 import type { Env, LibraryStatus } from "./env.ts";
 import worker, { answer } from "./index.ts";
+import { CHECK_RUNBOOKS } from "@cdl/contracts";
 import { runbookFor } from "./tools.ts";
 
 /** A database that holds nothing, and remembers what it was asked to keep. */
@@ -440,6 +441,14 @@ describe("the runbooks", () => {
 		expect(runbookFor("TypeError in routes-loans.ts")).toBe(
 			"docs/runbooks/new-failure.md",
 		);
+	});
+
+	it("are the page core names for each of its checks", () => {
+		expect(runbookFor("check.failed gift_unfinished")).toBe(
+			"docs/runbooks/gift-unfinished.md",
+		);
+		for (const [name, page] of Object.entries(CHECK_RUNBOOKS))
+			expect(runbookFor(`check.failed ${name}`)).toBe(page);
 	});
 });
 
