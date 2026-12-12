@@ -37,6 +37,12 @@ describe("the tour", () => {
 		markdown = readFileSync(`${here}dist/tour.md`, "utf8");
 	});
 
+	it("is one whole page, with nothing left to fill in", () => {
+		assert.equal(html.match(/<html/g).length, 1);
+		assert.equal(html.match(/<main/g).length, 1);
+		assert.doesNotMatch(html, /\{\{/);
+	});
+
 	it("shows every screen the capture took, and no screen it did not", () => {
 		const shown = named("screen").sort();
 		assert.deepEqual(shown, Object.keys(beats.screens).sort());
