@@ -19,7 +19,13 @@ export interface Tool {
 	run(env: Env, args: Record<string, unknown>): Promise<unknown>;
 }
 
-const DATASET = 'events.analyticsEngine."cdl_events"';
+/**
+ * What every library's core writes (services/core/src/telemetry.ts, where
+ * each column is said: index1 the library, blob1 the kind, blob2 the name,
+ * blob3 the outcome, blob4 the surface, double2 ms, double3 the value,
+ * double4 the weight). Nothing checks that the queries here agree with it.
+ */
+export const DATASET = 'events.analyticsEngine."cdl_events"';
 const slug = {
 	type: "string",
 	description: "The library's slug, as the manifest names it",

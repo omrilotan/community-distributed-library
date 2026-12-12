@@ -67,7 +67,9 @@ const seconds = () => Math.floor(Date.now() / 1000);
 /**
  * Runs one scheduled job and records it: its row in job_status always, and a
  * row in job_runs when the run is worth keeping (a daily job, or any
- * failure). Logs `job.ran` or `job.failed`. Never throws, so one failing job
+ * failure). The two tables are made by a migration in each Worker that has
+ * jobs (core 0013, convo 0002, ops 0002), kept the same by
+ * scripts/test/agreements.test.mjs. Logs `job.ran` or `job.failed`. Never throws, so one failing job
  * does not stop the others in the same cron.
  *
  * `quiet` jobs (the every-minute ones) log `job.ran` only when they did

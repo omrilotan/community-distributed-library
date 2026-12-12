@@ -33,7 +33,12 @@ import {
 	root,
 } from "./libraries.mjs";
 
-/** What every name this script gives starts with, so a rerun finds its own. */
+/**
+ * What every name this script gives starts with, so a rerun finds its own.
+ * The operator's Worker reads the library out of a policy's name,
+ * "CDL: <slug>: …" (services/ops/src/index.ts); nothing checks that the two
+ * agree.
+ */
 const MARK = "CDL: ";
 
 /** The header that asks for a full trace of one request (see traceRules). */

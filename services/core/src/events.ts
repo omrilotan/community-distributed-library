@@ -265,6 +265,9 @@ export async function post(
 			method: "POST",
 			headers: {
 				"content-type": "application/json",
+				// Described to developers on /connect (apps/web) and on the
+				// landing site's developers page; scripts/test/agreements.test.mjs
+				// fails when a header here is missing from either.
 				"user-agent": "cdl-webhooks/1",
 				"x-cdl-event": event.kind,
 				"x-cdl-delivery": event.id,

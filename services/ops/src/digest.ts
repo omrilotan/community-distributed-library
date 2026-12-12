@@ -1,6 +1,7 @@
 import { log } from "@cdl/contracts";
 import { core, libraries, type Env } from "./env.ts";
 import { isScanner } from "./relay.ts";
+import { DATASET } from "./tools.ts";
 
 /**
  * The Monday email (docs/observability-plan.md, layer 3): for each library,
@@ -79,7 +80,7 @@ async function weekNumbers(env: Env, slug: string): Promise<string | null> {
 			value: number;
 		}>({
 			query: `SELECT blob2 AS metric, argMax(double3, timestamp) AS value
-			          FROM events.analyticsEngine."cdl_events"
+			          FROM ${DATASET}
 			         WHERE blob1 = 'snapshot' AND index1 = $slug
 			           AND timestamp > NOW() - INTERVAL '2' DAY
 			         GROUP BY metric`,

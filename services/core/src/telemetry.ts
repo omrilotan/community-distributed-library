@@ -20,6 +20,10 @@ import type { Env } from "./env.ts";
  *
  * Ids, addresses and search terms never go in: a request is named by its
  * route, never its URL.
+ *
+ * Read by column in services/ops/src/tools.ts and digest.ts, and in the
+ * queries of docs/dashboards.md. Nothing checks that they agree: change the
+ * layout here and there together.
  */
 export type Kind = "request" | "domain" | "check" | "job" | "snapshot";
 export type Surface = "web" | "api" | "mcp" | "webmcp" | "cron";

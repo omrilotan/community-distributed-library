@@ -41,6 +41,8 @@ export default class Notify extends WorkerEntrypoint<Env> {
 		const message = Message.parse(input);
 		const rendered = render(message);
 		// The same wording as the email, cut to what a notification shows.
+		// The app's service worker reads these four fields by name
+		// (apps/web/public/sw.js); nothing checks that the two agree.
 		const notification = {
 			title: rendered.subject,
 			body: rendered.text.split("\n").find((line) => line.trim()) ?? "",

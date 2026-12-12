@@ -11,6 +11,8 @@ self.addEventListener("activate", (event) =>
 // Firefox start the worker for every page and every file before the network
 // answered. Browsers offer to install the app from its manifest alone.
 
+// What a push carries (title, body, tag, url) is put together in
+// services/notify/src/index.ts; nothing checks that the two agree.
 self.addEventListener("push", (event) => {
 	let payload = {};
 	try {
