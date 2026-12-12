@@ -121,19 +121,8 @@ Core and convo each keep their own tables. `services/core/src/jobs.ts` and
 `services/convo/src/index.ts` hold each Worker's schedule: the longest a job may go without a good
 run.
 
-| Worker | Job               | Cron               | Late after  |
-| ------ | ----------------- | ------------------ | ----------- |
-| core   | `webhooks`        | every minute       | 10 minutes  |
-| core   | `held-notices`    | every minute       | 10 minutes  |
-| core   | `emails`          | every minute       | 10 minutes  |
-| core   | `reminders`       | 08:00 UTC          | 26 hours    |
-| core   | `backup`          | 03:20 UTC          | 26 hours    |
-| core   | `revoke-consents` | 03:20 UTC          | 26 hours    |
-| core   | `rehost-covers`   | 03:20 UTC          | 26 hours    |
-| core   | `snapshot`        | 03:20 UTC          | 26 hours    |
-| core   | `checks`          | every 15 minutes   | 40 minutes  |
-| convo  | `purge-threads`   | 04:15 UTC          | 26 hours    |
-| ops    | `digest`          | Mondays, 08:00 UTC | not watched |
+When each job runs is in [architecture.md](architecture.md#scheduled-work). An every-minute job is
+late after 10 minutes, a daily one after 26 hours, and `checks` after 40 minutes.
 
 Every 15 minutes, core compares each job's last good run with its schedule (`reportLate`). A late
 job logs `job.missed` as an error, with the job as its `key`. A job with no row yet counts as late
@@ -160,20 +149,9 @@ A check marked `twice` fails only when the previous run also found more than 0, 
 be busy once. A check that cannot run logs `check.broken` as an error, so a broken check is never
 taken for a pass.
 
-| Check                  | Counts                                                                                       | Severity | Twice |
-| ---------------------- | -------------------------------------------------------------------------------------------- | -------- | ----- |
-| `sign_in_mail_failing` | sign-in emails that failed, in the last hour (from `tallies`)                                | critical |       |
-| `emails_stuck`         | `pending_emails` due more than 15 minutes ago                                                | critical | yes   |
-| `held_notices_stuck`   | `held_notices` due more than 10 minutes ago                                                  | critical | yes   |
-| `backup_missing`       | 1 when `d1/<today>.sql` is not in the backups bucket (before 04:00 UTC, yesterday's will do) | critical |       |
-| `threads_past_purge`   | convo threads closed over 91 days ago (90 days, plus a day's grace), still present           | critical |       |
-| `emails_given_up`      | emails given up after retries, in the last 24 hours (from `tallies`)                         | warn     |       |
-| `webhooks_failing`     | `webhook_deliveries` with `status = 'failed'`, in the last 24 hours                          | warn     |       |
-| `copy_loan_mismatch`   | copies whose state disagrees with an active loan (on loan with no loan, or shelved but lent) | warn     |       |
-| `loan_no_handoff`      | loans agreed more than 14 days ago with no handoff proposed                                  | warn     |       |
-| `tokens_abandoned`     | assistant consent codes that expired over 2 days ago, never redeemed, token not revoked      | warn     |       |
-| `covers_external`      | covers older than 2 days that are still on another site                                      | warn     |       |
-| `push_gone`            | push subscriptions that browsers threw away, in the last 24 hours (from `tallies`)           | info     |       |
+The checks are not listed here, so that no list falls behind: each one's query, severity and
+whether it is `twice` are in `services/core/src/checks.ts`, and what it means for members, with how
+its failure is told, is in [expectations.md](expectations.md#expectations-in-force).
 
 Notes on single checks:
 
@@ -374,22 +352,8 @@ adds a count of scanner probes. A quiet week says so in one line.
 ### Alert list
 
 Each alert has a page in [docs/runbooks](runbooks/README.md): what it means for members, where to
-look first, what is safe to do straight away, and a prompt for Claude Code.
-
-| Alert                         | Source                                                             | Fires when                                                       | Level  |
-| ----------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- | ------ |
-| A library is not working      | the outside probe (GitHub issue)                                   | a probe request fails twice in a row, a minute apart             | urgent |
-| A Worker is failing           | Workers Issues, through the ops relay                              | a new Issue on any Worker, on its first occurrence               | urgent |
-| Members cannot sign in        | check `sign_in_mail_failing`, as the Issue `check.failed`          | more than 0 failed sign-in emails in the last hour               | urgent |
-| Emails stuck                  | check `emails_stuck`                                               | more than 0, on two runs in a row                                | urgent |
-| Loan requests not delivered   | check `held_notices_stuck`                                         | more than 0, on two runs in a row                                | urgent |
-| Backup missing                | check `backup_missing`                                             | no snapshot for today (or yesterday, before 04:00 UTC)           | urgent |
-| Privacy purge behind          | check `threads_past_purge`                                         | more than 0                                                      | urgent |
-| A job missed or failed        | the Issue `job.missed <job>` or `job.failed <job>`                 | no good run within the "late after" time in 1.3, or a run throws | urgent |
-| Data drift                    | weekly digest (`copy_loan_mismatch`, `loan_no_handoff`)            | more than 0                                                      | digest |
-| Delivery degraded             | weekly digest (`emails_given_up`, `webhooks_failing`, `push_gone`) | more than 0                                                      | digest |
-| Jobs that do not finish       | weekly digest (`tokens_abandoned`, `covers_external`)              | more than 0                                                      | digest |
-| A certificate needs attention | Cloudflare policy `universal_ssl_event_type`                       | Cloudflare raises it                                             | urgent |
+look first, what is safe to do straight away, and a prompt for Claude Code. The list of alerts, with
+how each one reaches you, is the table at the top of that page.
 
 "Urgent" means an email at the first occurrence. "Digest" means the Monday email: the check logs at
 `warn` or `info`, which is not an Issue.
@@ -443,7 +407,7 @@ a check, a loan, an alert), not as log rows.
 | `recent_deploys()`                  | When each library's core was last deployed                                                                                    |
 | `sampling_status()`                 | Each library's configured rates, and its points per day by kind with the share kept in full                                   |
 | `run_check(slug, check?, confirm?)` | Runs one check, or all, now, and keeps the result                                                                             |
-| `take_backup(slug, confirm?)`       | Takes the database snapshot now; it replaces today's                                                                          |
+| `take_backup(slug, confirm?)`       | Takes a database snapshot now, kept beside the nightly one, which it never replaces                                           |
 
 `delivery_trace` takes a loan id, never an email address, so an assistant can follow one loan's
 notification path without the telemetry ever holding the person.
