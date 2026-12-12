@@ -16,22 +16,56 @@ export const SCANNER = /^Potential vulnerability scan\b/;
 /** Whether an alert is a scanner's probing rather than a failure. */
 export const isScanner = (name: string) => SCANNER.test(name);
 
-/** Who hears of an alert: addresses once each, in lower case. */
+/** The admins of one library, or of every library: once each, in lower case. */
+export async function admins(
+	env: Env,
+	library: string | null,
+): Promise<Set<string>> {
+	const to = new Set<string>();
+	for (const lib of libraries(env))
+		if (library === null || lib.slug === library)
+			for (const address of await core(env, lib)
+				.opsAdmins()
+				.catch(() => []))
+				to.add(address.trim().toLowerCase());
+	return to;
+}
+
+/** Who hears of an alert: the operator and the admins, once each. */
 export async function recipients(
 	env: Env,
 	library: string | null,
 ): Promise<string[]> {
-	const libs = libraries(env).filter(
-		(lib) => library === null || lib.slug === library,
-	);
 	const to = new Set<string>();
 	if (env.ALERTS_EMAIL) to.add(env.ALERTS_EMAIL.trim().toLowerCase());
-	for (const lib of libs)
-		for (const address of await core(env, lib)
-			.opsAdmins()
-			.catch(() => []))
-			to.add(address.trim().toLowerCase());
+	for (const address of await admins(env, library)) to.add(address);
 	return [...to];
+}
+
+/**
+ * One plain email to each address; returns how many went. One that fails is
+ * logged under `failed` and the rest still go.
+ */
+export async function mailEach(
+	env: Env,
+	to: Iterable<string>,
+	mail: { subject: string; text: string },
+	failed: string,
+): Promise<number> {
+	if (!env.EMAIL || !env.FROM_ADDRESS) return 0;
+	let sent = 0;
+	for (const address of to)
+		await env.EMAIL.send({
+			from: { name: "Community Distributed Library", email: env.FROM_ADDRESS },
+			to: address,
+			...mail,
+		}).then(
+			() => {
+				sent += 1;
+			},
+			(error: unknown) => log.error(failed, {}, error),
+		);
+	return sent;
 }
 
 /** Emails one failure alert; returns how many it went to. */
@@ -51,18 +85,10 @@ export async function relay(
 		"Ask the ops MCP (explain_alert) for what is failing now and a prompt for Claude Code,",
 		"or ask Claude Code to handle this alert (the community-library plugin's handle-alert skill).",
 	].join("\n");
-	let sent = 0;
-	for (const address of await recipients(env, alert.library))
-		await env.EMAIL.send({
-			from: { name: "Community Distributed Library", email: env.FROM_ADDRESS },
-			to: address,
-			subject: `Failing in ${where}: ${alert.name}`.slice(0, 200),
-			text,
-		}).then(
-			() => {
-				sent += 1;
-			},
-			(error: unknown) => log.error("alert.not_relayed", {}, error),
-		);
-	return sent;
+	return mailEach(
+		env,
+		await recipients(env, alert.library),
+		{ subject: `Failing in ${where}: ${alert.name}`.slice(0, 200), text },
+		"alert.not_relayed",
+	);
 }

@@ -1,6 +1,5 @@
-import { log } from "@cdl/contracts";
 import { core, libraries, type Env } from "./env.ts";
-import { isScanner } from "./relay.ts";
+import { admins, isScanner, mailEach } from "./relay.ts";
 import { DATASET } from "./tools.ts";
 
 /**
@@ -102,26 +101,10 @@ async function weekNumbers(env: Env, slug: string): Promise<string | null> {
 /** Sends the digest to every admin of every library, once each. */
 export async function sendDigest(env: Env): Promise<number> {
 	if (!env.EMAIL || !env.FROM_ADDRESS) return 0;
-	const text = await digest(env);
-	const to = new Set<string>();
-	for (const lib of libraries(env))
-		for (const address of await core(env, lib)
-			.opsAdmins()
-			.catch(() => []))
-			to.add(address.toLowerCase());
-	let sent = 0;
-	for (const address of to) {
-		await env.EMAIL.send({
-			from: { name: "Community Distributed Library", email: env.FROM_ADDRESS },
-			to: address,
-			subject: "The libraries this week",
-			text,
-		}).then(
-			() => {
-				sent += 1;
-			},
-			(error: unknown) => log.error("digest.not_sent", {}, error),
-		);
-	}
-	return sent;
+	return mailEach(
+		env,
+		await admins(env, null),
+		{ subject: "The libraries this week", text: await digest(env) },
+		"digest.not_sent",
+	);
 }

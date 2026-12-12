@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { digest } from "./digest.ts";
+import { digest, sendDigest } from "./digest.ts";
 import type { Env, LibraryStatus } from "./env.ts";
 import worker, { answer } from "./index.ts";
 import { CHECK_RUNBOOKS } from "@cdl/contracts";
@@ -493,5 +493,35 @@ describe("the weekly digest", () => {
 		const text = await digest(e);
 		expect(text).toMatch(/12 members \(0 active\)/);
 		expect(text).not.toMatch(/joined/);
+	});
+
+	it("goes to each admin once, and one address that fails stops nobody else", async () => {
+		const { env: e, library } = env();
+		library.opsAdmins.mockResolvedValue([
+			"dana@example.com",
+			"Dana@example.com",
+			"sam@example.com",
+		]);
+		const send = vi.fn(async (mail: { to: string }) => {
+			if (mail.to === "dana@example.com") throw new Error("refused");
+		});
+		Object.assign(e, {
+			EMAIL: { send },
+			ALERTS_EMAIL: "operator@example.com",
+		});
+		expect(await sendDigest(e)).toBe(1);
+		expect(send.mock.calls.map(([mail]) => mail.to)).toEqual([
+			"dana@example.com",
+			"sam@example.com",
+		]);
+		expect(send.mock.calls[0]?.[0]).toMatchObject({
+			subject: "The libraries this week",
+			from: { email: "our-street@example.org" },
+		});
+	});
+
+	it("is not sent where no mail is set up", async () => {
+		const { env: e } = env();
+		expect(await sendDigest(e)).toBe(0);
 	});
 });
