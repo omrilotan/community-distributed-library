@@ -221,7 +221,7 @@ async function tellQueued(env: Env, loanIds: string[], givenTo: string) {
  * aside, each counted once: the waiting list, and open relay requests on any
  * copy of it. While any do, a given copy goes back on the shelf rather than
  * being kept. Only active members, as only they are ever offered a copy.
- * (routes-loans.ts counts the same for a loan: keep the two in step.)
+ * (routes-loan-views.ts counts the same for a loan: keep the two in step.)
  */
 export async function someoneWaiting(
 	env: Env,

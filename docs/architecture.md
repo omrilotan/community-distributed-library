@@ -143,8 +143,8 @@ stateDiagram-v2
 - No assistant tool can hand over or return: a person has to be there.
 
 Decided by: `LoanStatus` and `LoanOutcome` in `packages/contracts/src/loans.ts`; the changes are in
-core's `routes-loans.ts`, `routes-handoffs.ts`, `routes-asks.ts`, `gifts.ts`, `sets.ts`,
-`routes-reports.ts` and `routes-admin.ts`.
+core's `routes-loans.ts` (request to return), `routes-loan-gifts.ts`, `routes-handoffs.ts`,
+`routes-asks.ts`, `gifts.ts`, `sets.ts`, `routes-reports.ts` and `routes-admin.ts`.
 
 ## Telling a member
 

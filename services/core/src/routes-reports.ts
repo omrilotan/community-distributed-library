@@ -24,7 +24,7 @@ import { ulid, now } from "./ids.ts";
 import { denied, json } from "./problem.ts";
 import { onCopyAvailable } from "./waitlist.ts";
 import { emit, loanClosed } from "./events.ts";
-import { loanReports } from "./routes-loans.ts";
+import { loanReports } from "./routes-loan-views.ts";
 import { insertReport, tellModerators } from "./report-filing.ts";
 
 export const reports = new Hono<{ Bindings: Env }>();
