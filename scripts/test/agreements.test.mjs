@@ -189,6 +189,15 @@ describe("the scheduled jobs", () => {
 		assert.deepEqual([...new Set(run)].sort(), [...jobs].sort());
 	});
 
+	// An admin's assistant asks for a job's runs by the name it reads there.
+	test("are each named in the job_runs tool's description", () => {
+		const tool = read("packages/tools/src/admin.ts");
+		assert.deepEqual(
+			jobs.filter((job) => !tool.includes(job)),
+			[],
+		);
+	});
+
 	test("are each in the timetable of docs/architecture.md", () => {
 		const page = read("docs/architecture.md");
 		const table = page.slice(
