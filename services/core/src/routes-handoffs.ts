@@ -18,7 +18,7 @@ import { viewer, viewerWith } from "./auth.ts";
 import { ulid, now } from "./ids.ts";
 import { denied, json } from "./problem.ts";
 import { onCopyAvailable } from "./waitlist.ts";
-import { emit } from "./events.ts";
+import { emit, loanClosed } from "./events.ts";
 import { give } from "./gifts.ts";
 import { together, titles } from "./loan-groups.ts";
 import { insertReport, tellModerators } from "./report-filing.ts";
@@ -685,7 +685,8 @@ async function handOver(
 	const moved = agreed.direction === "out" ? written[2] : written[1];
 	if (!moved?.meta.changes) return false;
 	if (agreed.direction === "out" && previous && written[1]?.meta.changes)
-		relayed(c, previous, at);
+		// The reader before handed the copy on: their loan is over.
+		loanClosed(c.env, c.executionCtx, previous, at);
 	// Handed over, so given: the loan closes at once and the transfer runs.
 	// The hand-over happened whatever becomes of this: the daily pass finishes it.
 	if (agreed.direction === "out" && gift)
@@ -694,11 +695,6 @@ async function handOver(
 		);
 	if (agreed.direction === "back") {
 		// Only now is the copy back on the shelf for the waitlist to find.
-		c.executionCtx.waitUntil(
-			c.env.CONVO.closed(loanId, at).catch((error: unknown) =>
-				log.error("convo.close_failed", { loanId }, error),
-			),
-		);
 		c.executionCtx.waitUntil(
 			onCopyAvailable(c.env, changedCopy).catch((error: unknown) =>
 				log.error("waitlist.offer_failed", { copyId: changedCopy }, error),
@@ -714,11 +710,8 @@ async function handOver(
 			{ handoffId: agreed.id, direction: agreed.direction },
 		),
 	);
-	if (agreed.direction === "back") {
-		c.executionCtx.waitUntil(
-			emit(c.env, c.executionCtx, "loan.closed", { loanId }),
-		);
-	}
+	if (agreed.direction === "back")
+		loanClosed(c.env, c.executionCtx, loanId, at);
 	c.executionCtx.waitUntil(
 		emit(c.env, c.executionCtx, "copy.state_changed", { copyId: changedCopy }),
 	);
@@ -795,25 +788,6 @@ function notYours() {
 		403,
 		"Not your handoff",
 		"The reader handing it on arranges this with the borrower",
-	);
-}
-
-/**
- * The reader before handed the copy on: their loan is over, so its thread
- * starts towards being deleted, and those listening hear it closed.
- */
-export function relayed(
-	c: Context<{ Bindings: Env }>,
-	previousLoanId: string,
-	at: number,
-) {
-	c.executionCtx.waitUntil(
-		c.env.CONVO.closed(previousLoanId, at).catch((error: unknown) =>
-			log.error("convo.close_failed", { loanId: previousLoanId }, error),
-		),
-	);
-	c.executionCtx.waitUntil(
-		emit(c.env, c.executionCtx, "loan.closed", { loanId: previousLoanId }),
 	);
 }
 

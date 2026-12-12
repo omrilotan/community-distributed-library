@@ -1,7 +1,7 @@
 import type { Locale } from "./library.ts";
 import { log } from "@cdl/contracts";
 import type { Env } from "./env.ts";
-import { emit } from "./events.ts";
+import { emit, loanClosed } from "./events.ts";
 import { ulid } from "./ids.ts";
 import { tell } from "./notify.ts";
 import { onCopyAvailable } from "./waitlist.ts";
@@ -157,14 +157,7 @@ export async function give(
 	// the caller): ids and whether the whole copy went, nothing about people.
 	log.info("give.completed", { loanId, newCopyId, whole });
 
-	for (const id of [loanId, ...cancelled]) {
-		ctx.waitUntil(
-			env.CONVO.closed(id, at).catch((error: unknown) =>
-				log.error("convo.close_failed", { id }, error),
-			),
-		);
-		ctx.waitUntil(emit(env, ctx, "loan.closed", { loanId: id }));
-	}
+	for (const id of [loanId, ...cancelled]) loanClosed(env, ctx, id, at);
 	ctx.waitUntil(
 		emit(env, ctx, whole ? "copy.retired" : "copy.state_changed", {
 			copyId: loan.copy_id,

@@ -23,8 +23,8 @@ import { viewerWith } from "./auth.ts";
 import { ulid, now } from "./ids.ts";
 import { denied, json } from "./problem.ts";
 import { holdOn, onCopyAvailable } from "./waitlist.ts";
-import { emit } from "./events.ts";
-import { relayed, slotEnd } from "./routes-handoffs.ts";
+import { emit, loanClosed } from "./events.ts";
+import { slotEnd } from "./routes-handoffs.ts";
 import { markRead, unreadByLoan } from "./unread.ts";
 import { joinGroupHandoff, titles } from "./loan-groups.ts";
 import { listCopies } from "./listings.ts";
@@ -387,23 +387,17 @@ async function decideOne(
 		...(accept ? [joinGroupHandoff(c.env, id, ulid())] : []),
 	]);
 	if (!decided?.meta.changes) return "moved" as const;
-	c.executionCtx.waitUntil(
-		emit(c.env, c.executionCtx, accept ? "loan.accepted" : "loan.closed", {
-			loanId: id,
-		}),
-	);
 	if (accept) {
+		c.executionCtx.waitUntil(
+			emit(c.env, c.executionCtx, "loan.accepted", { loanId: id }),
+		);
 		c.executionCtx.waitUntil(
 			emit(c.env, c.executionCtx, "copy.state_changed", {
 				copyId: loan.copy_id,
 			}),
 		);
 	} else {
-		c.executionCtx.waitUntil(
-			c.env.CONVO.closed(id, now()).catch((error: unknown) =>
-				log.error("convo.close_failed", { id }, error),
-			),
-		);
+		loanClosed(c.env, c.executionCtx, id, at);
 		c.executionCtx.waitUntil(
 			onCopyAvailable(c.env, loan.copy_id).catch((error: unknown) =>
 				log.error("waitlist.offer_failed", { copyId: loan.copy_id }, error),
@@ -444,18 +438,11 @@ loans.post("/v1/loans/:id/cancel", async (c) => {
 		dropStaleHandoffs(c.env, loan.copy_id),
 	]);
 	if (!cancelled?.meta.changes) return json(c, movedOn());
-	c.executionCtx.waitUntil(
-		c.env.CONVO.closed(id, at).catch((error: unknown) =>
-			log.error("convo.close_failed", { id }, error),
-		),
-	);
+	loanClosed(c.env, c.executionCtx, id, at);
 	c.executionCtx.waitUntil(
 		onCopyAvailable(c.env, loan.copy_id).catch((error: unknown) =>
 			log.error("waitlist.offer_failed", { copyId: loan.copy_id }, error),
 		),
-	);
-	c.executionCtx.waitUntil(
-		emit(c.env, c.executionCtx, "loan.closed", { loanId: id }),
 	);
 	c.executionCtx.waitUntil(
 		emit(c.env, c.executionCtx, "copy.state_changed", { copyId: loan.copy_id }),
@@ -551,7 +538,8 @@ async function handOne(
 		dropStaleHandoffs(c.env, loan.copy_id),
 	]);
 	if (!started?.meta.changes) return "moved" as const;
-	if (loan.previous && relay?.meta.changes) relayed(c, loan.previous, at);
+	if (loan.previous && relay?.meta.changes)
+		loanClosed(c.env, c.executionCtx, loan.previous, at);
 	c.executionCtx.waitUntil(
 		emit(c.env, c.executionCtx, "copy.state_changed", { copyId: loan.copy_id }),
 	);
@@ -593,18 +581,11 @@ loans.post("/v1/loans/:id/returned", async (c) => {
 		dropStaleHandoffs(c.env, loan.copy_id),
 	]);
 	if (!returned?.meta.changes) return json(c, movedOn());
-	c.executionCtx.waitUntil(
-		c.env.CONVO.closed(id, at).catch((error: unknown) =>
-			log.error("convo.close_failed", { id }, error),
-		),
-	);
+	loanClosed(c.env, c.executionCtx, id, at);
 	c.executionCtx.waitUntil(
 		onCopyAvailable(c.env, loan.copy_id).catch((error: unknown) =>
 			log.error("waitlist.offer_failed", { copyId: loan.copy_id }, error),
 		),
-	);
-	c.executionCtx.waitUntil(
-		emit(c.env, c.executionCtx, "loan.closed", { loanId: id }),
 	);
 	c.executionCtx.waitUntil(
 		emit(c.env, c.executionCtx, "copy.state_changed", { copyId: loan.copy_id }),

@@ -23,7 +23,7 @@ import { moderator, viewerWith } from "./auth.ts";
 import { ulid, now } from "./ids.ts";
 import { denied, json } from "./problem.ts";
 import { onCopyAvailable } from "./waitlist.ts";
-import { emit } from "./events.ts";
+import { emit, loanClosed } from "./events.ts";
 import { loanReports } from "./routes-loans.ts";
 import { insertReport, tellModerators } from "./report-filing.ts";
 
@@ -107,18 +107,11 @@ reports.post("/v1/loans/:id/report", async (c) => {
 	if (written[3]?.meta.changes) relaysEnded(c.env, c.executionCtx, relays, at);
 	// Lost by this report, not by one filed a moment before it.
 	if (losing && written[1]?.meta.changes) {
-		c.executionCtx.waitUntil(
-			emit(c.env, c.executionCtx, "loan.closed", { loanId }),
-		);
+		loanClosed(c.env, c.executionCtx, loanId, at);
 		c.executionCtx.waitUntil(
 			emit(c.env, c.executionCtx, "copy.state_changed", {
 				copyId: loan.copy_id,
 			}),
-		);
-		c.executionCtx.waitUntil(
-			c.env.CONVO.closed(loanId, at).catch((error: unknown) =>
-				log.error("convo.close_failed", { loanId }, error),
-			),
 		);
 	}
 

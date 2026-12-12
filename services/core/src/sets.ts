@@ -1,6 +1,5 @@
-import { log } from "@cdl/contracts";
 import type { Env } from "./env.ts";
-import { emit } from "./events.ts";
+import { loanClosed } from "./events.ts";
 
 /**
  * Sets lent in part (decision 0031). A set's copy never changes hands as a
@@ -81,14 +80,7 @@ export function relaysEnded(
 	ids: string[],
 	at: number,
 ) {
-	for (const relay of ids) {
-		ctx.waitUntil(
-			env.CONVO.closed(relay, at).catch((error: unknown) =>
-				log.error("convo.close_failed", { loanId: relay }, error),
-			),
-		);
-		ctx.waitUntil(emit(env, ctx, "loan.closed", { loanId: relay }));
-	}
+	for (const relay of ids) loanClosed(env, ctx, relay, at);
 }
 
 /** The relays `endWaitingRelays` would end, read before it runs. */

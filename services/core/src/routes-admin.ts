@@ -30,7 +30,7 @@ import { seals } from "./seal.ts";
 import { createMagicLink } from "./sessions.ts";
 import { take } from "./rate-limit.ts";
 import { attention } from "./reminders.ts";
-import { emit } from "./events.ts";
+import { emit, loanClosed } from "./events.ts";
 import { backup } from "./backup.ts";
 import { forget, vocabularyKey } from "./cache.ts";
 import { json } from "./problem.ts";
@@ -285,20 +285,13 @@ admin.post("/v1/admin/loans/:id/close", async (c) => {
 		);
 	if (outcome === "lost" && ended?.meta.changes)
 		relaysEnded(c.env, c.executionCtx, relays, at);
-	c.executionCtx.waitUntil(
-		c.env.CONVO.closed(id, at).catch((error: unknown) =>
-			log.error("convo.close_failed", { id }, error),
-		),
-	);
+	loanClosed(c.env, c.executionCtx, id, at);
 	if (outcome !== "lost")
 		c.executionCtx.waitUntil(
 			onCopyAvailable(c.env, loan.copy_id).catch((error: unknown) =>
 				log.error("waitlist.offer_failed", { copyId: loan.copy_id }, error),
 			),
 		);
-	c.executionCtx.waitUntil(
-		emit(c.env, c.executionCtx, "loan.closed", { loanId: id }),
-	);
 	c.executionCtx.waitUntil(
 		emit(c.env, c.executionCtx, "copy.state_changed", {
 			copyId: loan.copy_id,

@@ -308,3 +308,23 @@ export async function sign(secret: string, message: string): Promise<string> {
 		.map((b) => b.toString(16).padStart(2, "0"))
 		.join("");
 }
+
+/**
+ * A loan is over. Its thread starts towards being deleted, 90 days from `at`
+ * (convo keeps that clock), and those listening hear it closed. Every way a
+ * loan ends comes through here; loans.test.ts ("every way a loan ends") and
+ * gifts.test.ts name each.
+ */
+export function loanClosed(
+	env: Env,
+	ctx: { waitUntil(promise: Promise<unknown>): void },
+	loanId: string,
+	at: number,
+): void {
+	ctx.waitUntil(
+		env.CONVO.closed(loanId, at).catch((error: unknown) =>
+			log.error("convo.close_failed", { loanId }, error),
+		),
+	);
+	ctx.waitUntil(emit(env, ctx, "loan.closed", { loanId }));
+}
