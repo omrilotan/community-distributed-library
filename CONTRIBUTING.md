@@ -76,6 +76,9 @@ The code follows a few habits. Please keep to them; CI checks most of them.
 | **Comments say why**      | In plain words, for the next person. What the code does, the code already says.                                                                                                                                                                                                                                   |
 
 The design principles, colours and words are in [packages/design/README.md](packages/design/README.md).
+How the parts fit is drawn in [docs/architecture.md](docs/architecture.md), and the files a common
+change touches (a word, a page, a route, a check, a message) are listed, in order, in
+[docs/changing.md](docs/changing.md).
 
 ## 3. Test it
 

@@ -294,7 +294,12 @@ there is no import, a test holds the pair together:
 | Webhook headers and the pages that describe them         | same                                      |
 | The checks and the record in `expectations.md`           | same                                      |
 | The skills and the tables that list them                 | same                                      |
+| The skills' step that finds the libraries' folder        | same                                      |
+| The jobs core runs, their lateness limits, the timetable | same                                      |
+| The assistant tools and the list in `README.md`          | same                                      |
 | Every runbook an alert names exists                      | `scripts/check-logs.mjs`                  |
+
+Which files a common change touches, in order, is in [changing.md](changing.md).
 
 These three have neither. Each end carries a comment naming the other: change both together.
 

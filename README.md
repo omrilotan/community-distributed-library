@@ -136,7 +136,7 @@ finish, how a member is told, alerts, sign-in): **[docs/architecture.md](docs/ar
 | `packages/languages` | Every word a page or an email says, one folder per language; English is the fallback |
 | `packages/design`    | Design tokens, logo, principles, frontend conventions                                |
 | `scripts/`           | The list of libraries, provision, deploy, checks, local dev, pulling a database down |
-| `docs/`              | Self-hosting, expectations, runbooks, observability                                  |
+| `docs/`              | Self-hosting, architecture, how to change things, expectations, runbooks             |
 | `.claude/skills/`    | The operator skills, shipped as the `community-library` plugin (`.claude/`)          |
 
 Naming: shared things say `cdl` (`@cdl/*`, `cdl-metadata`, `cdl-reports`, `cdl-landing`); a
