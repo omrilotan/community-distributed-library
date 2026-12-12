@@ -222,24 +222,28 @@ With the plugin, ask Claude to update your libraries. It backs every library up,
 database changes on a copy of each library's data first, and releases to one library before the
 rest.
 
-By hand, to bring your libraries up to the latest code:
+By hand, the same order:
 
 ```sh
-git pull                          # or, in a downloaded copy: node scripts/update-code.mjs
-npm i
+git pull && npm i                 # a downloaded copy: node scripts/update-code.mjs && npm i
 set -a; . ./.env; set +a
-npm run deploy -- shared
-npm run deploy -- all
+npm run check:setup
+npm run rehearse                  # tries waiting database changes on a copy of each library's data
+npm run deploy -- shared          # the shared Workers first
+npm run deploy -- <slug>          # one library: then npm run probe, and sign in to it
+npm run deploy -- all             # the rest
 npm run ops && npm run observe
+npm run probe
 ```
 
-`git pull` and `scripts/update-code.mjs` leave `libraries.json`, `.keys/` and `.env` as they are.
-Before deploying, `npm run rehearse` (with the token loaded) applies waiting database changes to a
-copy of each library's data on your computer and says whether every table kept its rows.
-Database changes are applied before the new code goes live. The shared Workers go first, since
-every library's core binds to the shared book lookup; then the libraries, in the order the manifest
-lists them. If one fails, the others still go; read the error, fix it, and deploy that one
-again with `npm run deploy -- <slug>`.
+- `git pull` and `scripts/update-code.mjs` leave `libraries.json`, `.keys/` and `.env` as they are.
+- Note the time before you deploy: each database can be taken back to any minute of the last 30
+  days ([runbooks/restore.md](runbooks/restore.md)).
+- `npm run rehearse` only reads production. Do not deploy if it marks a table `DIFF`.
+- If one library fails, the others still go; read the error, fix it, and deploy that one again
+  with `npm run deploy -- <slug>`.
+
+What a deploy does, and in what order, is under [Deploys in detail](#deploys-in-detail).
 
 ### Moving an older library's email to Cloudflare
 
@@ -282,9 +286,9 @@ npm run deploy -- our-street       # every service, one library
 
 Deploy `shared` first: every library's core binds to the shared book lookup. The script checks the
 manifest first. Then, for each library in turn, it takes the Workers in binding order, notify,
-convo, core, mcp and web, and for each one applies its remote database migrations and deploys it. A
-failure stops that library before any later Worker of it deploys; the other libraries still go, and
-the run ends in failure.
+convo, core, mcp and web, and for each one applies its database changes and then deploys it, so no
+Worker runs ahead of its database. A failure stops that library before any later Worker of it
+deploys; the other libraries still go, and the run ends in failure.
 
 `npm run check:libraries` refuses a manifest that gives two libraries one Worker, route, database,
 bucket, KV namespace or push key, and any library config still carrying a local development value.
