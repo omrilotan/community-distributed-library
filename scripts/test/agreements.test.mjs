@@ -181,6 +181,14 @@ describe("the scheduled jobs", () => {
 
 	test("are found in core", () => assert.ok(jobs.length >= 9));
 
+	// A job that runs but has no place in SCHEDULE is never reported late.
+	test("are the jobs core runs, each with how long it may go unrun", () => {
+		const run = [
+			...read("services/core/src/index.ts").matchAll(/\bjob\(\s*"([a-z-]+)"/g),
+		].map((match) => match[1]);
+		assert.deepEqual([...new Set(run)].sort(), [...jobs].sort());
+	});
+
 	test("are each in the timetable of docs/architecture.md", () => {
 		const page = read("docs/architecture.md");
 		const table = page.slice(
