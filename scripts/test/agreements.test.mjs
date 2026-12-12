@@ -108,4 +108,29 @@ describe("the operator skills", () => {
 				[],
 			);
 		});
+
+	// AGENTS.md: a skill gives the person the line that gets the code, and
+	// never gets it itself. open-a-library holds that line; the others send
+	// the reader there, in the same words.
+	test("find the libraries' folder the same way, and never fetch code", () => {
+		const step = (skill) => {
+			const words = read(".claude", "skills", skill, "SKILL.md").replace(
+				/\s+/g,
+				" ",
+			);
+			const from = words.indexOf("If this folder has `scripts/libraries.mjs`");
+			const to = words.indexOf("`.keys/` and `.env`.", from);
+			return from < 0 || to < 0 ? "" : words.slice(from, to);
+		};
+		const others = folders(".claude", "skills").filter(
+			(skill) => skill !== "open-a-library",
+		);
+		const first = step(others[0]);
+		assert.match(first, /community-distributed-library-main/);
+		assert.match(first, /ask them to download the code/);
+		assert.deepEqual(
+			others.filter((skill) => step(skill) !== first),
+			[],
+		);
+	});
 });

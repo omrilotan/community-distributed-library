@@ -21,7 +21,8 @@ technical work yourself.
 ## 0. Find the libraries' folder
 
 - If this folder has `scripts/libraries.mjs`, work here.
-- Else, if a folder `community-distributed-library` here has it, work there (`cd` into it first).
+- Else, if a folder `community-distributed-library` or `community-distributed-library-main` here
+  has it, work there (`cd` into it first).
 - Else ask where they keep it. With no copy at all, ask them to download the code as the
   `open-a-library` skill says (its step 0), then to put back their saved `libraries.json`,
   `.keys/` and `.env`.

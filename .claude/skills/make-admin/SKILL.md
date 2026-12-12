@@ -10,11 +10,11 @@ that is not possible, for example when no admin can sign in.
 
 0. Find the libraries' folder:
    - If this folder has `scripts/libraries.mjs`, work here.
-   - Else, if a folder `community-distributed-library` here has it, work there (`cd` into it
-     first).
-   - Else ask where they keep it. With no copy at all, fetch the code as the `open-a-library` skill
-     does (its step 0), then ask them to put back their saved `libraries.json`, `.keys/` and
-     `.env`.
+   - Else, if a folder `community-distributed-library` or `community-distributed-library-main`
+     here has it, work there (`cd` into it first).
+   - Else ask where they keep it. With no copy at all, ask them to download the code as the
+     `open-a-library` skill says (its step 0), then to put back their saved `libraries.json`,
+     `.keys/` and `.env`.
 1. Ask for the email address, the role (`admin`, `moderator` or `member`), and which library, by its
    slug from `libraries.json`. With one library, use it.
 2. Confirm in one line ("Make sam@example.org an admin of our-street?") and wait for a yes. This
