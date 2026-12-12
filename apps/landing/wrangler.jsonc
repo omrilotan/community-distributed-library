@@ -23,6 +23,7 @@
       "/open-a-library",
       "/developers",
       "/guide",
+      "/tour",
       "/video/*",
     ],
     "not_found_handling": "404-page",

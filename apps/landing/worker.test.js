@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import worker from "./worker.js";
 
@@ -98,6 +99,14 @@ function pages(status = 200) {
 	};
 }
 
+const TWINS = [
+	["/", "/index.md"],
+	["/assistants", "/assistants.md"],
+	["/open-a-library", "/open-a-library.md"],
+	["/developers", "/developers.md"],
+	["/guide", "/guide.md"],
+	["/tour", "/tour.md"],
+];
 const BROWSER =
 	"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,*/*;q=0.8";
 const visit = (path, accept, ASSETS = pages()) =>
@@ -112,14 +121,29 @@ const visit = (path, accept, ASSETS = pages()) =>
 		.then((response) => ({ response, ASSETS }));
 
 describe("a page that has a Markdown twin", () => {
-	for (const [path, twin] of [
-		["/", "/index.md"],
-		["/assistants", "/assistants.md"],
-		["/open-a-library", "/open-a-library.md"],
-		["/developers", "/developers.md"],
-		["/guide", "/guide.md"],
-		["/tour", "/tour.md"],
-	]) {
+	// The Worker only sees an address the configuration sends to it first;
+	// any other goes straight to the assets, as HTML, whatever was asked for.
+	it("is sent to the Worker first, and served with its charset", () => {
+		const { assets } = JSON.parse(
+			readFileSync(new URL("wrangler.jsonc", import.meta.url), "utf8")
+				.replace(/^\s*\/\/.*$/gm, "")
+				.replace(/,(\s*[\]}])/g, "$1"),
+		);
+		const headers = readFileSync(
+			new URL("site/_headers", import.meta.url),
+			"utf8",
+		);
+		for (const [path] of TWINS) {
+			assert.ok(assets.run_worker_first.includes(path), `${path}: Worker`);
+			assert.match(
+				headers,
+				new RegExp(`^${path}\\n  Content-Type: text/html; charset=utf-8$`, "m"),
+				`${path}: charset`,
+			);
+		}
+	});
+
+	for (const [path, twin] of TWINS) {
 		it(`${path}: an agent that prefers Markdown gets the twin`, async () => {
 			const { response, ASSETS } = await visit(path, "text/markdown");
 			assert.equal(response.status, 200);
