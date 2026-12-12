@@ -93,7 +93,10 @@ export function runbookFor(text: string): string {
 	return `docs/runbooks/${page ?? "new-failure"}.md`;
 }
 
-/** The fix prompt of docs/runbooks/README.md, filled from the evidence. */
+/**
+ * The fix prompt of docs/runbooks/README.md, filled from the evidence. A test
+ * keeps the steps here and there the same (scripts/test/agreements.test.mjs).
+ */
 export function fixPrompt(fields: {
 	alert: string;
 	slug: string;

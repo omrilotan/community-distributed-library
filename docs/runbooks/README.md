@@ -69,7 +69,8 @@ The ops MCP answers the same questions in words (`fleet_status`, `library_health
 ## The fix prompt
 
 Paste this into Claude Code in this repository, with the evidence filled in. The runbook for the
-alert adds its own notes after step 1.
+alert adds its own notes after step 1. The ops MCP's `explain_alert` gives the same prompt already
+filled in (`fixPrompt` in `services/ops/src/tools.ts`; a test keeps the steps the same).
 
 ```text
 Alert {{alert}} fired for library {{slug}} at {{time}}.

@@ -201,3 +201,27 @@ describe("the scheduled jobs", () => {
 		);
 	});
 });
+
+// The prompt a person pastes (docs/runbooks/README.md) and the one the ops
+// MCP fills in (explain_alert) give the same steps.
+describe("the fix prompt", () => {
+	const steps = (text) => {
+		const lines = text.split("\n");
+		const from = lines.findIndex((line) => line.includes("1. Reproduce"));
+		const to = lines.findIndex((line) => line.includes("Do not guess a fix."));
+		return lines.slice(from, to + 1);
+	};
+
+	test("has the same steps in the runbooks and in the ops Worker", () => {
+		const written = steps(read("docs/runbooks/README.md"));
+		const coded = steps(read("services/ops/src/tools.ts")).map((line) =>
+			line
+				.trim()
+				.replace(/^["`]|["`],$/g, "")
+				.replace(/\\`/g, "`")
+				.replace("${fields.slug}", "{{slug}}"),
+		);
+		assert.ok(written.length >= 8);
+		assert.deepEqual(coded, written);
+	});
+});
