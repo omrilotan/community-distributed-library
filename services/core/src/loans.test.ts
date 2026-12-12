@@ -889,6 +889,79 @@ describe("relays and waitlist", () => {
 	});
 });
 
+/**
+ * A thread is deleted 90 days after its loan closes, counted from the moment
+ * core tells convo, and subscribers hear `loan.closed`. Both must follow
+ * every way a loan can end, not only the common ones.
+ */
+describe("every way a loan ends", () => {
+	const told = async (id: string) => ({
+		thread: (await closedAt(id)) !== null,
+		event: (await as(DANA).get("/v1/events")).body.events.some(
+			(event: any) => event.kind === "loan.closed" && event.data.loanId === id,
+		),
+	});
+	const both = { thread: true, event: true };
+
+	it("taken back by the borrower", async () => {
+		const { id } = (await as(SAM).post("/v1/loans", { copyId: COPY_B })).body;
+		await as(DANA).post(`/v1/loans/${id}/accept`);
+		expect((await as(SAM).post(`/v1/loans/${id}/cancel`)).status).toBe(204);
+		expect(await told(id)).toEqual(both);
+	});
+
+	it("marked returned by hand", async () => {
+		const id = await activeLoan(SAM, DANA, COPY_B);
+		expect((await as(DANA).post(`/v1/loans/${id}/returned`)).status).toBe(204);
+		expect(await told(id)).toEqual(both);
+	});
+
+	it("reported lost", async () => {
+		const id = await activeLoan(SAM, DANA, COPY_B);
+		const filed = await as(DANA).post(`/v1/loans/${id}/report`, {
+			kind: "loss",
+			body: "gone",
+		});
+		expect(filed.status).toBe(201);
+		expect(await told(id)).toEqual(both);
+	});
+
+	it("closed by a moderator", async () => {
+		const id = await activeLoan(SAM, DANA, COPY_B);
+		// Only a loan with a suspended member is the moderators' to close.
+		await env.DB.prepare(
+			"UPDATE memberships SET status = 'suspended' WHERE member_id = ?",
+		)
+			.bind(SAM)
+			.run();
+		const closing = await as(DANA).post(`/v1/admin/loans/${id}/close`, {
+			outcome: "returned",
+		});
+		await env.DB.prepare(
+			"UPDATE memberships SET status = 'active' WHERE member_id = ?",
+		)
+			.bind(SAM)
+			.run();
+		expect(closing.status).toBe(204);
+		expect(await told(id)).toEqual(both);
+	});
+
+	it("handed back with the code", async () => {
+		const id = await activeLoan(SAM, DANA, COPY_B);
+		await as(SAM).post(`/v1/loans/${id}/handoff/propose`, {
+			day: "2099-01-01",
+			period: "evening",
+		});
+		await as(DANA).post(`/v1/loans/${id}/handoff/confirm`);
+		const { code } = (await as(DANA).get(`/v1/loans/${id}/handoff`)).body
+			.handoff;
+		expect(
+			(await as(SAM).post(`/v1/loans/${id}/handoff/complete`, { code })).status,
+		).toBe(204);
+		expect(await told(id)).toEqual(both);
+	});
+});
+
 describe("reports", () => {
 	it("sits in the reporter's timeline, never the other side's, and is not a nudge", async () => {
 		const id = await activeLoan(SAM, DANA, COPY_A);
