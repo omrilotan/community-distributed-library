@@ -12,7 +12,7 @@ sections below; the first look, the safe step and the fix prompt notes here are 
 ## First look
 
 ```sh
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT c.id, c.state, (SELECT GROUP_CONCAT(l.status) FROM loans l WHERE l.copy_id = c.id) FROM copies c WHERE c.state = 'on_loan' AND c.quantity = 1 AND NOT EXISTS (SELECT 1 FROM loans l WHERE l.copy_id = c.id AND l.status = 'active')"
 ```
 
@@ -33,7 +33,7 @@ default, then English. Members are offered fewer languages than the admin chose.
 the library stored:
 
 ```sh
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT languages_offered, language_default FROM communities"
 ```
 
@@ -60,7 +60,7 @@ the old columns. But a rename may not have reached every reader.
 wrote, so do not paste the rows anywhere.
 
 ```sh
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT kind, id, why FROM (SELECT 'tag' AS kind, slug AS id, CASE WHEN labels IS NULL THEN 'none' WHEN NOT json_valid(labels) THEN 'not json' WHEN json_type(labels) != 'object' THEN 'not an object' WHEN NOT EXISTS (SELECT 1 FROM json_each(labels) WHERE type = 'text' AND value != '') THEN 'empty' WHEN json_extract(labels, '$.en') IS NOT NULL AND json_extract(labels, '$.en') != label_en THEN 'en out of step' WHEN json_extract(labels, '$.he') IS NOT NULL AND json_extract(labels, '$.he') != label_he THEN 'he out of step' END AS why FROM tags UNION ALL SELECT 'group', id, CASE WHEN labels IS NULL THEN 'none' WHEN NOT json_valid(labels) THEN 'not json' WHEN json_type(labels) != 'object' THEN 'not an object' WHEN NOT EXISTS (SELECT 1 FROM json_each(labels) WHERE type = 'text' AND value != '') THEN 'empty' WHEN json_extract(labels, '$.en') IS NOT NULL AND json_extract(labels, '$.en') != label_en THEN 'en out of step' WHEN json_extract(labels, '$.he') IS NOT NULL AND json_extract(labels, '$.he') != label_he THEN 'he out of step' END FROM tag_namespaces) WHERE why IS NOT NULL"
 ```
 

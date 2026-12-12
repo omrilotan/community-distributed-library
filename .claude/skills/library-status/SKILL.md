@@ -58,7 +58,7 @@ are working; nothing failing, backups ran last night"). For anything wrong:
 
 - **Not working, or a failing part:** say so first.
 - **A failing check:** its name and what it means for members, from the `means` column in
-  `docs/expectations.md` (the same text as in `services/core/src/checks.ts`), and since when.
+  `docs/expectations.md` (`services/core/src/checks.ts` says the same at more length), and since when.
 - **A late job:** which one and what it does (backup, reminders, emails...).
 - **Alerts this week:** how many and what about.
 - **Last backup:** when.

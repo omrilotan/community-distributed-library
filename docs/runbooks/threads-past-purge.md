@@ -9,7 +9,7 @@ privacy incident.
 ## First look
 
 ```sh
-npx wrangler d1 execute <slug>-convo --remote -c "$(node scripts/config.mjs <slug> convo)" \
+npx --no-install wrangler d1 execute <slug>-convo --remote -c "$(node scripts/config.mjs <slug> convo)" \
   --command "SELECT COUNT(*), MIN(closed_at) FROM threads WHERE closed_at < unixepoch() - 91 * 86400"
 ```
 

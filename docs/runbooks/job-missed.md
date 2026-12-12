@@ -21,7 +21,7 @@
 ## First look
 
 ```sh
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT * FROM job_runs WHERE job = '<job>' ORDER BY started_at DESC LIMIT 5"
 ```
 

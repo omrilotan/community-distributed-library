@@ -13,7 +13,7 @@ last hour (`tallies`, `sign_in_mail_failed`).
 
 ## Safe now
 
-- Turn sending back on: `npx wrangler email sending enable <domain>`.
+- Turn sending back on: `npx --no-install wrangler email sending enable <domain>`.
 - Members can sign in on a device that is already signed in, and send themselves a link from
   **Profile → Sign in on another device**.
 

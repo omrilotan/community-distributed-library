@@ -8,7 +8,7 @@ past their time, on two checks in a row.
 ## First look
 
 ```sh
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT COUNT(*), MIN(send_at) FROM held_notices WHERE send_at < unixepoch() - 600"
 ```
 

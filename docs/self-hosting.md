@@ -248,7 +248,7 @@ Libraries opened before email moved to Cloudflare sent it through Resend. To mov
 deploy:
 
 ```sh
-npx wrangler email sending enable example.org
+npx --no-install wrangler email sending enable example.org
 npm run check:setup
 npm run deploy -- all notify
 ```
@@ -290,18 +290,18 @@ the run ends in failure.
 bucket, KV namespace or push key, and any library config still carrying a local development value.
 
 To run wrangler by hand against a library, write its config first:
-`npx wrangler d1 execute our-street-core --remote -c "$(node scripts/config.mjs our-street core)" --command "SELECT 1"`.
+`npx --no-install wrangler d1 execute our-street-core --remote -c "$(node scripts/config.mjs our-street core)" --command "SELECT 1"`.
 
 ### Secrets and sending
 
 `npm run provision` sets these for a new library. To set one by hand:
 
-| Where                     | What                                                                                               | How                                                                                                         |
-| ------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `<slug>-notify`           | `VAPID_PRIVATE_JWK`, the library's private push key                                                | `npx wrangler secret put VAPID_PRIVATE_JWK -c "$(node scripts/config.mjs <slug> notify)"`                   |
-| `<slug>-core` (optional)  | `INVITE_KEY`, any long random text: lets whoever made an invite link see it again while it is open | `openssl rand -base64 32 \| npx wrangler secret put INVITE_KEY -c "$(node scripts/config.mjs <slug> core)"` |
-| the sender's domain       | Cloudflare Email Sending turned on; the `EMAIL` binding sends through it                           | `npx wrangler email sending enable <domain>`                                                                |
-| `cdl-metadata` (optional) | `GOOGLE_BOOKS_KEY`, for more covers                                                                | `npx wrangler secret put GOOGLE_BOOKS_KEY -c "$(node scripts/config.mjs shared metadata)"`                  |
+| Where                     | What                                                                                               | How                                                                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `<slug>-notify`           | `VAPID_PRIVATE_JWK`, the library's private push key                                                | `npx --no-install wrangler secret put VAPID_PRIVATE_JWK -c "$(node scripts/config.mjs <slug> notify)"`                   |
+| `<slug>-core` (optional)  | `INVITE_KEY`, any long random text: lets whoever made an invite link see it again while it is open | `openssl rand -base64 32 \| npx --no-install wrangler secret put INVITE_KEY -c "$(node scripts/config.mjs <slug> core)"` |
+| the sender's domain       | Cloudflare Email Sending turned on; the `EMAIL` binding sends through it                           | `npx --no-install wrangler email sending enable <domain>`                                                                |
+| `cdl-metadata` (optional) | `GOOGLE_BOOKS_KEY`, for more covers                                                                | `npx --no-install wrangler secret put GOOGLE_BOOKS_KEY -c "$(node scripts/config.mjs shared metadata)"`                  |
 
 Only a hash of an invite link's token lets people in. With `INVITE_KEY` set, core also keeps a copy
 sealed under that key (AES-GCM), so the member or moderator who made a link can show it again, copy
@@ -319,7 +319,7 @@ browser subscribes again.
 - **Book covers from Google Books.** Lookups use Open Library, then Google Books. With a
   [Google Books API key](https://developers.google.com/books/docs/v1/using#APIKey) there are more
   covers:
-  `npx wrangler secret put GOOGLE_BOOKS_KEY -c "$(node scripts/config.mjs shared metadata)"`.
+  `npx --no-install wrangler secret put GOOGLE_BOOKS_KEY -c "$(node scripts/config.mjs shared metadata)"`.
 - **Replies to the library's emails.** Mail is sent from `<slug>@<your domain>`. To receive replies
   and contact-form copies, add a rule for that address in Cloudflare **Email Routing**.
 - **Error reports.** Add `"reports": { "host": "reports.example.org", "zone": "example.org" }` under

@@ -41,7 +41,7 @@ alone, core may lack loans that newer messages refer to. To restore both, use th
    ```sh
    set -a; . ./.env; set +a
    mkdir -p ~/cdl-backups && chmod 700 ~/cdl-backups
-   npx wrangler d1 export <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+   npx --no-install wrangler d1 export <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
      --output ~/cdl-backups/<slug>-core-before-restore-$(date -u +%Y%m%dT%H%M%SZ).sql
    ```
 
@@ -54,13 +54,13 @@ alone, core may lack loans that newer messages refer to. To restore both, use th
 ```sh
 set -a; . ./.env; set +a
 CONFIG="$(node scripts/config.mjs <slug> core)"
-npx wrangler d1 time-travel info <slug>-core --timestamp=<RFC 3339 time, e.g. 2026-12-09T14:30:00Z> -c "$CONFIG"
+npx --no-install wrangler d1 time-travel info <slug>-core --timestamp=<RFC 3339 time, e.g. 2026-12-09T14:30:00Z> -c "$CONFIG"
 ```
 
 It answers with a bookmark for that moment. Check the moment once more with the person, then:
 
 ```sh
-npx wrangler d1 time-travel restore <slug>-core --bookmark=<bookmark> -c "$CONFIG"
+npx --no-install wrangler d1 time-travel restore <slug>-core --bookmark=<bookmark> -c "$CONFIG"
 ```
 
 It prints the bookmark of the database just before the restore. Write it down (the incident
@@ -75,7 +75,7 @@ Only when Time Travel cannot help.
    ```sh
    set -a; . ./.env; set +a
    CONFIG="$(node scripts/config.mjs <slug> core)"
-   npx wrangler r2 object get <slug>-backups/d1/<date>.sql --remote -c "$CONFIG" \
+   npx --no-install wrangler r2 object get <slug>-backups/d1/<date>.sql --remote -c "$CONFIG" \
      --file ~/cdl-backups/<slug>-snapshot-<date>.sql
    ```
 
@@ -84,7 +84,7 @@ Only when Time Travel cannot help.
 2. Make a new, empty database for it, and note its id:
 
    ```sh
-   npx wrangler d1 create <slug>-core-<yyyymmdd> -c "$CONFIG"
+   npx --no-install wrangler d1 create <slug>-core-<yyyymmdd> -c "$CONFIG"
    ```
 
 3. In `libraries.json`, write down the library's current `databases.core` id in the incident record,
@@ -95,8 +95,8 @@ Only when Time Travel cannot help.
 
    ```sh
    CONFIG="$(node scripts/config.mjs <slug> core)"
-   npx wrangler d1 migrations apply <slug>-core --remote -c "$CONFIG"
-   npx wrangler d1 execute <slug>-core --remote -c "$CONFIG" --file ~/cdl-backups/<slug>-snapshot-<date>.sql
+   npx --no-install wrangler d1 migrations apply <slug>-core --remote -c "$CONFIG"
+   npx --no-install wrangler d1 execute <slug>-core --remote -c "$CONFIG" --file ~/cdl-backups/<slug>-snapshot-<date>.sql
    ```
 
 5. Point the library at it: `node scripts/deploy.mjs <slug> core`. Until this deploy the library
@@ -109,7 +109,7 @@ The old database stays in Cloudflare untouched. Delete it only weeks later, and 
 - `npm run probe`: the library answers, its parts work, no job is late.
 - With the ops MCP, `run_check` (with a yes) then `library_health`: no check failing.
 - Count the restored tables (counts only) and compare with what the person expects:
-  `npx wrangler d1 execute <slug>-core --remote -c "$CONFIG" --command "SELECT COUNT(*) FROM members"`.
+  `npx --no-install wrangler d1 execute <slug>-core --remote -c "$CONFIG" --command "SELECT COUNT(*) FROM members"`.
 - Ask the person to open the library and see that what was lost is back.
 - Write the incident record in `docs/incidents/`: what was lost, the moment, the bookmark or the old
   database id, what was checked. Tell the library's admins what changed for members, if anything

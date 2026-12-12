@@ -9,7 +9,7 @@ answers, reminders.
 ## First look
 
 ```sh
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT COUNT(*), MIN(send_after), MAX(attempts) FROM pending_emails WHERE send_after < unixepoch() - 900"
 ```
 

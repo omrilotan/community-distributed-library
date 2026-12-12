@@ -57,7 +57,7 @@ the latest values; the owner can read them, counts only, with:
 ```sh
 set -a; . ./.env; set +a
 for slug in $(node -e 'import("./scripts/libraries.mjs").then(({ manifest }) => console.log(manifest().libraries.map((lib) => lib.slug).join(" ")))'); do
-  npx wrangler d1 execute "$slug-core" --remote -c "$(node scripts/config.mjs "$slug" core)" \
+  npx --no-install wrangler d1 execute "$slug-core" --remote -c "$(node scripts/config.mjs "$slug" core)" \
     --command "SELECT name, value, failing_since FROM check_results ORDER BY name"
 done
 ```

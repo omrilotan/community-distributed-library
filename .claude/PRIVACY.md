@@ -12,8 +12,10 @@ nothing: no account, no usage numbers, no error reports.
 - **Your Cloudflare key:** you paste it into a file (`.env`) on your computer. The skills never ask
   for it in the chat and never print it. It goes only to Cloudflare, in the commands that need it.
 - **Your library's data:** members' details stay in the library's database, on your Cloudflare
-  account. The skills ask for counts, never rows. A copy of a database made to restore one is never
-  opened or printed, and is removed when the work is done.
+  account. The skills ask for counts, never rows. Before a restore, a copy of the database is
+  saved on your computer (`~/cdl-backups`, readable by you alone): the skills never open or print
+  it, and it stays until you delete it. A copy made to rehearse an update is removed when the
+  rehearsal ends.
 
 ## Where data goes
 
@@ -22,6 +24,11 @@ nothing: no account, no usage numbers, no error reports.
 | Cloudflare, your own account                            | The library's code, its settings and its data         |
 | OpenStreetMap Nominatim (`nominatim.openstreetmap.org`) | The neighbourhood's name, once, to find it on the map |
 | GitHub and the npm registry                             | Nothing of yours: you download the code and its parts |
+| GitHub, your own copy of the project                    | Your libraries' addresses, only if `gh` is signed in  |
+
+With GitHub's `gh` tool signed in on your computer, your libraries' addresses are saved in your own
+copy of the project on GitHub, which then visits each one every 15 minutes to see that it answers.
+Without `gh`, nothing goes there.
 
 ## How long it is kept
 

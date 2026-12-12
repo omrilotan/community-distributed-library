@@ -54,9 +54,9 @@ Most first looks are a query against one library's database. With the token load
 (`set -a; . ./.env; set +a`):
 
 ```sh
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT name, value, previous_value, failing_since FROM check_results WHERE value > 0"
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT job, last_ok_at, last_failed_at, runs, failures FROM job_status"
 curl -s https://<host>/api/v1/health
 npm run probe

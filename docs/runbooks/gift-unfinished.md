@@ -17,9 +17,9 @@ item may be asked for by others meanwhile.
 Counts only, read-only:
 
 ```sh
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT COUNT(*) AS stuck, MIN(started_at) AS oldest FROM loans WHERE status = 'active' AND give = 1"
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT l.id, l.copy_id, l.started_at, (SELECT COUNT(*) FROM copies n WHERE n.given_from_loan = l.id) AS new_copies FROM loans l WHERE l.status = 'active' AND l.give = 1 AND l.started_at < unixepoch() - 172800 LIMIT 20"
 ```
 
@@ -48,7 +48,7 @@ promised it would go back.
 ### First look
 
 ```sh
-npx wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
+npx --no-install wrangler d1 execute <slug>-core --remote -c "$(node scripts/config.mjs <slug> core)" \
   --command "SELECT COUNT(*) AS late, MIN(paused_until) AS oldest FROM copies WHERE paused_until IS NOT NULL AND paused_until < unixepoch() - 172800 AND state != 'retired'"
 ```
 

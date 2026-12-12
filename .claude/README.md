@@ -51,7 +51,9 @@ Commands from your copy of the library's code, on your computer:
 - its own scripts: `npm run check:setup`, `provision`, `deploy`, `probe`, `rehearse` and the like;
 - Cloudflare's `wrangler`, as that code has it installed (`npx --no-install wrangler`);
 - `git status`, `node --version`, and `curl` to see that your library answers and to find your
-  neighbourhood on the map.
+  neighbourhood on the map;
+- GitHub's `gh`, only if you have it signed in: it saves your libraries' addresses in your own
+  copy of the project on GitHub, which then visits them every 15 minutes to see that they answer.
 
 You run two kinds of line yourself, when Claude gives them to you: the ones that bring code onto
 your computer (`git clone`, `git pull`, `npm i`), and the one that connects Claude Code to your own
@@ -68,7 +70,8 @@ libraries' status tools (`claude mcp add`, for an address on your own domain).
 
 Nothing goes to the plugin's author, who runs no service that the plugin talks to. The skills take
 the email addresses you give them and write them to your own library. Commands reach Cloudflare
-(your own account) and, once, OpenStreetMap's place search with your neighbourhood's name.
+(your own account), once OpenStreetMap's place search with your neighbourhood's name, and, if you
+have GitHub's `gh` signed in, your own copy of the project there with your libraries' addresses.
 
 The whole of it: [PRIVACY.md](https://github.com/omrilotan/community-distributed-library/blob/main/.claude/PRIVACY.md).
 

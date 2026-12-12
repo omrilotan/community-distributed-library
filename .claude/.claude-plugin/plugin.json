@@ -1,7 +1,7 @@
 {
   "name": "community-library",
   "displayName": "Community Library",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Open, update, check, repair and restore your own Community Distributed Libraries, one plain step at a time.",
   "author": {
     "name": "omrilotan",
