@@ -8,16 +8,16 @@ Workers and request ids.
 Adopted 2026-11-24 (skill: production-expectations). The project already had the parts this asks
 for in its own shape, so nothing was rebuilt:
 
-| The skill asks for    | Here                                                                                                                          |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| An expectation        | A check in `services/core/src/checks.ts`: one count that should be 0, with `means`                                            |
-| A runner              | `runChecks`, every 15 minutes from core's every-minute cron, per library                                                      |
-| A run log             | `check_results` (value, previous value, `failing_since`) and `check` points in `cdl_events`                                   |
-| An alert route        | `check.failed <name>` at error → Workers Issues → ops relay → email (see AGENTS.md)                                           |
-| Missed runs           | `job_status` / `job_runs` and `job.missed <job>`; `scripts/probe.mjs` from outside                                            |
-| A new unhandled error | Workers Issues, first occurrence → ops relay → email                                                                          |
-| Bounds                | `docs/runbooks/README.md` (Bounds), and each runbook's "Safe now"                                                             |
-| Release ids           | The Worker version id (`$metadata.scriptVersion`, `version` in every log event); times from **Workers & Pages → Deployments** |
+| The skill asks for    | Here                                                                                                            |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- |
+| An expectation        | A check in `services/core/src/checks.ts`: one count that should be 0, with `means`                              |
+| A runner              | `runChecks`, every 15 minutes from core's every-minute cron, per library                                        |
+| A run log             | `check_results` (value, previous value, `failing_since`) and `check` points in `cdl_events`                     |
+| An alert route        | `check.failed <name>` at error → Workers Issues → ops relay → email (see AGENTS.md)                             |
+| Missed runs           | `job_status` / `job_runs` and `job.missed <job>`; `scripts/probe.mjs` from outside                              |
+| A new unhandled error | Workers Issues, first occurrence → ops relay → email                                                            |
+| Bounds                | `docs/runbooks/README.md` (Bounds), and each runbook's "Safe now"                                               |
+| Release ids           | The Worker version id (`$metadata.scriptVersion` in Workers Logs); times from **Workers & Pages → Deployments** |
 
 ## Expectations in force
 

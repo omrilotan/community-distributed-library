@@ -78,39 +78,28 @@ Use `our-street` and `example.org` in examples. Evidence goes in the incident re
 ## Expectations
 
 Every change to what a library does for someone ships with an expectation (skill:
-production-expectations). [docs/expectations.md](docs/expectations.md) is the record.
+production-expectations): a check in `services/core/src/checks.ts`, one count that should be 0,
+with its runbook listed in `packages/contracts/src/checks.ts`.
+[docs/expectations.md](docs/expectations.md) is the record, and says how the project meets each
+thing the skill asks for.
 
-- They live in: `services/core/src/checks.ts`, one count that should be 0 each.
-- They run: every 15 minutes per library, from core's every-minute cron (`runChecks`).
-- A failure goes to: a critical check logs `check.failed <name>` → Workers Issues → the ops relay
-  → email to the library's admins and the operator. Others go to the weekly digest.
-- Owner: `owner` in the manifest (`libraries.json`, not in git), told of every failure by email.
-- The record: `docs/expectations.md`. Incident records: `docs/incidents/`, not in git.
-- Never in git: library slugs and hosts, Worker names, production ids (Issue, version, trace,
-  ray) and anything about a requester. The repo is public; these go in the incident record.
-- Release ids and times come from: the Worker version id (`version` in every log event) and
-  **Workers & Pages → Deployments**.
-- Switches: none but the release; roll the Worker back.
-- An alert is acknowledged by: its Workers Issue staying open (it emails on the first occurrence
+- **A failure goes to:** email to the library's admins and the operator for a critical check, the
+  weekly digest for the others ([the path](docs/architecture.md#when-something-is-wrong)).
+- **Owner:** `owner` in the manifest. **On call:** nobody.
+- **Switches:** none but the release; roll the Worker back. A release's id and time are the Worker
+  version (`$metadata.scriptVersion` in Workers Logs) and **Workers & Pages → Deployments**.
+- **Acknowledged by:** the alert's Workers Issue staying open (it emails on the first occurrence
   only); resolving it re-arms it.
-- The owner looks first at: their inbox (`owner.email`).
-- On call: nobody. An agent does only what `docs/runbooks/README.md` (Bounds) allows.
-- Never stored or logged: names, emails, meeting places, message text, search terms. Ids and counts
-  only.
-- Not set up yet: first runs recorded by hand; a way to acknowledge in the ops store.
+- **Not set up yet:** first runs are recorded by hand; nothing in the ops store acknowledges.
 
 ## Runbooks and alerts
 
-Reached by an alert, you work within the [Bounds](docs/runbooks/README.md#bounds) and nothing
-wider:
+Reached by an alert, read the [Bounds](docs/runbooks/README.md#bounds) and work within them: what
+you may do alone, what you ask first, when to bring a person in. Two rules hold whatever the
+runbook says:
 
-- **Alone:** the runbook's "Safe now"; roll back the one Worker the evidence names; re-run a job or
-  check; read logs, traces and counts; open a draft PR with a failing test; write the incident
-  record.
-- **Ask first:** any deploy; any change to production data; anything that cannot be undone.
-- **Bring a person in:** still failing after one repair; no evidence explains it.
-- No trace, no fix: without a log line, trace or check value, stop and say so. Never edit the check
-  that alerted you, and never widen the bounds yourself.
+- **No trace, no fix.** Without a log line, a trace or a check value, stop and say so.
+- **Never edit the check that alerted you, and never widen the Bounds yourself.**
 
 ## Deploys
 
@@ -145,14 +134,10 @@ wider:
   `@cdl/languages/codes` only, never the words. A library's admin ticks which built languages it
   offers; what is stored is settled against what is built on every read (`settle`, `speak`), so a
   language that is dropped never fails a page or an email.
-- To add a language, follow [CONTRIBUTING.md](CONTRIBUTING.md#add-a-language) step by step: a
-  folder `packages/languages/src/<code>/` with `meta.ts`, `web.ts` (typed `Loose<Web>`, only what
-  is translated) and `index.ts`; the folder under `partial` in `src/index.ts`; the code at the
-  end of `codes` in `codes.ts`; `npm run languages` for what is left; `npm run typecheck` and
-  `npm t`, and commit the record files the first run writes (with `CI` set, the three `-u`
-  commands write them). Nothing else names a language: if the type check or a test outside the
-  language's own folder fails, that code is wrong, not the language. Say so; do not bend the
-  language to fit it.
+- To add a language, follow [CONTRIBUTING.md](CONTRIBUTING.md#add-a-language) step by step, and
+  commit the record files the first `npm t` writes. Nothing outside the language's own folder,
+  `src/index.ts` and `codes.ts` names a language: if the type check or a test elsewhere fails, that
+  code is wrong, not the language. Say so; do not bend the language to fit it.
 - Never add a `locale === "he"`, or name a language anywhere in `apps/web` (a test checks): a
   language is a folder, not a branch. Its
   name, direction and script come from `languageName`, `direction` and `meta.ts`. Where the app must decide
