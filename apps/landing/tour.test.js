@@ -115,6 +115,27 @@ describe("the tour", () => {
 		assert.match(look, /<a[^>]*href="\/tour"/);
 	});
 
+	it("is offered by the front page's first screen, beside how it works", () => {
+		const front = readFileSync(`${here}dist/index.html`, "utf8");
+		const [hero] =
+			front.match(/<section class="hero">[\s\S]*?<\/section>/) ?? [];
+		const [, actions] = hero.match(/<p class="actions">([\s\S]*?)<\/p>/) ?? [];
+		assert.match(actions, /href="#how"/);
+		assert.match(actions, /<a class="button quiet" href="\/tour"/);
+	});
+
+	it("follows the front page's steps of a loan, with a drawing from the story", () => {
+		const front = readFileSync(`${here}dist/index.html`, "utf8");
+		const [how] =
+			front.match(/<section class="how" id="how">[\s\S]*?<\/section>/) ?? [];
+		const [card] = how.match(/<div class="tour-card">[\s\S]*$/) ?? [];
+		assert.ok(card, "no card after the steps");
+		assert.ok(how.indexOf("</ol>") < how.indexOf('class="tour-card"'));
+		assert.match(card, /src="\/images\/tour-handover-drawn\.jpg"/);
+		assert.match(card, /loading="lazy"/);
+		assert.match(card, /<a class="button[^"]*" href="\/tour"/);
+	});
+
 	it("has a picture to share that exists", () => {
 		const [, image] =
 			html.match(/property="og:image"\s+content="([^"]+)"/) ?? [];
