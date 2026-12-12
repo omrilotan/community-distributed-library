@@ -85,39 +85,39 @@
 		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam says “The Hobbit” arrived damaged.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">“A page is loose.”\n\nThe moderators have the same report. What to do about it is yours to decide.</p>\n</body></html>"
 	},
 	"handoff, agreed, code only": {
-		"subject": "Agreed: “The Hobbit”, 2026-12-14 in the afternoon",
-		"text": "Sam confirmed. “The Hobbit” 2026-12-14 in the afternoon.\n\nHandoff code: 4821 — read it out to the borrower when you meet\n\nhttps://our-street.example.org/loans/1\n\nThe details are on the loan page too.\n",
-		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam confirmed. “The Hobbit” 2026-12-14 in the afternoon.<br><br>Handoff code: 4821 — read it out to the borrower when you meet</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The details are on the loan page too.</p>\n</body></html>"
+		"subject": "Agreed: “The Hobbit”, Monday, December 14 in the afternoon",
+		"text": "Sam confirmed. “The Hobbit” Monday, December 14 in the afternoon.\n\nHandoff code: 4821 — read it out to the borrower when you meet\n\nhttps://our-street.example.org/loans/1\n\nThe details are on the loan page too.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam confirmed. “The Hobbit” Monday, December 14 in the afternoon.<br><br>Handoff code: 4821 — read it out to the borrower when you meet</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The details are on the loan page too.</p>\n</body></html>"
 	},
 	"handoff, agreed, neither": {
-		"subject": "Agreed: “The Hobbit”, 2026-12-14 in the morning",
-		"text": "Sam confirmed. “The Hobbit” 2026-12-14 in the morning.\n\n\n\nhttps://our-street.example.org/loans/1\n\nThe details are on the loan page too.\n",
-		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam confirmed. “The Hobbit” 2026-12-14 in the morning.<br><br></p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The details are on the loan page too.</p>\n</body></html>"
+		"subject": "Agreed: “The Hobbit”, Monday, December 14 in the morning",
+		"text": "Sam confirmed. “The Hobbit” Monday, December 14 in the morning.\n\n\n\nhttps://our-street.example.org/loans/1\n\nThe details are on the loan page too.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam confirmed. “The Hobbit” Monday, December 14 in the morning.<br><br></p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The details are on the loan page too.</p>\n</body></html>"
 	},
 	"handoff, agreed, place and code": {
-		"subject": "Agreed: “The Hobbit”, 2026-12-14 in the evening",
-		"text": "Sam confirmed. “The Hobbit” 2026-12-14 in the evening.\n\nWhere: The bench by the gate\nHandoff code: 4821 — read it out to the borrower when you meet\n\nhttps://our-street.example.org/loans/1\n\nThe details are on the loan page too.\n",
-		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam confirmed. “The Hobbit” 2026-12-14 in the evening.<br><br>Where: The bench by the gate<br>Handoff code: 4821 — read it out to the borrower when you meet</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The details are on the loan page too.</p>\n</body></html>"
+		"subject": "Agreed: “The Hobbit”, Monday, December 14 in the evening",
+		"text": "Sam confirmed. “The Hobbit” Monday, December 14 in the evening.\n\nWhere: The bench by the gate\nHandoff code: 4821 — read it out to the borrower when you meet\n\nhttps://our-street.example.org/loans/1\n\nThe details are on the loan page too.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam confirmed. “The Hobbit” Monday, December 14 in the evening.<br><br>Where: The bench by the gate<br>Handoff code: 4821 — read it out to the borrower when you meet</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The details are on the loan page too.</p>\n</body></html>"
 	},
 	"handoff, agreed, place only": {
-		"subject": "Agreed: “The Hobbit”, 2026-12-14 in the afternoon",
-		"text": "Sam confirmed. “The Hobbit” 2026-12-14 in the afternoon.\n\nWhere: The bench by the gate\n\nhttps://our-street.example.org/loans/1\n\nThe details are on the loan page too.\n",
-		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam confirmed. “The Hobbit” 2026-12-14 in the afternoon.<br><br>Where: The bench by the gate</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The details are on the loan page too.</p>\n</body></html>"
+		"subject": "Agreed: “The Hobbit”, Monday, December 14 in the afternoon",
+		"text": "Sam confirmed. “The Hobbit” Monday, December 14 in the afternoon.\n\nWhere: The bench by the gate\n\nhttps://our-street.example.org/loans/1\n\nThe details are on the loan page too.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam confirmed. “The Hobbit” Monday, December 14 in the afternoon.<br><br>Where: The bench by the gate</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">The details are on the loan page too.</p>\n</body></html>"
 	},
 	"handoff, proposed, afternoon": {
 		"subject": "A time for “The Hobbit”",
-		"text": "Sam proposes handing over “The Hobbit” 2026-12-14 in the afternoon.\n\nhttps://our-street.example.org/loans/1\n\nConfirm on the loan page, or propose another time.\n",
-		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam proposes handing over “The Hobbit” 2026-12-14 in the afternoon.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Confirm on the loan page, or propose another time.</p>\n</body></html>"
+		"text": "Sam proposes handing over “The Hobbit” Monday, December 14 in the afternoon.\n\nhttps://our-street.example.org/loans/1\n\nConfirm on the loan page, or propose another time.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam proposes handing over “The Hobbit” Monday, December 14 in the afternoon.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Confirm on the loan page, or propose another time.</p>\n</body></html>"
 	},
 	"handoff, proposed, evening": {
 		"subject": "A time for “The Hobbit”",
-		"text": "Sam proposes handing over “The Hobbit” 2026-12-14 in the evening.\n\nhttps://our-street.example.org/loans/1\n\nConfirm on the loan page, or propose another time.\n",
-		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam proposes handing over “The Hobbit” 2026-12-14 in the evening.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Confirm on the loan page, or propose another time.</p>\n</body></html>"
+		"text": "Sam proposes handing over “The Hobbit” Monday, December 14 in the evening.\n\nhttps://our-street.example.org/loans/1\n\nConfirm on the loan page, or propose another time.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam proposes handing over “The Hobbit” Monday, December 14 in the evening.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Confirm on the loan page, or propose another time.</p>\n</body></html>"
 	},
 	"handoff, proposed, morning": {
 		"subject": "A time for “The Hobbit”",
-		"text": "Sam proposes handing over “The Hobbit” 2026-12-14 in the morning.\n\nhttps://our-street.example.org/loans/1\n\nConfirm on the loan page, or propose another time.\n",
-		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam proposes handing over “The Hobbit” 2026-12-14 in the morning.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Confirm on the loan page, or propose another time.</p>\n</body></html>"
+		"text": "Sam proposes handing over “The Hobbit” Monday, December 14 in the morning.\n\nhttps://our-street.example.org/loans/1\n\nConfirm on the loan page, or propose another time.\n",
+		"html": "<!doctype html><html lang=\"en\" dir=\"ltr\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam proposes handing over “The Hobbit” Monday, December 14 in the morning.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">Confirm on the loan page, or propose another time.</p>\n</body></html>"
 	},
 	"invitation, books": {
 		"subject": "Dana invited you to the Our Street Library",

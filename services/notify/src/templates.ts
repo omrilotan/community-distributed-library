@@ -20,6 +20,22 @@ export function render(message: Message): Rendered {
 	return { ...rendered, subject: rendered.subject.replace(/\s+/g, " ").trim() };
 }
 
+/**
+ * A day as the words' language writes it ("Monday, December 14"), from the
+ * date a handoff is kept under. A date that is no day is left as it came:
+ * the message matters more than how its day reads.
+ */
+function written(day: string, language: string): string {
+	const date = new Date(`${day}T12:00:00Z`);
+	if (Number.isNaN(date.getTime())) return day;
+	return new Intl.DateTimeFormat(language, {
+		weekday: "long",
+		day: "numeric",
+		month: "long",
+		timeZone: "UTC",
+	}).format(date);
+}
+
 const things = (message: { libraryType?: LibraryType | undefined }) =>
 	message.libraryType === "things";
 
@@ -83,7 +99,11 @@ function compose(message: Message): Rendered {
 		}
 		case "handoff": {
 			const { code, say } = languages.email(locale, message.kind);
-			return wrap(code, say(message), message.url);
+			return wrap(
+				code,
+				say({ ...message, day: written(message.day, code) }),
+				message.url,
+			);
 		}
 		case "waitlist_offer": {
 			const { code, say } = languages.email(locale, message.kind);

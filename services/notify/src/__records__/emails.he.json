@@ -85,39 +85,39 @@
 		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מדווח/ת שהספר «The Hobbit» הגיע פגום.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">“A page is loose.”\n\nהמודרטורים קיבלו את אותו הדיווח. ההחלטה מה לעשות היא שלכם.</p>\n</body></html>"
 	},
 	"handoff, agreed, code only": {
-		"subject": "נקבע: «The Hobbit», 2026-12-14 אחר הצהריים",
-		"text": "Sam אישר/ה. «The Hobbit» ב־2026-12-14 אחר הצהריים.\n\nקוד המסירה: 4821 — הראו אותו לשואל/ת בפגישה\n\nhttps://our-street.example.org/loans/1\n\nהפרטים גם בעמוד ההשאלה.\n",
-		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam אישר/ה. «The Hobbit» ב־2026-12-14 אחר הצהריים.<br><br>קוד המסירה: 4821 — הראו אותו לשואל/ת בפגישה</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפרטים גם בעמוד ההשאלה.</p>\n</body></html>"
+		"subject": "נקבע: «The Hobbit», יום שני, 14 בדצמבר אחר הצהריים",
+		"text": "Sam אישר/ה. «The Hobbit» ב־יום שני, 14 בדצמבר אחר הצהריים.\n\nקוד המסירה: 4821 — הראו אותו לשואל/ת בפגישה\n\nhttps://our-street.example.org/loans/1\n\nהפרטים גם בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam אישר/ה. «The Hobbit» ב־יום שני, 14 בדצמבר אחר הצהריים.<br><br>קוד המסירה: 4821 — הראו אותו לשואל/ת בפגישה</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפרטים גם בעמוד ההשאלה.</p>\n</body></html>"
 	},
 	"handoff, agreed, neither": {
-		"subject": "נקבע: «The Hobbit», 2026-12-14 בבוקר",
-		"text": "Sam אישר/ה. «The Hobbit» ב־2026-12-14 בבוקר.\n\n\n\nhttps://our-street.example.org/loans/1\n\nהפרטים גם בעמוד ההשאלה.\n",
-		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam אישר/ה. «The Hobbit» ב־2026-12-14 בבוקר.<br><br></p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפרטים גם בעמוד ההשאלה.</p>\n</body></html>"
+		"subject": "נקבע: «The Hobbit», יום שני, 14 בדצמבר בבוקר",
+		"text": "Sam אישר/ה. «The Hobbit» ב־יום שני, 14 בדצמבר בבוקר.\n\n\n\nhttps://our-street.example.org/loans/1\n\nהפרטים גם בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam אישר/ה. «The Hobbit» ב־יום שני, 14 בדצמבר בבוקר.<br><br></p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפרטים גם בעמוד ההשאלה.</p>\n</body></html>"
 	},
 	"handoff, agreed, place and code": {
-		"subject": "נקבע: «The Hobbit», 2026-12-14 בערב",
-		"text": "Sam אישר/ה. «The Hobbit» ב־2026-12-14 בערב.\n\nאיפה: The bench by the gate\nקוד המסירה: 4821 — הראו אותו לשואל/ת בפגישה\n\nhttps://our-street.example.org/loans/1\n\nהפרטים גם בעמוד ההשאלה.\n",
-		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam אישר/ה. «The Hobbit» ב־2026-12-14 בערב.<br><br>איפה: The bench by the gate<br>קוד המסירה: 4821 — הראו אותו לשואל/ת בפגישה</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפרטים גם בעמוד ההשאלה.</p>\n</body></html>"
+		"subject": "נקבע: «The Hobbit», יום שני, 14 בדצמבר בערב",
+		"text": "Sam אישר/ה. «The Hobbit» ב־יום שני, 14 בדצמבר בערב.\n\nאיפה: The bench by the gate\nקוד המסירה: 4821 — הראו אותו לשואל/ת בפגישה\n\nhttps://our-street.example.org/loans/1\n\nהפרטים גם בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam אישר/ה. «The Hobbit» ב־יום שני, 14 בדצמבר בערב.<br><br>איפה: The bench by the gate<br>קוד המסירה: 4821 — הראו אותו לשואל/ת בפגישה</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפרטים גם בעמוד ההשאלה.</p>\n</body></html>"
 	},
 	"handoff, agreed, place only": {
-		"subject": "נקבע: «The Hobbit», 2026-12-14 אחר הצהריים",
-		"text": "Sam אישר/ה. «The Hobbit» ב־2026-12-14 אחר הצהריים.\n\nאיפה: The bench by the gate\n\nhttps://our-street.example.org/loans/1\n\nהפרטים גם בעמוד ההשאלה.\n",
-		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam אישר/ה. «The Hobbit» ב־2026-12-14 אחר הצהריים.<br><br>איפה: The bench by the gate</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפרטים גם בעמוד ההשאלה.</p>\n</body></html>"
+		"subject": "נקבע: «The Hobbit», יום שני, 14 בדצמבר אחר הצהריים",
+		"text": "Sam אישר/ה. «The Hobbit» ב־יום שני, 14 בדצמבר אחר הצהריים.\n\nאיפה: The bench by the gate\n\nhttps://our-street.example.org/loans/1\n\nהפרטים גם בעמוד ההשאלה.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam אישר/ה. «The Hobbit» ב־יום שני, 14 בדצמבר אחר הצהריים.<br><br>איפה: The bench by the gate</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">הפרטים גם בעמוד ההשאלה.</p>\n</body></html>"
 	},
 	"handoff, proposed, afternoon": {
 		"subject": "הצעת מועד ל־«The Hobbit»",
-		"text": "Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 אחר הצהריים.\n\nhttps://our-street.example.org/loans/1\n\nאשרו בעמוד ההשאלה, או הציעו מועד אחר.\n",
-		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 אחר הצהריים.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו בעמוד ההשאלה, או הציעו מועד אחר.</p>\n</body></html>"
+		"text": "Sam מציע/ה למסור את «The Hobbit» ב־יום שני, 14 בדצמבר אחר הצהריים.\n\nhttps://our-street.example.org/loans/1\n\nאשרו בעמוד ההשאלה, או הציעו מועד אחר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה למסור את «The Hobbit» ב־יום שני, 14 בדצמבר אחר הצהריים.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו בעמוד ההשאלה, או הציעו מועד אחר.</p>\n</body></html>"
 	},
 	"handoff, proposed, evening": {
 		"subject": "הצעת מועד ל־«The Hobbit»",
-		"text": "Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 בערב.\n\nhttps://our-street.example.org/loans/1\n\nאשרו בעמוד ההשאלה, או הציעו מועד אחר.\n",
-		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 בערב.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו בעמוד ההשאלה, או הציעו מועד אחר.</p>\n</body></html>"
+		"text": "Sam מציע/ה למסור את «The Hobbit» ב־יום שני, 14 בדצמבר בערב.\n\nhttps://our-street.example.org/loans/1\n\nאשרו בעמוד ההשאלה, או הציעו מועד אחר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה למסור את «The Hobbit» ב־יום שני, 14 בדצמבר בערב.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו בעמוד ההשאלה, או הציעו מועד אחר.</p>\n</body></html>"
 	},
 	"handoff, proposed, morning": {
 		"subject": "הצעת מועד ל־«The Hobbit»",
-		"text": "Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 בבוקר.\n\nhttps://our-street.example.org/loans/1\n\nאשרו בעמוד ההשאלה, או הציעו מועד אחר.\n",
-		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה למסור את «The Hobbit» ב־2026-12-14 בבוקר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו בעמוד ההשאלה, או הציעו מועד אחר.</p>\n</body></html>"
+		"text": "Sam מציע/ה למסור את «The Hobbit» ב־יום שני, 14 בדצמבר בבוקר.\n\nhttps://our-street.example.org/loans/1\n\nאשרו בעמוד ההשאלה, או הציעו מועד אחר.\n",
+		"html": "<!doctype html><html lang=\"he\" dir=\"rtl\"><body style=\"font-family:system-ui,sans-serif;line-height:1.5\">\n<p>Sam מציע/ה למסור את «The Hobbit» ב־יום שני, 14 בדצמבר בבוקר.</p>\n<p><a href=\"https://our-street.example.org/loans/1\">https://our-street.example.org/loans/1</a></p>\n<p style=\"color:#555\">אשרו בעמוד ההשאלה, או הציעו מועד אחר.</p>\n</body></html>"
 	},
 	"invitation, books": {
 		"subject": "הזמנה לOur Street Library מDana",

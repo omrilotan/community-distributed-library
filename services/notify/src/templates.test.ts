@@ -312,3 +312,41 @@ describe("a neighbour joined from your invite", () => {
 		expect(rendered.subject).not.toMatch(/[\r\n]/);
 	});
 });
+
+describe("a time for a handoff", () => {
+	const agreed = {
+		kind: "handoff",
+		to: "sam@example.com",
+		url: "https://our-street.example.org/loans/1",
+		bookTitle: "The Hobbit",
+		otherName: "Dana",
+		stage: "agreed",
+		day: "2026-12-14",
+		period: "morning",
+		place: null,
+		code: null,
+	} as const;
+
+	it("names the day, not its digits", () => {
+		const { subject, text } = render({ ...agreed, locale: "en" });
+		expect(subject).toContain("Monday, December 14 in the morning");
+		expect(text).toContain("Monday, December 14 in the morning");
+		expect(subject + text).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+	});
+
+	it("names it in the reader's language", () => {
+		const { subject } = render({ ...agreed, locale: "he" });
+		expect(subject).toContain("יום שני, 14 בדצמבר");
+		expect(subject).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+	});
+
+	it("is still sent when the day is no date", () => {
+		const { subject } = render({ ...agreed, day: "2026-13-45", locale: "en" });
+		expect(subject).toContain("2026-13-45 in the morning");
+	});
+
+	it("names the day a time is proposed for, too", () => {
+		const { text } = render({ ...agreed, stage: "proposed", locale: "en" });
+		expect(text).toContain("Monday, December 14 in the morning");
+	});
+});
